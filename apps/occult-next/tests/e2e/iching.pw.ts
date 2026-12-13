@@ -55,3 +55,11 @@ test('reference tables use the reading width on desktop and scroll locally on mo
   await page.setViewportSize({width:1440,height:900}); await page.goto('/kinh-dich/luc-hao-co-ban'); const table=page.locator('.iching-nguhanh .table-scroll').first(); await expect(table).toBeVisible(); expect(await table.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
   await page.setViewportSize({width:320,height:900}); expect(await table.evaluate(el=>el.scrollWidth>el.clientWidth)).toBe(true); expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
+
+test('bookmarks can be removed and article progress cleared', async ({page}) => {
+  await page.goto('/kinh-dich/luc-hao-co-ban'); await page.getByRole('button',{name:'Lưu bài'}).click(); await page.getByRole('button',{name:'Đã lưu bài'}).click(); await expect(page.getByRole('button',{name:'Lưu bài'})).toBeVisible(); await page.getByRole('button',{name:'Xóa tiến độ'}).click(); const state=await page.evaluate(()=>JSON.parse(localStorage.getItem('occult.iching.reading.v1') ?? '{}')); expect(state.bookmarks).not.toContain('basic'); expect(state.progress.basic).toBeUndefined();
+});
+
+test('article controls remain usable when local storage is unavailable', async ({page}) => {
+  await page.addInitScript(() => { Object.defineProperty(window,'localStorage',{configurable:true,get(){throw new Error('storage unavailable')}}); }); await page.goto('/kinh-dich/luc-hao-co-ban'); await page.getByRole('button',{name:'Lưu bài'}).click(); await expect(page.getByRole('button',{name:'Đã lưu bài'})).toBeVisible(); await page.getByRole('button',{name:'Chữ thường'}).click(); await expect(page.getByRole('button',{name:'Chữ lớn'})).toBeVisible();
+});
