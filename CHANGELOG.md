@@ -18,6 +18,7 @@
 
 ### Sửa Lỗi (Fixed)
 
+- **Hạ tầng**: Khôi phục kiểm tra hình ảnh để giao diện mới có thể được phát hành.
 - **Tử Vi**: Giữ riêng hồ sơ đang sửa và thông tin của lá số đã lập khi chuyển trang hoặc xuất dữ liệu.
 
 - **Tử Vi**: Ảnh lá số xuất trên trình duyệt được kiểm tra độ ổn định phông chữ trước khi tải xuống.
