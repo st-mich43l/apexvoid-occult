@@ -157,3 +157,4 @@ body { font-family: 'Plus Jakarta Sans Variable', system-ui, sans-serif; font-si
  .profile .button { margin-top: 0; }
  .profile .privacy-note { margin-top: 14px; }
 }
+.page-header h1 em { margin-inline-start: .08em; }
