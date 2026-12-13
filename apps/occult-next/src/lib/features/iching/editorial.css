@@ -31,7 +31,7 @@
 .iching-reader .iching-note,.iching-reader .iching-warn { padding:16px 18px; margin:18px 0; border-left:3px solid var(--accent); background:var(--elevated); border-radius:0 8px 8px 0; }
 .iching-reader .iching-warn { border-color:var(--gold); }
 .iching-reader .iching-grid2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
-.iching-reader .iching-nguhanh { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:20px; }
+.iching-reader .iching-nguhanh { display:grid; grid-template-columns:minmax(0,1fr); align-items:center; gap:20px; }
 .iching-reader svg { width:100%; max-width:400px; height:auto; display:block; margin:auto; }
 .iching-reader svg circle { fill:var(--surface); stroke:var(--accent); }.iching-reader svg text { fill:var(--text); }.iching-reader svg g[marker-end] { stroke:var(--accent); }.iching-reader svg g[marker-end]:first-of-type { stroke:var(--gold); stroke-dasharray:5 4; }.iching-reader svg marker path { fill:var(--accent); }
 .iching-reader .table-scroll { max-width:100%; overflow:auto; overscroll-behavior-inline:contain; margin:18px 0; }
