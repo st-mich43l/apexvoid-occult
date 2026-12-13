@@ -72,7 +72,7 @@
 <main id="main" class="workspace wrap bazi-workspace">
   <PageHeader eyebrow="CELESTIAL ATELIER / 02" title="Lá số" accent="Bát Tự" description="Quan sát Tứ Trụ, Ngũ Hành và các chu kỳ theo thông tin sinh."/>
   <a class="full-version" href="/legacy/bat-tu" rel="external" data-sveltekit-reload> Mở phiên bản Bát Tự trước đây · nhập lại thông tin sinh </a>
-  <div class="bazi-layout"><aside class="panel bazi-profile-panel"><Profile bind:draft {ready} generated={!!snapshot} ongenerate={generate}/></aside>
+  <div class="bazi-layout"><aside class="panel bazi-profile-panel"><details open><summary>Thông tin sinh</summary><Profile bind:draft {ready} generated={!!snapshot} ongenerate={generate}/></details></aside>
   <div class="bazi-main">{#if error}<p role="alert">{error}</p>{/if}{#if snapshot}
     {#if dirty}<p class="draft-warning" role="status">Hồ sơ đã thay đổi nhưng chưa áp dụng. Lá số và bản xuất dùng thông tin đã lập.</p>{/if}
     <div class="bazi-toolbar"><label>Giao diện ảnh <select bind:value={exportTheme}><option value="dark">Tối</option><option value="light">Sáng</option></select></label><button type="button" onclick={copyText}>Sao chép</button><button type="button" onclick={downloadText}>TXT</button><button type="button" disabled={exporting} onclick={exportPng}>{exporting ? 'Đang xuất…' : 'PNG'}</button></div><p role="status" class="sr-only">{feedback}</p>

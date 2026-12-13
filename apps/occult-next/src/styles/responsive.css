@@ -11,38 +11,6 @@
   }
 }
 @media (max-width: 767px) {
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 10px;
-    padding: 60px 0 50px;
-  }
-  .hero h1 {
-    font-size: clamp(42px, 11vw, 58px);
-  }
-  .hero-note {
-    margin-top: 38px;
-  }
-  .celestial-art {
-    max-width: 340px;
-    margin: 0 auto;
-  }
-  .section-heading {
-    display: block;
-  }
-  .section-heading p {
-    margin-top: 20px;
-  }
-  .discipline-grid {
-    grid-template-columns: 1fr;
-  }
-  .discipline {
-    border-right: 0;
-    border-bottom: 1px solid var(--border);
-    min-height: 270px;
-  }
-  .discipline:last-child {
-    border-bottom: 0;
-  }
   .workspace {
     padding-top: 25px;
   }
