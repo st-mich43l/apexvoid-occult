@@ -50,3 +50,8 @@ test('mobile contents drawer supports focus and section navigation', async ({pag
 test('switching articles restores the correct per-article reading state', async ({page}) => {
   await page.goto('/kinh-dich/luc-hao-co-ban'); await page.getByRole('button',{name:'Lưu bài'}).click(); await page.getByRole('navigation',{name:'Bài đọc tiếp theo'}).getByRole('link',{name:/Lục Hào Nâng Cao/}).click(); await expect(page.getByRole('heading',{level:1,name:'Lục Hào Nâng Cao'})).toBeVisible(); await expect(page.getByRole('button',{name:'Lưu bài'})).toBeVisible(); await page.getByRole('navigation',{name:'Bài đọc tiếp theo'}).getByRole('link',{name:/Lục Hào Căn Bản/}).click(); await expect(page.getByRole('button',{name:'Đã lưu bài'})).toBeVisible();
 });
+
+test('reference tables use the reading width on desktop and scroll locally on mobile', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900}); await page.goto('/kinh-dich/luc-hao-co-ban'); const table=page.locator('.iching-nguhanh .table-scroll').first(); await expect(table).toBeVisible(); expect(await table.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+  await page.setViewportSize({width:320,height:900}); expect(await table.evaluate(el=>el.scrollWidth>el.clientWidth)).toBe(true); expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
