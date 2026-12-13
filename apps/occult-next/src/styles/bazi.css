@@ -52,3 +52,11 @@
 .bazi-card .radar-label { font-size: 12px; }
 .bazi-card details summary { cursor: pointer; font-weight: 600; }
 @media (max-width: 767px) { .bazi-pillars button:nth-child(2) { border-right: 0; } .bazi-pillars button:nth-child(-n+2) { border-bottom: 1px solid var(--border); } }
+/* A compact, collapsible profile above the Four Pillars preserves chart width. */
+@media (min-width: 1200px) {
+ .bazi-layout { grid-template-columns: minmax(0, 1fr); }
+ .bazi-profile { grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: end; }
+ .bazi-profile h2, .bazi-profile p, .bazi-profile [role='status'], .bazi-profile [role='alert'] { grid-column: 1 / -1; margin: 0; }
+ .bazi-date { grid-column: span 2; }
+ .bazi-profile > button { min-height: 44px; }
+}

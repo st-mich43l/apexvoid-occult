@@ -143,3 +143,17 @@ body { font-family: 'Plus Jakarta Sans Variable', system-ui, sans-serif; font-si
 .mini-chart span:nth-child(12) { grid-column: 4; grid-row: 4; }
 .mini-chart strong { position: static; grid-column: 2 / 4; grid-row: 2 / 4; }
 @media (max-width: 767px) { .product-bazi { flex-direction: column; } .product-bazi .mini-pillars { align-self: flex-start; } }
+/* On wide screens the collapsible profile sits above the chart, leaving the
+   twelve-palace grid as the primary workspace. The inspector can still close. */
+@media (min-width: 1200px) {
+ .workspace-grid, .workspace-grid.form-closed { grid-template-columns: minmax(0, 1fr) 255px; }
+ .workspace-grid.details-closed, .workspace-grid.form-closed.details-closed { grid-template-columns: minmax(0, 1fr); }
+ .workspace-grid > .profile { grid-column: 1 / -1; }
+ .workspace-grid > .chart-panel { grid-column: 1; }
+ .workspace-grid > .inspector { grid-column: 2; }
+ .profile form { grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: end; gap: 12px; }
+ .profile form > .profile-errors, .profile form > .profile-advanced { grid-column: 1 / -1; }
+ .profile form > button { min-height: 44px; }
+ .profile .button { margin-top: 0; }
+ .profile .privacy-note { margin-top: 14px; }
+}
