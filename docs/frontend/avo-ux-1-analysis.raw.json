@@ -1,0 +1,325 @@
+{
+  "note": "4x CPU, local production Nginx image with gzip. End-to-end visible interaction times, not isolated engine computation or field INP.",
+  "runs": 7,
+  "medians": {
+    "palaceFirstVisibleMs": 144.7,
+    "annualFirstVisibleMs": 179.2,
+    "majorFirstVisibleMs": 129.9,
+    "majorSelectionMs": 63.9,
+    "monthlyFirstVisibleMs": 145.4,
+    "monthlySelectionMs": 63.5,
+    "cachedMajorSwitchMs": 100,
+    "yearChangeMs": 116.7,
+    "resourceBytes": 376155
+  },
+  "raw": [
+    {
+      "palaceFirstVisibleMs": 145.6,
+      "annualFirstVisibleMs": 179.2,
+      "majorFirstVisibleMs": 129.9,
+      "majorSelectionMs": 64.3,
+      "monthlyFirstVisibleMs": 145.4,
+      "monthlySelectionMs": 64.4,
+      "cachedMajorSwitchMs": 99.8,
+      "yearChangeMs": 117.4,
+      "resourceBytes": 376155,
+      "resources": {
+        "palace": [
+          {
+            "name": "/_app/immutable/chunks/CyPGCx6z.js",
+            "transferBytes": 19203
+          },
+          {
+            "name": "/_app/immutable/chunks/C4ZuQ8Xj.js",
+            "transferBytes": 1390
+          }
+        ],
+        "annual": [
+          {
+            "name": "/_app/immutable/chunks/CzPigVUk.js",
+            "transferBytes": 18273
+          },
+          {
+            "name": "/_app/immutable/chunks/B_Hzygsq.js",
+            "transferBytes": 16911
+          }
+        ],
+        "major": [],
+        "monthly": [
+          {
+            "name": "/_app/immutable/chunks/C7jBfH7S.js",
+            "transferBytes": 7594
+          },
+          {
+            "name": "/_app/immutable/chunks/_hx6jAXO.js",
+            "transferBytes": 1095
+          }
+        ]
+      }
+    },
+    {
+      "palaceFirstVisibleMs": 144.7,
+      "annualFirstVisibleMs": 179,
+      "majorFirstVisibleMs": 130.7,
+      "majorSelectionMs": 62.7,
+      "monthlyFirstVisibleMs": 146.4,
+      "monthlySelectionMs": 61.4,
+      "cachedMajorSwitchMs": 100.1,
+      "yearChangeMs": 116.7,
+      "resourceBytes": 376155,
+      "resources": {
+        "palace": [
+          {
+            "name": "/_app/immutable/chunks/C4ZuQ8Xj.js",
+            "transferBytes": 1390
+          },
+          {
+            "name": "/_app/immutable/chunks/CyPGCx6z.js",
+            "transferBytes": 19203
+          }
+        ],
+        "annual": [
+          {
+            "name": "/_app/immutable/chunks/CzPigVUk.js",
+            "transferBytes": 18273
+          },
+          {
+            "name": "/_app/immutable/chunks/B_Hzygsq.js",
+            "transferBytes": 16911
+          }
+        ],
+        "major": [],
+        "monthly": [
+          {
+            "name": "/_app/immutable/chunks/C7jBfH7S.js",
+            "transferBytes": 7594
+          },
+          {
+            "name": "/_app/immutable/chunks/_hx6jAXO.js",
+            "transferBytes": 1095
+          }
+        ]
+      }
+    },
+    {
+      "palaceFirstVisibleMs": 170.9,
+      "annualFirstVisibleMs": 178.4,
+      "majorFirstVisibleMs": 128.3,
+      "majorSelectionMs": 64.7,
+      "monthlyFirstVisibleMs": 144.3,
+      "monthlySelectionMs": 63.6,
+      "cachedMajorSwitchMs": 100,
+      "yearChangeMs": 116.5,
+      "resourceBytes": 376155,
+      "resources": {
+        "palace": [
+          {
+            "name": "/_app/immutable/chunks/CyPGCx6z.js",
+            "transferBytes": 19203
+          },
+          {
+            "name": "/_app/immutable/chunks/C4ZuQ8Xj.js",
+            "transferBytes": 1390
+          }
+        ],
+        "annual": [
+          {
+            "name": "/_app/immutable/chunks/CzPigVUk.js",
+            "transferBytes": 18273
+          },
+          {
+            "name": "/_app/immutable/chunks/B_Hzygsq.js",
+            "transferBytes": 16911
+          }
+        ],
+        "major": [],
+        "monthly": [
+          {
+            "name": "/_app/immutable/chunks/C7jBfH7S.js",
+            "transferBytes": 7594
+          },
+          {
+            "name": "/_app/immutable/chunks/_hx6jAXO.js",
+            "transferBytes": 1095
+          }
+        ]
+      }
+    },
+    {
+      "palaceFirstVisibleMs": 138.6,
+      "annualFirstVisibleMs": 179.2,
+      "majorFirstVisibleMs": 129.7,
+      "majorSelectionMs": 63.4,
+      "monthlyFirstVisibleMs": 145.4,
+      "monthlySelectionMs": 63.2,
+      "cachedMajorSwitchMs": 100.5,
+      "yearChangeMs": 117,
+      "resourceBytes": 376155,
+      "resources": {
+        "palace": [
+          {
+            "name": "/_app/immutable/chunks/CyPGCx6z.js",
+            "transferBytes": 19203
+          },
+          {
+            "name": "/_app/immutable/chunks/C4ZuQ8Xj.js",
+            "transferBytes": 1390
+          }
+        ],
+        "annual": [
+          {
+            "name": "/_app/immutable/chunks/CzPigVUk.js",
+            "transferBytes": 18273
+          },
+          {
+            "name": "/_app/immutable/chunks/B_Hzygsq.js",
+            "transferBytes": 16911
+          }
+        ],
+        "major": [],
+        "monthly": [
+          {
+            "name": "/_app/immutable/chunks/C7jBfH7S.js",
+            "transferBytes": 7594
+          },
+          {
+            "name": "/_app/immutable/chunks/_hx6jAXO.js",
+            "transferBytes": 1095
+          }
+        ]
+      }
+    },
+    {
+      "palaceFirstVisibleMs": 141.7,
+      "annualFirstVisibleMs": 180.2,
+      "majorFirstVisibleMs": 129.3,
+      "majorSelectionMs": 63.9,
+      "monthlyFirstVisibleMs": 146.3,
+      "monthlySelectionMs": 63.5,
+      "cachedMajorSwitchMs": 100,
+      "yearChangeMs": 116.5,
+      "resourceBytes": 376155,
+      "resources": {
+        "palace": [
+          {
+            "name": "/_app/immutable/chunks/CyPGCx6z.js",
+            "transferBytes": 19203
+          },
+          {
+            "name": "/_app/immutable/chunks/C4ZuQ8Xj.js",
+            "transferBytes": 1390
+          }
+        ],
+        "annual": [
+          {
+            "name": "/_app/immutable/chunks/CzPigVUk.js",
+            "transferBytes": 18273
+          },
+          {
+            "name": "/_app/immutable/chunks/B_Hzygsq.js",
+            "transferBytes": 16911
+          }
+        ],
+        "major": [],
+        "monthly": [
+          {
+            "name": "/_app/immutable/chunks/C7jBfH7S.js",
+            "transferBytes": 7594
+          },
+          {
+            "name": "/_app/immutable/chunks/_hx6jAXO.js",
+            "transferBytes": 1095
+          }
+        ]
+      }
+    },
+    {
+      "palaceFirstVisibleMs": 142.8,
+      "annualFirstVisibleMs": 179.9,
+      "majorFirstVisibleMs": 130.1,
+      "majorSelectionMs": 63.6,
+      "monthlyFirstVisibleMs": 145.2,
+      "monthlySelectionMs": 63.5,
+      "cachedMajorSwitchMs": 100,
+      "yearChangeMs": 117.6,
+      "resourceBytes": 376155,
+      "resources": {
+        "palace": [
+          {
+            "name": "/_app/immutable/chunks/CyPGCx6z.js",
+            "transferBytes": 19203
+          },
+          {
+            "name": "/_app/immutable/chunks/C4ZuQ8Xj.js",
+            "transferBytes": 1390
+          }
+        ],
+        "annual": [
+          {
+            "name": "/_app/immutable/chunks/CzPigVUk.js",
+            "transferBytes": 18273
+          },
+          {
+            "name": "/_app/immutable/chunks/B_Hzygsq.js",
+            "transferBytes": 16911
+          }
+        ],
+        "major": [],
+        "monthly": [
+          {
+            "name": "/_app/immutable/chunks/C7jBfH7S.js",
+            "transferBytes": 7594
+          },
+          {
+            "name": "/_app/immutable/chunks/_hx6jAXO.js",
+            "transferBytes": 1095
+          }
+        ]
+      }
+    },
+    {
+      "palaceFirstVisibleMs": 171,
+      "annualFirstVisibleMs": 196.2,
+      "majorFirstVisibleMs": 129.9,
+      "majorSelectionMs": 78.4,
+      "monthlyFirstVisibleMs": 148.4,
+      "monthlySelectionMs": 62.8,
+      "cachedMajorSwitchMs": 100.7,
+      "yearChangeMs": 116.2,
+      "resourceBytes": 376155,
+      "resources": {
+        "palace": [
+          {
+            "name": "/_app/immutable/chunks/CyPGCx6z.js",
+            "transferBytes": 19203
+          },
+          {
+            "name": "/_app/immutable/chunks/C4ZuQ8Xj.js",
+            "transferBytes": 1390
+          }
+        ],
+        "annual": [
+          {
+            "name": "/_app/immutable/chunks/CzPigVUk.js",
+            "transferBytes": 18273
+          },
+          {
+            "name": "/_app/immutable/chunks/B_Hzygsq.js",
+            "transferBytes": 16911
+          }
+        ],
+        "major": [],
+        "monthly": [
+          {
+            "name": "/_app/immutable/chunks/C7jBfH7S.js",
+            "transferBytes": 7594
+          },
+          {
+            "name": "/_app/immutable/chunks/_hx6jAXO.js",
+            "transferBytes": 1095
+          }
+        ]
+      }
+    }
+  ]
+}

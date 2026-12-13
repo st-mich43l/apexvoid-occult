@@ -1,5 +1,5 @@
-@import "@fontsource-variable/manrope/wght.css";
-@import "@fontsource-variable/lora/wght.css";
+@import "@fontsource-variable/plus-jakarta-sans/wght.css";
+@import "@fontsource-variable/source-serif-4/wght.css";
 @import "tailwindcss";
 @import "./styles/tokens.css";
 @import "./styles/themes.css";
@@ -9,3 +9,5 @@
 @import "./styles/responsive.css";
 @import "./styles/motion.css";
 @import "./styles/typography.css";
+
+@import "./styles/ux.css";

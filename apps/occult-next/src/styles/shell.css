@@ -220,7 +220,7 @@ html {
   margin-bottom: var(--space-6);
 }
 .page-header h1 {
-  font-family: "Lora Variable", Georgia, serif;
+  font-family: "Plus Jakarta Sans Variable", Georgia, serif;
   font-weight: 500;
   font-size: clamp(30px, 3.3vw, 48px);
   letter-spacing: -0.04em;
@@ -305,7 +305,7 @@ html {
   border-color: var(--accent);
 }
 .library-list strong {
-  font: 400 1.375rem/1.35 "Lora Variable", serif;
+  font: 400 1.375rem/1.35 "Plus Jakarta Sans Variable", serif;
 }
 .library-han {
   font-size: 2.5rem;
@@ -324,7 +324,7 @@ html {
   min-height: 55vh;
 }
 .error-page h1 {
-  font: 500 clamp(30px, 4vw, 48px) "Lora Variable", serif;
+  font: 500 clamp(30px, 4vw, 48px) "Plus Jakarta Sans Variable", serif;
   margin: var(--space-4) 0;
 }
 .error-page .outline-button {

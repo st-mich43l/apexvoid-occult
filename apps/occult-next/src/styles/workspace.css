@@ -21,7 +21,7 @@
 .panel-heading h2,
 .chart-header h2 {
   font:
-    500 20px/1.25 "Lora Variable",
+    500 20px/1.25 "Plus Jakarta Sans Variable",
     serif;
   margin: 9px 0;
 }
@@ -207,7 +207,7 @@
 }
 .chart-center strong {
   font:
-    400 24px "Lora Variable",
+    400 24px "Plus Jakarta Sans Variable",
     serif;
   color: var(--text);
 }
@@ -226,7 +226,7 @@
 }
 .inspector-content h2 {
   font:
-    500 26px "Lora Variable",
+    500 26px "Plus Jakarta Sans Variable",
     serif;
   margin: 17px 0 3px;
 }
@@ -306,7 +306,7 @@
 }
 .empty-chart h3 {
   font:
-    400 26px/1.35 "Lora Variable",
+    400 26px/1.35 "Plus Jakarta Sans Variable",
     serif;
   margin: 14px 0 0;
 }

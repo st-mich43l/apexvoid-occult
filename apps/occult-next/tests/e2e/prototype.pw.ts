@@ -4,8 +4,8 @@ import { readFile } from 'node:fs/promises';
 
 test('real charts, school switch, inspector, themes and PNG export', async ({ page }, testInfo) => {
  await page.goto('/');
- await expect(page.getByRole('heading', {level:1})).toContainText('câu chuyện');
- await page.getByRole('link',{name:'Khám phá lá số'}).click();
+ await expect(page.getByRole('heading', {level:1})).toContainText('Khám phá bản mệnh');
+ await page.getByRole('link',{name:'Lập lá số Tử Vi'}).click();
  await page.getByRole('button',{name:'Lập lá số'}).click();
  await expect(page.locator('.palace')).toHaveCount(12);
  await page.screenshot({path:testInfo.outputPath('desktop-chart.png'),fullPage:true,animations:'disabled'});
