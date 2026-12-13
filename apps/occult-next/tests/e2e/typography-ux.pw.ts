@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('self-hosted application and CJK fonts render Vietnamese and chart characters', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/kinh-dich/luc-hao-co-ban');
   const result = await page.evaluate(async () => {
     const sample = 'Việt Nam · Đặng Thủy · bản mệnh';
     const face = await document.fonts.load('600 16px "Plus Jakarta Sans Variable"', sample);

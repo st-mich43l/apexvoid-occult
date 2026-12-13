@@ -4,6 +4,8 @@
 
 ### Thêm Mới (Added)
 
+- **Kinh Dịch**: Đọc ba bài Lục Hào trong thư viện mới, tìm nội dung và lưu tiến độ trên thiết bị.
+
 - **Bát Tự (Tứ Trụ)**: Xem Tứ Trụ, Ngũ Hành, Dụng Thần và các kỳ Đại Vận, Lưu Niên trong giao diện mới.
 - **Bát Tự (Tứ Trụ)**: Xuất lá số dạng văn bản hoặc ảnh sáng và tối; hồ sơ sinh được giữ trong bộ nhớ khi chuyển trang.
 

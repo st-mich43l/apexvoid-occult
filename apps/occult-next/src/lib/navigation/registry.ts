@@ -28,11 +28,6 @@ export const FULL_TU_VI = {
   modules: 'Chi tiết phân tích còn đang chuyển đổi và luận giải AI'
 } as const;
 
-export const KINH_DICH_ARTICLES = [
-  { href: '/kinh-dich/luc-hao-co-ban', tier: 'Tầng 1 · Nền tảng', title: 'Luận giải căn bản', han: '基', description: 'Ngũ Hành sinh khắc, Lục Thân, Thế–Ứng, Dụng Thần và cách đo Vượng–Suy qua một quẻ hoàn chỉnh.' },
-  { href: '/kinh-dich/luc-hao-nang-cao', tier: 'Tầng 2 · Nâng cao', title: 'Luận giải nâng cao', han: '進', description: 'Hào động, biến quái, Tuần Không, Phục–Phi thần, Nhật–Nguyệt và các quan hệ Hợp–Xung–Hội cục.' },
-  { href: '/kinh-dich/luc-hao-dai-thanh', tier: 'Tầng 3 · Đại thành', title: 'Luận giải đại thành', han: '成', description: 'Bài nâng cao tiếp theo của thư viện Lục Hào.' }
-] as const;
 
 export function isActive(item: NavItem, pathname: string): boolean {
   if (item.href === '/') return pathname === '/';

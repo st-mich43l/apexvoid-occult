@@ -72,13 +72,14 @@ for (const deadline = Date.now() + waitSeconds * 1000; revision && Date.now() < 
   if ((await deployed())?.revision === revision) break;
 }
 
-const SVELTE = ["/", "/tu-vi", "/bat-tu", "/kinh-dich"];
-const LEGACY = ["/legacy/bat-tu", "/legacy/tu-vi", "/kinh-dich/luc-hao-co-ban", "/kinh-dich/luc-hao-nang-cao", "/kinh-dich/luc-hao-dai-thanh", "/tu-vi?x=1"];
+const SVELTE = ["/", "/tu-vi", "/bat-tu", "/kinh-dich", "/kinh-dich/luc-hao-co-ban", "/kinh-dich/luc-hao-nang-cao", "/kinh-dich/luc-hao-dai-thanh"];
+const LEGACY = ["/legacy/bat-tu", "/legacy/tu-vi", "/tu-vi?x=1"];
 const REDIRECTS = [
   ["/tu-vi/", 308, "/tu-vi"],
   ["/bat-tu/", 308, "/bat-tu"],
   ["/legacy/tu-vi/", 308, "/legacy/tu-vi"],
   ["/kinh-dich/luc-hao-co-ban/", 308, "/kinh-dich/luc-hao-co-ban"],
+  ["/legacy/kinh-dich/luc-hao-co-ban?ref=1", 301, "/kinh-dich/luc-hao-co-ban?ref=1"],
   ["/pages/purple-star/tu-vi-dau-so.html", 301, "/tu-vi"],
   ["/pages/i-ching/luc-hao-co-ban.html", 301, "/kinh-dich/luc-hao-co-ban"],
   ["/pages/i-ching/luc-hao-nang-cao.html?ref=1", 301, "/kinh-dich/luc-hao-nang-cao?ref=1"],
