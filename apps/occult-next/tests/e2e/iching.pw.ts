@@ -46,3 +46,7 @@ test('articles pass representative automated accessibility checks', async ({page
 test('mobile contents drawer supports focus and section navigation', async ({page}) => {
   await page.setViewportSize({width:390,height:844}); await page.goto('/kinh-dich/luc-hao-co-ban'); const open=page.getByRole('button',{name:'Mục lục',exact:true}); await open.click(); const dialog=page.getByRole('dialog',{name:'Mục lục'}); await expect(dialog).toBeVisible(); await page.keyboard.press('Escape'); await expect(dialog).toBeHidden(); await expect(open).toBeFocused(); await open.click(); await dialog.getByRole('link',{name:/Ngũ Hành sinh khắc/}).click(); await expect(page).toHaveURL(/#ngu-hanh-sinh-khac-2$/); await expect(dialog).toBeHidden();
 });
+
+test('switching articles restores the correct per-article reading state', async ({page}) => {
+  await page.goto('/kinh-dich/luc-hao-co-ban'); await page.getByRole('button',{name:'Lưu bài'}).click(); await page.getByRole('navigation',{name:'Bài đọc tiếp theo'}).getByRole('link',{name:/Lục Hào Nâng Cao/}).click(); await expect(page.getByRole('heading',{level:1,name:'Lục Hào Nâng Cao'})).toBeVisible(); await expect(page.getByRole('button',{name:'Lưu bài'})).toBeVisible(); await page.getByRole('navigation',{name:'Bài đọc tiếp theo'}).getByRole('link',{name:/Lục Hào Căn Bản/}).click(); await expect(page.getByRole('button',{name:'Đã lưu bài'})).toBeVisible();
+});
