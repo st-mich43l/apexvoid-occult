@@ -173,7 +173,7 @@ test('route transitions are skipped when reduced motion is requested', async ({ 
     await page.emulateMedia({ reducedMotion: motion });
     await page.goto('/');
     await nav(page).getByRole('link', { name: 'Kinh Dịch' }).click();
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Thư viện');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Kinh Dịch');
     const seen = await count();
     if (seen !== null) expect(seen).toBe(expected);
   }
