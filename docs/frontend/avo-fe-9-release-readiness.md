@@ -20,6 +20,12 @@
 
 Shared infrastructure changes must be reviewed separately in action-library and ansible-library. No stable tag, production deploy or React removal is justified by this initial audit.
 
+## AVO-UX-2 chart qualification
+
+The FE-9 branch now contains the traditional twelve-palace presentation correction: shared native star projection, centered main stars, split minor-star columns, source-aware boundary markers, structured center metadata, and the same palace component in PNG output. Be Vietnam Pro Latin/Vietnamese WOFF2 subsets are self-hosted under SIL OFL 1.1; chart font usage is route-scoped. The branch remains `3.0.0-alpha.9`.
+
+AVO-UX-2 verification: Svelte diagnostics pass with zero errors and warnings; unit tests pass (43/43); production build succeeds; the new browser suite passes in Chromium and Firefox (4/4 tests per browser). WebKit tests cannot launch on this host because the Playwright system dependencies are missing, including `libicu74`; the host provides ICU 78. Same-fixture legacy and native captures (desktop, mobile overview/detail, dense palace, PNG and all five temporal modes) are in [AVO-UX-2 visual evidence](evidence/avo-ux-2/README.md). Owner visual approval is still required. This correction does not qualify FE-9 for RC, React retirement, production deployment, or stable release.
+
 ## Deployment update
 
 After PR #284 was opened, workflow `49223078626` completed its deployment phase far enough for live `/version.json` to report `frontend=3.0.0-alpha.9`, `version=de79025`, and `revision=de79025de6d7d0f8880bc3affeaab0ed59d4a72b` (created `2026-12-14T06:01:22Z`). Workflow status remained `in_progress` at that check; verify its final conclusion and production health before treating deployment as fully accepted.
