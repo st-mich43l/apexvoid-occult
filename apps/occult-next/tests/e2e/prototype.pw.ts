@@ -178,6 +178,6 @@ test('showcase and empty state axe in both themes', async ({page}) => {
 
 test('self-hosted CJK face loads the supported branch glyphs', async ({page}) => {
  await page.goto('/');
- const count = await page.evaluate(async () => (await document.fonts.load('400 24px "Atelier CJK"', '天紫微四柱易子丑寅卯辰巳午未申酉戌亥地人命身')).length);
+ const count = await page.evaluate(async () => (await document.fonts.load('400 24px "Noto Serif TC"', '天紫微四柱易子丑寅卯辰巳午未申酉戌亥地人命身')).length);
  expect(count).toBeGreaterThan(0);
 });
