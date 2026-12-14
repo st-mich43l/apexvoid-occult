@@ -21,6 +21,7 @@
  import ChartMetadata from '../../lib/components/ChartMetadata.svelte';
  import MajorFortune from '../../lib/features/ziwei/analysis/MajorFortune.svelte';
  import MonthlyFlow from '../../lib/features/ziwei/analysis/MonthlyFlow.svelte';
+ import Assistant from '../../lib/features/ziwei/assistant/Assistant.svelte';
  import Radar from '../../lib/features/ziwei/visualization/Radar.svelte';
  import AnnualDetail from '../../lib/features/ziwei/analysis/AnnualDetail.svelte';
  import { AnalysisCache } from '../../lib/features/ziwei/analysis/analysis-cache';
@@ -48,6 +49,8 @@
  let mode: 'overview' | 'reading' = $state('overview');
  let formOpen = $state(true);
  let inspectorOpen = $state(false);
+ let mobileAssistant = $state(false);
+ let assistantOpen = $state(false);
  let previousFocus: HTMLElement | null = null;
  let availability: Array<{module: string; status: 'available'; version: string} | {module: string; status: 'unavailable'}> = $state([]);
  let availabilityLoading = $state(false);
@@ -69,6 +72,9 @@
  let detailsOpen = $state(true);
  onMount(() => {
    ready = true;
+   const media = window.matchMedia('(max-width: 600px)');
+   const updateMobile = () => { mobileAssistant = media.matches; assistantOpen = false; };
+   updateMobile(); media.addEventListener('change', updateMobile);
    warmChartFonts();
    const saved = recallWorkspace();
    if (saved) {
@@ -88,7 +94,7 @@
        } catch { error = 'Không thể khôi phục lá số trước đó.'; }
      }
    }
-   return () => { rememberWorkspace({ input: normalizeDraft($state.snapshot(input)), school, context: $state.snapshot(profileContext), analysisModule: activeAnalysis, generated: chart && generatedInput ? { input: { ...generatedInput }, school: resultSchool } : null, selected, mode }); analysisCache.reset(); analysisRequest++; availabilityRequest++; };
+   return () => { media.removeEventListener('change', updateMobile); rememberWorkspace({ input: normalizeDraft($state.snapshot(input)), school, context: $state.snapshot(profileContext), analysisModule: activeAnalysis, generated: chart && generatedInput ? { input: { ...generatedInput }, school: resultSchool } : null, selected, mode }); analysisCache.reset(); analysisRequest++; availabilityRequest++; };
  });
  let exporting = $state(false);
  let exportTheme: 'light' | 'dark' = $state('dark');
@@ -263,7 +269,7 @@
  {#if analysisLoading}<p role="status">Đang tải phân tích…</p>{/if}{#if analysisError}<p role="alert">{analysisError}</p>{/if}
  {#if palaceResult && activeAnalysis === 'palace-overview'}<section aria-label="Tổng quan cung thử nghiệm"><h3>Tổng quan cung · thử nghiệm</h3><p>Điểm cấu trúc đóng băng; chưa được hiệu chỉnh theo dữ liệu chuyên gia.</p><Radar scores={orderedPalaceResults.map(result => result.score)} labels={orderedPalaceResults.map(result => result.palaceName)}/><div class="analysis-list">{#each orderedPalaceResults as result}<button type="button" class="outline-button" onclick={() => choose(result.palaceIndex)}>{result.palaceName} · {result.score.toFixed(1)} · {palaceBandLabels[result.band]}</button>{/each}</div>{#if orderedPalaceResults.find(result => result.palaceIndex === selected)}{@const selectedResult = orderedPalaceResults.find(result => result.palaceIndex === selected)!}<p>{selectedResult.palaceName}: {selectedResult.score.toFixed(1)} · {palaceBandLabels[selectedResult.band]}</p><ul>{#each [...selectedResult.topSupportDrivers, ...selectedResult.topPressureDrivers] as evidence}<li>{renderExplanationKey(evidence.explanationKey, evidence.label)} · {evidence.palaceName}</li>{/each}</ul><details><summary>Toàn bộ bằng chứng</summary><ul>{#each selectedResult.allEvidence as evidence}<li>{renderExplanationKey(evidence.explanationKey, evidence.label)} · {evidence.palaceName}</li>{/each}</ul></details>{/if}</section>{/if}
  {#if annualResult && activeAnalysis === 'annual-axes'}<section aria-label="Sáu trục năm"><h3>Sáu trục năm {annualResult.annualYear} · {annualResult.versions.engineVersion}</h3>{#if annualResult.releaseStage === 'experimental'}<p>Mô hình thử nghiệm, chưa hiệu chỉnh.</p>{/if}<Radar scores={ANNUAL_AXIS_DOMAIN_ORDER.map(domain => annualResult!.axes[domain].status === 'unavailable' ? null : annualResult!.axes[domain].score)} labels={ANNUAL_AXIS_DOMAIN_ORDER.map(domain => ANNUAL_AXIS_LABEL_VI[domain])}/><div class="analysis-list">{#each ANNUAL_AXIS_DOMAIN_ORDER as domain}{@const axis = annualResult.axes[domain]}<button type="button" class="outline-button" aria-pressed={selectedAxis === domain} onclick={() => selectedAxis = selectedAxis === domain ? null : domain}>{ANNUAL_AXIS_LABEL_VI[domain]} · {axis.status === 'unavailable' ? 'Chưa đủ dữ liệu' : `${axis.score.toFixed(1)} · ${ANNUAL_AXIS_BAND_LABEL_VI[axis.band]}${axis.status === 'partial-data' ? ' · một phần' : ''}`}</button>{/each}</div>{#if selectedAxis}<AnnualDetail axis={annualResult.axes[selectedAxis]} domain={selectedAxis}/>{/if}</section>{/if}
- <p>Các chi tiết đang chuyển đổi và luận giải AI vẫn có trong <a class="inline-link" href={FULL_TU_VI.href} {...EXTERNAL_LINK}>{FULL_TU_VI.label.toLowerCase()}</a>.</p></div>{/if}<div class="workspace-foot"><span>✳ &nbsp; GIAO DIỆN MỚI · ĐANG CHUYỂN ĐỔI</span><p>Thông tin lá số được tính bởi bộ máy hiện có.</p></div></main>
+ <p>Các chi tiết đang chuyển đổi vẫn có trong <a class="inline-link" href={FULL_TU_VI.href} {...EXTERNAL_LINK}>{FULL_TU_VI.label.toLowerCase()}</a>.</p></div>{#if generatedInput}{#key JSON.stringify([generatedInput, resultSchool])}{#if mobileAssistant}<Dialog.Root bind:open={assistantOpen}><Dialog.Trigger class="outline-button assistant-open">Mở trợ lý Tử Vi</Dialog.Trigger><Dialog.Portal><Dialog.Overlay class="dialog-overlay"/><Dialog.Content class="dialog-content assistant-drawer"><div class="dialog-bar"><Dialog.Title>Trợ lý Tử Vi</Dialog.Title><Dialog.Close class="icon-button" aria-label="Đóng trợ lý"><X size={20}/></Dialog.Close></div><Dialog.Description class="sr-only">Hội thoại luận giải cho lá số đã lập</Dialog.Description><Assistant {chart} input={generatedInput} school={resultSchool} profile={profileContext}/></Dialog.Content></Dialog.Portal></Dialog.Root>{:else}<Assistant {chart} input={generatedInput} school={resultSchool} profile={profileContext}/>{/if}{/key}{/if}{/if}<div class="workspace-foot"><span>✳ &nbsp; GIAO DIỆN MỚI · ĐANG CHUYỂN ĐỔI</span><p>Thông tin lá số được tính bởi bộ máy hiện có.</p></div></main>
 <Dialog.Root bind:open={inspectorOpen}><Dialog.Portal><Dialog.Overlay class="dialog-overlay"/><Dialog.Content class="dialog-content" onCloseAutoFocus={(event) => { event.preventDefault(); previousFocus?.focus(); }}><div class="dialog-bar"><Dialog.Title>Chi tiết cung</Dialog.Title><Dialog.Close class="icon-button" aria-label="Đóng"><X size={20}/></Dialog.Close></div><Dialog.Description class="sr-only">Thông tin cung được chọn trong lá số</Dialog.Description>{#if current}<PalaceInspector view={current} {showPhi} onPhi={(flow) => selectedPhi = flow}/>{/if}</Dialog.Content></Dialog.Portal></Dialog.Root>
 
 {#if exporting && chart}<div class="export-holder" data-theme={exportTheme} aria-hidden="true"><div class="export-frame" bind:this={exportElement}><ExportChart {views} school={resultSchool} {chart}/></div></div>{/if}

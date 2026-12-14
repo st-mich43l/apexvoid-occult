@@ -4,6 +4,8 @@
 
 ### Thêm Mới (Added)
 
+- **Tử Vi**: Luận giải AI theo lá số đã lập, với hội thoại trực tiếp và thông báo dữ liệu được gửi đi.
+
 - **Kinh Dịch**: Đọc ba bài Lục Hào trong thư viện mới, tìm nội dung và lưu tiến độ trên thiết bị.
 
 - **Bát Tự (Tứ Trụ)**: Xem Tứ Trụ, Ngũ Hành, Dụng Thần và các kỳ Đại Vận, Lưu Niên trong giao diện mới.
