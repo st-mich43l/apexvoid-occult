@@ -32,6 +32,9 @@
 
 ### Cải Thiện (Changed)
 
+- **Tử Vi**: Khôi phục thứ tự đọc 12 cung: chính tinh ở giữa, cát tinh bên trái, sao còn lại bên phải; mỗi sao có dòng riêng và bản PNG dùng cùng bố cục.
+- **Tử Vi**: Làm rõ thông tin Can Chi, Đại Vận, Tràng Sinh, tháng và hồ sơ trung tâm; dùng Be Vietnam Pro trên biểu đồ, không đổi phông các trang khác.
+
 - **Hạ tầng**: Chạy SvelteKit trên cổng 5175 trong Compose để phát triển cùng backend và lõi TypeScript dùng chung.
 - **Giao diện**: Làm mới trang chủ, phông chữ và không gian khám phá Tử Vi, Bát Tự và Kinh Dịch.
 

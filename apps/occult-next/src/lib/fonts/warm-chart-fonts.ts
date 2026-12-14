@@ -8,10 +8,11 @@ const SAMPLE_BRANCHES = '子丑寅卯辰巳午未申酉戌亥';
 export function warmChartFonts(): void {
   const load = () => {
     for (const [font, sample] of [
-      ['400 24px "Plus Jakarta Sans Variable"', SAMPLE_VIETNAMESE],
-      ['500 20px "Plus Jakarta Sans Variable"', SAMPLE_VIETNAMESE],
-      ['800 12px "Plus Jakarta Sans Variable"', SAMPLE_VIETNAMESE],
-      ['400 12px "Atelier CJK"', SAMPLE_BRANCHES]
+      ['400 14px "Be Vietnam Pro"', SAMPLE_VIETNAMESE],
+      ['500 13px "Be Vietnam Pro"', SAMPLE_VIETNAMESE],
+      ['600 14px "Be Vietnam Pro"', SAMPLE_VIETNAMESE],
+      ['700 18px "Be Vietnam Pro"', SAMPLE_VIETNAMESE],
+      ['400 14px "Noto Serif TC"', SAMPLE_BRANCHES]
     ] as const) void document.fonts.load(font, sample).catch(() => []);
   };
   if ('requestIdleCallback' in window) window.requestIdleCallback(load, { timeout: 1500 });
