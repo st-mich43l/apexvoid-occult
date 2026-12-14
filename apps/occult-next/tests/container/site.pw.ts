@@ -136,3 +136,13 @@ test('the production workspace opens released analysis and preserves school rout
   await expect(page.getByRole('region', { name: 'Lưu Nguyệt', exact: true })).toContainText('chưa hỗ trợ trường phái Trung Châu');
   expectClean(page);
 });
+
+test('native assistant uses a controlled interpretation fixture', async ({ page }) => {
+  await page.route('**/api/interpret', route => route.fulfill({ status: 200, contentType: 'text/event-stream', body: 'event: delta\ndata: "Luận giải kiểm thử"\n\nevent: done\ndata: {}\n\n' }));
+  await page.goto('/tu-vi');
+  await page.getByRole('button', { name: 'Lập lá số', exact: true }).click();
+  await page.getByRole('textbox', { name: 'Câu hỏi của bạn' }).fill('Kiểm thử');
+  await page.getByRole('button', { name: 'Gửi câu hỏi' }).click();
+  await expect(page.getByLabel('Luận giải AI')).toContainText('Luận giải kiểm thử');
+  expectClean(page);
+});
