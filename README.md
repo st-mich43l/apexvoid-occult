@@ -1,193 +1,114 @@
-# 🔮 Void Occult
+# ApexVoid Occult
 
-[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
-[![Tailwind](https://img.shields.io/badge/Tailwind-v4-38BDF8?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![Gemini](https://img.shields.io/badge/Google-Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)](https://ai.google.dev/)
-[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white)](https://www.docker.com/)
+<img src="apps/occult-next/static/favicon.svg" alt="ApexVoid Occult" width="72">
 
-Frontend cho thư viện Kinh Dịch / Lục Hào, công cụ lập lá số Tử Vi Đẩu Số
-(Calculation Core + Analysis Modules) và backend luận giải Gemini.
+[![SvelteKit](https://img.shields.io/badge/SvelteKit-3-FF3E00?logo=svelte&logoColor=white)](https://svelte.dev/docs/kit)
+[![TypeScript](https://img.shields.io/badge/TypeScript-typed-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![Docker](https://img.shields.io/badge/Docker-containers-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 
-## 🧱 Tech stack
+A traditional metaphysics workspace for Tử Vi, Bát Tự and Kinh Dịch, with an Obsidian Amethyst visual identity. The native frontend in this branch is **3.0.0-alpha.9**; the [live application](https://fate.apexvoid.net) may run a different revision. Interpretations are educational and are not certain predictions or professional advice.
 
-- ⚛️ **React 19** + 📘 **TypeScript** strict
-- ⚡ **Vite 8**
-- 🎨 **Tailwind CSS 4**
-- 🐍 **FastAPI** + 🔮 **Gemini** (streaming, key ẩn server-side)
-- 🐳 **Docker Compose**
-- 🌐 Nginx chỉ phục vụ bundle frontend bên trong container; ingress và TLS do repo
-  `../routing` quản lý
+## Capabilities
 
-Image frontend production chứa hai ứng dụng tĩnh: SvelteKit
-(`apps/occult-next/`, mặc định) và React (`src/`, phục vụ dưới `/legacy/` cho các
-trang chưa chuyển đổi). Xem [kiến trúc](docs/frontend/avo-fe-3-architecture.md)
-và [CI/CD, rollback](docs/frontend/avo-fe-3-deployment.md).
+- **Tử Vi:** generate school-aware charts locally, explore palaces and temporal layers, inspect available analysis modules, and export text or images. The native assistant uses the generated chart, streams interpretation through the existing backend, and supports cancellation and explicit retry. AI narratives are supported for Nam Phái; Trung Châu has no verified narrative knowledge pack and is unavailable for AI.
+- **Bát Tự:** generate Four Pillars, inspect elements and luck periods, and export the chart. Calendar and conventions are described in [Bát Tự architecture](docs/frontend/avo-fe-6-bazi-architecture.md).
+- **Kinh Dịch:** browse and search three native Lục Hào articles, save bookmarks and reading progress locally, and use responsive reading controls. [Content parity](docs/frontend/avo-fe-7-content-parity.md) identifies claims requiring expert review.
 
-## 📂 Cấu trúc
+Calculation is deterministic TypeScript; analysis and LLM narratives have separate contracts and evidence limits. The released Annual Axes route reports `0.11.0` for Nam Phái and `0.2.0` for Trung Châu; Monthly Flow production routing is `0.3.0` for supported Nam Phái. Major Fortune uses the released ordinal integration; its V1 research candidate requires provenance rebuilding. Monthly Flow V1 is `GO_SHADOW` and Palace Overview research remains `NO_GO`; these research decisions do not promote those candidates to production. Availability depends on school, flags and valid knowledge. See the [analysis architecture](docs/architecture/README.md) and [FE-5 readiness](docs/frontend/avo-fe-5-readiness.md).
 
-```text
-src/
-  App.tsx                  router pathname (lazy-load từng trang)
-  assets/                  ảnh tĩnh (QR ủng hộ, …)
-  components/
-    ziwei/
-      ChartPage.tsx        trang /tu-vi
-      chart/               CompactChart, MobileChart
-      ai-chat/             chat luận giải
-      analysis/            Palace Overview radar + rebuilding UI
-      annual-axes/         Lưu niên / trục năm
-      major-fortune/       Đại vận
-      monthly-flow/        Lưu nguyệt
-    bazi/                  UI Bát Tự (/bat-tu, /bazi)
-    iching/                trang bài viết Kinh Dịch / Lục Hào
-    shared/                HomePage, ArticlePage, SupportButton
-  lib/
-    ziwei/
-      engine-nam-phai.ts   Calculation Core — Nam Phái
-      engine-trung-chau.ts Calculation Core — Trung Châu
-      chart.ts             adapter typed cho UI
-      calculation/         helper tính toán phụ (không diễn giải điểm)
-      analysis/            diễn giải facts (không an sao)
-        facts/             natal fact normalization
-        frame/             khung tĩnh TP4C
-        knowledge/         catalog JSON theo module
-        modules/
-          palace-overview/ Cấu trúc 12 cung
-          annual-axes/
-          major-fortune/
-          monthly-flow/
-        contracts/         getAnalysisStatus, version surface
-    bazi/                  engine Bát Tự
-    calendar/              toán lịch / thiên văn dùng chung
-  scripts/                 release gates (tsx, không vào UI bundle)
-  content/iching/          bài viết gốc (.html), Vite import lúc build
-  styles/                  CSS lá số Tử Vi
-  types/                   DTO / hợp đồng TypeScript
-docs/architecture/         Zi Wei architecture SSOT (Calculation vs Analysis, Annual Axes lineage)
-docs/research/             Historical research ADRs / baselines (may be SUPERSEDED)
-backend/                   FastAPI, RAG, Gemini streaming (narrative — not scoring authority)
-deploy/
-  frontend.Dockerfile      multi-stage build
-  nginx.conf               route contract: SvelteKit, /legacy/, proxy API, 404
+## Architecture
+
+```mermaid
+flowchart LR
+  U[Browser] --> S[SvelteKit native workspace]
+  U --> R[React compatibility routes]
+  S --> C[TypeScript calculation and analysis core]
+  R --> C
+  S --> N[Nginx same-origin API proxy]
+  R --> N
+  N --> F[FastAPI school policy and knowledge retrieval]
+  F --> G[Gemini streaming]
+  F --> M[(MongoDB observations and reported events)]
 ```
 
-Chi tiết module diễn giải: [`src/lib/ziwei/analysis/README.md`](src/lib/ziwei/analysis/README.md)
-và kiến trúc hệ thống: [`docs/architecture/`](docs/architecture/README.md).
+The frontend image serves native SvelteKit and a temporary React compatibility build. FastAPI owns narrative policy, prompt construction, rate limiting and server-side Gemini access. MongoDB stores some chart-derived observations and self-reported events. See [AI architecture](docs/frontend/avo-fe-8-ai-architecture.md) and [privacy](docs/frontend/avo-fe-8-privacy.md).
 
-Alias đường dẫn `@/` trỏ vào `src/` (`tsconfig.app.json`, `vite.config.ts`).
+| Route | Owner |
+| --- | --- |
+| `/`, `/tu-vi`, `/bat-tu`, `/kinh-dich` | SvelteKit |
+| `/kinh-dich/luc-hao-co-ban`, `/kinh-dich/luc-hao-nang-cao`, `/kinh-dich/luc-hao-dai-thanh` | SvelteKit |
+| `/legacy/tu-vi`, `/legacy/bat-tu` | React compatibility |
+| `/api/interpret`, `/health` | FastAPI through Nginx |
 
-Hai engine Tử Vi là hàm thuần TypeScript, không phụ thuộc DOM. React chỉ nhận
-`ChartData` qua `src/lib/ziwei/chart.ts`. Golden snapshot
-(`src/lib/ziwei/golden.test.ts`, snapshot ở `tests/golden/`) chạy trong
-`npm test` / CI.
+Historical route redirects and 404 behavior are defined in [Nginx configuration](deploy/nginx.conf). React remains available for analysis details not yet migrated; removal is a future milestone, not a completed parity claim.
 
-**Calculation Core** an cung, an sao, lịch pháp, lưu hạn — không chấm điểm vận khí.
-**Analysis** đọc facts đó, có version / school / knowledge riêng, không back-solve
-lá số từ điểm mong muốn.
+## Repository
 
-Kiến trúc đầy đủ (SSOT): [`docs/architecture/README.md`](docs/architecture/README.md).
-Annual Axes production hiện hành: **V0.11 EXP** (Nam Phái). V0.12/V0.13 là
-research control / candidate — không phải production.
+```text
+apps/occult-next/       SvelteKit application, frontend tests and assets
+src/                    React compatibility app, TypeScript calculation and analysis core
+backend/                FastAPI, narrative knowledge, Gemini client and persistence
+deploy/                 production frontend Dockerfile and Nginx routing
+docs/architecture/     authoritative domain architecture
+docs/frontend/          migration evidence, readiness and deployment reports
+scripts/                contract, release and container smoke checks
+```
 
-## 💻 Phát triển frontend
+## Local development
 
-Yêu cầu Node.js 22.12 trở lên.
+Use Node 22.17 or newer for the native app and Python 3 for the backend. Install each frontend's dependencies separately:
 
 ```bash
 npm ci
+npm --prefix apps/occult-next ci
+cp backend/.env.example backend/.env
+python3 -m venv backend/.venv
+backend/.venv/bin/pip install -r backend/requirements.txt
+```
+
+Set `GEMINI_API_KEY` in the backend environment for real interpretation; never commit it. Configure `MONGO_URI`, `MONGO_DB`, `GEMINI_MODEL`, CORS and optional token/timeout settings as appropriate. See [backend environment example](backend/.env.example). The backend does not automatically load that file when launched directly; export its settings in your shell or use Compose.
+
+```bash
+# Terminal 1: backend on 8000 (export environment first)
+cd backend && .venv/bin/uvicorn app.main:app --reload --port 8000
+# Terminal 2: native SvelteKit on 5175; /api proxies to localhost:8000
+npm --prefix apps/occult-next run dev
+# Optional: legacy React Vite server on 5173
 npm run dev
 ```
 
-Vite chạy tại `http://localhost:5173` và proxy `/api`, `/health` sang FastAPI tại
-`http://localhost:8000`.
-
-Các lệnh kiểm tra:
+The root Compose development frontend is **React on 5173**, not the native SvelteKit server. It also starts the backend and MongoDB on the external `routing` network:
 
 ```bash
-npm run typecheck
-npm run audit:dead-code
-npm test
-npm run build
+docker network create routing   # once, if absent
+docker compose up -d --build
+# Optional production-like static Nginx frontend on 5174:
+docker compose -f docker-compose.yml -f docker-compose.static.yml up -d --build frontend-static
+```
+
+## Verification
+
+```bash
+npm run typecheck && npm run audit:dead-code && npm run api:check
+npm test && npm run build
+(cd backend && .venv/bin/python -m unittest discover -s tests)
+npm --prefix apps/occult-next run check
+npm --prefix apps/occult-next test
+npm --prefix apps/occult-next run build
+npm --prefix apps/occult-next run test:e2e
+node scripts/check-iching-content.mjs
 npm run release:monthly-flow-v1:gate
 npm run release:palace-overview:gate
-npm run research:palace-overview:review-pack
-npm run research:palace-overview:validate-reviews
+npm run research:major-fortune-v1:readiness
 ```
 
-Palace Overview scoring hiện **experimental**. Stage 3 research:
-`READY_FOR_EXPERT_DATA_COLLECTION`. Calibration / shadow / production remain
-`NO_GO` until human Benchmark V2 data exists. That is a valid gate result.
+Browser tests use controlled fixtures, not Gemini quota. The visual suite runs in the pinned Playwright container used by CI; see [deployment documentation](docs/frontend/avo-fe-3-deployment.md) for the pipeline and smoke tests. Domain golden fixtures are not silently updated.
 
-Backend dùng test thuần stdlib:
+## Release, privacy and roadmap
 
-```bash
-cd backend
-python -m unittest discover -s tests
-```
+Pull requests run validation; production releases use the existing GitHub Actions and Ansible workflow for `fate.apexvoid.net`, with post-deployment revision verification and rollback. The workflow can rebuild images after testing; the unresolved [frontend/backend digest-pair gap](docs/frontend/avo-fe-6-release-image-followup.md) is a stable-release blocker. Do not equate a local image test with a verified deployed digest.
 
-## 🐳 Chạy đầy đủ bằng Docker (local, không rebuild mỗi lần)
+Assistant conversations are memory-only in the native interface, but chart context and questions go to the backend and Gemini. Backend observations and self-reported events may persist in MongoDB; clearing the interface does not erase those records. See [privacy details](docs/frontend/avo-fe-8-privacy.md).
 
-Tạo `backend/.env` và điền `GEMINI_API_KEY`, rồi tạo network một lần:
-
-```bash
-docker network create routing   # bỏ qua nếu đã có
-docker compose up -d            # lần đầu build backend image nếu chưa có
-```
-
-Không cần `--build` cho ngày thường: frontend Vite và backend `--reload` mount
-source từ máy host. Chỉ rebuild khi đổi `backend/Dockerfile` / `requirements.txt`:
-
-```bash
-docker compose build backend && docker compose up -d
-```
-
-Services (host):
-
-- Frontend Vite — http://127.0.0.1:5173/
-- Backend API — http://127.0.0.1:8000/health
-- MongoDB — internal `mongodb:27017` trên network `routing`
-
-Prod-like nginx static (tuỳ chọn, cần build):
-
-```bash
-docker compose -f docker-compose.yml -f docker-compose.static.yml \
-  up -d --build frontend-static
-# http://127.0.0.1:5174/
-```
-
-Public qua central ingress (`../routing`): `apexvoid.net` /
-`void-occult.localhost` vẫn trỏ vào stack trên network `routing`.
-
-## 🔗 Routes
-
-Public qua central ingress (`../routing`): `apexvoid.net`, `fate.apexvoid.net`,
-và `void-occult.localhost` (HTTP-only cho local) đều có thể trỏ vào stack này
-trên network `routing`. Local host cũng publish `:5173` (Vite) và `:8000`.
-
-- `/` — trang chủ (SvelteKit, `apexvoid-occult-frontend`)
-- `/tu-vi` — không gian lá số mới (SvelteKit)
-- `/legacy/tu-vi` — Tử Vi đầy đủ + analysis modules (React)
-- `/bat-tu`, `/bazi` — Bát Tự (React)
-- `/kinh-dich` — thư viện (SvelteKit)
-- `/kinh-dich/luc-hao-co-ban`
-- `/kinh-dich/luc-hao-nang-cao`, `/kinh-dich/luc-hao-dai-thanh` (React)
-- `/api/interpret` — Gemini streaming qua FastAPI (`apexvoid-occult-backend`)
-- `/health` — backend health (`apexvoid-occult-backend`)
-- `/api/debug/*` — bị ingress chặn (404) ở production
-
-Các URL `.html` / `/pages/...` cũ được Nginx chuyển hướng 301 để bookmark không
-gãy. Bảng route đầy đủ: [docs/frontend/avo-fe-3-navigation.md](docs/frontend/avo-fe-3-navigation.md).
-
-## 🏛️ Ghi chú kiến trúc
-
-- Gemini API key chỉ tồn tại ở backend; frontend không còn UI lưu API key trong
-  `localStorage`.
-- Engine Tử Vi được tách khỏi initial bundle và chỉ lazy-load khi mở `/tu-vi`.
-- Export ảnh dùng trực tiếp package `html-to-image`.
-- Nginx container trả 404 thật cho địa chỉ không tồn tại; central routing,
-  hostname và TLS thuộc repo `../routing`.
-- Tooling calibration / sensitivity / release gate nằm ở `src/scripts/` và
-  `*/calibration/` — không chạy trên đường dẫn UI.
+The next phase should finish native/legacy parity, complete expert and visual acceptance, real-device and assistive-technology checks, improve FE-7 reading performance, and resolve immutable image-pair deployment before considering legacy removal. See [FE-8 readiness](docs/frontend/avo-fe-8-readiness.md), [FE-7 readiness](docs/frontend/avo-fe-7-readiness.md), and [deployment and rollback](docs/frontend/avo-fe-3-deployment.md).
