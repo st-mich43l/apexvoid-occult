@@ -19,3 +19,7 @@
 | Stable `v3.0.0` | No stable qualification or deployment evidence | DO NOT TAG or publish until all mandatory gates, exact image-pair verification and rollback rehearsal pass |
 
 Shared infrastructure changes must be reviewed separately in action-library and ansible-library. No stable tag, production deploy or React removal is justified by this initial audit.
+
+## Deployment update
+
+After PR #284 was opened, workflow `49223078626` completed its deployment phase far enough for live `/version.json` to report `frontend=3.0.0-alpha.9`, `version=de79025`, and `revision=de79025de6d7d0f8880bc3affeaab0ed59d4a72b` (created `2026-12-14T06:01:22Z`). Workflow status remained `in_progress` at that check; verify its final conclusion and production health before treating deployment as fully accepted.
