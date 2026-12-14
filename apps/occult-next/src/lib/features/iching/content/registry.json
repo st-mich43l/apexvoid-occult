@@ -1,0 +1,122 @@
+[
+  {
+    "id": "basic",
+    "slug": "luc-hao-co-ban",
+    "title": "Lục Hào Căn Bản",
+    "tier": "Tầng 1 · Nền tảng",
+    "short": "Luận giải căn bản",
+    "han": "基",
+    "description": "Ngũ Hành sinh khắc, Lục Thân, Thế–Ứng, Dụng Thần và cách đo Vượng–Suy qua một quẻ hoàn chỉnh.",
+    "minutes": 6,
+    "sections": [
+      {
+        "id": "cach-gieo-que-1",
+        "title": "Cách Gieo Quẻ · 起卦"
+      },
+      {
+        "id": "ngu-hanh-sinh-khac-2",
+        "title": "Ngũ Hành sinh khắc · 五行"
+      },
+      {
+        "id": "luc-than-3",
+        "title": "Lục Thân · 六親"
+      },
+      {
+        "id": "the-ung-4",
+        "title": "Thế & Ứng · 世應"
+      },
+      {
+        "id": "dung-than-he-sinh-thai-5",
+        "title": "Dụng Thần & Hệ Sinh Thái · 用神"
+      },
+      {
+        "id": "do-manh-yeu-6",
+        "title": "Đo mạnh yếu · 旺衰"
+      },
+      {
+        "id": "rap-lai-mot-que-that-7",
+        "title": "Ráp lại: một quẻ thật · 實例"
+      }
+    ]
+  },
+  {
+    "id": "advanced",
+    "slug": "luc-hao-nang-cao",
+    "title": "Lục Hào Nâng Cao",
+    "tier": "Tầng 2 · Nâng cao",
+    "short": "Luận giải nâng cao",
+    "han": "進",
+    "description": "Hào động, biến quái, Tuần Không, Phục–Phi thần, Nhật–Nguyệt và các quan hệ Hợp–Xung–Hội cục.",
+    "minutes": 8,
+    "sections": [
+      {
+        "id": "hao-dong-bien-quai-1",
+        "title": "Hào động & Biến quái · 動爻 · 變卦"
+      },
+      {
+        "id": "dong-hao-hoa-gi-2",
+        "title": "Động hào hóa gì?化象"
+      },
+      {
+        "id": "tuan-khong-khong-vong-3",
+        "title": "Tuần Không (Không vong)旬空"
+      },
+      {
+        "id": "phuc-than-phi-than-4",
+        "title": "Phục thần & Phi thần · 伏神 · 飛神"
+      },
+      {
+        "id": "luc-thu-luc-than-5",
+        "title": "Lục Thú (Lục Thần)六獸"
+      },
+      {
+        "id": "quyen-luc-nhat-nguyet-6",
+        "title": "Quyền lực Nhật & Nguyệt · 日月"
+      },
+      {
+        "id": "hop-xung-hoi-cuc-7",
+        "title": "Hợp · Xung · Hội cục · 合 · 沖 · 局"
+      },
+      {
+        "id": "co-bao-nang-do-8",
+        "title": "Cờ báo nặng đô · 凶象"
+      }
+    ]
+  },
+  {
+    "id": "mastery",
+    "slug": "luc-hao-dai-thanh",
+    "title": "Lục Hào Đại Thành",
+    "tier": "Tầng 3 · Đại thành",
+    "short": "Luận giải đại thành",
+    "han": "成",
+    "description": "Bài nâng cao tiếp theo của thư viện Lục Hào.",
+    "minutes": 5,
+    "sections": [
+      {
+        "id": "dung-than-luong-hien-1",
+        "title": "Dụng Thần Lưỡng Hiện · 兩現"
+      },
+      {
+        "id": "phuc-than-lo-dung-2",
+        "title": "Phục Thần Lộ Dụng · 伏神"
+      },
+      {
+        "id": "am-dong-xung-tan-3",
+        "title": "Ám Động & Xung Tán · 暗動 · 散"
+      },
+      {
+        "id": "hop-xu-phung-xung-4",
+        "title": "Hợp Xứ Phùng Xung · 合處逢沖"
+      },
+      {
+        "id": "tam-hop-cuc-5",
+        "title": "Tam Hợp Cục · 三合局"
+      },
+      {
+        "id": "ung-ky-hen-ngay-6",
+        "title": "Ứng Kỳ (Hẹn Ngày)應期"
+      }
+    ]
+  }
+]

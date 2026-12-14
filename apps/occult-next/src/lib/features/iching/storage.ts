@@ -1,0 +1,5 @@
+const key = 'occult.iching.reading.v1';
+export interface ReadingState { bookmarks: string[]; progress: Record<string,string>; large: boolean; focus: boolean }
+export const emptyState = (): ReadingState => ({ bookmarks: [], progress: {}, large: false, focus: false });
+export function readState(): ReadingState { try { const v: unknown = JSON.parse(localStorage.getItem(key) ?? 'null'); if (!v || typeof v !== 'object') return emptyState(); const o = v as Partial<ReadingState>; return { bookmarks: Array.isArray(o.bookmarks) ? o.bookmarks.filter(x => typeof x === 'string') : [], progress: o.progress && typeof o.progress === 'object' && !Array.isArray(o.progress) ? Object.fromEntries(Object.entries(o.progress).filter(([a,b]) => typeof a === 'string' && typeof b === 'string')) : {}, large: o.large === true, focus: o.focus === true }; } catch { return emptyState(); } }
+export function writeState(value: ReadingState): void { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* reading remains available without storage */ } }

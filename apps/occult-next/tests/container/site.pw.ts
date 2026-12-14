@@ -57,7 +57,7 @@ test('the full Tử Vi application keeps its analysis, chat and export', async (
   expectClean(page);
 });
 
-test('native Bát Tự and legacy articles work at their URLs', async ({ page }) => {
+test('native Bát Tự and Kinh Dịch articles work at their URLs', async ({ page }) => {
   for (const path of ['/bat-tu', '/bazi']) {
     await page.goto(path);
     await expect(page.getByRole('heading', { name: 'Lá số Bát Tự' })).toBeVisible();
@@ -70,7 +70,8 @@ test('native Bát Tự and legacy articles work at their URLs', async ({ page })
   for (const path of ['/kinh-dich/luc-hao-co-ban', '/kinh-dich/luc-hao-nang-cao', '/kinh-dich/luc-hao-dai-thanh']) {
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Về trang chủ Void Occult' })).toHaveAttribute('href', '/');
+    await expect(page.locator('article.iching-reader')).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'Đường dẫn' }).getByRole('link', { name: 'Kinh Dịch' })).toHaveAttribute('href', '/kinh-dich');
   }
   expectClean(page);
 });
