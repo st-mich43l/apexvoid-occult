@@ -11,7 +11,8 @@ test('traditional palace anatomy, two schools, temporal filters, font glyphs and
   for (const school of ['nam-phai', 'trung-chau'] as const) {
     await generate(page, school);
     await expect(page.locator('.chart-center')).toContainText(school === 'nam-phai' ? 'Nam Phái' : 'Trung Châu');
-    await expect(page.locator('.chart-grid')).toHaveCSS('min-width', '1200px');
+    const chartRegion = page.locator('.chart-viewport');
+    expect(await chartRegion.evaluate(node => node.scrollWidth <= node.clientWidth + 1 && node.scrollHeight <= node.clientHeight + 1)).toBe(true);
 
     const geometry = await page.locator('.palace').evaluateAll(cells => cells.map(cell => [cell.getAttribute('data-branch'), cell.style.gridColumn, cell.style.gridRow]));
     expect(geometry).toHaveLength(12);
@@ -46,11 +47,17 @@ test('traditional palace anatomy, two schools, temporal filters, font glyphs and
       expect(new Set([...left, ...right]).size).toBe(left.length + right.length);
       await expect(cell).not.toContainText('MỆNH · MỆNH');
       await expect(cell.locator('.major-stars')).toHaveCSS('text-align', 'center');
-      expect(await cell.evaluate(element => element.scrollHeight <= element.clientHeight + 1)).toBe(true);
+      const hiddenStars = await cell.locator('.minor-star.star-overflowed').count();
+      if (hiddenStars) {
+        await expect(cell.locator('.palace-density-summary')).toContainText(new RegExp(`^${hiddenStars} sao còn lại`));
+      } else {
+        await expect(cell.locator('.palace-density-summary')).toHaveCount(0);
+      }
     }
     await expect(page.locator('.void-marker-overlay .void-marker title')).toHaveCount(2);
 
     const fullCount = await page.locator('.palace .minor-star').count();
+    await page.locator('.workspace-options > summary').click();
     await page.getByLabel('Sao Lưu niên').uncheck();
     const withoutAnnualCount = await page.locator('.palace .minor-star').count();
     expect(withoutAnnualCount).toBeLessThanOrEqual(fullCount);
@@ -90,19 +97,23 @@ test('traditional palace anatomy, two schools, temporal filters, font glyphs and
       await page.getByLabel('Giao diện', { exact: true }).selectOption(appearance);
       if (appearance === 'dark') {
         await page.getByRole('button', { name: 'Hồ sơ', exact: true }).click();
-        await page.getByRole('button', { name: 'Chi tiết cung' }).click();
+        await page.getByRole('button', { name: 'Đóng hồ sơ' }).click();
       }
-      await page.locator('.chart-panel').screenshot({ path: testInfo.outputPath(`ziwei-${school}-${appearance}-chart.png`), animations: 'disabled' });
+      await page.screenshot({ path: testInfo.outputPath(`ziwei-${school}-${appearance}-chart.png`), fullPage: false, animations: 'disabled' });
     }
 
     const download = page.waitForEvent('download');
     await page.getByRole('button', { name: 'PNG' }).click();
-    const interactiveText = await page.locator('.chart-grid:not(.export-chart) .palace').evaluateAll(cells => cells.map(cell => cell.textContent?.replace(/\s+/g, ' ').trim()));
+    const interactiveText = await page.locator('.chart-grid:not(.export-chart) .palace').evaluateAll(cells => cells.map(cell => {
+      const clone = cell.cloneNode(true) as HTMLElement;
+      clone.querySelectorAll('.palace-density-summary, .palace-density-total').forEach(node => node.remove());
+      return clone.textContent?.replace(/\s+/g, ' ').trim();
+    }));
     const exportTextHandle = await page.waitForFunction(() => {
       const cells = [...document.querySelectorAll<HTMLElement>('.export-palace')];
       return cells.length === 12 ? cells.map(cell => cell.textContent?.replace(/\s+/g, ' ').trim()) : false;
     });
-    const exportText = await exportTextHandle.jsonValue() as Array<string | undefined>;
+    const exportText = (await exportTextHandle.jsonValue() as Array<string | undefined>).map(text => text?.replace(/\s+/g, ' ').trim());
     expect(exportText).toEqual(interactiveText);
     const png = await download;
     await png.saveAs(testInfo.outputPath(`ziwei-${school}-export.png`));
@@ -110,18 +121,18 @@ test('traditional palace anatomy, two schools, temporal filters, font glyphs and
   }
 });
 
-test('mobile chart keeps page width while its traditional chart scrolls locally', async ({ page }, testInfo) => {
+test('mobile chart fits all palaces without scrolling and opens readable details', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await generate(page, 'nam-phai');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
-  expect(await page.locator('.chart-scroll').evaluate(node => node.scrollWidth > node.clientWidth)).toBe(true);
-  await expect(page.locator('.chart-grid')).toHaveCSS('min-width', '1200px');
-  expect(await page.locator('.palace').first().evaluate(node => node.getBoundingClientRect().width)).toBeGreaterThanOrEqual(290);
-  await page.locator('.chart-scroll').screenshot({ path: testInfo.outputPath('ziwei-mobile-overview.png'), animations: 'disabled', style: '.app-header, .mobile-nav, .skip { display: none !important; }' });
+  expect(await page.locator('.chart-viewport').evaluate(node => node.scrollWidth <= node.clientWidth + 1 && node.scrollHeight <= node.clientHeight + 1)).toBe(true);
+  expect(await page.locator('.palace').first().evaluate(node => node.getBoundingClientRect().width)).toBeGreaterThanOrEqual(90);
+  await expect(page.locator('.palace-density-total')).not.toHaveCount(0);
+  await page.screenshot({ path: testInfo.outputPath('ziwei-mobile-overview.png'), fullPage: false, animations: 'disabled' });
   await page.locator('.palace').first().click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await expect(page.locator('.dialog-content .palace-sub')).toBeVisible();
   await expect(page.locator('.dialog-content .detail-label', { hasText: 'CÁT TINH' })).toBeVisible();
   await expect(page.locator('.dialog-content .detail-label', { hasText: 'SAO CÒN LẠI' })).toBeVisible();
-  await page.locator('.dialog-content').screenshot({ path: testInfo.outputPath('ziwei-mobile-detail.png'), animations: 'disabled' });
+  await page.getByRole('dialog', { name: /Chi tiết cung/ }).screenshot({ path: testInfo.outputPath('ziwei-mobile-detail.png'), animations: 'disabled' });
 });

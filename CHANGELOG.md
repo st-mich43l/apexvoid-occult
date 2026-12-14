@@ -4,6 +4,8 @@
 
 ### Thêm Mới (Added)
 
+- **Tử Vi**: Mở lá số ở chế độ toàn màn hình và chuyển qua chi tiết từng cung ngay trong biểu đồ.
+
 - **Tử Vi**: Luận giải AI theo lá số đã lập, với hội thoại trực tiếp và thông báo dữ liệu được gửi đi.
 
 - **Kinh Dịch**: Đọc ba bài Lục Hào trong thư viện mới, tìm nội dung và lưu tiến độ trên thiết bị.
@@ -32,6 +34,8 @@
 - **Hạ tầng**: Địa chỉ không tồn tại trả về trang 404 thay vì trang chủ.
 
 ### Cải Thiện (Changed)
+
+- **Tử Vi**: Vừa đủ 12 cung vào vùng xem hiện có, rút gọn bảng điều khiển và báo rõ số sao cần mở chi tiết trên màn hình nhỏ.
 
 - **Tử Vi**: Khôi phục thứ tự đọc 12 cung: chính tinh ở giữa, cát tinh bên trái, sao còn lại bên phải; mỗi sao có dòng riêng và bản PNG dùng cùng bố cục.
 - **Tử Vi**: Làm rõ thông tin Can Chi, Đại Vận, Tràng Sinh, tháng và hồ sơ trung tâm; dùng Be Vietnam Pro trên biểu đồ, không đổi phông các trang khác.

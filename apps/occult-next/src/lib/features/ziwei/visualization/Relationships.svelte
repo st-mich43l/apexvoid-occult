@@ -22,8 +22,9 @@
     observer.observe(grid);
     grid.querySelectorAll('.palace, .chart-center').forEach(element => observer.observe(element));
     window.addEventListener('resize', measure);
+    window.addEventListener('chartfitchange', measure);
     measure();
-    return () => { observer.disconnect(); window.removeEventListener('resize', measure); };
+    return () => { observer.disconnect(); window.removeEventListener('resize', measure); window.removeEventListener('chartfitchange', measure); };
   });
 </script>
 {#if geometry}

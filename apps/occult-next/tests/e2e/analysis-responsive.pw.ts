@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { openAnalysisDrawer } from './helpers/workspace-actions';
 
 test('analysis views fit the responsive workspace', async ({ page, browserName }, testInfo) => {
   test.setTimeout(120000);
@@ -8,6 +9,7 @@ test('analysis views fit the responsive workspace', async ({ page, browserName }
   await page.goto('/tu-vi');
   await expect(page.getByRole('button', { name: 'Lập lá số' })).toBeEnabled();
   await page.getByRole('button', { name: 'Lập lá số' }).click();
+  const analysis = await openAnalysisDrawer(page);
   const modules = [
     ['Xem tổng quan cung', 'Tổng quan cung thử nghiệm', 'palace'],
     ['Xem sáu trục năm', 'Sáu trục năm', 'annual'],
@@ -19,8 +21,8 @@ test('analysis views fit the responsive workspace', async ({ page, browserName }
     for (const theme of ['light', 'dark']) {
       await page.getByRole('combobox', { name: 'Giao diện', exact: true }).selectOption(theme);
       for (const [button, region, key] of modules) {
-        await page.getByRole('button', { name: button, exact: true }).click();
-        const panel = page.getByRole('region', { name: region, exact: true });
+        await analysis.getByRole('button', { name: button, exact: true }).click();
+        const panel = analysis.getByRole('region', { name: region, exact: true });
         await expect(panel).toBeVisible();
         if (key === 'major' || key === 'monthly') await expect(panel.locator('.timeline button').first()).toBeVisible();
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${width}px ${theme} ${key}`).toBe(true);
