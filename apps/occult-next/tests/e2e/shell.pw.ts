@@ -213,5 +213,5 @@ test('shell passes axe immediately after every appearance switch', async ({ page
 
 test('chart fonts are fetched before the first chart is requested', async ({ page }) => {
   await page.goto('/tu-vi');
-  await expect.poll(() => page.evaluate(() => [...document.fonts].some((f) => f.family.includes('Atelier CJK') && f.status === 'loaded'))).toBe(true);
+  await expect.poll(() => page.evaluate(() => [...document.fonts].some((f) => f.family.includes('Noto Serif TC') && f.status === 'loaded'))).toBe(true);
 });

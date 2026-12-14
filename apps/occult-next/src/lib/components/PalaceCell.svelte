@@ -104,7 +104,6 @@
     style={`grid-column:${view.column};grid-row:${view.row}`}
     onclick={() => onselect?.(view.palace.index)}
     aria-pressed={selected}
-    aria-label={`${view.palace.name}, ${view.palace.stem ?? ''} ${view.palace.branch}${view.palace.isThan ? ', Thân' : ''}`}
   >{@render contents()}</button>
 {:else}
   <div data-palace-index={view.palace.index} data-branch={view.palace.branch} class="palace export-palace" style={`grid-column:${view.column};grid-row:${view.row}`}>

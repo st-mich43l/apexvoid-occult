@@ -97,15 +97,16 @@ test('traditional palace anatomy, two schools, temporal filters, font glyphs and
 
     const download = page.waitForEvent('download');
     await page.getByRole('button', { name: 'PNG' }).click();
-    const exported = await page.waitForSelector('.export-chart');
-    expect(await page.locator('.export-palace').count()).toBe(12);
     const interactiveText = await page.locator('.chart-grid:not(.export-chart) .palace').evaluateAll(cells => cells.map(cell => cell.textContent?.replace(/\s+/g, ' ').trim()));
-    const exportText = await page.locator('.export-palace').evaluateAll(cells => cells.map(cell => cell.textContent?.replace(/\s+/g, ' ').trim()));
+    const exportTextHandle = await page.waitForFunction(() => {
+      const cells = [...document.querySelectorAll<HTMLElement>('.export-palace')];
+      return cells.length === 12 ? cells.map(cell => cell.textContent?.replace(/\s+/g, ' ').trim()) : false;
+    });
+    const exportText = await exportTextHandle.jsonValue() as Array<string | undefined>;
     expect(exportText).toEqual(interactiveText);
     const png = await download;
     await png.saveAs(testInfo.outputPath(`ziwei-${school}-export.png`));
     expect(await png.path()).toBeTruthy();
-    expect(exported).toBeTruthy();
   }
 });
 
