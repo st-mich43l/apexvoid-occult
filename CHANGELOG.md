@@ -31,6 +31,8 @@
 - **Hạ tầng**: Địa chỉ không tồn tại trả về trang 404 thay vì trang chủ.
 
 ### Cải Thiện (Changed)
+
+- **Hạ tầng**: Chạy SvelteKit trên cổng 5175 trong Compose để phát triển cùng backend và lõi TypeScript dùng chung.
 - **Giao diện**: Làm mới trang chủ, phông chữ và không gian khám phá Tử Vi, Bát Tự và Kinh Dịch.
 
 - **Tử Vi**: Cải thiện kiểm tra hồ sơ, điều hướng phân tích và biểu đồ cấu trúc cung, sáu trục năm.
