@@ -2,7 +2,7 @@
 #   docker compose -f docker-compose.yml -f docker-compose.static.yml \
 #     up -d --build frontend-static
 #
-# Publishes :5174 so it does not fight the Vite frontend on :5173.
+# Publishes :5174 for a production-like static preview.
 services:
   frontend-static:
     build:

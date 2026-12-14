@@ -78,7 +78,7 @@ npm --prefix apps/occult-next run dev
 npm run dev
 ```
 
-The root Compose development frontend is **React on 5173**, not the native SvelteKit server. It also starts the backend and MongoDB on the external `routing` network:
+The root Compose frontend runs native SvelteKit on 5175 and proxies API calls to FastAPI. It mounts the shared TypeScript core and starts MongoDB on the external `routing` network:
 
 ```bash
 docker network create routing   # once, if absent
@@ -86,6 +86,8 @@ docker compose up -d --build
 # Optional production-like static Nginx frontend on 5174:
 docker compose -f docker-compose.yml -f docker-compose.static.yml up -d --build frontend-static
 ```
+
+The legacy React development command on port 5173 remains available while parity review is incomplete.
 
 ## Verification
 

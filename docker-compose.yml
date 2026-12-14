@@ -3,7 +3,7 @@
 #   docker network create routing          # once
 #   docker compose up -d                   # no --build needed after images exist
 #
-# Frontend: Vite on :5173 (bind-mounted source).
+# Frontend: native SvelteKit on :5175 with shared core bind-mounted.
 # Backend:  uvicorn --reload on :8000 (bind-mounted app/).
 # Prod-like static nginx preview (optional, needs build):
 #   docker compose -f docker-compose.yml -f docker-compose.static.yml up -d --build frontend-static
@@ -33,18 +33,19 @@ services:
   frontend:
     image: node:24-alpine
     container_name: apexvoid-occult-frontend
-    working_dir: /app
-    # Install into the named volume only when empty — skip on later starts.
+    working_dir: /app/apps/occult-next
+    # Install native SvelteKit dependencies into its dedicated named volume.
     command: >-
       sh -c "if [ ! -x node_modules/.bin/vite ]; then npm ci; fi
-      && npm run dev -- --host 0.0.0.0 --port 5173 --strictPort"
+      && npm run dev -- --host 0.0.0.0 --port 5175 --strictPort"
     environment:
       OCCULT_API_PROXY: http://backend:8000
     ports:
-      - "5173:5173"
+      - "5175:5175"
     volumes:
-      - .:/app
-      - frontend_node_modules:/app/node_modules
+      - ./apps/occult-next:/app/apps/occult-next
+      - ./src:/app/src
+      - frontend_node_modules:/app/apps/occult-next/node_modules
     depends_on:
       - backend
     restart: unless-stopped
