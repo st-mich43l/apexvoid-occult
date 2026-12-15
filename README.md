@@ -7,11 +7,11 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Docker](https://img.shields.io/badge/Docker-containers-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 
-A traditional metaphysics workspace for Tử Vi, Bát Tự and Kinh Dịch, with an Obsidian Amethyst visual identity. The native frontend in this branch is **3.0.0-alpha.9**; the [live application](https://fate.apexvoid.net) may run a different revision. Interpretations are educational and are not certain predictions or professional advice.
+A traditional metaphysics workspace for Tử Vi, Bát Tự and Kinh Dịch, with an Obsidian Amethyst visual identity. The native frontend in this branch is **3.0.0-alpha.10**; the [live application](https://fate.apexvoid.net) may run a different revision. Interpretations are educational and are not certain predictions or professional advice.
 
 ## Capabilities
 
-- **Tử Vi:** generate school-aware charts locally, explore palaces and temporal layers, inspect available analysis modules, and export text or images. The native assistant uses the generated chart, streams interpretation through the existing backend, and supports cancellation and explicit retry. AI narratives are supported for Nam Phái; Trung Châu has no verified narrative knowledge pack and is unavailable for AI.
+- **Tử Vi:** generate school-aware charts locally, fit all twelve palaces into the available workspace, inspect full palace details and temporal layers, and export text or images. The native assistant uses the generated chart, streams interpretation through the existing backend, and supports cancellation and explicit retry. AI narratives are supported for Nam Phái; Trung Châu has no verified narrative knowledge pack and is unavailable for AI.
 - **Bát Tự:** generate Four Pillars, inspect elements and luck periods, and export the chart. Calendar and conventions are described in [Bát Tự architecture](docs/frontend/avo-fe-6-bazi-architecture.md).
 - **Kinh Dịch:** browse and search three native Lục Hào articles, save bookmarks and reading progress locally, and use responsive reading controls. [Content parity](docs/frontend/avo-fe-7-content-parity.md) identifies claims requiring expert review.
 

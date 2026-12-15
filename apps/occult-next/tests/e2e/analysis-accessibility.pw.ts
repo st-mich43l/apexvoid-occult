@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { openAnalysisDrawer } from './helpers/workspace-actions';
 
 test('analysis modules are accessible in both appearances', async ({ page, browserName }, testInfo) => {
   test.skip(browserName !== 'chromium', 'representative axe and visual review uses pinned Chromium');
@@ -8,6 +9,7 @@ test('analysis modules are accessible in both appearances', async ({ page, brows
   await page.goto('/tu-vi');
   await expect(page.getByRole('button', { name: 'Lập lá số' })).toBeEnabled();
   await page.getByRole('button', { name: 'Lập lá số' }).click();
+  const analysis = await openAnalysisDrawer(page);
   const modules = [
     ['Xem tổng quan cung', 'Tổng quan cung thử nghiệm'],
     ['Xem sáu trục năm', 'Sáu trục năm'],
@@ -17,8 +19,8 @@ test('analysis modules are accessible in both appearances', async ({ page, brows
   for (const theme of ['light', 'dark']) {
     await page.getByRole('combobox', { name: 'Giao diện', exact: true }).selectOption(theme);
     for (const [button, region] of modules) {
-      await page.getByRole('button', { name: button, exact: true }).click();
-      const panel = page.getByRole('region', { name: region, exact: true });
+      await analysis.getByRole('button', { name: button, exact: true }).click();
+      const panel = analysis.getByRole('region', { name: region, exact: true });
       await expect(panel).toBeVisible();
       if (button === 'Xem Đại Vận') await expect(panel).toContainText('0.5.5');
       if (button === 'Xem Lưu Nguyệt') await expect(panel).toContainText('0.3.0');

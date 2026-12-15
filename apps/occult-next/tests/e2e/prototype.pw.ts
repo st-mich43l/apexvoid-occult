@@ -10,7 +10,9 @@ test('real charts, school switch, inspector, themes and PNG export', async ({ pa
  await expect(page.locator('.palace')).toHaveCount(12);
  await page.screenshot({path:testInfo.outputPath('desktop-chart.png'),fullPage:true,animations:'disabled'});
  await page.locator('.palace').first().click();
- await expect(page.locator('.inspector .inspector-content')).toBeVisible();
+ await expect(page.getByRole('dialog', {name:/Chi tiết cung/}).locator('.inspector-content')).toBeVisible();
+ await page.getByRole('button', {name:'Đóng',exact:true}).click();
+ await page.getByRole('button',{name:'Hồ sơ',exact:true}).click();
  await page.getByLabel('Trường phái').selectOption('trung-chau');
  await page.getByRole('button',{name:'Cập nhật lá số'}).click();
  await expect(page.locator('.chart-center')).toContainText('Trung Châu');
@@ -45,8 +47,9 @@ test('mobile chart and inspector have no page overflow', async ({page}, testInfo
  await palace.click();
  await expect(page.getByRole('dialog')).toBeVisible();
  await page.screenshot({path:testInfo.outputPath('mobile-inspector.png'),fullPage:true,animations:'disabled'});
- await page.getByRole('button',{name:'Đóng'}).click();
+ await page.getByRole('button',{name:'Đóng',exact:true}).click();
  await expect(palace).toBeFocused();
+ await page.setViewportSize({width:1280,height:720});
  await page.getByRole('button',{name:'Đọc từng cung'}).click();
  await expect(page.locator('.reading-list button')).toHaveCount(12);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
@@ -160,6 +163,7 @@ test('both appearances pass axe in chart, reading and drawer states', async ({pa
  const dialog = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
  expect(dialog.violations.map(v=>v.id)).toEqual([]);
  await page.keyboard.press('Escape');
+ await page.setViewportSize({width:1280,height:720});
  await page.getByRole('button',{name:'Đọc từng cung'}).click();
  const reading = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
  expect(reading.violations.map(v=>v.id)).toEqual([]);

@@ -80,6 +80,7 @@ test('a generated chart survives leaving the workspace and coming back', async (
   await generate(page);
   await page.locator('.chart-grid .palace').nth(3).click();
   const selected = await page.locator('.palace[aria-pressed="true"]').getAttribute('data-palace-index');
+  await page.getByRole('button', { name: 'Đóng', exact: true }).click();
   await nav(page).getByRole('link', { name: 'Trang chủ' }).click();
   await nav(page).getByRole('link', { name: 'Tử Vi' }).click();
   await expect(page.locator('.chart-center')).toContainText('Trung Châu');
@@ -90,18 +91,18 @@ test('a generated chart survives leaving the workspace and coming back', async (
   await expect(page.locator('.chart-grid .palace')).toHaveCount(0);
 });
 
-test('the details panel collapses without losing the chart', async ({ page }) => {
+test('palace detail opens as an overlay without shrinking the chart viewport', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/tu-vi');
   await generate(page);
-  const toggle = page.getByRole('button', { name: 'Chi tiết cung' });
-  const width = () => page.locator('.chart-panel').evaluate((e) => e.getBoundingClientRect().width);
-  const before = await width();
-  await toggle.click();
-  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
-  await expect(page.locator('.inspector')).toHaveCount(0);
-  expect(await width()).toBeGreaterThan(before + 150);
+  const viewport = page.locator('.chart-viewport');
+  const before = await viewport.boundingBox();
+  await page.locator('.chart-grid .palace').first().click();
+  await expect(page.getByRole('dialog', { name: /Chi tiết cung/ })).toBeVisible();
+  expect(await viewport.boundingBox()).toEqual(before);
   await expect(page.locator('.chart-grid .palace')).toHaveCount(12);
+  await page.getByRole('button', { name: 'Đóng', exact: true }).click();
+  await expect(viewport).toBeVisible();
 });
 
 test('tablet drawer traps focus, restores it and closes on navigation', async ({ page }) => {
@@ -139,8 +140,8 @@ test('mobile navigation is touch sized and covers neither content nor dialogs', 
     expect(box.width).toBeGreaterThanOrEqual(48);
   }
   await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
-  const footer = (await page.locator('.app-footer').boundingBox())!;
-  expect(footer.y + footer.height).toBeLessThanOrEqual((await bar.boundingBox())!.y + 1);
+  await expect(page.locator('.app-footer')).toBeHidden();
+  expect((await bar.boundingBox())!.y).toBeGreaterThanOrEqual(0);
   await page.locator('.chart-grid .palace').first().click();
   await expect(page.getByRole('dialog')).toBeVisible();
   const covered = await page.evaluate(() => Boolean(document.elementFromPoint(innerWidth / 2, innerHeight - 20)?.closest('.mobile-nav')));

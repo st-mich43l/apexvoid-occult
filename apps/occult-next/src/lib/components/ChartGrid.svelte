@@ -9,7 +9,7 @@
   let grid: HTMLDivElement = $state()!;
   let {
     views, selected, onselect, school, chart, related = [], phiSource = null,
-    phiTarget = null, temporal = [], showPhi = true, showAnnual = true,
+    phiTarget = null, temporal = [], showPhi = true, showAnnual = true, compact = false,
   }: {
     views: PalaceView[];
     selected: number;
@@ -22,6 +22,7 @@
     temporal?: number[];
     showPhi?: boolean;
     showAnnual?: boolean;
+    compact?: boolean;
   } = $props();
 </script>
 
@@ -37,6 +38,7 @@
       temporalFocus={temporal.includes(view.palace.index)}
       {showPhi}
       {showAnnual}
+      {compact}
       {onselect}
     />
   {/each}
