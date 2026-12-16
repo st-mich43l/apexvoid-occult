@@ -34,7 +34,9 @@ test('traditional palace anatomy, two schools, temporal filters, font glyphs and
       .map(cell => ({ branch: cell.getAttribute('data-branch') ?? '', count: cell.querySelectorAll('.minor-star').length }))
       .sort((a, b) => b.count - a.count)[0]?.branch);
     expect(denseBranch).toBeTruthy();
+    await page.getByRole('button', { name: 'Kích thước tự nhiên' }).click();
     await page.locator(`[data-branch="${denseBranch}"]`).screenshot({ path: testInfo.outputPath(`ziwei-${school}-dense-palace.png`), animations: 'disabled' });
+    await page.getByRole('button', { name: 'Vừa màn hình' }).click();
 
     for (const cell of await page.locator('.palace').all()) {
       await expect(cell.locator('.palace-head .palace-name')).toHaveCount(1);
@@ -104,30 +106,29 @@ test('traditional palace anatomy, two schools, temporal filters, font glyphs and
 
     const download = page.waitForEvent('download');
     await page.getByRole('button', { name: 'PNG' }).click();
-    const interactiveText = await page.locator('.chart-grid:not(.export-chart) .palace').evaluateAll(cells => cells.map(cell => {
-      const clone = cell.cloneNode(true) as HTMLElement;
-      clone.querySelectorAll('.palace-density-summary, .palace-density-total').forEach(node => node.remove());
-      return clone.textContent?.replace(/\s+/g, ' ').trim();
-    }));
+    const interactiveStars = await page.locator('.chart-grid:not(.export-chart) .palace').evaluateAll(cells => cells.map(cell =>
+      [...cell.querySelectorAll('.major-star, .minor-star')].map(star => star.textContent?.replace(/\s+/g, ' ').trim()),
+    ));
     const exportTextHandle = await page.waitForFunction(() => {
       const cells = [...document.querySelectorAll<HTMLElement>('.export-palace')];
-      return cells.length === 12 ? cells.map(cell => cell.textContent?.replace(/\s+/g, ' ').trim()) : false;
+      return cells.length === 12 ? cells.map(cell => [...cell.querySelectorAll('.major-star, .minor-star')].map(star => star.textContent?.replace(/\s+/g, ' ').trim())) : false;
     });
-    const exportText = (await exportTextHandle.jsonValue() as Array<string | undefined>).map(text => text?.replace(/\s+/g, ' ').trim());
-    expect(exportText).toEqual(interactiveText);
+    expect(await exportTextHandle.jsonValue()).toEqual(interactiveStars);
+    expect(await page.locator('.export-palace .phi-flow').count()).toBeGreaterThan(0);
     const png = await download;
     await png.saveAs(testInfo.outputPath(`ziwei-${school}-export.png`));
     expect(await png.path()).toBeTruthy();
   }
 });
 
-test('mobile chart fits all palaces without scrolling and opens readable details', async ({ page }, testInfo) => {
+test('mobile chart keeps every star available and opens readable palace details', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await generate(page, 'nam-phai');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
   expect(await page.locator('.chart-viewport').evaluate(node => node.scrollWidth <= node.clientWidth + 1 && node.scrollHeight <= node.clientHeight + 1)).toBe(true);
   expect(await page.locator('.palace').first().evaluate(node => node.getBoundingClientRect().width)).toBeGreaterThanOrEqual(90);
-  await expect(page.locator('.palace-density-total')).not.toHaveCount(0);
+  const starVisibility = await page.locator('.palace .minor-star').evaluateAll(stars => stars.every(star => getComputedStyle(star).visibility === 'visible' && star.getAttribute('aria-hidden') !== 'true'));
+  expect(starVisibility).toBe(true);
   await page.screenshot({ path: testInfo.outputPath('ziwei-mobile-overview.png'), fullPage: false, animations: 'disabled' });
   await page.locator('.palace').first().click();
   await expect(page.getByRole('dialog')).toBeVisible();

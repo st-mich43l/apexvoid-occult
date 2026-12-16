@@ -9,7 +9,7 @@
   let grid: HTMLDivElement = $state()!;
   let {
     views, selected, onselect, school, chart, related = [], phiSource = null,
-    phiTarget = null, temporal = [], showPhi = true, showAnnual = true, compact = false,
+    phiTarget = null, temporal = [], showPhi = true, showAnnual = true, fullDetail = false,
   }: {
     views: PalaceView[];
     selected: number;
@@ -22,11 +22,11 @@
     temporal?: number[];
     showPhi?: boolean;
     showAnnual?: boolean;
-    compact?: boolean;
+    fullDetail?: boolean;
   } = $props();
 </script>
 
-<div class="chart-grid" bind:this={grid} role="group" aria-label="Lá số Tử Vi mười hai cung">
+<div class="chart-grid" class:actual-size={fullDetail} bind:this={grid} role="group" aria-label="Lá số Tử Vi mười hai cung">
   {#each views as view (view.palace.index)}
     <PalaceCell
       {view}
@@ -38,11 +38,12 @@
       temporalFocus={temporal.includes(view.palace.index)}
       {showPhi}
       {showAnnual}
-      {compact}
+      {fullDetail}
       {onselect}
     />
   {/each}
-  <div class="chart-center"><ChartMetadata {chart} {school}/></div>
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -- scrollable center region needs keyboard access -->
+  <div class="chart-center" role="region" tabindex="0" aria-label="Thông tin lá số ở trung tâm biểu đồ"><ChartMetadata {chart} {school}/></div>
   <VoidMarkerOverlay {grid} markers={chart.voidMarkers ?? []}/>
   {#if related.length}<Relationships {grid} {selected} {related}/>{/if}
 </div>

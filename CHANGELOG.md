@@ -36,6 +36,8 @@
 
 ### Cải Thiện (Changed)
 
+- **Tử Vi**: Tái dựng biểu đồ mười hai cung gọn giữa trang với chiều rộng tối đa 900px; chế độ tổng quan trên điện thoại giữ rõ tên cung và chính tinh, còn danh sách sao đầy đủ mở ngay khi chọn cung hoặc chuyển sang kích thước tự nhiên.
+
 - **Tử Vi**: Vừa đủ 12 cung vào vùng xem hiện có, rút gọn bảng điều khiển và báo rõ số sao cần mở chi tiết trên màn hình nhỏ.
 
 - **Tử Vi**: Khôi phục thứ tự đọc 12 cung: chính tinh ở giữa, cát tinh bên trái, sao còn lại bên phải; mỗi sao có dòng riêng và bản PNG dùng cùng bố cục.
