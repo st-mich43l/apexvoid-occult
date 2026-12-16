@@ -1,4 +1,5 @@
-@import "@fontsource-variable/plus-jakarta-sans/wght.css";
+@import "@fontsource-variable/noto-serif-display/wght.css";
+@import "@fontsource-variable/hanken-grotesk/wght.css";
 @import "tailwindcss";
 @import "./styles/tokens.css";
 @import "./styles/themes.css";
@@ -11,3 +12,4 @@
 
 @import "./styles/ux.css";
 @import "./styles/chart-workspace.css";
+@import "./styles/celadon.css";
