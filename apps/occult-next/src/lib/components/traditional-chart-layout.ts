@@ -171,17 +171,17 @@ function buildCell(view: PalaceView, options: ChartLayoutOptions, measure: TextM
   const columns = [padding, CHART.rightColumn];
 
   texts.push({ text: palace.name, x: padding, y: CHART.palaceY, anchor: 'start', role: 'palace', weight: 600 });
-  if (palace.isThan) texts.push({ text: 'an Thân', x: padding + measure(palace.name, 'palace', 600) + 10, y: CHART.palaceY, anchor: 'start', role: 'annotation', weight: 600 });
+  if (palace.isThan) texts.push({ text: '<Thân>', x: padding + measure(palace.name, 'palace', 600) + 10, y: CHART.palaceY, anchor: 'start', role: 'annotation', weight: 600 });
   if (palace.majorFortune) texts.push({ text: `${palace.majorFortune.start}–${palace.majorFortune.end}`, x: width - padding, y: CHART.palaceY, anchor: 'end', role: 'header', weight: 400 });
 
-  const addStar = (star: StarView, x: number, y: number, role: 'major' | 'minor') => {
+  const addStar = (star: StarView, x: number, y: number, role: 'major' | 'minor', anchor: 'start' | 'middle' = 'start') => {
     const label = starText(star);
     const weight = role === 'major' || star.tier === 1 || isMutagen(star) ? 600 : 400;
     const full = label.suffix ? `${label.text} ${label.suffix}` : label.text;
     const measured = measure(full, role, weight);
     const identity = starIdentity(star);
-    texts.push({ ...label, x, y, anchor: 'start', role, weight, token: star.token, identity, badgeWidth: isMutagen(star) ? measured + 8 : undefined });
-    stars.push({ identity, text: full, x, y: y - fontSizes[role], width: measured, height: fontSizes[role] * 1.25 });
+    texts.push({ ...label, x, y, anchor, role, weight, token: star.token, identity, badgeWidth: isMutagen(star) ? measured + 8 : undefined });
+    stars.push({ identity, text: full, x: anchor === 'middle' ? x - measured / 2 : x, y: y - fontSizes[role], width: measured, height: fontSizes[role] * 1.25 });
   };
 
   // Khoảng dòng tính từ lá số đủ mọi lớp sao, nên bật tắt sao không làm nhảy dòng.
@@ -193,8 +193,9 @@ function buildCell(view: PalaceView, options: ChartLayoutOptions, measure: TextM
   const end = CHART.minorEndY - Math.max(0, tags.length - 1) * 14;
   const leading = Math.min(CHART.maxLeading, (end - CHART.minorY) / Math.max(1, rows - 1));
 
-  if (shown.major.length) shown.major.forEach((star, i) => addStar(star, columns[i % 2]!, CHART.majorY, 'major'));
-  else texts.push({ text: 'Vô chính diệu', x: padding, y: CHART.majorY, anchor: 'start', role: 'major', weight: 400, token: '--muted' });
+  // Chính tinh nằm giữa khung: một sao ở giữa ô, hai sao ở giữa mỗi nửa ô.
+  if (shown.major.length) shown.major.forEach((star, i) => addStar(star, shown.major.length === 1 ? width / 2 : (i % 2 ? width * 3 / 4 : width / 4), CHART.majorY, 'major', 'middle'));
+  else texts.push({ text: 'Vô chính diệu', x: width / 2, y: CHART.majorY, anchor: 'middle', role: 'major', weight: 400, token: '--muted' });
 
   balanceSides(shown.benefic, shown.malefic).forEach((side, i) => side.forEach((star, line) => addStar(star, columns[i]!, CHART.minorY + line * leading, 'minor')));
 
