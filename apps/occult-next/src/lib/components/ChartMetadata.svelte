@@ -4,7 +4,7 @@
 </script>
 
 <section class="chart-metadata" aria-label="Thông tin lá số">
-  <header class="chart-metadata-heading"><span>HỒ SƠ LÁ SỐ</span><strong>Lá số Tử Vi</strong><small>{school === 'nam-phai' ? 'Nam Phái' : 'Trung Châu'}</small></header>
+  <header class="chart-metadata-heading"><span>APEXVOID OCCULT · LÁ SỐ TỬ VI</span><strong>Lá số Tử Vi</strong><small>{school === 'nam-phai' ? 'Nam Phái' : 'Trung Châu'}</small></header>
   <dl>
     <div><dt>Dương lịch</dt><dd>{chart.solar.day}/{chart.solar.month}/{chart.solar.year} · giờ {chart.birthHourBranch}</dd></div>
     <div><dt>Âm lịch</dt><dd>{chart.lunar.day}/{chart.lunar.month}/{chart.lunar.year}{chart.lunar.leap ? ' (nhuận)' : ''}</dd></div>

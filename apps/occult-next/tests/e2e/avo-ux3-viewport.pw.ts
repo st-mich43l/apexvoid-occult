@@ -45,13 +45,12 @@ for (const viewport of acceptanceViewports) {
         region: bounds(region), grid: bounds(grid), cells, essentials,
         scrollWidth: region.scrollWidth, clientWidth: region.clientWidth,
         scrollHeight: region.scrollHeight, clientHeight: region.clientHeight,
-        scale: Number(document.querySelector<HTMLElement>('.chart-fit-stage')!.style.getPropertyValue('--fit-scale')),
+        transform: getComputedStyle(document.querySelector<HTMLElement>('.chart-fit-stage')!).transform,
       };
     });
 
     expect(geometry.cells).toHaveLength(12);
-    expect(geometry.scale).toBeGreaterThan(0);
-    expect(geometry.scale).toBeLessThanOrEqual(1);
+    expect(geometry.transform).toBe('none');
     expect(geometry.grid.left).toBeGreaterThanOrEqual(geometry.region.left - 1);
     expect(geometry.grid.top).toBeGreaterThanOrEqual(geometry.region.top - 1);
     expect(geometry.grid.right).toBeLessThanOrEqual(geometry.region.right + 1);
@@ -91,7 +90,7 @@ for (const viewport of acceptanceViewports) {
   });
 }
 
-test('compact dense overview count is exact and palace detail retains every star', async ({ page }, testInfo) => {
+test('dense overview renders every star and palace detail retains the full list', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await generate(page);
   const palaces = await page.locator('.chart-grid .palace').all();
@@ -99,8 +98,8 @@ test('compact dense overview count is exact and palace detail retains every star
   const palace = palaces[counts.indexOf(Math.max(...counts))]!;
   const total = await palace.locator('.minor-star').count();
   expect(total).toBeGreaterThan(0);
-  const summary = await palace.locator('.palace-density-total').innerText();
-  expect(Number(summary.match(/^\d+/)?.[0])).toBe(total);
+  expect(await palace.locator('.minor-star[aria-hidden="true"]').count()).toBe(0);
+  expect(await palace.locator('.minor-star').evaluateAll(stars => stars.every(star => getComputedStyle(star).display !== 'none' && getComputedStyle(star).visibility !== 'hidden'))).toBe(true);
   await page.screenshot({ path: testInfo.outputPath('avo-ux3-dense-chart.png'), fullPage: false, animations: 'disabled' });
 
   await palace.click();
@@ -152,7 +151,7 @@ test('resize, rotation, fonts, themes and temporal overlays keep the chart fitte
 test('actual-size view permits intentional scrolling and fit returns to the viewport', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await generate(page);
-  await page.getByRole('button', { name: 'Kích. thật' }).click();
+  await page.getByRole('button', { name: 'Kích thước tự nhiên' }).click();
   await expect(page.locator('.chart-viewport')).toHaveClass(/actual-size/);
   await expect.poll(() => page.locator('.chart-viewport').evaluate(node => node.scrollHeight > node.clientHeight)).toBe(true);
   await page.getByRole('button', { name: 'Vừa màn hình' }).click();
