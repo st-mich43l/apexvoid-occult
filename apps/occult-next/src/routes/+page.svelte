@@ -1,26 +1,145 @@
 <script lang="ts">
-  import { ArrowRight, ArrowUpRight, Sparkles } from '@lucide/svelte';
+  import { onMount } from 'svelte';
+  import { goto } from '$app/navigation';
+  import type { BirthInput } from '@/types/chart';
+  import { parseBirthHourBranch, parseSolarDate } from '@/lib/ziwei/calculation-input';
+  import LaBan, { type Ring } from '../lib/components/LaBan.svelte';
+  import { recallWorkspace, rememberWorkspace } from '../lib/chart/workspace-memory';
+  import { recallBazi, rememberBazi } from '../lib/features/bazi/memory';
+
+  const hours = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
+  const ranges = ['23–1', '1–3', '3–5', '5–7', '7–9', '9–11', '11–13', '13–15', '15–17', '17–19', '19–21', '21–23'];
+  const rings: Array<{ id: Ring; name: string; note: string }> = [
+    { id: 'tu-vi', name: 'Tử Vi', note: 'Vòng ngoài, 12 địa chi' },
+    { id: 'bat-tu', name: 'Bát Tự', note: 'Vòng giữa, 10 thiên can' },
+    { id: 'kinh-dich', name: 'Kinh Dịch', note: 'Vòng trong, 8 quẻ' },
+  ];
+  // [tên cung, hàng, cột]
+  const palaces: Array<[string, number, number]> = [
+    ['Nô Bộc', 1, 1], ['Thiên Di', 1, 2], ['Tật Ách', 1, 3], ['Tài Bạch', 1, 4], ['Quan Lộc', 2, 1], ['Tử Tức', 2, 4],
+    ['Điền Trạch', 3, 1], ['Phu Thê', 3, 4], ['Phúc Đức', 4, 1], ['Phụ Mẫu', 4, 2], ['Mệnh', 4, 3], ['Huynh Đệ', 4, 4],
+  ];
+  // Ngày Mậu thì giờ Ngọ là Mậu Ngọ (getHourStem).
+  const pillars = [
+    ['Năm', '甲', 'moc', '子', 'thuy'], ['Tháng', '丙', 'hoa', '寅', 'moc'],
+    ['Ngày', '戊', 'tho', '辰', 'tho'], ['Giờ', '戊', 'tho', '午', 'hoa'],
+  ] as const;
+
+  let solarDate = $state('1991-09-21');
+  let birthHour = $state('Dậu');
+  let gender: 'female' | 'male' = $state('female');
+  let ready = $state(false);
+  let busy = $state(false);
+  let error = $state('');
+  let hour: number | null = $state(null);
+  let pinned: Ring | null = $state(null);
+  let hovered: Ring | null = $state(null);
+
+  onMount(() => {
+    const ziwei = recallWorkspace()?.input;
+    const bazi = recallBazi()?.draft;
+    if (ziwei) { solarDate = ziwei.solarDate; birthHour = ziwei.birthHour; gender = ziwei.gender === 'male' ? 'male' : 'female'; }
+    else if (bazi) {
+      solarDate = `${bazi.year}-${String(bazi.month).padStart(2, '0')}-${String(bazi.day).padStart(2, '0')}`;
+      birthHour = bazi.birthHour === 'Tị' ? 'Tỵ' : bazi.birthHour; gender = bazi.gender === 'M' ? 'male' : 'female';
+    }
+    ready = true;
+    const tick = () => { hour = Math.floor(((new Date().getHours() + 1) % 24) / 2); };
+    tick();
+    const timer = setInterval(tick, 60_000);
+    return () => clearInterval(timer);
+  });
+
+  function valid(): boolean {
+    try { parseSolarDate(solarDate); parseBirthHourBranch(birthHour); error = ''; return true; }
+    catch { error = 'Ngày sinh không hợp lệ. Nhập đủ ngày, tháng, năm dương lịch.'; return false; }
+  }
+
+  async function openZiwei() {
+    if (busy || !valid()) return;
+    busy = true;
+    try {
+      const { makeChart } = await import('../lib/adapters/chart');
+      const saved = recallWorkspace();
+      const school = saved?.school ?? 'nam-phai';
+      const base: BirthInput = saved?.input ?? { solarDate, birthHour, gender, timezone: '7', annualYear: String(new Date().getFullYear()), flowBase: 'luu-nien' };
+      const input: BirthInput = { ...base, solarDate, birthHour, gender };
+      const chart = makeChart(input, school);
+      rememberWorkspace({ input, school, context: saved?.context, generated: { input: { ...input }, school }, selected: chart.menhIndex, mode: 'overview' });
+      await goto('/tu-vi');
+    } catch { error = 'Không thể lập lá số. Kiểm tra lại ngày sinh và giờ sinh.'; }
+    finally { busy = false; }
+  }
+
+  async function openBazi() {
+    if (busy || !valid()) return;
+    busy = true;
+    try {
+      const [{ calculateProfile, currentLuckIndex }, { BRANCHES }] = await Promise.all([import('../lib/features/bazi/calculation'), import('@/lib/calendar/sexagenary')]);
+      const [year, month, day] = solarDate.split('-').map(Number) as [number, number, number];
+      const profile = { year, month, day, birthHour: BRANCHES[hours.indexOf(birthHour)]!, gender: gender === 'male' ? 'M' as const : 'F' as const, timezone: recallBazi()?.draft.timezone ?? 7 };
+      const { chart } = calculateProfile(profile);
+      const now = new Date();
+      rememberBazi({ draft: { ...profile }, generated: { ...profile }, pillar: 'day', luck: currentLuckIndex(chart, now), year: chart.luck.annualYears.find(item => item.year === now.getFullYear())?.year ?? null });
+      await goto('/bat-tu');
+    } catch { error = 'Không thể lập Bát Tự. Kiểm tra lại ngày sinh và giờ sinh.'; }
+    finally { busy = false; }
+  }
 </script>
-<svelte:head><title>ApexVoid Occult — Khám phá bản mệnh</title></svelte:head>
+
+<svelte:head><title>ApexVoid Occult: lập lá số Tử Vi và Bát Tự</title></svelte:head>
+
 <main id="main" class="home wrap">
-  <section class="home-hero" aria-labelledby="home-title">
-    <div class="home-hero-copy">
-      <div class="home-kicker"><Sparkles size={15} aria-hidden="true"/> Huyền học phương Đông, một góc nhìn mới</div>
-      <h1 id="home-title">Khám phá <span>bản mệnh.</span></h1>
-      <p>Khám phá Tử Vi, Bát Tự và Kinh Dịch qua một không gian huyền học phương Đông được thiết kế hiện đại.</p>
-      <div class="home-actions"><a class="button" href="/tu-vi">Lập lá số Tử Vi <ArrowRight size={17}/></a><a class="outline-button" href="/bat-tu">Khám phá Bát Tự <ArrowUpRight size={17}/></a></div>
-      <div class="home-intro"><span>✦</span> Ba bộ môn. Một không gian để chiêm nghiệm.</div>
+  <section class="hero" aria-labelledby="home-title">
+    <div class="hero-copy">
+      <h1 id="home-title">Biết giờ sinh,<br />mở lá số.</h1>
+      <p class="hero-lead">Lập lá số Tử Vi Nam phái hoặc Bát Tự Tử Bình từ ngày giờ sinh của bạn, rồi đọc lần lượt từng cung, từng trụ.</p>
+      <form novalidate onsubmit={(event) => { event.preventDefault(); void openZiwei(); }}>
+        <div class="hero-fields">
+          <label>Ngày sinh dương lịch<input type="date" min="1900-01-01" bind:value={solarDate} disabled={!ready} aria-invalid={!!error} aria-describedby={error ? 'home-error' : undefined} required /></label>
+          <label>Giờ sinh<select bind:value={birthHour} disabled={!ready}>{#each hours as name, index}<option value={name}>{name} {ranges[index]} giờ</option>{/each}</select></label>
+          <label>Giới tính<select bind:value={gender} disabled={!ready}><option value="female">Nữ</option><option value="male">Nam</option></select></label>
+        </div>
+        {#if error}<p id="home-error" class="hero-error" role="alert">{error}</p>{/if}
+        <div class="hero-actions">
+          <button type="submit" class="button" disabled={!ready || busy}>Lập lá số Tử Vi</button>
+          <button type="button" class="outline-button" disabled={!ready || busy} onclick={openBazi}>Xem Bát Tự</button>
+        </div>
+      </form>
+      <p class="hero-note">Ngày sinh chỉ được giữ trong bộ nhớ của trang.</p>
     </div>
-    <div class="home-art" aria-hidden="true">
-      <svg viewBox="0 0 480 400" fill="none"><defs><linearGradient id="home-orbit" x1="25" y1="60" x2="440" y2="365"><stop stop-color="#A78BFA"/><stop offset="1" stop-color="#D8BF8A"/></linearGradient></defs><path d="M240 38 405 200 240 362 75 200Z" stroke="url(#home-orbit)" opacity=".45"/><path d="M240 82 360 200 240 318 120 200Z" stroke="url(#home-orbit)" opacity=".3"/><path d="M85 200h310M240 48v304M130 90l220 220M350 90 130 310" stroke="currentColor" opacity=".12"/><circle cx="240" cy="200" r="82" stroke="url(#home-orbit)"/><circle cx="240" cy="200" r="57" stroke="currentColor" opacity=".18"/><path d="M240 150 252 188 290 200 252 212 240 250 228 212 190 200 228 188Z" fill="url(#home-orbit)" opacity=".8"/><circle cx="240" cy="38" r="4" fill="#D8BF8A"/><circle cx="405" cy="200" r="4" fill="#A78BFA"/><circle cx="75" cy="200" r="4" fill="#A78BFA"/><circle cx="240" cy="362" r="4" fill="#D8BF8A"/></svg>
-      <div class="home-art-label"><span>APEXVOID OCCULT</span><strong>Tri thức cổ truyền<br/>cho hành trình của bạn.</strong></div>
+    <div class="hero-art">
+      <LaBan ring={hovered ?? pinned} {hour} />
+      <div class="ring-list">
+        {#each rings as item (item.id)}
+          <button type="button" aria-pressed={pinned === item.id} onclick={() => pinned = pinned === item.id ? null : item.id}
+            onmouseenter={() => hovered = item.id} onmouseleave={() => hovered = null} onfocus={() => hovered = item.id} onblur={() => hovered = null}>
+            <strong>{item.name}</strong><span>{item.note}</span>
+          </button>
+        {/each}
+      </div>
+      <p class="hero-note">{hour === null ? ' ' : `Bây giờ là giờ ${hours[hour]}, ô được tô trên vòng ngoài.`}</p>
     </div>
   </section>
-  <section class="home-explore" aria-labelledby="explore-title"><div class="home-section-heading"><div><span class="home-kicker">Khám phá theo cách của bạn</span><h2 id="explore-title">Ba góc nhìn, một hành trình.</h2></div><p>Chọn một bộ môn để bắt đầu khám phá.</p></div>
-    <div class="home-bento">
-      <a class="home-product product-ziwei" href="/tu-vi"><div class="product-copy"><span class="product-index">01 · BẢN ĐỒ MƯỜI HAI CUNG</span><h3>Tử Vi Đẩu Số</h3><p>Lập lá số, khám phá các cung và theo dõi vận trình qua thời gian.</p><span class="product-link">Lập lá số <ArrowRight size={16}/></span></div><div class="mini-chart" aria-hidden="true">{#each ['Mệnh','Phụ Mẫu','Phúc Đức','Điền Trạch','Huynh Đệ','Quan Lộc','Phu Thê','Nô Bộc','Tử Tức','Tài Bạch','Tật Ách','Thiên Di'] as item}<span>{item}</span>{/each}<strong>紫微</strong></div></a>
-      <a class="home-product product-bazi" href="/bat-tu"><div class="product-copy"><span class="product-index">02 · TỨ TRỤ & NGŨ HÀNH</span><h3>Bát Tự</h3><p>Khám phá bốn trụ và sự cân bằng của ngũ hành.</p><span class="product-link">Khám phá Bát Tự <ArrowRight size={16}/></span></div><div class="mini-pillars" aria-hidden="true"><span>甲<br/>子</span><span>丙<br/>寅</span><span>戊<br/>辰</span><span>庚<br/>午</span></div></a>
-      <a class="home-product product-library" href="/kinh-dich"><div class="product-copy"><span class="product-index">03 · THƯ VIỆN</span><h3>Kinh Dịch</h3><p>Đọc và tìm hiểu Lục Hào từ nền tảng đến nâng cao.</p><span class="product-link">Mở thư viện <ArrowRight size={16}/></span></div><div class="mini-hexagram" aria-hidden="true">☰<br/>☷</div></a>
-    </div>
+
+  <section class="subjects" aria-label="Ba bộ môn">
+    <article>
+      <div class="art-palaces" aria-hidden="true">
+        {#each palaces as [name, row, column]}<span class:on={name === 'Mệnh'} style={`grid-area:${row}/${column}`}>{name}</span>{/each}
+        <b class="cjk" lang="zh-Hant">紫微</b>
+      </div>
+      <h2>Tử Vi Đẩu Số</h2><p>Mười hai cung, đại vận mười năm và sao lưu của năm đang xem.</p><a href="/tu-vi">Mở lá số Tử Vi</a>
+    </article>
+    <article>
+      <div class="art-pillars" aria-hidden="true">
+        {#each pillars as [label, stem, stemToken, branch, branchToken]}<span class:on={label === 'Ngày'}><small>{label}</small><b class="bazi-han" style={`color:var(--element-${stemToken})`}>{stem}</b><b class="bazi-han" style={`color:var(--element-${branchToken})`}>{branch}</b></span>{/each}
+      </div>
+      <h2>Bát Tự</h2><p>Bốn trụ năm, tháng, ngày, giờ và sự cân bằng của ngũ hành.</p><a href="/bat-tu">Mở Bát Tự</a>
+    </article>
+    <article>
+      <!-- Địa Thiên Thái: ba hào âm trên, ba hào dương dưới -->
+      <div class="art-hexagram" aria-hidden="true"><div>{#each [0, 0, 0, 1, 1, 1] as yang}<i class:yang={yang === 1}></i>{/each}</div></div>
+      <h2>Kinh Dịch</h2><p>Thư viện Lục Hào, đọc từ nền tảng đến nâng cao.</p><a href="/kinh-dich">Mở thư viện</a>
+    </article>
   </section>
 </main>

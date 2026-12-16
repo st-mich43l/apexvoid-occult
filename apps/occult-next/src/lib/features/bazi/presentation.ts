@@ -16,3 +16,11 @@ export function elementColor(element: Element): string { return tokens[element];
 export const starSourceLabels = { DayStem: 'từ can ngày', YearStem: 'từ can năm', DayBranch: 'từ chi ngày', YearBranch: 'từ chi năm' } as const;
 export function utcDate(date: Date): string { return date.toISOString().slice(0, 10).split('-').reverse().join('/'); }
 export function utcInstant(date: Date): string { return date.toISOString().replace('T', ' ').replace('.000Z', ' UTC'); }
+/** Lấy các trường UTC của một mốc đã dịch sang giờ địa phương, làm tròn tới phút. */
+function clock(date: Date): { time: string; day: string } {
+  const rounded = new Date(Math.round(date.getTime() / 60_000) * 60_000);
+  return { time: rounded.toISOString().slice(11, 16), day: `${rounded.getUTCDate()}/${rounded.getUTCMonth() + 1}/${rounded.getUTCFullYear()}` };
+}
+/** trueSolarTime của engine đã là giờ địa phương đặt trong trường UTC: không cộng múi giờ, không gắn Z. */
+export function trueSolarLabel(date: Date, longitude: number): string { const value = clock(date); return `${value.time} ngày ${value.day}, tại kinh độ ${String(longitude).replace('.', ',')}°Đ`; }
+export function zonedLabel(date: Date, timezone: number): string { const value = clock(new Date(date.getTime() + timezone * 3_600_000)); return `${value.time} ngày ${value.day}, UTC+${timezone}`; }

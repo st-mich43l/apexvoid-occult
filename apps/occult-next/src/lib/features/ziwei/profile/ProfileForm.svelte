@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { ArrowRight } from '@lucide/svelte';
   import type { BirthInput, School } from '@/types/chart';
   import { parseAnnualYear, parseBirthHourBranch, parseSolarDate, parseTimezoneOffset } from '@/lib/ziwei/calculation-input';
   import { normalizeDraft, type ProfileContext } from '../../../chart/workspace-memory';
@@ -31,6 +30,6 @@
   <div class="field-pair"><label>Múi giờ UTC <input disabled={!ready} type="number" min="-12" max="14" step="1" bind:value={input.timezone} aria-invalid={!!errors.timezone} aria-describedby={errors.timezone ? 'timezone-error' : undefined} required />{#if errors.timezone}<span id="timezone-error">{errors.timezone}</span>{/if}</label><label>Năm xem <input disabled={!ready} type="number" min="1900" max="2100" bind:value={input.annualYear} aria-invalid={!!errors.annualYear} aria-describedby={errors.annualYear ? 'year-error' : undefined} required />{#if errors.annualYear}<span id="year-error">{errors.annualYear}</span>{/if}</label></div>
   <label>Trường phái <select disabled={!ready} bind:value={school}><option value="nam-phai">Nam Phái</option><option value="trung-chau">Trung Châu</option></select></label>
   <details class="profile-advanced"><summary>Cài đặt nâng cao và ngữ cảnh</summary><label>Chế độ xem hạn <select disabled={!ready} bind:value={input.flowBase}><option value="luu-nien">Lưu Niên</option><option value="tieu-han">Tiểu Hạn</option><option value="dai-van">Đại Vận</option></select></label><p>Ngữ cảnh tùy chọn không thay đổi phép lập lá số.</p><label>Tên <input disabled={!ready} type="text" bind:value={context.name} autocomplete="off" /></label><label>Tình trạng nghề nghiệp <input disabled={!ready} type="text" bind:value={context.occupation} autocomplete="off" /></label><label>Tình trạng quan hệ <input disabled={!ready} type="text" bind:value={context.relationship} autocomplete="off" /></label></details>
-  <Button type="submit" disabled={!ready}>{generated ? 'Cập nhật lá số' : 'Lập lá số'} <ArrowRight size={16}/></Button>
+  <Button type="submit" disabled={!ready}>{generated ? 'Cập nhật lá số' : 'Lập lá số'}</Button>
   <button class="outline-button" type="button" disabled={!ready} onclick={reset}>Đặt lại hồ sơ</button>
 </form>

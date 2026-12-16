@@ -9,12 +9,8 @@ const SAMPLE_VIETNAMESE_EXTENDED = 'Á Â Ã È É Ê Ì Í Ò Ó Ô Õ Ù Ú Ý
 export function warmChartFonts(): void {
   const load = () => {
     for (const [font, sample] of [
-      ['400 13px "Roboto Condensed Variable"', `${SAMPLE_VIETNAMESE} ${SAMPLE_VIETNAMESE_EXTENDED}`],
-      ['600 14px "Roboto Condensed Variable"', `${SAMPLE_VIETNAMESE} ${SAMPLE_VIETNAMESE_EXTENDED}`],
-      ['400 14px "Be Vietnam Pro"', SAMPLE_VIETNAMESE],
-      ['500 13px "Be Vietnam Pro"', SAMPLE_VIETNAMESE],
-      ['600 14px "Be Vietnam Pro"', SAMPLE_VIETNAMESE],
-      ['700 18px "Be Vietnam Pro"', SAMPLE_VIETNAMESE],
+      ['400 14px "Hanken Grotesk Variable"', `${SAMPLE_VIETNAMESE} ${SAMPLE_VIETNAMESE_EXTENDED}`],
+      ['600 17px "Hanken Grotesk Variable"', `${SAMPLE_VIETNAMESE} ${SAMPLE_VIETNAMESE_EXTENDED}`],
       ['400 14px "Noto Serif TC"', SAMPLE_BRANCHES]
     ] as const) void document.fonts.load(font, sample).catch(() => []);
   };

@@ -2,7 +2,7 @@
   import { onMount, tick } from 'svelte';
   import type { BaziFullChart } from '@/lib/bazi/bazi-engine';
   import { currentLuckIndex } from './calculation';
-  import { utcDate } from './presentation';
+  import { han, utcDate } from './presentation';
   let { chart, luck = $bindable(), year = $bindable() }: { chart: BaziFullChart; luck: number | null; year: number | null } = $props();
   let timelineElement: HTMLDivElement | undefined = $state();
   function ensureSelectedVisible(container: HTMLDivElement) {
@@ -30,8 +30,8 @@
 <section class="bazi-card" aria-label="Đại Vận Bát Tự"><h2>Đại Vận</h2><p>Khởi vận: {chart.luck.startAgeYear} năm {chart.luck.startAgeMonth} tháng {chart.luck.startAgeDay} ngày · {utcDate(chart.luck.startDate)} UTC.</p>
   {#if active === null}<p>Chưa đến kỳ Đại Vận đầu tiên.</p>{/if}
   <div class="bazi-controls"><button type="button" disabled={luck == null || luck <= 0} onclick={() => luck = (luck ?? 0) - 1}>Vận trước</button><button type="button" disabled={luck == null || luck >= chart.luck.pillars.length - 1} onclick={() => luck = (luck ?? -1) + 1}>Vận sau</button><button type="button" disabled={active === null} onclick={() => luck = active}>Về vận hiện tại</button></div>
-  <div class="bazi-timeline" bind:this={timelineElement} aria-label="Các kỳ Đại Vận">{#each chart.luck.pillars as period, index}<button type="button" class:active={luck === index} aria-pressed={luck === index} onclick={() => luck = index}><strong>{period.pillar.stem} {period.pillar.branch}</strong><span>{period.startAgeYear} tuổi · {period.startAgeMonth} tháng · {period.startAgeDay} ngày</span><span>Bắt đầu {utcDate(period.startDate)} UTC</span><span>{period.tenGod} · {period.lifeStage}</span>{#if active === index}<span>Hiện hành</span>{/if}</button>{/each}</div>
-  {#if luck != null && luck >= 0 && chart.luck.pillars[luck]}{@const period = chart.luck.pillars[luck]}<p>Đang xem: {period.pillar.stem} {period.pillar.branch} · {period.tenGod} · {period.lifeStage}.</p>{:else if luck === -1}<p>Đang xem giai đoạn trước khởi vận.</p>{/if}
+  <div class="bazi-timeline" bind:this={timelineElement} aria-label="Các kỳ Đại Vận">{#each chart.luck.pillars as period, index}<button type="button" class:active={luck === index} class:now={active === index} aria-pressed={luck === index} onclick={() => luck = index}><span>{period.startDate.getUTCFullYear()}</span><span class="bazi-han" lang="zh-Hant">{han(period.pillar.stem)}{han(period.pillar.branch)}</span><strong>{period.pillar.stem} {period.pillar.branch}</strong><span>{active === index ? 'Hiện hành' : `${period.startAgeYear} tuổi`}</span></button>{/each}</div>
+  {#if luck != null && luck >= 0 && chart.luck.pillars[luck]}{@const period = chart.luck.pillars[luck]}<p>Đang xem: {period.pillar.stem} {period.pillar.branch}, {period.tenGod}, {period.lifeStage}. Bắt đầu {utcDate(period.startDate)} UTC, khi {period.startAgeYear} tuổi {period.startAgeMonth} tháng {period.startAgeDay} ngày.</p>{:else if luck === -1}<p>Đang xem giai đoạn trước khởi vận.</p>{/if}
 </section>
 <section class="bazi-card" aria-label="Lưu Niên Bát Tự"><h2>Lưu Niên</h2><p>Năm hiển thị là nhãn Gregorian cho chu kỳ Lập Xuân, không phải khoảng thời gian chính xác từ tháng 1 đến tháng 12.</p>
   <div class="bazi-controls"><button type="button" disabled={yearIndex <= 0} onclick={() => chooseYear(years[yearIndex - 1]!.year)}>Năm trước</button><button type="button" disabled={yearIndex < 0 || yearIndex >= years.length - 1} onclick={() => chooseYear(years[yearIndex + 1]!.year)}>Năm sau</button><button type="button" disabled={!years.some(item => item.year === now.getFullYear())} onclick={() => chooseYear(now.getFullYear())}>Về năm hiện tại</button><label>Chọn năm <select value={year ?? ''} onchange={(event) => chooseYear(Number(event.currentTarget.value))}><option value="" disabled>Chọn năm</option>{#each years as item}<option value={item.year}>{item.year}</option>{/each}</select></label></div>

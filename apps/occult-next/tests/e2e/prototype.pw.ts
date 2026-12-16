@@ -4,9 +4,9 @@ import { readFile } from 'node:fs/promises';
 
 test('real charts, school switch, inspector, themes and PNG export', async ({ page }, testInfo) => {
  await page.goto('/');
- await expect(page.getByRole('heading', {level:1})).toContainText('Khám phá bản mệnh');
- await page.getByRole('link',{name:'Lập lá số Tử Vi'}).click();
- await page.getByRole('button',{name:'Lập lá số'}).click();
+ await expect(page.getByRole('heading', {level:1})).toContainText('Biết giờ sinh');
+ await page.getByRole('button',{name:'Lập lá số Tử Vi'}).click();
+ await expect(page).toHaveURL(/\/tu-vi$/);
  await expect(page.locator('.traditional-palace')).toHaveCount(12);
  await page.screenshot({path:testInfo.outputPath('desktop-chart.png'),fullPage:true,animations:'disabled'});
  await page.locator('.traditional-palace').first().click();
@@ -137,7 +137,7 @@ test('theme and selected palace survive changes, navigation and resizing', async
  const selected = page.locator('.traditional-palace[aria-pressed="true"]');
  const palaceIndex = await selected.getAttribute('data-palace-index');
  await page.getByRole('combobox',{name:'Giao diện',exact:true}).selectOption('light');
- await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content','#f6f3ed');
+ await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content','#D2DED4');
  await expect(selected).toHaveAttribute('data-palace-index', palaceIndex!);
  await page.setViewportSize({width:390,height:844});
  await expect(selected).toHaveAttribute('data-palace-index', palaceIndex!);

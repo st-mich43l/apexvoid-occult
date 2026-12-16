@@ -26,8 +26,9 @@ test('navigates annual years and exposes authoritative related palaces', async (
   await page.getByRole('button', { name: 'Lập lá số' }).click();
   await openWorkspaceOptions(page);
   await page.getByRole('button', { name: 'Năm sau' }).click();
-  await expect(page.getByText(/Năm 2027 ·/).first()).toBeVisible();
-  await page.getByRole('button', { name: /Tam phương tứ chính/ }).click();
+  await expect(page.getByRole('group', { name: 'Năm xem hạn' })).toContainText('Năm 2027');
+  await openWorkspaceOptions(page);
+  await expect(page.getByRole('button', { name: /Tam phương tứ chính/ })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.traditional-palace.related')).toHaveCount(3);
   await expect(page.getByText(/Xung chiếu:/)).toBeVisible();
 });

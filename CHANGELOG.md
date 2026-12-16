@@ -24,6 +24,8 @@
 
 ### Sửa Lỗi (Fixed)
 
+- **Tử Vi**: Hình minh họa ở trang chủ dùng đúng trụ giờ Mậu Ngọ và đúng thứ tự hào của quẻ Thái.
+
 - **Tử Vi**: Ổn định việc thu phóng biểu đồ, đặt Tuần/Triệt đúng giữa đường biên hai cung, tránh chồng lấn thông tin Phi Hóa với chân cung và giữ đủ màu, chữ khi xuất PNG. Bảng tùy chỉnh cũng tự mở lại khi quay về màn hình máy tính.
 
 - **Hạ tầng**: Khôi phục các kiểm tra trình duyệt sau thay đổi điều hướng, để xác nhận đúng luồng phân tích và trợ lý trước khi phát hành.
@@ -37,6 +39,11 @@
 - **Hạ tầng**: Địa chỉ không tồn tại trả về trang 404 thay vì trang chủ.
 
 ### Cải Thiện (Changed)
+
+- **Tử Vi**: Giao diện men ngọc mới, chữ tiếng Việt rõ dấu ở mọi cỡ; lá số có khổ cố định, không còn co giãn khi bật tắt tùy chọn hay đổi năm xem.
+- **Tử Vi**: Khung Luận giải AI nằm ngay cạnh lá số trên màn hình rộng và mở bằng một nút trên máy nhỏ; Phi Hóa mặc định tắt.
+- **Tử Vi**: Lập lá số ngay từ trang chủ; trên điện thoại có bản đồ mười hai cung dễ đọc.
+- **Bát Tự (Tứ Trụ)**: Tứ Trụ trình bày thành bảng thẳng hàng; giờ mặt trời thật và Lập Xuân hiện theo giờ địa phương.
 
 - **Tử Vi**: Tái dựng biểu đồ mười hai cung gọn giữa trang với chiều rộng tối đa 900px; chế độ tổng quan trên điện thoại giữ rõ tên cung và chính tinh, còn danh sách sao đầy đủ mở ngay khi chọn cung hoặc chuyển sang kích thước tự nhiên.
 - **Tử Vi**: Trở lại bố cục lá số truyền thống, tự điều chỉnh theo toàn bộ sao và thông tin đang bật; xem đầy đủ khi phóng to hoặc xuất PNG.

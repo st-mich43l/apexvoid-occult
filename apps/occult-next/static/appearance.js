@@ -11,7 +11,7 @@
     document.documentElement.dataset.theme = effective;
     document.documentElement.style.colorScheme = effective;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', effective === 'light' ? '#f6f3ed' : '#0c0a14');
+    if (meta) meta.setAttribute('content', effective === 'light' ? '#D2DED4' : '#122A25');
     listeners.forEach(listener => listener(preference, effective));
   };
   const set = value => {
