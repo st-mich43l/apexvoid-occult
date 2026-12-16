@@ -24,6 +24,9 @@
 
 ### Sửa Lỗi (Fixed)
 
+- **Tử Vi**: Viền focus của ô chọn giao diện nằm đúng khung nút trên điện thoại.
+- **Tử Vi**: Chính tinh nằm giữa mỗi ô cung và cung an Thân hiện `<Thân>` trên lá số; bản đồ cung gọn trên điện thoại căn giữa tên cung và chính tinh.
+
 - **Tử Vi**: Hình minh họa ở trang chủ dùng đúng trụ giờ Mậu Ngọ và đúng thứ tự hào của quẻ Thái.
 
 - **Tử Vi**: Ổn định việc thu phóng biểu đồ, đặt Tuần/Triệt đúng giữa đường biên hai cung, tránh chồng lấn thông tin Phi Hóa với chân cung và giữ đủ màu, chữ khi xuất PNG. Bảng tùy chỉnh cũng tự mở lại khi quay về màn hình máy tính.
