@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Menu, Sparkles } from '@lucide/svelte';
+  import { Menu } from '@lucide/svelte';
   import { afterNavigate } from '$app/navigation';
   import DesktopNavigation from './DesktopNavigation.svelte';
   import ThemeSelector from '../ThemeSelector.svelte';
@@ -19,7 +19,7 @@
 <header class="app-header">
   <div class="app-header-inner">
     <button bind:this={trigger} type="button" class="icon-button drawer-trigger" aria-label="Mở điều hướng" aria-haspopup="dialog" aria-expanded={drawerOpen} onclick={openDrawer}><Menu size={20} /></button>
-    <a class="brand" href="/" aria-label="ApexVoid Occult — Trang chủ"><span class="brand-mark"><Sparkles size={17} /></span><span>APEXVOID <small>OCCULT</small></span></a>
+    <a class="brand" href="/" aria-label="ApexVoid Occult — Trang chủ">Apexvoid</a>
     <DesktopNavigation />
     <div class="app-header-actions"><ThemeSelector /></div>
   </div>

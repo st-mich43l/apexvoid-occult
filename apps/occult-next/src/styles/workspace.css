@@ -23,8 +23,7 @@
 .panel-heading h2,
 .chart-header h2 {
   font:
-    500 20px/1.25 "Plus Jakarta Sans Variable",
-    serif;
+    500 20px/1.25 var(--font-ui);
   margin: 9px 0;
 }
 .panel-heading p,
@@ -209,8 +208,7 @@
 }
 .chart-center strong {
   font:
-    400 24px "Plus Jakarta Sans Variable",
-    serif;
+    400 24px var(--font-ui);
   color: var(--text);
 }
 .chart-center small {
@@ -228,8 +226,7 @@
 }
 .inspector-content h2 {
   font:
-    500 26px "Plus Jakarta Sans Variable",
-    serif;
+    500 26px var(--font-ui);
   margin: 17px 0 3px;
 }
 .palace-sub {
@@ -308,8 +305,7 @@
 }
 .empty-chart h3 {
   font:
-    400 26px/1.35 "Plus Jakarta Sans Variable",
-    serif;
+    400 26px/1.35 var(--font-ui);
   margin: 14px 0 0;
 }
 .empty-chart p {

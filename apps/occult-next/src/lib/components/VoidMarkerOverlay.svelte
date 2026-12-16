@@ -58,7 +58,7 @@
       <g class={`void-marker is-${marker.type.toLowerCase()}`} transform={`translate(${marker.x} ${marker.y})`}>
         <title>{marker.type}: {marker.branches.join(' – ')}</title>
         <rect x="-27" y="-10" width="54" height="20" rx="3" fill={geometry.chart} stroke={marker.type === 'Triệt' ? geometry.error : geometry.accent} />
-        <text text-anchor="middle" dominant-baseline="central" fill={geometry.text} style="font-family:Be Vietnam Pro, sans-serif;font-size:10px;font-weight:700">{marker.type}</text>
+        <text text-anchor="middle" dominant-baseline="central" fill={geometry.text} style="font-family:var(--font-chart);font-size:10px;font-weight:700">{marker.type}</text>
       </g>
     {/each}
   </svg>

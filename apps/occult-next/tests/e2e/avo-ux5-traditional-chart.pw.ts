@@ -1,5 +1,6 @@
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
+import { openWorkspaceOptions } from './helpers/workspace-actions';
 
 const viewports = [
   { name: 'desktop-1366x768', width: 1366, height: 768 },
@@ -87,9 +88,8 @@ async function inspectChart(page: Page) {
       phiExpected: number('data-phi-count'),
       phiRendered: new Set([...root.querySelectorAll<SVGTextElement>('[data-phi-identity]')].map(node => node.dataset.phiIdentity)).size,
       fonts: {
-        robotoCondensedAverageWidth: compareFonts('Roboto Condensed Variable'),
-        beVietnamProAverageWidth: compareFonts('Be Vietnam Pro'),
-        vietnameseGlyphs: document.fonts.check('400 12.5px "Roboto Condensed Variable"', 'Thiên Đồng Mệnh Tử Vi Ất Đinh Quý'),
+        hankenAverageWidth: compareFonts('Hanken Grotesk Variable'),
+        vietnameseGlyphs: document.fonts.check('400 14px "Hanken Grotesk Variable"', 'Thiên Đồng Mệnh Tử Vi Ất Đinh Quý'),
         cjkGlyphs: document.fonts.check('400 14px "Noto Serif TC"', '子丑寅卯辰巳午未申酉戌亥'),
       },
     };
@@ -102,7 +102,6 @@ test('traditional chart keeps every projected star inside the fitted chart at re
     await generate(page, school);
     for (const viewport of viewports) {
       await page.setViewportSize({ width: viewport.width, height: viewport.height });
-      await expect.poll(() => page.locator('.traditional-chart').getAttribute('data-display-width')).not.toBe('0');
       await expect.poll(async () => {
         const metrics = await inspectChart(page);
         return metrics.displayed.width <= metrics.viewport.width + 1
@@ -121,7 +120,7 @@ test('traditional chart keeps every projected star inside the fitted chart at re
       expect(metrics.viewport.scrollWidth).toBeLessThanOrEqual(metrics.viewport.clientWidth + 1);
       expect(metrics.viewport.scrollHeight).toBeLessThanOrEqual(metrics.viewport.clientHeight + 1);
       expect(metrics.intrinsic.width / metrics.intrinsic.height).toBeLessThan(1);
-      expect(metrics.fonts.robotoCondensedAverageWidth).toBeLessThan(metrics.fonts.beVietnamProAverageWidth);
+      expect(metrics.fonts.hankenAverageWidth).toBeGreaterThan(0);
       expect(metrics.fonts.vietnameseGlyphs).toBe(true);
       expect(metrics.fonts.cjkGlyphs).toBe(true);
 
@@ -160,6 +159,7 @@ test('temporal filters preserve their explicit selection, all stars remain in th
   const allProjected = await chart.getAttribute('data-projected-star-identities');
   expect(JSON.parse(allProjected ?? '[]').length).toBeGreaterThan(0);
 
+  await openWorkspaceOptions(page);
   await page.getByLabel('Sao Lưu niên').uncheck();
   const withoutAnnual = JSON.parse((await chart.getAttribute('data-projected-star-identities')) ?? '[]') as string[];
   expect(withoutAnnual.length).toBeLessThanOrEqual(JSON.parse(allProjected ?? '[]').length);
@@ -176,10 +176,11 @@ test('temporal filters preserve their explicit selection, all stars remain in th
     }
   }
   const relationshipToggle = page.getByRole('button', { name: /Tam phương tứ chính/ });
-  await relationshipToggle.click();
   await expect(chart.locator('.relationship-line')).toHaveCount(3);
   await relationshipToggle.click();
   await expect(chart.locator('.relationship-line')).toHaveCount(0);
+  await relationshipToggle.click();
+  await expect(chart.locator('.relationship-line')).toHaveCount(3);
 
   const starCount = await chart.locator('[data-star-identity]').count();
   const downloadPromise = page.waitForEvent('download');
@@ -201,7 +202,7 @@ test('temporal filters preserve their explicit selection, all stars remain in th
     element.dispatchEvent(new Event('input', { bubbles: true }));
     element.dispatchEvent(new Event('change', { bubbles: true }));
   });
-  await expect(page.locator('.traditional-chart')).toHaveAttribute('data-display-width', /[1-9]/);
+  await expect.poll(() => page.locator('.traditional-chart-viewport').evaluate(node => node.scrollWidth > node.clientWidth)).toBe(true);
   await page.getByRole('button', { name: 'Kích thước tự nhiên' }).click();
   await expect(page.locator('.traditional-chart-viewport')).toHaveClass(/actual-size/);
   expect(await chart.locator('[data-star-identity]').count()).toBe(starCount);

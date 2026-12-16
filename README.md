@@ -7,7 +7,7 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Docker](https://img.shields.io/badge/Docker-containers-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 
-A traditional metaphysics workspace for Tử Vi, Bát Tự and Kinh Dịch, with an Obsidian Amethyst visual identity. The native frontend in this branch is **3.0.0-alpha.11**; the [live application](https://fate.apexvoid.net) may run a different revision. Interpretations are educational and are not certain predictions or professional advice.
+A traditional metaphysics workspace for Tử Vi, Bát Tự and Kinh Dịch, with an celadon (men ngọc) visual identity. The native frontend in this branch is **3.0.0-alpha.12**; the [live application](https://fate.apexvoid.net) may run a different revision. Interpretations are educational and are not certain predictions or professional advice.
 
 ## Capabilities
 

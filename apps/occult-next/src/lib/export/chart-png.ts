@@ -1,6 +1,18 @@
 import { settleRender } from './settle-render';
 
-/** Keep the SVG's computed presentation properties in the exported raster. */
+const SVG_PROPERTIES = ['fill', 'stroke', 'stroke-width', 'stroke-dasharray', 'font-family', 'font-size', 'font-weight', 'text-anchor', 'dominant-baseline'] as const;
+
+/**
+ * html-to-image chép nguyên cây con của <svg> mà không tính style, nên màu đặt bằng
+ * class CSS sẽ thành đen. Ghi style đã tính vào từng phần tử của bản xuất tạm.
+ */
+function inlineSvgStyles(root: HTMLElement): void {
+  for (const node of root.querySelectorAll<SVGElement>('svg *')) {
+    const computed = getComputedStyle(node);
+    const values = SVG_PROPERTIES.map(name => [name, computed.getPropertyValue(name)] as const);
+    for (const [name, value] of values) if (value) node.style.setProperty(name, value, 'important');
+  }
+}
 
 function pixelsMatch(left: HTMLCanvasElement, right: HTMLCanvasElement): boolean {
   if (left.width !== right.width || left.height !== right.height) return false;
@@ -12,6 +24,7 @@ function pixelsMatch(left: HTMLCanvasElement, right: HTMLCanvasElement): boolean
 
 export async function renderChartPng(element: HTMLElement): Promise<Blob> {
   await document.fonts.ready;
+  inlineSvgStyles(element);
   const { toCanvas } = await import('html-to-image');
   const options = {
     pixelRatio: 2,
