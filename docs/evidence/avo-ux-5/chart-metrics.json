@@ -1,0 +1,422 @@
+[
+  {
+    "school": "nam-phai",
+    "viewport": "desktop-1366x768",
+    "intrinsic": {
+      "width": 958,
+      "height": 1027
+    },
+    "displayed": {
+      "width": 523.6875,
+      "height": 561.40625
+    },
+    "fitScale": 0.5466466597077244,
+    "expectedStars": 123,
+    "renderedStars": 123,
+    "clippedStarCount": 0,
+    "clippedTextCount": 0,
+    "metadataInside": true,
+    "phiExpected": 48,
+    "phiRendered": 48,
+    "actualFontSizes": {
+      "minorBase": 12.5,
+      "minorDisplayed": 6.833083246346555
+    },
+    "fontWidthsAndCoverage": {
+      "robotoCondensedAverageWidth": 55.7,
+      "beVietnamProAverageWidth": 66.174169921875,
+      "vietnameseGlyphs": true,
+      "cjkGlyphs": true
+    }
+  },
+  {
+    "school": "nam-phai",
+    "viewport": "desktop-1440x900",
+    "intrinsic": {
+      "width": 958,
+      "height": 1027
+    },
+    "displayed": {
+      "width": 646.8125,
+      "height": 693.40625
+    },
+    "fitScale": 0.675169624217119,
+    "expectedStars": 123,
+    "renderedStars": 123,
+    "clippedStarCount": 0,
+    "clippedTextCount": 0,
+    "metadataInside": true,
+    "phiExpected": 48,
+    "phiRendered": 48,
+    "actualFontSizes": {
+      "minorBase": 12.5,
+      "minorDisplayed": 8.439620302713987
+    },
+    "fontWidthsAndCoverage": {
+      "robotoCondensedAverageWidth": 55.7,
+      "beVietnamProAverageWidth": 66.174169921875,
+      "vietnameseGlyphs": true,
+      "cjkGlyphs": true
+    }
+  },
+  {
+    "school": "nam-phai",
+    "viewport": "desktop-1920x1080",
+    "intrinsic": {
+      "width": 958,
+      "height": 1027
+    },
+    "displayed": {
+      "width": 814.71875,
+      "height": 873.40625
+    },
+    "fitScale": 0.8504371085594989,
+    "expectedStars": 123,
+    "renderedStars": 123,
+    "clippedStarCount": 0,
+    "clippedTextCount": 0,
+    "metadataInside": true,
+    "phiExpected": 48,
+    "phiRendered": 48,
+    "actualFontSizes": {
+      "minorBase": 12.5,
+      "minorDisplayed": 10.630463856993737
+    },
+    "fontWidthsAndCoverage": {
+      "robotoCondensedAverageWidth": 55.7,
+      "beVietnamProAverageWidth": 66.174169921875,
+      "vietnameseGlyphs": true,
+      "cjkGlyphs": true
+    }
+  },
+  {
+    "school": "nam-phai",
+    "viewport": "desktop-2560x1440",
+    "intrinsic": {
+      "width": 958,
+      "height": 1027
+    },
+    "displayed": {
+      "width": 1150.53125,
+      "height": 1233.40625
+    },
+    "fitScale": 1.200972077244259,
+    "expectedStars": 123,
+    "renderedStars": 123,
+    "clippedStarCount": 0,
+    "clippedTextCount": 0,
+    "metadataInside": true,
+    "phiExpected": 48,
+    "phiRendered": 48,
+    "actualFontSizes": {
+      "minorBase": 12.5,
+      "minorDisplayed": 15.012150965553236
+    },
+    "fontWidthsAndCoverage": {
+      "robotoCondensedAverageWidth": 55.7,
+      "beVietnamProAverageWidth": 66.174169921875,
+      "vietnameseGlyphs": true,
+      "cjkGlyphs": true
+    }
+  },
+  {
+    "school": "nam-phai",
+    "viewport": "tablet-portrait-768x1024",
+    "intrinsic": {
+      "width": 958,
+      "height": 1027
+    },
+    "displayed": {
+      "width": 723.125,
+      "height": 775.21875
+    },
+    "fitScale": 0.7548277661795407,
+    "expectedStars": 123,
+    "renderedStars": 123,
+    "clippedStarCount": 0,
+    "clippedTextCount": 0,
+    "metadataInside": true,
+    "phiExpected": 48,
+    "phiRendered": 48,
+    "actualFontSizes": {
+      "minorBase": 12.5,
+      "minorDisplayed": 9.43534707724426
+    },
+    "fontWidthsAndCoverage": {
+      "robotoCondensedAverageWidth": 55.7,
+      "beVietnamProAverageWidth": 66.174169921875,
+      "vietnameseGlyphs": true,
+      "cjkGlyphs": true
+    }
+  },
+  {
+    "school": "nam-phai",
+    "viewport": "mobile-portrait-390x844",
+    "intrinsic": {
+      "width": 958,
+      "height": 1027
+    },
+    "displayed": {
+      "width": 376,
+      "height": 403.078125
+    },
+    "fitScale": 0.3924843423799583,
+    "expectedStars": 123,
+    "renderedStars": 123,
+    "clippedStarCount": 0,
+    "clippedTextCount": 0,
+    "metadataInside": true,
+    "phiExpected": 48,
+    "phiRendered": 48,
+    "actualFontSizes": {
+      "minorBase": 12.5,
+      "minorDisplayed": 4.906054279749479
+    },
+    "fontWidthsAndCoverage": {
+      "robotoCondensedAverageWidth": 55.7,
+      "beVietnamProAverageWidth": 66.174169921875,
+      "vietnameseGlyphs": true,
+      "cjkGlyphs": true
+    }
+  },
+  {
+    "school": "nam-phai",
+    "viewport": "mobile-landscape-844x390",
+    "intrinsic": {
+      "width": 958,
+      "height": 1027
+    },
+    "displayed": {
+      "width": 137.3125,
+      "height": 147.21875
+    },
+    "fitScale": 0.14333246346555323,
+    "expectedStars": 123,
+    "renderedStars": 123,
+    "clippedStarCount": 0,
+    "clippedTextCount": 0,
+    "metadataInside": true,
+    "phiExpected": 48,
+    "phiRendered": 48,
+    "actualFontSizes": {
+      "minorBase": 12.5,
+      "minorDisplayed": 1.7916557933194153
+    },
+    "fontWidthsAndCoverage": {
+      "robotoCondensedAverageWidth": 55.7,
+      "beVietnamProAverageWidth": 66.174169921875,
+      "vietnameseGlyphs": true,
+      "cjkGlyphs": true
+    }
+  },
+  {
+    "school": "trung-chau",
+    "viewport": "desktop-1366x768",
+    "intrinsic": {
+      "width": 982,
+      "height": 1043
+    },
+    "displayed": {
+      "width": 528.5625,
+      "height": 561.40625
+    },
+    "fitScale": 0.5382510183299389,
+    "expectedStars": 121,
+    "renderedStars": 121,
+    "clippedStarCount": 0,
+    "clippedTextCount": 0,
+    "metadataInside": true,
+    "phiExpected": 48,
+    "phiRendered": 48,
+    "actualFontSizes": {
+      "minorBase": 12.5,
+      "minorDisplayed": 6.728137729124237
+    },
+    "fontWidthsAndCoverage": {
+      "robotoCondensedAverageWidth": 53.93333333333333,
+      "beVietnamProAverageWidth": 64.23578287760417,
+      "vietnameseGlyphs": true,
+      "cjkGlyphs": true
+    }
+  },
+  {
+    "school": "trung-chau",
+    "viewport": "desktop-1440x900",
+    "intrinsic": {
+      "width": 982,
+      "height": 1043
+    },
+    "displayed": {
+      "width": 652.84375,
+      "height": 693.40625
+    },
+    "fitScale": 0.6648103360488798,
+    "expectedStars": 121,
+    "renderedStars": 121,
+    "clippedStarCount": 0,
+    "clippedTextCount": 0,
+    "metadataInside": true,
+    "phiExpected": 48,
+    "phiRendered": 48,
+    "actualFontSizes": {
+      "minorBase": 12.5,
+      "minorDisplayed": 8.310129200610998
+    },
+    "fontWidthsAndCoverage": {
+      "robotoCondensedAverageWidth": 53.93333333333333,
+      "beVietnamProAverageWidth": 64.23578287760417,
+      "vietnameseGlyphs": true,
+      "cjkGlyphs": true
+    }
+  },
+  {
+    "school": "trung-chau",
+    "viewport": "desktop-1920x1080",
+    "intrinsic": {
+      "width": 982,
+      "height": 1043
+    },
+    "displayed": {
+      "width": 822.3125,
+      "height": 873.40625
+    },
+    "fitScale": 0.8373854378818737,
+    "expectedStars": 121,
+    "renderedStars": 121,
+    "clippedStarCount": 0,
+    "clippedTextCount": 0,
+    "metadataInside": true,
+    "phiExpected": 48,
+    "phiRendered": 48,
+    "actualFontSizes": {
+      "minorBase": 12.5,
+      "minorDisplayed": 10.467317973523421
+    },
+    "fontWidthsAndCoverage": {
+      "robotoCondensedAverageWidth": 53.93333333333333,
+      "beVietnamProAverageWidth": 64.23578287760417,
+      "vietnameseGlyphs": true,
+      "cjkGlyphs": true
+    }
+  },
+  {
+    "school": "trung-chau",
+    "viewport": "desktop-2560x1440",
+    "intrinsic": {
+      "width": 982,
+      "height": 1043
+    },
+    "displayed": {
+      "width": 1161.265625,
+      "height": 1233.40625
+    },
+    "fitScale": 1.1825515529531567,
+    "expectedStars": 121,
+    "renderedStars": 121,
+    "clippedStarCount": 0,
+    "clippedTextCount": 0,
+    "metadataInside": true,
+    "phiExpected": 48,
+    "phiRendered": 48,
+    "actualFontSizes": {
+      "minorBase": 12.5,
+      "minorDisplayed": 14.78189441191446
+    },
+    "fontWidthsAndCoverage": {
+      "robotoCondensedAverageWidth": 53.93333333333333,
+      "beVietnamProAverageWidth": 64.23578287760417,
+      "vietnameseGlyphs": true,
+      "cjkGlyphs": true
+    }
+  },
+  {
+    "school": "trung-chau",
+    "viewport": "tablet-portrait-768x1024",
+    "intrinsic": {
+      "width": 982,
+      "height": 1043
+    },
+    "displayed": {
+      "width": 729.875,
+      "height": 775.21875
+    },
+    "fitScale": 0.7432535641547862,
+    "expectedStars": 121,
+    "renderedStars": 121,
+    "clippedStarCount": 0,
+    "clippedTextCount": 0,
+    "metadataInside": true,
+    "phiExpected": 48,
+    "phiRendered": 48,
+    "actualFontSizes": {
+      "minorBase": 12.5,
+      "minorDisplayed": 9.290669551934826
+    },
+    "fontWidthsAndCoverage": {
+      "robotoCondensedAverageWidth": 53.93333333333333,
+      "beVietnamProAverageWidth": 64.23578287760417,
+      "vietnameseGlyphs": true,
+      "cjkGlyphs": true
+    }
+  },
+  {
+    "school": "trung-chau",
+    "viewport": "mobile-portrait-390x844",
+    "intrinsic": {
+      "width": 982,
+      "height": 1043
+    },
+    "displayed": {
+      "width": 376,
+      "height": 399.34375
+    },
+    "fitScale": 0.38289205702647655,
+    "expectedStars": 121,
+    "renderedStars": 121,
+    "clippedStarCount": 0,
+    "clippedTextCount": 0,
+    "metadataInside": true,
+    "phiExpected": 48,
+    "phiRendered": 48,
+    "actualFontSizes": {
+      "minorBase": 12.5,
+      "minorDisplayed": 4.786150712830957
+    },
+    "fontWidthsAndCoverage": {
+      "robotoCondensedAverageWidth": 53.93333333333333,
+      "beVietnamProAverageWidth": 64.23578287760417,
+      "vietnameseGlyphs": true,
+      "cjkGlyphs": true
+    }
+  },
+  {
+    "school": "trung-chau",
+    "viewport": "mobile-landscape-844x390",
+    "intrinsic": {
+      "width": 982,
+      "height": 1043
+    },
+    "displayed": {
+      "width": 138.59375,
+      "height": 147.21875
+    },
+    "fitScale": 0.1411341649694501,
+    "expectedStars": 121,
+    "renderedStars": 121,
+    "clippedStarCount": 0,
+    "clippedTextCount": 0,
+    "metadataInside": true,
+    "phiExpected": 48,
+    "phiRendered": 48,
+    "actualFontSizes": {
+      "minorBase": 12.5,
+      "minorDisplayed": 1.7641770621181263
+    },
+    "fontWidthsAndCoverage": {
+      "robotoCondensedAverageWidth": 53.93333333333333,
+      "beVietnamProAverageWidth": 64.23578287760417,
+      "vietnameseGlyphs": true,
+      "cjkGlyphs": true
+    }
+  }
+]
