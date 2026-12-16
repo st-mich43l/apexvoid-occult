@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openWorkspaceOptions } from './helpers/workspace-actions';
 
 const acceptanceViewports = [
   { name: 'laptop-1024x768', width: 1024, height: 768 },
@@ -19,9 +20,9 @@ const acceptanceViewports = [
 async function generate(page: import('@playwright/test').Page) {
   await page.goto('/tu-vi');
   await page.getByRole('button', { name: 'Lập lá số' }).click();
-  await expect(page.locator('.chart-grid .palace')).toHaveCount(12);
+  await expect(page.locator('.traditional-palace')).toHaveCount(12);
   await page.evaluate(async () => { await document.fonts.ready; return true; });
-  await expect(page.locator('.chart-viewport')).toBeVisible();
+  await expect(page.locator('.traditional-chart-viewport')).toBeVisible();
 }
 
 for (const viewport of acceptanceViewports) {
@@ -30,31 +31,41 @@ for (const viewport of acceptanceViewports) {
     await generate(page);
 
     const geometry = await page.evaluate(() => {
-      const region = document.querySelector<HTMLElement>('.chart-viewport')!;
-      const grid = document.querySelector<HTMLElement>('.chart-grid')!;
+      const region = document.querySelector<HTMLElement>('.traditional-chart-viewport')!;
+      const chart = document.querySelector<SVGSVGElement>('.traditional-chart')!;
       const bounds = (element: Element) => {
         const rect = element.getBoundingClientRect();
         return { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom, width: rect.width, height: rect.height };
       };
-      const cells = [...grid.querySelectorAll<HTMLElement>('.palace')].map(bounds);
-      const essentials = [...grid.querySelectorAll<HTMLElement>('.palace-head, .major-stars, .palace-footer')].map(element => ({
-        ...bounds(element), className: element.className, branch: element.closest<HTMLElement>('.palace')?.dataset.branch,
-        palace: bounds(element.closest<HTMLElement>('.palace')!),
-      }));
+      const palaces = [...chart.querySelectorAll<SVGGElement>('.traditional-palace')];
+      const chartBounds = bounds(chart);
+      const scaleX = chartBounds.width / Number(chart.dataset.intrinsicWidth);
+      const scaleY = chartBounds.height / Number(chart.dataset.intrinsicHeight);
+      const cells = palaces.map(cell => {
+        const left = chartBounds.left + Number(cell.dataset.cellX) * scaleX;
+        const top = chartBounds.top + Number(cell.dataset.cellY) * scaleY;
+        const width = Number(cell.dataset.cellWidth) * scaleX;
+        const height = Number(cell.dataset.cellHeight) * scaleY;
+        return { left, top, right: left + width, bottom: top + height, width, height };
+      });
+      const essentials = palaces.flatMap(cell => [...cell.querySelectorAll<SVGTextElement>('text')].map(element => ({
+        ...bounds(element), className: element.getAttribute('class') ?? '', branch: cell.dataset.branch,
+        palace: bounds(cell.querySelector('.palace-boundary')!),
+      })));
       return {
-        region: bounds(region), grid: bounds(grid), cells, essentials,
+        region: bounds(region), chart: chartBounds, cells, essentials,
         scrollWidth: region.scrollWidth, clientWidth: region.clientWidth,
         scrollHeight: region.scrollHeight, clientHeight: region.clientHeight,
-        transform: getComputedStyle(document.querySelector<HTMLElement>('.chart-fit-stage')!).transform,
+        transform: getComputedStyle(document.querySelector<HTMLElement>('.traditional-chart-stage')!).transform,
       };
     });
 
     expect(geometry.cells).toHaveLength(12);
     expect(geometry.transform).toBe('none');
-    expect(geometry.grid.left).toBeGreaterThanOrEqual(geometry.region.left - 1);
-    expect(geometry.grid.top).toBeGreaterThanOrEqual(geometry.region.top - 1);
-    expect(geometry.grid.right).toBeLessThanOrEqual(geometry.region.right + 1);
-    expect(geometry.grid.bottom).toBeLessThanOrEqual(geometry.region.bottom + 1);
+    expect(geometry.chart.left).toBeGreaterThanOrEqual(geometry.region.left - 1);
+    expect(geometry.chart.top).toBeGreaterThanOrEqual(geometry.region.top - 1);
+    expect(geometry.chart.right).toBeLessThanOrEqual(geometry.region.right + 1);
+    expect(geometry.chart.bottom).toBeLessThanOrEqual(geometry.region.bottom + 1);
     expect(geometry.scrollWidth).toBeLessThanOrEqual(geometry.clientWidth + 1);
     expect(geometry.scrollHeight).toBeLessThanOrEqual(geometry.clientHeight + 1);
     const pageGeometry = await page.evaluate(() => ({ width: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight, clientWidth: document.documentElement.clientWidth, clientHeight: document.documentElement.clientHeight }));
@@ -93,7 +104,7 @@ for (const viewport of acceptanceViewports) {
 test('dense overview renders every star and palace detail retains the full list', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await generate(page);
-  const palaces = await page.locator('.chart-grid .palace').all();
+  const palaces = await page.locator('.traditional-palace').all();
   const counts = await Promise.all(palaces.map(palace => palace.locator('.minor-star').count()));
   const palace = palaces[counts.indexOf(Math.max(...counts))]!;
   const total = await palace.locator('.minor-star').count();
@@ -110,18 +121,18 @@ test('dense overview renders every star and palace detail retains the full list'
   expect(inspectorCount).toBeGreaterThanOrEqual(total);
   await page.getByRole('button', { name: 'Cung sau' }).click();
   await expect(page.getByRole('dialog', { name: /Chi tiết cung/ })).toBeVisible();
-  await expect(inspector.locator('h2')).not.toHaveText(await palace.locator('.palace-name').innerText());
+  await expect(inspector.locator('h2')).not.toHaveText((await palace.locator('.text-palace').textContent()) ?? '');
 });
 
 test('every palace opens its detail without leaving the chart overview', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
   await generate(page);
-  for (const palace of await page.locator('.chart-grid .palace').all()) {
+  for (const palace of await page.locator('.traditional-palace').all()) {
     const branch = await palace.getAttribute('data-branch');
     await palace.click();
     await expect(page.locator('.dialog-content .palace-sub')).toContainText(branch ?? '');
     await page.getByRole('button', { name: 'Đóng', exact: true }).click();
-    await expect(page.locator('.chart-viewport')).toBeVisible();
+    await expect(page.locator('.traditional-chart-viewport')).toBeVisible();
   }
 });
 
@@ -129,8 +140,8 @@ test('resize, rotation, fonts, themes and temporal overlays keep the chart fitte
   await page.setViewportSize({ width: 1366, height: 768 });
   await generate(page);
   const expectFit = async () => {
-    await expect.poll(() => page.locator('.chart-viewport').evaluate(region => {
-      const rect = region.querySelector('.chart-grid')!.getBoundingClientRect();
+    await expect.poll(() => page.locator('.traditional-chart-viewport').evaluate(region => {
+      const rect = region.querySelector('.traditional-chart')!.getBoundingClientRect();
       const bounds = region.getBoundingClientRect();
       return rect.left >= bounds.left - 1 && rect.top >= bounds.top - 1 && rect.right <= bounds.right + 1 && rect.bottom <= bounds.bottom + 1;
     })).toBe(true);
@@ -142,9 +153,10 @@ test('resize, rotation, fonts, themes and temporal overlays keep the chart fitte
   await page.setViewportSize({ width: 1366, height: 768 });
   await page.evaluate(async () => { await document.fonts.ready; return true; });
   await page.getByLabel('Giao diện', { exact: true }).selectOption('light');
-  await page.locator('.workspace-options > summary').click();
+  await expect(page.locator('.workspace-options')).toHaveAttribute('open', '');
+  await openWorkspaceOptions(page);
   await page.getByRole('button', { name: 'Lưu Niên', exact: true }).click();
-  await expect(page.locator('.palace.temporal-focus')).not.toHaveCount(0);
+  await expect(page.locator('.traditional-palace.temporal-focus')).not.toHaveCount(0);
   await expectFit();
 });
 
@@ -152,11 +164,11 @@ test('actual-size view permits intentional scrolling and fit returns to the view
   await page.setViewportSize({ width: 390, height: 844 });
   await generate(page);
   await page.getByRole('button', { name: 'Kích thước tự nhiên' }).click();
-  await expect(page.locator('.chart-viewport')).toHaveClass(/actual-size/);
-  await expect.poll(() => page.locator('.chart-viewport').evaluate(node => node.scrollHeight > node.clientHeight)).toBe(true);
+  await expect(page.locator('.traditional-chart-viewport')).toHaveClass(/actual-size/);
+  await expect.poll(() => page.locator('.traditional-chart-viewport').evaluate(node => node.scrollHeight > node.clientHeight)).toBe(true);
   await page.getByRole('button', { name: 'Vừa màn hình' }).click();
-  await expect(page.locator('.chart-viewport')).not.toHaveClass(/actual-size/);
-  await expect.poll(() => page.locator('.chart-viewport').evaluate(node => node.scrollHeight <= node.clientHeight + 1)).toBe(true);
+  await expect(page.locator('.traditional-chart-viewport')).not.toHaveClass(/actual-size/);
+  await expect.poll(() => page.locator('.traditional-chart-viewport').evaluate(node => node.scrollHeight <= node.clientHeight + 1)).toBe(true);
 });
 
 test('fullscreen opens and Escape restores the normal application shell', async ({ page, browserName }, testInfo) => {
@@ -177,10 +189,10 @@ test('light and dark chart screenshots and full-detail PNG export', async ({ pag
     await page.getByLabel('Giao diện', { exact: true }).selectOption(appearance);
     await page.screenshot({ path: testInfo.outputPath(`avo-ux3-chart-${appearance}.png`), fullPage: false, animations: 'disabled' });
   }
-  const visibleStarCount = await page.locator('.chart-grid .minor-star').count();
+  const visibleStarCount = await page.locator('.traditional-chart .minor-star').count();
   const downloadPromise = page.waitForEvent('download');
   await page.getByRole('button', { name: 'PNG' }).click();
-  await expect.poll(() => page.locator('.export-chart .minor-star').count()).toBe(visibleStarCount);
+  await expect.poll(() => page.locator('.traditional-chart-export .minor-star').count()).toBe(visibleStarCount);
   const download = await downloadPromise;
   await download.saveAs(testInfo.outputPath('avo-ux3-full-detail.png'));
 });

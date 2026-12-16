@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { openAnalysisDrawer } from './helpers/workspace-actions';
+import { openAnalysisDrawer, openWorkspaceOptions } from './helpers/workspace-actions';
 
 test('keeps the generated chart separate from draft profile edits', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -7,16 +7,16 @@ test('keeps the generated chart separate from draft profile edits', async ({ pag
   await expect(page.getByRole('button', { name: 'Lập lá số' })).toBeEnabled();
   await page.getByLabel('Trường phái').selectOption('nam-phai');
   await page.getByRole('button', { name: 'Lập lá số' }).click();
-  await expect(page.locator('.chart-metadata').first()).toContainText('Nam Phái');
+  await expect(page.locator('.traditional-metadata').first()).toContainText('Nam Phái');
   await page.getByRole('button', { name: 'Hồ sơ', exact: true }).click();
   await page.getByLabel('Trường phái').selectOption('trung-chau');
   await expect(page.getByLabel('Trường phái')).toHaveValue('trung-chau');
   await page.getByRole('button', { name: 'Đóng hồ sơ' }).click();
-  await expect(page.locator('.chart-metadata').first()).toContainText('Nam Phái');
+  await expect(page.locator('.traditional-metadata').first()).toContainText('Nam Phái');
   await page.getByRole('button', { name: 'Hồ sơ', exact: true }).click();
   await expect(page.getByLabel('Trường phái')).toHaveValue('trung-chau');
   await page.getByRole('button', { name: 'Đóng hồ sơ' }).click();
-  await expect(page.locator('.chart-metadata').first()).toContainText('Nam Phái');
+  await expect(page.locator('.traditional-metadata').first()).toContainText('Nam Phái');
 });
 
 test('navigates annual years and exposes authoritative related palaces', async ({ page }) => {
@@ -24,11 +24,11 @@ test('navigates annual years and exposes authoritative related palaces', async (
   await page.goto('/tu-vi');
   await page.getByLabel('Năm xem').fill('2026');
   await page.getByRole('button', { name: 'Lập lá số' }).click();
-  await page.locator('.workspace-options > summary').click();
+  await openWorkspaceOptions(page);
   await page.getByRole('button', { name: 'Năm sau' }).click();
   await expect(page.getByText(/Năm 2027 ·/).first()).toBeVisible();
   await page.getByRole('button', { name: /Tam phương tứ chính/ }).click();
-  await expect(page.locator('.palace.related')).toHaveCount(3);
+  await expect(page.locator('.traditional-palace.related')).toHaveCount(3);
   await expect(page.getByText(/Xung chiếu:/)).toBeVisible();
 });
 
@@ -45,7 +45,7 @@ for (const school of ['nam-phai', 'trung-chau']) {
     await annual.click();
     await expect(page.getByRole('region', { name: 'Sáu trục năm' })).toContainText(school === 'nam-phai' ? '0.11.0' : '0.2.0');
     await analysis.getByRole('button', { name: 'Đóng phân tích' }).click();
-    await page.locator('.workspace-options > summary').click();
+    await openWorkspaceOptions(page);
     await page.getByRole('button', { name: 'Năm sau' }).click();
     await expect(page.getByRole('dialog', { name: 'Phân tích lá số' })).toHaveCount(0);
   });

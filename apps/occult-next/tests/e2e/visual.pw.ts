@@ -27,7 +27,7 @@ for (const appearance of ['dark', 'light'] as const) {
     test(`chart workspace: ${layout} ${appearance}`, async ({ page }) => {
       await open(page, '/tu-vi', width, appearance);
       await page.getByRole('button', { name: 'Lập lá số' }).click();
-      await expect(page.locator('.chart-grid .palace')).toHaveCount(12);
+      await expect(page.locator('.traditional-palace')).toHaveCount(12);
       await expect(page.locator('.availability')).not.toContainText('Đang kiểm tra');
       await page.evaluate(() => { (document.activeElement as HTMLElement | null)?.blur(); window.scrollTo({ top: 0, behavior: 'instant' }); });
       await shot(page, `workspace-${layout}-${appearance}.png`);

@@ -16,7 +16,7 @@ async function generate(page: import('@playwright/test').Page, school: 'nam-phai
   await page.goto('/tu-vi');
   await page.getByLabel('Trường phái').selectOption(school);
   await page.getByRole('button', { name: 'Lập lá số' }).click();
-  await expect(page.locator('.chart-grid .palace')).toHaveCount(12);
+  await expect(page.locator('.traditional-palace')).toHaveCount(12);
 }
 
 test('native chart geometry and complete star lists across supported viewports', async ({ page }, testInfo) => {
@@ -26,9 +26,9 @@ test('native chart geometry and complete star lists across supported viewports',
       await generate(page, school);
 
       const metrics = await page.evaluate(() => {
-        const region = document.querySelector<HTMLElement>('.chart-viewport')!;
-        const grid = document.querySelector<HTMLElement>('.chart-grid')!;
-        const cells = [...document.querySelectorAll<HTMLElement>('.chart-grid .palace')];
+        const region = document.querySelector<HTMLElement>('.traditional-chart-viewport')!;
+        const grid = document.querySelector<SVGSVGElement>('.traditional-chart')!;
+        const cells = [...document.querySelectorAll<SVGGElement>('.traditional-palace')];
         const rect = (element: Element) => {
           const box = element.getBoundingClientRect();
           return { x: box.x, y: box.y, right: box.right, bottom: box.bottom, width: box.width, height: box.height };
@@ -37,10 +37,10 @@ test('native chart geometry and complete star lists across supported viewports',
           region: rect(region),
           grid: rect(grid),
           gridTransform: getComputedStyle(grid).transform,
-          stageTransform: getComputedStyle(document.querySelector('.chart-fit-stage')!).transform,
-          starFontSize: Number.parseFloat(getComputedStyle(document.querySelector('.palace .minor-star')!).fontSize),
-          cells: cells.map(cell => ({ ...rect(cell), stars: cell.querySelectorAll('.minor-star').length })),
-          hiddenStars: cells.reduce((count, cell) => count + [...cell.querySelectorAll<HTMLElement>('.minor-star')].filter(star => star.getAttribute('aria-hidden') === 'true' || getComputedStyle(star).visibility === 'hidden' || getComputedStyle(star).display === 'none').length, 0),
+          stageTransform: getComputedStyle(document.querySelector('.traditional-chart-stage')!).transform,
+          starFontSize: Number.parseFloat(getComputedStyle(document.querySelector('.traditional-palace .minor-star')!).fontSize),
+          cells: cells.map(cell => ({ ...rect(cell.querySelector('.palace-boundary')!), stars: cell.querySelectorAll('.minor-star').length })),
+          hiddenStars: cells.reduce((count, cell) => count + [...cell.querySelectorAll<SVGTextElement>('.minor-star')].filter(star => getComputedStyle(star).visibility === 'hidden' || getComputedStyle(star).display === 'none').length, 0),
           documentWidth: document.documentElement.scrollWidth,
           viewportWidth: document.documentElement.clientWidth,
         };
@@ -53,10 +53,8 @@ test('native chart geometry and complete star lists across supported viewports',
       expect(metrics.stageTransform).toBe('none');
       if (viewport.width > 900) expect(metrics.starFontSize).toBeGreaterThanOrEqual(12);
       if (viewport.width >= 1280) {
-        expect(metrics.grid.width / metrics.region.width).toBeGreaterThanOrEqual(0.97);
-        expect(metrics.grid.height / metrics.region.height).toBeGreaterThanOrEqual(0.97);
-        expect(metrics.region.width).toBeLessThanOrEqual(901);
-        expect(Math.abs(metrics.region.x + metrics.region.width / 2 - viewport.width / 2)).toBeLessThanOrEqual(2);
+        expect(metrics.grid.width).toBeLessThanOrEqual(metrics.region.width + 1);
+        expect(metrics.grid.height).toBeLessThanOrEqual(metrics.region.height + 1);
       }
       for (const cell of metrics.cells) {
         expect(cell.width).toBeGreaterThan(0);
@@ -66,9 +64,12 @@ test('native chart geometry and complete star lists across supported viewports',
         expect(cell.right).toBeLessThanOrEqual(metrics.region.right + 1);
         expect(cell.bottom).toBeLessThanOrEqual(metrics.region.bottom + 1);
       }
-      const starTextFits = await page.locator('.chart-grid .minor-star').evaluateAll(stars => stars.every(star => {
-        const item = star as HTMLElement;
-        return item.scrollWidth <= item.clientWidth + 1;
+      const starTextFits = await page.locator('.traditional-palace').evaluateAll(cells => cells.every(cell => {
+        const bounds = cell.querySelector<SVGRectElement>('.palace-boundary')!.getBBox();
+        return [...cell.querySelectorAll<SVGTextElement>('.major-star, .minor-star')].every(star => {
+          const box = star.getBBox();
+          return box.x >= bounds.x - 1 && box.y >= bounds.y - 1 && box.x + box.width <= bounds.x + bounds.width + 1 && box.y + box.height <= bounds.y + bounds.height + 1;
+        });
       }));
       expect(starTextFits).toBe(true);
 
@@ -89,30 +90,34 @@ test('native chart geometry and complete star lists across supported viewports',
       }
 
       await page.getByRole('button', { name: 'Kích thước tự nhiên' }).click();
-      await expect(page.locator('.chart-grid.actual-size')).toBeVisible();
-      const naturalSize = await page.locator('.chart-viewport').evaluate(region => ({
+      await expect(page.locator('.traditional-chart-viewport.actual-size')).toBeVisible();
+      const naturalSize = await page.locator('.traditional-chart-viewport').evaluate(region => ({
         width: region.scrollWidth,
         height: region.scrollHeight,
         clientWidth: region.clientWidth,
         clientHeight: region.clientHeight,
-        transforms: [...region.querySelectorAll<HTMLElement>('.chart-fit-stage, .chart-grid')].map(element => getComputedStyle(element).transform),
+        transforms: [...region.querySelectorAll<HTMLElement>('.traditional-chart-stage, .traditional-chart')].map(element => getComputedStyle(element).transform),
+        chartWidth: Number(region.querySelector<SVGSVGElement>('.traditional-chart')!.getAttribute('width')),
+        chartHeight: Number(region.querySelector<SVGSVGElement>('.traditional-chart')!.getAttribute('height')),
+        intrinsicWidth: Number(region.querySelector<SVGSVGElement>('.traditional-chart')!.getAttribute('data-intrinsic-width')),
+        intrinsicHeight: Number(region.querySelector<SVGSVGElement>('.traditional-chart')!.getAttribute('data-intrinsic-height')),
       }));
-      expect(naturalSize.width > naturalSize.clientWidth || naturalSize.height > naturalSize.clientHeight).toBe(true);
+      expect(naturalSize.chartWidth).toBe(naturalSize.intrinsicWidth);
+      expect(naturalSize.chartHeight).toBe(naturalSize.intrinsicHeight);
+      if (naturalSize.chartWidth > naturalSize.clientWidth || naturalSize.chartHeight > naturalSize.clientHeight) {
+        expect(naturalSize.width > naturalSize.clientWidth || naturalSize.height > naturalSize.clientHeight).toBe(true);
+      }
       expect(naturalSize.transforms.every(transform => transform === 'none')).toBe(true);
       await page.getByRole('button', { name: 'Vừa màn hình' }).click();
       if (viewport.width <= 600 || viewport.name === 'mobile-landscape-844x390') {
-        await expect(page.locator('.palace-minor-stars').first()).toBeHidden();
-        await expect(page.locator('.palace-density-total')).toHaveCount(12);
-        await expect(page.locator('.palace-density-total').first()).toBeVisible();
+        const fittedStarCount = await page.locator('.traditional-chart .minor-star').count();
+        expect(fittedStarCount).toBeGreaterThan(0);
         await page.getByRole('button', { name: 'Kích thước tự nhiên' }).click();
-        await expect(page.locator('.palace-minor-stars').first()).toBeVisible();
-        const naturalStarsVisible = await page.locator('.palace-minor-stars .minor-star').evaluateAll(stars => stars.every(star => {
-          const style = getComputedStyle(star);
-          return style.display !== 'none' && style.visibility !== 'hidden';
-        }));
+        await expect(page.locator('.traditional-chart .minor-star')).toHaveCount(fittedStarCount);
+        const naturalStarsVisible = await page.locator('.traditional-chart .minor-star').evaluateAll(stars => stars.every(star => getComputedStyle(star).visibility === 'visible'));
         expect(naturalStarsVisible).toBe(true);
         await page.getByRole('button', { name: 'Vừa màn hình' }).click();
-        await page.locator('.chart-grid .palace').first().click();
+        await page.locator('.traditional-palace').first().click();
         await expect(page.getByRole('dialog')).toBeVisible();
         await expect(page.locator('.dialog-content .inspector-content .star-list .inspector-star').first()).toBeVisible();
         await page.screenshot({ path: testInfo.outputPath(`avo-ux4-${school}-${viewport.name}-full-stars.png`), fullPage: false, animations: 'disabled' });

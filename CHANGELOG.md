@@ -24,6 +24,8 @@
 
 ### Sửa Lỗi (Fixed)
 
+- **Tử Vi**: Ổn định việc thu phóng biểu đồ, đặt Tuần/Triệt đúng giữa đường biên hai cung, tránh chồng lấn thông tin Phi Hóa với chân cung và giữ đủ màu, chữ khi xuất PNG. Bảng tùy chỉnh cũng tự mở lại khi quay về màn hình máy tính.
+
 - **Hạ tầng**: Khôi phục các kiểm tra trình duyệt sau thay đổi điều hướng, để xác nhận đúng luồng phân tích và trợ lý trước khi phát hành.
 - **Hạ tầng**: Khôi phục kiểm tra hình ảnh để giao diện mới có thể được phát hành.
 - **Tử Vi**: Giữ riêng hồ sơ đang sửa và thông tin của lá số đã lập khi chuyển trang hoặc xuất dữ liệu.

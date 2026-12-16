@@ -105,7 +105,10 @@ test('traditional chart keeps every projected star inside the fitted chart at re
       await expect.poll(() => page.locator('.traditional-chart').getAttribute('data-display-width')).not.toBe('0');
       await expect.poll(async () => {
         const metrics = await inspectChart(page);
-        return metrics.displayed.width <= metrics.viewport.width + 1 && metrics.displayed.height <= metrics.viewport.height + 1;
+        return metrics.displayed.width <= metrics.viewport.width + 1
+          && metrics.displayed.height <= metrics.viewport.height + 1
+          && metrics.viewport.scrollWidth <= metrics.viewport.clientWidth + 1
+          && metrics.viewport.scrollHeight <= metrics.viewport.clientHeight + 1;
       }).toBe(true);
       const metrics = await inspectChart(page);
       expect(metrics.expectedStars).toBeGreaterThan(0);

@@ -45,6 +45,32 @@ export interface TraditionalChartLayout {
   fontSizes: Record<ChartTextRole, number>;
 }
 
+type CellBounds = Pick<TraditionalCell, 'x' | 'y' | 'width' | 'height'>;
+
+/** Return the midpoint of the shared edge between two adjacent chart cells. */
+export function sharedEdgeMidpoint(a: CellBounds, b: CellBounds): { x: number; y: number } | null {
+  const epsilon = 0.01;
+  const overlap = (startA: number, sizeA: number, startB: number, sizeB: number) => ({
+    start: Math.max(startA, startB),
+    end: Math.min(startA + sizeA, startB + sizeB),
+  });
+  const vertical = overlap(a.y, a.height, b.y, b.height);
+  if (vertical.end - vertical.start > epsilon && Math.abs(a.x + a.width - b.x) <= epsilon) {
+    return { x: (a.x + a.width + b.x) / 2, y: (vertical.start + vertical.end) / 2 };
+  }
+  if (vertical.end - vertical.start > epsilon && Math.abs(b.x + b.width - a.x) <= epsilon) {
+    return { x: (b.x + b.width + a.x) / 2, y: (vertical.start + vertical.end) / 2 };
+  }
+  const horizontal = overlap(a.x, a.width, b.x, b.width);
+  if (horizontal.end - horizontal.start > epsilon && Math.abs(a.y + a.height - b.y) <= epsilon) {
+    return { x: (horizontal.start + horizontal.end) / 2, y: (a.y + a.height + b.y) / 2 };
+  }
+  if (horizontal.end - horizontal.start > epsilon && Math.abs(b.y + b.height - a.y) <= epsilon) {
+    return { x: (horizontal.start + horizontal.end) / 2, y: (b.y + b.height + a.y) / 2 };
+  }
+  return null;
+}
+
 const positions: Record<string, [number, number]> = {
   Tỵ: [0, 0], Ngọ: [1, 0], Mùi: [2, 0], Thân: [3, 0],
   Thìn: [0, 1], Dậu: [3, 1], Mão: [0, 2], Tuất: [3, 2],
@@ -199,7 +225,10 @@ function buildCell(
   const leftFooter = [majorLabel ? `ĐV ${majorLabel}` : '', view.palace.annualPalaceName ? `LN ${view.palace.annualPalaceName}` : ''].filter(Boolean).join(' · ');
   const centerFooter = view.palace.changSheng ?? '';
   const months = view.palace.flowMonths?.map(item => `Th.${item.month}`).join(' · ') ?? '';
-  add(leftFooter, padding, footerY, 'start', 'footer');
+  const centerFooterWidth = lineWidth(centerFooter, 'footer', 600, measure);
+  const leftFooterMaxWidth = Math.max(1, centerX - padding - centerFooterWidth / 2 - 5);
+  const leftFooterLines = wrapLine(leftFooter, leftFooterMaxWidth, 'footer', measure);
+  leftFooterLines.forEach((line, index) => add(line, padding, footerY - (leftFooterLines.length - index - 1) * leading.footer, 'start', 'footer'));
   add(centerFooter, centerX, footerY, 'middle', 'footer', 600);
   add(months, width - padding, footerY, 'end', 'footer');
 
@@ -238,7 +267,10 @@ export function buildTraditionalChartLayout(
     const footerLeft = [majorLabel ? `ĐV ${majorLabel}` : '', view.palace.annualPalaceName ? `LN ${view.palace.annualPalaceName}` : ''].filter(Boolean).join(' · ');
     const footerCenter = view.palace.changSheng ?? '';
     const footerRight = view.palace.flowMonths?.map(item => `Th.${item.month}`).join(' · ') ?? '';
-    const footerWidth = lineWidth(footerLeft, 'footer', 400, measure) + lineWidth(footerCenter, 'footer', 600, measure) + lineWidth(footerRight, 'footer', 400, measure) + padding * 2 + 10;
+    const centerFooterWidth = lineWidth(footerCenter, 'footer', 600, measure);
+    const rightFooterWidth = lineWidth(footerRight, 'footer', 400, measure);
+    const leftFooterWidth = lineWidth(footerLeft, 'footer', 400, measure);
+    const footerWidth = Math.max(leftFooterWidth + centerFooterWidth + rightFooterWidth, centerFooterWidth + rightFooterWidth * 2) + padding * 2 + 10;
     const width = Math.max(maxSide * 2 + sideGap + padding * 2, headerWidth, footerWidth, ...texts.map(item => lineWidth(item.text, item.role, item.weight, measure) + 20));
     if (positions[view.palace.branch]) {
       const [col, row] = positions[view.palace.branch]!;
@@ -246,7 +278,7 @@ export function buildTraditionalChartLayout(
       const tags = temporalLabels(view).reduce((sum, tag) => sum + wrapLine(tag, width - padding * 2, 'annotation', measure).length, 0);
       const phiRows = showPhi ? view.phiFlows.reduce((sum, flow) => sum + wrapLine(phiLabel(flow), width - padding * 2, 'annotation', measure).length, 0) : 0;
       const maxMinorRows = Math.max(groups.benefic.length, groups.malefic.length);
-      const contentHeight = padding * 2 + fontSizes.header + leading.cjk + 3 + tags * leading.annotation + (tags ? 2 : 0) + Math.max(1, groups.major.length) * leading.major + 2 + maxMinorRows * leading.minor + phiRows * leading.annotation + 8;
+      const contentHeight = padding * 2 + fontSizes.header + leading.cjk + 3 + tags * leading.annotation + (tags ? 2 : 0) + Math.max(1, groups.major.length) * leading.major + 2 + maxMinorRows * leading.minor + phiRows * leading.annotation + leading.footer + 8;
       rowHeights[row] = Math.max(rowHeights[row]!, Math.ceil(contentHeight));
     }
   }
@@ -257,6 +289,18 @@ export function buildTraditionalChartLayout(
   columnWidths[2] = Math.max(columnWidths[2]!, centerPerCol);
   const horizontalBreathingRoom = Math.ceil(fontSizes.minor * 0.75);
   for (let column = 0; column < columnWidths.length; column += 1) columnWidths[column] += horizontalBreathingRoom;
+
+  const footerLinesByRow = [1, 1, 1, 1];
+  for (const view of views) {
+    const [column, row] = positions[view.palace.branch]!;
+    const cellWidth = columnWidths[column]!;
+    const centerFooterWidth = lineWidth(view.palace.changSheng ?? '', 'footer', 600, measure);
+    const majorLabel = view.palace.majorPalaceName ?? (view.palace.majorFortune ? view.palace.name : '');
+    const leftFooter = [majorLabel ? `ĐV ${majorLabel}` : '', view.palace.annualPalaceName ? `LN ${view.palace.annualPalaceName}` : ''].filter(Boolean).join(' · ');
+    const leftFooterMaxWidth = Math.max(1, cellWidth / 2 - padding - centerFooterWidth / 2 - 5);
+    footerLinesByRow[row] = Math.max(footerLinesByRow[row]!, wrapLine(leftFooter, leftFooterMaxWidth, 'footer', measure).length);
+  }
+  for (let row = 0; row < rowHeights.length; row += 1) rowHeights[row] += (footerLinesByRow[row]! - 1) * leading.footer;
 
   const width = columnWidths.reduce((sum, value) => sum + value, 0);
   const height = rowHeights.reduce((sum, value) => sum + value, 0);
@@ -288,17 +332,12 @@ export function buildTraditionalChartLayout(
 
   const markerLabels: TraditionalChartLayout['markerLabels'] = [];
   for (const marker of chart.voidMarkers ?? []) {
-    const pair = marker.branches.slice(0, 2).map(branch => {
-      const cell = cells.find(item => item.branch === branch);
-      return cell ? { x: cell.x + cell.width / 2, y: cell.y + cell.height / 2 } : null;
-    });
-    if (!pair[0] || !pair[1]) continue;
-    const horizontalBoundary = Math.abs(pair[0].y - pair[1].y) < 1;
     const a = cells.find(cell => cell.branch === marker.branches[0])!;
     const b = cells.find(cell => cell.branch === marker.branches[1])!;
-    const x = horizontalBoundary ? (pair[0].x + pair[1].x) / 2 : (a.x < b.x ? a.x + a.width : b.x + b.width) / 2;
-    const y = horizontalBoundary ? (a.y < b.y ? a.y + a.height : b.y + b.height) / 2 : (pair[0].y + pair[1].y) / 2;
-    markerLabels.push({ type: marker.type, x, y, branches: marker.branches.slice(0, 2) });
+    if (!a || !b) continue;
+    const midpoint = sharedEdgeMidpoint(a, b);
+    if (!midpoint) continue;
+    markerLabels.push({ type: marker.type, ...midpoint, branches: marker.branches.slice(0, 2) });
   }
 
   const relationshipLines: TraditionalChartLayout['relationshipLines'] = [];

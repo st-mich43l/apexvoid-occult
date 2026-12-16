@@ -35,7 +35,7 @@ test('home leads to a generated and exportable chart', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Khám phá bản mệnh');
   await page.getByRole('navigation', { name: 'Điều hướng chính' }).getByRole('link', { name: 'Tử Vi' }).click();
   await page.getByRole('button', { name: 'Lập lá số' }).click();
-  await expect(page.locator('.chart-grid .palace')).toHaveCount(12);
+  await expect(page.locator('.traditional-palace')).toHaveCount(12);
   await expectPng(page, 'PNG');
   expectClean(page);
 });
@@ -120,7 +120,7 @@ test('the production workspace opens released analysis and preserves school rout
   await page.goto('/tu-vi');
   await expect(page.getByRole('button', { name: 'Lập lá số' })).toBeEnabled();
   await page.getByRole('button', { name: 'Lập lá số' }).click();
-  await expect(page.locator('.chart-grid .palace')).toHaveCount(12);
+  await expect(page.locator('.traditional-palace')).toHaveCount(12);
   await page.locator('.toolbar-more summary').click();
   await page.getByRole('button', { name: 'Phân tích', exact: true }).click();
   const analysis = page.getByRole('dialog', { name: 'Phân tích lá số' });
