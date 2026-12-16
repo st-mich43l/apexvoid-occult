@@ -120,20 +120,34 @@ test('the production workspace opens released analysis and preserves school rout
   await page.goto('/tu-vi');
   await expect(page.getByRole('button', { name: 'Lập lá số' })).toBeEnabled();
   await page.getByRole('button', { name: 'Lập lá số' }).click();
-  for (const [button, region] of [
-    ['Xem tổng quan cung', 'Tổng quan cung thử nghiệm'],
-    ['Xem sáu trục năm', 'Sáu trục năm'],
-    ['Xem Đại Vận', 'Đại Vận'],
-    ['Xem Lưu Nguyệt', 'Lưu Nguyệt'],
+  await expect(page.locator('.chart-grid .palace')).toHaveCount(12);
+  await page.locator('.toolbar-more summary').click();
+  await page.getByRole('button', { name: 'Phân tích', exact: true }).click();
+  const analysis = page.getByRole('dialog', { name: 'Phân tích lá số' });
+  await expect(analysis).toBeVisible();
+  const availability = analysis.locator('.availability-status');
+  for (const [button, region, release] of [
+    ['Xem tổng quan cung', 'Tổng quan cung thử nghiệm', 'Cấu trúc 12 cung · Có sẵn (1.1.0-experimental)'],
+    ['Xem sáu trục năm', 'Sáu trục năm', 'Sáu trục khí vận · Có sẵn (0.11.0)'],
+    ['Xem Đại Vận', 'Đại Vận', 'Đại Vận · Có sẵn (0.5.5)'],
+    ['Xem Lưu Nguyệt', 'Lưu Nguyệt', 'Lưu Nguyệt · Có sẵn (0.3.0)'],
   ]) {
-    await page.getByRole('button', { name: button, exact: true }).click();
-    await expect(page.getByRole('region', { name: region, exact: true })).toBeVisible();
+    await analysis.getByRole('button', { name: button, exact: true }).click();
+    await expect(analysis.getByRole('region', { name: region, exact: true })).toBeVisible();
+    await expect(availability).toContainText(release);
   }
-  await expect(page.getByRole('region', { name: 'Lưu Nguyệt', exact: true })).toContainText('0.3.0');
+  await expect(analysis.getByRole('region', { name: 'Lưu Nguyệt', exact: true })).toContainText('0.3.0');
+  await analysis.getByRole('button', { name: 'Đóng phân tích' }).click();
+  await expect(analysis).toBeHidden();
+  await page.getByRole('button', { name: 'Hồ sơ' }).click();
   await page.getByRole('combobox', { name: 'Trường phái', exact: true }).selectOption('trung-chau');
   await page.getByRole('button', { name: 'Cập nhật lá số' }).click();
-  await page.getByRole('button', { name: 'Xem Lưu Nguyệt', exact: true }).click();
-  await expect(page.getByRole('region', { name: 'Lưu Nguyệt', exact: true })).toContainText('chưa hỗ trợ trường phái Trung Châu');
+  await page.locator('.toolbar-more summary').click();
+  await page.getByRole('button', { name: 'Phân tích', exact: true }).click();
+  const routedAnalysis = page.getByRole('dialog', { name: 'Phân tích lá số' });
+  await expect(routedAnalysis).toBeVisible();
+  await routedAnalysis.getByRole('button', { name: 'Xem Lưu Nguyệt', exact: true }).click();
+  await expect(routedAnalysis.getByRole('region', { name: 'Lưu Nguyệt', exact: true })).toContainText('chưa hỗ trợ trường phái Trung Châu');
   expectClean(page);
 });
 
@@ -141,8 +155,16 @@ test('native assistant uses a controlled interpretation fixture', async ({ page 
   await page.route('**/api/interpret', route => route.fulfill({ status: 200, contentType: 'text/event-stream', body: 'event: delta\ndata: "Luận giải kiểm thử"\n\nevent: done\ndata: {}\n\n' }));
   await page.goto('/tu-vi');
   await page.getByRole('button', { name: 'Lập lá số', exact: true }).click();
-  await page.getByRole('textbox', { name: 'Câu hỏi của bạn' }).fill('Kiểm thử');
-  await page.getByRole('button', { name: 'Gửi câu hỏi' }).click();
-  await expect(page.getByLabel('Luận giải AI')).toContainText('Luận giải kiểm thử');
+  await page.locator('.toolbar-more summary').click();
+  await page.getByRole('button', { name: 'Luận giải AI', exact: true }).click();
+  const assistant = page.getByRole('dialog', { name: 'Trợ lý Tử Vi' });
+  await expect(assistant).toBeVisible();
+  const question = assistant.getByRole('textbox', { name: 'Câu hỏi của bạn' });
+  await question.fill('Kiểm thử');
+  await assistant.getByRole('button', { name: 'Gửi câu hỏi' }).click();
+  await expect(assistant.getByLabel('Luận giải AI')).toContainText('Luận giải kiểm thử');
+  await assistant.getByRole('button', { name: 'Đóng trợ lý' }).click();
+  await expect(assistant).toBeHidden();
+  await expect(page.locator('.toolbar-more summary')).toBeFocused();
   expectClean(page);
 });

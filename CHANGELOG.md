@@ -24,6 +24,7 @@
 
 ### Sửa Lỗi (Fixed)
 
+- **Hạ tầng**: Khôi phục các kiểm tra trình duyệt sau thay đổi điều hướng, để xác nhận đúng luồng phân tích và trợ lý trước khi phát hành.
 - **Hạ tầng**: Khôi phục kiểm tra hình ảnh để giao diện mới có thể được phát hành.
 - **Tử Vi**: Giữ riêng hồ sơ đang sửa và thông tin của lá số đã lập khi chuyển trang hoặc xuất dữ liệu.
 
