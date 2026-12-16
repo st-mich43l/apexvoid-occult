@@ -189,28 +189,34 @@ test('unknown client routes render the not-found page', async ({ page }) => {
   }
 });
 
-test('shell passes axe immediately after every appearance switch', async ({ page }) => {
-  for (const width of [390, 820, 1440]) {
-    await page.setViewportSize({ width, height: 900 });
-    for (const path of ['/', '/kinh-dich', '/tu-vi']) {
+for (const width of [390, 820, 1440]) {
+  for (const path of ['/', '/kinh-dich', '/tu-vi']) {
+    test(`shell passes axe after every appearance switch: ${path} at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
-      for (const appearance of ['light', 'dark', 'light', 'dark']) {
+      for (const appearance of ['light', 'dark', 'light', 'dark'] as const) {
         await theme(page).selectOption(appearance);
         expect(await violations(page), `${path} at ${width}px after switching to ${appearance}`).toEqual([]);
       }
-    }
+    });
   }
-  await page.setViewportSize({ width: 820, height: 900 });
-  await page.goto('/');
-  for (const appearance of ['light', 'dark']) {
+}
+
+for (const appearance of ['light', 'dark'] as const) {
+  test(`navigation drawer closes on Escape and passes axe in ${appearance}`, async ({ page }) => {
+    await page.setViewportSize({ width: 820, height: 900 });
+    await page.goto('/');
     await theme(page).selectOption(appearance);
-    await page.getByRole('button', { name: 'Mở điều hướng' }).click();
-    await expect(page.getByRole('dialog')).toBeVisible();
+    const trigger = page.getByRole('button', { name: 'Mở điều hướng' });
+    await trigger.click();
+    const dialog = page.getByRole('dialog', { name: 'Điều hướng' });
+    await expect(dialog).toBeVisible();
     expect(await violations(page), `drawer in ${appearance}`).toEqual([]);
     await page.keyboard.press('Escape');
-    await expect(page.getByRole('dialog')).toBeHidden();
-  }
-});
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
+  });
+}
 
 test('chart fonts are fetched before the first chart is requested', async ({ page }) => {
   await page.goto('/tu-vi');
