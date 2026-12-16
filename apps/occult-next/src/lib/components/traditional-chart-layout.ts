@@ -168,20 +168,22 @@ function buildCell(view: PalaceView, options: ChartLayoutOptions, measure: TextM
   const { cellWidth: width, cellHeight: height, padding } = CHART;
   const texts: ChartText[] = [];
   const stars: TraditionalCell['stars'] = [];
-  const columns = [padding, CHART.rightColumn];
+  // Hai cột đối xứng: cột trái căn trái sát lề, cột phải căn phải sát lề.
+  const columns = [padding, width - padding];
+  const columnAnchor = ['start', 'end'] as const;
 
   texts.push({ text: palace.name, x: padding, y: CHART.palaceY, anchor: 'start', role: 'palace', weight: 600 });
   if (palace.isThan) texts.push({ text: '<Thân>', x: padding + measure(palace.name, 'palace', 600) + 10, y: CHART.palaceY, anchor: 'start', role: 'annotation', weight: 600 });
   if (palace.majorFortune) texts.push({ text: `${palace.majorFortune.start}–${palace.majorFortune.end}`, x: width - padding, y: CHART.palaceY, anchor: 'end', role: 'header', weight: 400 });
 
-  const addStar = (star: StarView, x: number, y: number, role: 'major' | 'minor', anchor: 'start' | 'middle' = 'start') => {
+  const addStar = (star: StarView, x: number, y: number, role: 'major' | 'minor', anchor: 'start' | 'middle' | 'end' = 'start') => {
     const label = starText(star);
     const weight = role === 'major' || star.tier === 1 || isMutagen(star) ? 600 : 400;
     const full = label.suffix ? `${label.text} ${label.suffix}` : label.text;
     const measured = measure(full, role, weight);
     const identity = starIdentity(star);
     texts.push({ ...label, x, y, anchor, role, weight, token: star.token, identity, badgeWidth: isMutagen(star) ? measured + 8 : undefined });
-    stars.push({ identity, text: full, x: anchor === 'middle' ? x - measured / 2 : x, y: y - fontSizes[role], width: measured, height: fontSizes[role] * 1.25 });
+    stars.push({ identity, text: full, x: anchor === 'middle' ? x - measured / 2 : anchor === 'end' ? x - measured : x, y: y - fontSizes[role], width: measured, height: fontSizes[role] * 1.25 });
   };
 
   // Khoảng dòng tính từ lá số đủ mọi lớp sao, nên bật tắt sao không làm nhảy dòng.
@@ -193,11 +195,11 @@ function buildCell(view: PalaceView, options: ChartLayoutOptions, measure: TextM
   const end = CHART.minorEndY - Math.max(0, tags.length - 1) * 14;
   const leading = Math.min(CHART.maxLeading, (end - CHART.minorY) / Math.max(1, rows - 1));
 
-  // Chính tinh nằm giữa khung: một sao ở giữa ô, hai sao ở giữa mỗi nửa ô.
-  if (shown.major.length) shown.major.forEach((star, i) => addStar(star, shown.major.length === 1 ? width / 2 : (i % 2 ? width * 3 / 4 : width / 4), CHART.majorY, 'major', 'middle'));
+  // Chính tinh: một sao nằm giữa ô; hai sao thẳng hàng với hai cột phụ tinh bên dưới.
+  if (shown.major.length) shown.major.forEach((star, i) => shown.major.length === 1 ? addStar(star, width / 2, CHART.majorY, 'major', 'middle') : addStar(star, columns[i % 2]!, CHART.majorY, 'major', columnAnchor[i % 2]));
   else texts.push({ text: 'Vô chính diệu', x: width / 2, y: CHART.majorY, anchor: 'middle', role: 'major', weight: 400, token: '--muted' });
 
-  balanceSides(shown.benefic, shown.malefic).forEach((side, i) => side.forEach((star, line) => addStar(star, columns[i]!, CHART.minorY + line * leading, 'minor')));
+  balanceSides(shown.benefic, shown.malefic).forEach((side, i) => side.forEach((star, line) => addStar(star, columns[i]!, CHART.minorY + line * leading, 'minor', columnAnchor[i])));
 
   tags.forEach((tag, i) => texts.push({ text: tag, x: padding, y: CHART.tagY - (tags.length - 1 - i) * 14, anchor: 'start', role: 'annotation', weight: 600 }));
 
