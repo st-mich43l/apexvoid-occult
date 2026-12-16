@@ -148,7 +148,7 @@ body.chart-immersive .app-header, body.chart-immersive .mobile-nav { display: no
 
 @media (max-width: 760px) {
   .palace-map { display: grid; grid-template: repeat(4, minmax(92px, auto)) / repeat(4, minmax(0, 1fr)); gap: 2px; margin: 0 -12px; }
-  .palace-map button { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 7px; border: 0; background: var(--surface); text-align: left; font-size: 13px; line-height: 1.45; }
+  .palace-map button { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; padding: 7px; border: 0; background: var(--surface); text-align: center; font-size: 13px; line-height: 1.45; }
   .palace-map button[aria-pressed='true'] { background: var(--highlight-surface); }
   .palace-map button[aria-pressed='true'] span { color: var(--text) !important; }
   .palace-map b { font-weight: 600; }
