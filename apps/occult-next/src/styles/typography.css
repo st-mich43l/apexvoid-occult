@@ -1,3 +1,5 @@
+@import "@fontsource-variable/roboto-condensed";
+
 /* OFL-1.1 Noto Serif TC subset; source and exact glyph list documented. */
 @font-face {
   font-family: "Noto Serif TC";
@@ -79,7 +81,7 @@
 }
 
 :root {
-  --font-chart: "Be Vietnam Pro", system-ui, sans-serif;
+  --font-chart: "Roboto Condensed Variable", "Be Vietnam Pro", system-ui, sans-serif;
   --font-chart-han: "Noto Serif TC", serif;
 }
 .cjk { font-family: var(--font-chart-han); }
