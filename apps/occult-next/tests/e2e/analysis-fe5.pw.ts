@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { openAnalysisDrawer } from './helpers/workspace-actions';
+import { openAnalysisDrawer, openWorkspaceOptions } from './helpers/workspace-actions';
 
 for (const school of ['nam-phai', 'trung-chau']) {
   test(`released temporal analyses preserve school routing: ${school}`, async ({ page }) => {
@@ -26,7 +26,7 @@ for (const school of ['nam-phai', 'trung-chau']) {
       await expect(monthly.getByLabel('Các tháng Lưu Nguyệt').getByRole('button')).not.toHaveCount(0);
     }
     await analysis.getByRole('button', { name: 'Đóng phân tích' }).click();
-    await page.locator('.workspace-options > summary').click();
+    await openWorkspaceOptions(page);
     await page.getByRole('button', { name: 'Năm sau' }).click();
     await expect(major).toHaveCount(0);
     await expect(monthly).toHaveCount(0);
@@ -38,18 +38,18 @@ test('validates and resets the profile without replacing the generated chart', a
   await page.goto('/tu-vi');
   await expect(page.getByRole('button', { name: 'Lập lá số' })).toBeEnabled();
   await page.getByRole('button', { name: 'Lập lá số' }).click();
-  const before = await page.locator('.chart-metadata').first().innerText();
+  const before = await page.locator('.traditional-metadata').first().textContent();
   await page.getByRole('button', { name: 'Hồ sơ', exact: true }).click();
   await page.getByLabel('Năm xem', { exact: true }).fill('1800');
   await page.getByRole('button', { name: 'Cập nhật lá số' }).click();
   await expect(page.getByRole('alert').first()).toContainText('1900');
-  const metadata = page.locator('.chart-metadata').first();
-  await expect.poll(() => metadata.evaluate((node) => (node as HTMLElement).innerText)).toBe(before);
+  const metadata = page.locator('.traditional-metadata').first();
+  await expect.poll(() => metadata.evaluate((node) => node.textContent)).toBe(before);
   await page.getByText('Cài đặt nâng cao và ngữ cảnh').click();
   await page.getByLabel('Tên', { exact: true }).fill('Hồ sơ thử nghiệm');
   await page.getByRole('button', { name: 'Đặt lại hồ sơ' }).click();
   await expect(page.getByLabel('Tên', { exact: true })).toHaveValue('');
-  await expect.poll(() => metadata.evaluate((node) => (node as HTMLElement).innerText)).toBe(before);
+  await expect.poll(() => metadata.evaluate((node) => node.textContent)).toBe(before);
 });
 
 test('shows separate temporal identities and selects an available Phi Hóa flow', async ({ page }) => {
@@ -57,19 +57,19 @@ test('shows separate temporal identities and selects an available Phi Hóa flow'
   await page.goto('/tu-vi');
   await expect(page.getByRole('button', { name: 'Lập lá số' })).toBeEnabled();
   await page.getByRole('button', { name: 'Lập lá số' }).click();
-  await page.locator('.workspace-options > summary').click();
+  await openWorkspaceOptions(page);
   await page.getByRole('button', { name: 'Lưu Nguyệt', exact: true }).click();
   await expect(page.getByText('Vị trí cung tháng; không phải Can Chi lịch của tháng.')).toBeVisible();
   const month = page.locator('.temporal-control button').filter({ hasText: /Tháng \d/ }).first();
   await month.click();
   await expect(month).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('.palace.temporal-focus')).not.toHaveCount(0);
-  await page.locator('.chart-grid .palace').first().click();
+  await expect(page.locator('.traditional-palace.temporal-focus')).not.toHaveCount(0);
+  await page.locator('.traditional-palace').first().click();
   const detail = page.getByRole('dialog', { name: /Chi tiết cung/ });
   const phi = detail.locator('.phi-choice').first();
   await expect(phi).toBeVisible();
   await phi.click();
-  await expect(page.locator('.palace.phi-source')).toHaveCount(1);
+  await expect(page.locator('.traditional-palace.phi-source')).toHaveCount(1);
   await expect(page.getByRole('status').filter({ hasText: /Phi / })).toBeVisible();
 });
 

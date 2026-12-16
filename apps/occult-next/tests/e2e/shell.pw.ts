@@ -10,7 +10,7 @@ async function violations(page: Page) {
 }
 async function generate(page: Page) {
   await page.getByRole('button', { name: 'Lập lá số' }).click();
-  await expect(page.locator('.chart-grid .palace')).toHaveCount(12);
+  await expect(page.locator('.traditional-palace')).toHaveCount(12);
 }
 
 for (const width of [320, 360, 390, 430, 768, 1024, 1280, 1440, 1920, 2560]) {
@@ -78,29 +78,29 @@ test('a generated chart survives leaving the workspace and coming back', async (
   await expect(page.getByRole('button', { name: 'Lập lá số' })).toBeEnabled();
   await page.getByLabel('Trường phái').selectOption('trung-chau');
   await generate(page);
-  await page.locator('.chart-grid .palace').nth(3).click();
-  const selected = await page.locator('.palace[aria-pressed="true"]').getAttribute('data-palace-index');
+  await page.locator('.traditional-palace').nth(3).click();
+  const selected = await page.locator('.traditional-palace[aria-pressed="true"]').getAttribute('data-palace-index');
   await page.getByRole('button', { name: 'Đóng', exact: true }).click();
   await nav(page).getByRole('link', { name: 'Trang chủ' }).click();
   await nav(page).getByRole('link', { name: 'Tử Vi' }).click();
-  await expect(page.locator('.chart-center')).toContainText('Trung Châu');
-  await expect(page.locator('.palace[aria-pressed="true"]')).toHaveAttribute('data-palace-index', selected!);
+  await expect(page.locator('.traditional-metadata')).toContainText('Trung Châu');
+  await expect(page.locator('.traditional-palace[aria-pressed="true"]')).toHaveAttribute('data-palace-index', selected!);
   // Memory only: nothing about the birth profile is persisted.
   expect(await page.evaluate(() => [...Object.keys(localStorage), ...Object.keys(sessionStorage)].filter((k) => !k.startsWith('occult-next.theme') && !k.startsWith('sveltekit:')))).toEqual([]);
   await page.reload();
-  await expect(page.locator('.chart-grid .palace')).toHaveCount(0);
+  await expect(page.locator('.traditional-palace')).toHaveCount(0);
 });
 
 test('palace detail opens as an overlay without shrinking the chart viewport', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/tu-vi');
   await generate(page);
-  const viewport = page.locator('.chart-viewport');
+  const viewport = page.locator('.traditional-chart-viewport');
   const before = await viewport.boundingBox();
-  await page.locator('.chart-grid .palace').first().click();
+  await page.locator('.traditional-palace').first().click();
   await expect(page.getByRole('dialog', { name: /Chi tiết cung/ })).toBeVisible();
   expect(await viewport.boundingBox()).toEqual(before);
-  await expect(page.locator('.chart-grid .palace')).toHaveCount(12);
+  await expect(page.locator('.traditional-palace')).toHaveCount(12);
   await page.getByRole('button', { name: 'Đóng', exact: true }).click();
   await expect(viewport).toBeVisible();
 });
@@ -142,7 +142,7 @@ test('mobile navigation is touch sized and covers neither content nor dialogs', 
   await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
   await expect(page.locator('.app-footer')).toBeHidden();
   expect((await bar.boundingBox())!.y).toBeGreaterThanOrEqual(0);
-  await page.locator('.chart-grid .palace').first().click();
+  await page.locator('.traditional-palace').first().click();
   await expect(page.getByRole('dialog')).toBeVisible();
   const covered = await page.evaluate(() => Boolean(document.elementFromPoint(innerWidth / 2, innerHeight - 20)?.closest('.mobile-nav')));
   expect(covered).toBe(false);

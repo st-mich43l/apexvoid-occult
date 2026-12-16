@@ -15,6 +15,13 @@ export async function openAnalysisDrawer(page: Page) {
   return dialog;
 }
 
+export async function openWorkspaceOptions(page: Page) {
+  const options = page.locator('.workspace-options');
+  if (!await options.evaluate((element: HTMLDetailsElement) => element.open)) {
+    await options.locator(':scope > summary').click();
+  }
+}
+
 export async function openAssistantDrawer(page: Page) {
   await openToolbarAction(page, 'Luận giải AI');
   const dialog = page.getByRole('dialog', { name: 'Trợ lý Tử Vi' });

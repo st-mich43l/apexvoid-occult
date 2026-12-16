@@ -17,10 +17,10 @@ for (const school of ['nam-phai', 'trung-chau']) {
       await expect(page.getByRole('button', { name: 'Lập lá số' })).toBeEnabled();
       await page.getByLabel('Trường phái').selectOption(school);
       await page.getByRole('button', { name: 'Lập lá số' }).click();
-      await expect(page.locator('.chart-grid .palace')).toHaveCount(12);
+      await expect(page.locator('.traditional-palace')).toHaveCount(12);
       await page.evaluate(() => new MutationObserver(() => {
         const holder = document.querySelector('.export-holder');
-        if (holder?.querySelector('.palace')) (window as unknown as { holder: Node }).holder = holder.cloneNode(true);
+        if (holder?.querySelector('.traditional-palace')) (window as unknown as { holder: Node }).holder = holder.cloneNode(true);
       }).observe(document.body, { childList: true, subtree: true }));
       await page.getByLabel('Giao diện ảnh xuất').selectOption(appearance);
       const pending = page.waitForEvent('download');

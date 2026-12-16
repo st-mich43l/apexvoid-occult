@@ -7,15 +7,15 @@ test('real charts, school switch, inspector, themes and PNG export', async ({ pa
  await expect(page.getByRole('heading', {level:1})).toContainText('Khám phá bản mệnh');
  await page.getByRole('link',{name:'Lập lá số Tử Vi'}).click();
  await page.getByRole('button',{name:'Lập lá số'}).click();
- await expect(page.locator('.palace')).toHaveCount(12);
+ await expect(page.locator('.traditional-palace')).toHaveCount(12);
  await page.screenshot({path:testInfo.outputPath('desktop-chart.png'),fullPage:true,animations:'disabled'});
- await page.locator('.palace').first().click();
+ await page.locator('.traditional-palace').first().click();
  await expect(page.getByRole('dialog', {name:/Chi tiết cung/}).locator('.inspector-content')).toBeVisible();
  await page.getByRole('button', {name:'Đóng',exact:true}).click();
  await page.getByRole('button',{name:'Hồ sơ',exact:true}).click();
  await page.getByLabel('Trường phái').selectOption('trung-chau');
  await page.getByRole('button',{name:'Cập nhật lá số'}).click();
- await expect(page.locator('.chart-center')).toContainText('Trung Châu');
+ await expect(page.locator('.traditional-metadata')).toContainText('Trung Châu');
  await page.getByLabel('Giao diện', {exact:true}).selectOption('dark');
  await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
  await page.reload();
@@ -42,8 +42,8 @@ test('mobile chart and inspector have no page overflow', async ({page}, testInfo
  await page.setViewportSize({width:390,height:844});
  await page.goto('/tu-vi');
  await page.getByRole('button',{name:'Lập lá số'}).click();
- await expect(page.locator('.palace')).toHaveCount(12);
- const palace = page.locator('.palace').first();
+ await expect(page.locator('.traditional-palace')).toHaveCount(12);
+ const palace = page.locator('.traditional-palace').first();
  await palace.click();
  await expect(page.getByRole('dialog')).toBeVisible();
  await page.screenshot({path:testInfo.outputPath('mobile-inspector.png'),fullPage:true,animations:'disabled'});
@@ -75,7 +75,7 @@ test('system appearance follows OS changes and handles storage errors', async ({
 test('chart accessibility smoke', async ({page}) => {
  await page.goto('/tu-vi');
  await page.getByRole('button',{name:'Lập lá số'}).click();
- await expect(page.locator('.palace')).toHaveCount(12);
+ await expect(page.locator('.traditional-palace')).toHaveCount(12);
  const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
  expect(result.violations.map(v=>`${v.id}: ${v.description}`)).toEqual([]);
 });
@@ -83,7 +83,7 @@ test('chart accessibility smoke', async ({page}) => {
 test('exports from reading mode in either appearance and preserves chart state', async ({page}, testInfo) => {
  await page.goto('/tu-vi');
  await page.getByRole('button',{name:'Lập lá số'}).click();
- await expect(page.locator('.palace')).toHaveCount(12);
+ await expect(page.locator('.traditional-palace')).toHaveCount(12);
  await page.getByRole('button',{name:'Đọc từng cung'}).click();
  await expect(page.locator('.reading-list button')).toHaveCount(12);
  const brightness: number[] = [];
@@ -133,8 +133,8 @@ test('internal design showcase exercises dialog and semantic tokens', async ({pa
 test('theme and selected palace survive changes, navigation and resizing', async ({page, context}) => {
  await page.goto('/tu-vi');
  await page.getByRole('button',{name:'Lập lá số'}).click();
- await expect(page.locator('.palace')).toHaveCount(12);
- const selected = page.locator('.palace[aria-pressed="true"]');
+ await expect(page.locator('.traditional-palace')).toHaveCount(12);
+ const selected = page.locator('.traditional-palace[aria-pressed="true"]');
  const palaceIndex = await selected.getAttribute('data-palace-index');
  await page.getByRole('combobox',{name:'Giao diện',exact:true}).selectOption('light');
  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content','#f6f3ed');
@@ -152,13 +152,13 @@ test('both appearances pass axe in chart, reading and drawer states', async ({pa
  await page.setViewportSize({width:390,height:844});
  await page.goto('/tu-vi');
  await page.getByRole('button',{name:'Lập lá số'}).click();
- await expect(page.locator('.palace')).toHaveCount(12);
+ await expect(page.locator('.traditional-palace')).toHaveCount(12);
  for (const theme of ['light','dark']) {
    await page.getByRole('combobox',{name:'Giao diện',exact:true}).selectOption(theme);
    const chart = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
    expect(chart.violations, `chart accessibility in ${theme}`).toEqual([]);
  }
- await page.locator('.palace').first().click();
+ await page.locator('.traditional-palace').first().click();
  await expect(page.getByRole('dialog')).toBeVisible();
  const dialog = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
  expect(dialog.violations.map(v=>v.id)).toEqual([]);

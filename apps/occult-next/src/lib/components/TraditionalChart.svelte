@@ -69,6 +69,11 @@
       onselect(index);
     }
   }
+
+  function handleClick(event: MouseEvent, index: number) {
+    (event.currentTarget as SVGGElement).focus();
+    onselect(index);
+  }
 </script>
 
 <div class="traditional-chart-viewport" bind:this={viewport} class:actual-size={viewMode === 'actual'} class:zoomed={zoomPercent > 100} role="region" aria-label="Lá số Tử Vi đầy đủ mười hai cung">
@@ -105,6 +110,7 @@
             class="traditional-palace"
             class:selected={cell.index === selected}
             class:temporal-focus={temporal.includes(cell.index)}
+            class:related={relationships.some(relation => relation.targets.some(target => target.branch === cell.branch))}
             class:phi-source={views.find(view => view.palace.index === cell.index)?.palace.index === phiSource}
             class:phi-target={views.find(view => view.palace.index === cell.index)?.palace.index === phiTarget}
             data-palace-index={cell.index}
@@ -116,9 +122,8 @@
             transform={`translate(${cell.x} ${cell.y})`}
             role={interactive ? 'button' : undefined}
             tabindex={interactive ? 0 : undefined}
-            aria-label={`Mở chi tiết cung ${cell.name}, ${cell.branch}`}
             aria-pressed={interactive ? cell.index === selected : undefined}
-            onclick={interactive ? () => onselect(cell.index) : undefined}
+            onclick={interactive ? event => handleClick(event, cell.index) : undefined}
             onkeydown={interactive ? event => handleKey(event, cell.index) : undefined}
           >
             <rect class="palace-surface" x="0" y="0" width={cell.width} height={cell.height}/>

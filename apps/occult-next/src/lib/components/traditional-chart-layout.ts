@@ -225,7 +225,10 @@ function buildCell(
   const leftFooter = [majorLabel ? `ĐV ${majorLabel}` : '', view.palace.annualPalaceName ? `LN ${view.palace.annualPalaceName}` : ''].filter(Boolean).join(' · ');
   const centerFooter = view.palace.changSheng ?? '';
   const months = view.palace.flowMonths?.map(item => `Th.${item.month}`).join(' · ') ?? '';
-  add(leftFooter, padding, footerY, 'start', 'footer');
+  const centerFooterWidth = lineWidth(centerFooter, 'footer', 600, measure);
+  const leftFooterMaxWidth = Math.max(1, centerX - padding - centerFooterWidth / 2 - 5);
+  const leftFooterLines = wrapLine(leftFooter, leftFooterMaxWidth, 'footer', measure);
+  leftFooterLines.forEach((line, index) => add(line, padding, footerY - (leftFooterLines.length - index - 1) * leading.footer, 'start', 'footer'));
   add(centerFooter, centerX, footerY, 'middle', 'footer', 600);
   add(months, width - padding, footerY, 'end', 'footer');
 
@@ -264,10 +267,10 @@ export function buildTraditionalChartLayout(
     const footerLeft = [majorLabel ? `ĐV ${majorLabel}` : '', view.palace.annualPalaceName ? `LN ${view.palace.annualPalaceName}` : ''].filter(Boolean).join(' · ');
     const footerCenter = view.palace.changSheng ?? '';
     const footerRight = view.palace.flowMonths?.map(item => `Th.${item.month}`).join(' · ') ?? '';
-    const leftFooterWidth = lineWidth(footerLeft, 'footer', 400, measure);
     const centerFooterWidth = lineWidth(footerCenter, 'footer', 600, measure);
     const rightFooterWidth = lineWidth(footerRight, 'footer', 400, measure);
-    const footerWidth = Math.max(leftFooterWidth * 2 + centerFooterWidth, rightFooterWidth * 2 + centerFooterWidth) + padding * 2 + 10;
+    const leftFooterWidth = lineWidth(footerLeft, 'footer', 400, measure);
+    const footerWidth = Math.max(leftFooterWidth + centerFooterWidth + rightFooterWidth, centerFooterWidth + rightFooterWidth * 2) + padding * 2 + 10;
     const width = Math.max(maxSide * 2 + sideGap + padding * 2, headerWidth, footerWidth, ...texts.map(item => lineWidth(item.text, item.role, item.weight, measure) + 20));
     if (positions[view.palace.branch]) {
       const [col, row] = positions[view.palace.branch]!;
@@ -286,6 +289,18 @@ export function buildTraditionalChartLayout(
   columnWidths[2] = Math.max(columnWidths[2]!, centerPerCol);
   const horizontalBreathingRoom = Math.ceil(fontSizes.minor * 0.75);
   for (let column = 0; column < columnWidths.length; column += 1) columnWidths[column] += horizontalBreathingRoom;
+
+  const footerLinesByRow = [1, 1, 1, 1];
+  for (const view of views) {
+    const [column, row] = positions[view.palace.branch]!;
+    const cellWidth = columnWidths[column]!;
+    const centerFooterWidth = lineWidth(view.palace.changSheng ?? '', 'footer', 600, measure);
+    const majorLabel = view.palace.majorPalaceName ?? (view.palace.majorFortune ? view.palace.name : '');
+    const leftFooter = [majorLabel ? `ĐV ${majorLabel}` : '', view.palace.annualPalaceName ? `LN ${view.palace.annualPalaceName}` : ''].filter(Boolean).join(' · ');
+    const leftFooterMaxWidth = Math.max(1, cellWidth / 2 - padding - centerFooterWidth / 2 - 5);
+    footerLinesByRow[row] = Math.max(footerLinesByRow[row]!, wrapLine(leftFooter, leftFooterMaxWidth, 'footer', measure).length);
+  }
+  for (let row = 0; row < rowHeights.length; row += 1) rowHeights[row] += (footerLinesByRow[row]! - 1) * leading.footer;
 
   const width = columnWidths.reduce((sum, value) => sum + value, 0);
   const height = rowHeights.reduce((sum, value) => sum + value, 0);
