@@ -122,7 +122,7 @@
         >
           <rect class="palace-surface palace-boundary" x="1" y="1" width={cell.width - 2} height={cell.height - 2} />
           {#each cell.texts as text, i (`${text.identity ?? text.role}|${i}`)}
-            {#if text.badgeWidth}<rect class="mutagen-badge" x={text.anchor === 'middle' ? text.x - text.badgeWidth / 2 : text.x - 4} y={text.y - 12.5} width={text.badgeWidth} height="17" rx="3" />{/if}
+            {#if text.badgeWidth}<rect class="mutagen-badge" x={text.anchor === 'middle' ? text.x - text.badgeWidth / 2 : text.anchor === 'end' ? text.x - text.badgeWidth + 4 : text.x - 4} y={text.y - 12.5} width={text.badgeWidth} height="17" rx="3" />{/if}
             {#if text.identity}{@render label(text, text.role === 'major' ? 'major-star' : 'minor-star', cell.branch)}{:else}{@render label(text, '')}{/if}
           {/each}
         </g>
