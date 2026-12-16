@@ -104,9 +104,12 @@ test('traditional chart keeps every projected star inside the fitted chart at re
       await page.setViewportSize({ width: viewport.width, height: viewport.height });
       await expect.poll(async () => {
         const metrics = await inspectChart(page);
-        return metrics.displayed.width <= metrics.viewport.width + 1
+        // AVO-UX-6: dưới 761px lá số rộng 780px và kéo ngang trong khung, chỉ cần vừa theo chiều dọc.
+        const fitsWidth = viewport.width <= 760
+          ? metrics.viewport.scrollWidth > metrics.viewport.clientWidth
+          : metrics.displayed.width <= metrics.viewport.width + 1 && metrics.viewport.scrollWidth <= metrics.viewport.clientWidth + 1;
+        return fitsWidth
           && metrics.displayed.height <= metrics.viewport.height + 1
-          && metrics.viewport.scrollWidth <= metrics.viewport.clientWidth + 1
           && metrics.viewport.scrollHeight <= metrics.viewport.clientHeight + 1;
       }).toBe(true);
       const metrics = await inspectChart(page);
@@ -117,7 +120,7 @@ test('traditional chart keeps every projected star inside the fitted chart at re
       expect(metrics.clippedText, `${school} ${viewport.name}: clipped palace text`).toEqual([]);
       expect(metrics.metadataInside).toBe(true);
       expect(metrics.phiRendered).toBe(metrics.phiExpected);
-      expect(metrics.viewport.scrollWidth).toBeLessThanOrEqual(metrics.viewport.clientWidth + 1);
+      if (viewport.width > 760) expect(metrics.viewport.scrollWidth).toBeLessThanOrEqual(metrics.viewport.clientWidth + 1);
       expect(metrics.viewport.scrollHeight).toBeLessThanOrEqual(metrics.viewport.clientHeight + 1);
       expect(metrics.intrinsic.width / metrics.intrinsic.height).toBeLessThan(1);
       expect(metrics.fonts.hankenAverageWidth).toBeGreaterThan(0);
