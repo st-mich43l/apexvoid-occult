@@ -57,5 +57,12 @@ for (const width of [360, 390, 430]) {
     expect(metrics.scrolls).toBe(true);
     expect(metrics.pageFits).toBe(true);
     expect(metrics.minorPx).toBeGreaterThanOrEqual(8.5);
+    await expect(page.locator('.chart-pan-hint')).toBeVisible();
   });
 }
+
+test('the pan hint is phone-only', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await generate(page);
+  await expect(page.locator('.chart-pan-hint')).toBeHidden();
+});
