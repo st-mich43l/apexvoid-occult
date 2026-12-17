@@ -9,10 +9,10 @@
 
   const hours = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
   const ranges = ['23–1', '1–3', '3–5', '5–7', '7–9', '9–11', '11–13', '13–15', '15–17', '17–19', '19–21', '21–23'];
-  const rings: Array<{ id: Ring; name: string; note: string }> = [
-    { id: 'tu-vi', name: 'Tử Vi', note: 'Vòng ngoài, 12 địa chi' },
-    { id: 'bat-tu', name: 'Bát Tự', note: 'Vòng giữa, 10 thiên can' },
-    { id: 'kinh-dich', name: 'Kinh Dịch', note: 'Vòng trong, 8 quẻ' },
+  const rings: Array<{ id: Ring; name: string }> = [
+    { id: 'tu-vi', name: 'Tử Vi' },
+    { id: 'bat-tu', name: 'Bát Tự' },
+    { id: 'kinh-dich', name: 'Kinh Dịch' },
   ];
   // [tên cung, hàng, cột]
   const palaces: Array<[string, number, number]> = [
@@ -92,8 +92,7 @@
 <main id="main" class="home wrap">
   <section class="hero" aria-labelledby="home-title">
     <div class="hero-copy">
-      <h1 id="home-title">Biết giờ sinh,<br />mở lá số.</h1>
-      <p class="hero-lead">Lập lá số Tử Vi Nam phái hoặc Bát Tự Tử Bình từ ngày giờ sinh của bạn, rồi đọc lần lượt từng cung, từng trụ.</p>
+      <h1 id="home-title" class="sr-only">Biết giờ sinh, mở lá số.</h1>
       <form novalidate onsubmit={(event) => { event.preventDefault(); void openZiwei(); }}>
         <div class="hero-fields">
           <label>Ngày sinh dương lịch<input type="date" min="1900-01-01" bind:value={solarDate} disabled={!ready} aria-invalid={!!error} aria-describedby={error ? 'home-error' : undefined} required /></label>
@@ -114,11 +113,10 @@
         {#each rings as item (item.id)}
           <button type="button" aria-pressed={pinned === item.id} onclick={() => pinned = pinned === item.id ? null : item.id}
             onmouseenter={() => hovered = item.id} onmouseleave={() => hovered = null} onfocus={() => hovered = item.id} onblur={() => hovered = null}>
-            <strong>{item.name}</strong><span>{item.note}</span>
+            <strong>{item.name}</strong>
           </button>
         {/each}
       </div>
-      <p class="hero-note">{hour === null ? ' ' : `Bây giờ là giờ ${hours[hour]}, ô được tô trên vòng ngoài.`}</p>
     </div>
   </section>
 

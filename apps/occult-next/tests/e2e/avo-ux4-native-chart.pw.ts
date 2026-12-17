@@ -62,7 +62,7 @@ test('native chart geometry and complete star lists across supported viewports',
         expect(cell.height).toBeGreaterThan(0);
         expect(cell.x).toBeGreaterThanOrEqual(metrics.region.x - 1);
         expect(cell.y).toBeGreaterThanOrEqual(metrics.region.y - 1);
-        expect(cell.right).toBeLessThanOrEqual((viewport.width <= 760 ? metrics.grid : metrics.region).right + 1);
+        expect(cell.right).toBeLessThanOrEqual(metrics.region.right + 1);
         expect(cell.bottom).toBeLessThanOrEqual(metrics.region.bottom + 1);
       }
       const starTextFits = await page.locator('.traditional-palace').evaluateAll(cells => cells.every(cell => {

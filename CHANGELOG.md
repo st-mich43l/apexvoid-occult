@@ -25,8 +25,10 @@
 ### Sửa Lỗi (Fixed)
 
 - **Tử Vi**: Vùng giữa lá số không còn vỡ chữ có dấu tiếng Việt trên Firefox.
-- **Tử Vi**: Trên điện thoại lá số rộng hơn màn hình, kéo ngang để đọc; chữ lớn gấp đôi so với thu nhỏ vừa khít. Có dòng hướng dẫn kéo ngang phía trên lá số.
 - **Giao diện**: Chọn sáng, tối hoặc theo hệ thống bằng ba nút biểu tượng như apexvoid.net.
+- **Giao diện**: Thêm logo cạnh chữ Apexvoid ở đầu trang.
+- **Trang chủ**: Gỡ các dòng giải thích dưới tiêu đề, dưới ba vòng la bàn và ghi chú giờ hiện tại; tiêu đề chính vẫn có cho trình đọc màn hình.
+- **Tử Vi**: Khung Luận giải AI bỏ dòng thông báo gửi dữ liệu tới backend và Gemini; ô tùy chọn gửi thêm hồ sơ vẫn còn.
 - **Tử Vi**: Màn lá số dùng hết bề ngang: lá số, chi tiết đủ sao của cung và khung Luận giải AI nằm cạnh nhau, vừa một màn hình.
 - **Tử Vi**: Vùng giữa lá số hiện bốn trụ, đại vận, năm xem và chú giải màu; tên cung căn giữa như bản cũ.
 - **Tử Vi**: Ảnh PNG dùng đúng kiểu chữ của lá số trên màn hình.
