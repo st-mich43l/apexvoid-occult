@@ -2,34 +2,39 @@ import type { ChartData, School } from '@/types/chart';
 import type { PalaceView, StarView } from '../adapters/chart';
 import { compactBrightness, projectPalaceStars } from './palace-presentation';
 
-export type ChartTextRole = 'header' | 'palace' | 'major' | 'minor' | 'annotation' | 'footer' | 'center' | 'cjk';
+export type ChartTextRole = 'header' | 'palace' | 'major' | 'minor' | 'annotation' | 'footer' | 'center' | 'title' | 'figure';
 export type TextMeasure = (text: string, role: ChartTextRole, weight: number) => number;
 
+/**
+ * Khổ lá số. Ô cung chỉ cao thêm khi một cung thật sự không đủ chỗ cho đủ sao;
+ * bật tắt tùy chọn hiển thị không bao giờ làm đổi khổ.
+ */
 export const CHART = {
-  cellWidth: 240,
-  baseCellHeight: 248,
-  padding: 8,
-  palaceY: 19,
-  majorY: 43,
-  majorLeading: 28,
-  minorY: 68,
-  minorLeading: 23,
-  tagGap: 13,
-  tagLeading: 16,
-  footerGap: 16,
+  cellWidth: 280,
+  baseCellHeight: 318,
+  padding: 12,
+  headerY: 28,
+  majorY: 54,
+  majorLeading: 23,
+  minorY: 78,
+  minorMinLeading: 16.5,
+  minorMaxLeading: 19,
+  tagLeading: 15,
+  footerGap: 13,
 } as const;
 
 export const CHART_TYPOGRAPHY = {
-  header: { size: 13, weight: 700, family: 'Be Vietnam Pro' },
-  palace: { size: 15, weight: 700, family: 'Be Vietnam Pro' },
-  major: { size: 20, weight: 700, family: 'Lora Variable' },
-  minor: { size: 15, weight: 500, family: 'Be Vietnam Pro' },
-  annotation: { size: 12, weight: 600, family: 'Be Vietnam Pro' },
-  footer: { size: 12, weight: 600, family: 'Be Vietnam Pro' },
-  center: { size: 14.5, weight: 500, family: 'Be Vietnam Pro' },
-  cjk: { size: 12, weight: 400, family: 'Noto Serif TC' },
+  header: { size: 13, weight: 500, family: 'Be Vietnam Pro' },
+  palace: { size: 15.5, weight: 700, family: 'Be Vietnam Pro' },
+  major: { size: 19, weight: 700, family: 'Lora Variable' },
+  minor: { size: 14, weight: 500, family: 'Be Vietnam Pro' },
+  annotation: { size: 12.5, weight: 600, family: 'Be Vietnam Pro' },
+  footer: { size: 13, weight: 500, family: 'Be Vietnam Pro' },
+  center: { size: 15.5, weight: 600, family: 'Be Vietnam Pro' },
+  title: { size: 42, weight: 500, family: 'Noto Serif Display Variable' },
+  figure: { size: 26, weight: 500, family: 'Noto Serif Display Variable' },
 } as const;
-export const CHART_WEIGHTS = { majorRegular: 400, minorImportant: 600, centerLabel: 400, centerEmphasis: 600 } as const;
+export const CHART_WEIGHTS = { majorRegular: 400, minorImportant: 700, centerLabel: 400, centerEmphasis: 600 } as const;
 
 export interface ChartText {
   text: string;
@@ -67,9 +72,8 @@ export interface TraditionalChartLayout {
   center: { x: number; y: number; width: number; height: number };
   cells: TraditionalCell[];
   grid: Array<{ x: number; y: number; width: number; height: number }>;
-  plaques: Array<{ x: number; y: number; width: number; height: number }>;
   metadata: ChartText[];
-  markerLabels: Array<{ type: string; x: number; y: number; branches: string[] }>;
+  markerLabels: Array<{ type: string; x: number; y: number; branches: string[]; vertical: boolean }>;
   relationshipLines: Array<{ x1: number; y1: number; x2: number; y2: number; role: string }>;
   starCount: number;
   phiCount: number;
@@ -127,7 +131,7 @@ function starText(star: StarView): { text: string; suffix?: string; title: strin
   const name = star.fact.name;
   const suffix = star.brightness ? compactBrightness(star.brightness) : undefined;
   return {
-    text: name,
+    text: star.annual && name.startsWith('Lưu ') ? `L. ${name.slice(4)}` : name,
     suffix,
     title: `${name}${star.brightness ? `, ${star.brightness}` : ''}${star.fact.targetStar ? `, ${star.fact.targetStar}` : ''}`,
   };
@@ -136,7 +140,7 @@ function starText(star: StarView): { text: string; suffix?: string; title: strin
 function temporalLabels(view: PalaceView): string[] {
   const { palace } = view;
   return [
-    palace.isThan ? '<Thân>' : '',
+    palace.isThan ? 'Thân cư' : '',
     palace.majorFortune?.active ? 'Đại vận hiện tại' : '',
     palace.isSmallLimitPalace ? 'Tiểu Hạn' : '',
     palace.isTaiTuePalace ? 'Lưu Thái Tuế' : '',
@@ -158,23 +162,35 @@ function wrapLabels(labels: string[], maxWidth: number, measure: TextMeasure): s
   return lines;
 }
 
-function buildCell(view: PalaceView, options: ChartLayoutOptions, measure: TextMeasure, cellHeight: number): TraditionalCell {
+/** Chiều cao vừa đủ cho một cung, tính trên đủ mọi lớp sao. */
+function cellNeeds(view: PalaceView, measure: TextMeasure) {
+  const every = projectPalaceStars(view.stars);
+  const rows = Math.max(every.benefic.length, every.malefic.length);
+  // Mỗi chính tinh một dòng, nên phụ tinh bắt đầu thấp hơn khi cung có nhiều chính tinh.
+  const minorStart = CHART.minorY + Math.max(0, every.major.length - 1) * CHART.majorLeading;
+  const tags = wrapLabels(temporalLabels(view), CHART.cellWidth - CHART.padding * 2, measure);
+  const footer = CHART.footerGap + 19 + tags.length * CHART.tagLeading;
+  return { rows, minorStart, tags, footer, height: minorStart + Math.max(0, rows - 1) * CHART.minorMinLeading + footer };
+}
+
+function buildCell(view: PalaceView, options: ChartLayoutOptions, measure: TextMeasure, height: number): TraditionalCell {
   const [column, row] = positions[view.palace.branch]!;
   const { palace } = view;
   const { cellWidth: width, padding } = CHART;
-  const height = cellHeight;
   const texts: ChartText[] = [];
   const stars: TraditionalCell['stars'] = [];
-  // Hai cột đối xứng: cột trái căn trái sát lề, cột phải căn phải sát lề.
+  const weightOf = (role: ChartTextRole) => CHART_TYPOGRAPHY[role].weight;
+  // Cột trái căn trái sát lề, cột phải căn phải sát lề.
   const columns = [padding, width - padding];
   const columnAnchor = ['start', 'end'] as const;
 
-  texts.push({ text: palace.name, x: padding, y: CHART.palaceY, anchor: 'start', role: 'palace', weight: CHART_TYPOGRAPHY.palace.weight });
-  if (palace.majorFortune) texts.push({ text: `${palace.majorFortune.start}–${palace.majorFortune.end}`, x: width - padding, y: CHART.palaceY, anchor: 'end', role: 'header', weight: CHART_TYPOGRAPHY.header.weight });
+  texts.push({ text: `${palace.stem ?? ''} ${palace.branch}`.trim(), x: padding, y: CHART.headerY, anchor: 'start', role: 'header', weight: weightOf('header') });
+  texts.push({ text: palace.name, x: width / 2, y: CHART.headerY, anchor: 'middle', role: 'palace', weight: weightOf('palace') });
+  if (palace.majorFortune) texts.push({ text: `${palace.majorFortune.start}–${palace.majorFortune.end}`, x: width - padding, y: CHART.headerY, anchor: 'end', role: 'header', weight: weightOf('header') });
 
   const addStar = (star: StarView, x: number, y: number, role: 'major' | 'minor', anchor: 'start' | 'middle' | 'end' = 'start') => {
     const label = starText(star);
-    const weight = role === 'major' ? CHART_TYPOGRAPHY.major.weight : star.tier === 1 || isMutagen(star) ? CHART_WEIGHTS.minorImportant : CHART_TYPOGRAPHY.minor.weight;
+    const weight = role === 'minor' && (star.tier === 1 || isMutagen(star)) ? CHART_WEIGHTS.minorImportant : weightOf(role);
     const full = label.suffix ? `${label.text} ${label.suffix}` : label.text;
     const measured = measure(full, role, weight);
     const identity = starIdentity(star);
@@ -183,46 +199,79 @@ function buildCell(view: PalaceView, options: ChartLayoutOptions, measure: TextM
   };
 
   // Khoảng dòng tính từ lá số đủ mọi lớp sao, nên bật tắt sao không làm nhảy dòng.
-  const every = projectPalaceStars(view.stars);
+  const { rows, minorStart, tags, footer } = cellNeeds(view, measure);
   const shown = projectPalaceStars(view.stars, { showAnnual: options.showAnnual ?? true, showMutagens: options.showMutagens ?? true });
-  const rows = Math.max(every.benefic.length, every.malefic.length);
-  const minorStart = CHART.minorY + Math.max(0, every.major.length - 1) * CHART.majorLeading;
-  const tags = wrapLabels(temporalLabels(view), width - padding * 2, measure);
-  const minorLeading = CHART.minorLeading;
-  const minorEnd = minorStart + Math.max(0, rows - 1) * minorLeading;
-  const tagStart = Math.max(minorEnd + CHART.tagGap, height - 2 * CHART.footerGap - (tags.length - 1) * CHART.tagLeading);
+  const leading = Math.min(CHART.minorMaxLeading, (height - footer - minorStart) / Math.max(1, rows - 1));
 
-  // Chính tinh xếp dọc, mỗi sao một dòng, căn giữa ô.
   if (shown.major.length) shown.major.forEach((star, i) => addStar(star, width / 2, CHART.majorY + i * CHART.majorLeading, 'major', 'middle'));
   else texts.push({ text: 'Vô chính diệu', x: width / 2, y: CHART.majorY, anchor: 'middle', role: 'major', weight: CHART_WEIGHTS.majorRegular, token: '--muted' });
+  [shown.benefic, shown.malefic].forEach((side, i) => side.forEach((star, line) => addStar(star, columns[i]!, minorStart + line * leading, 'minor', columnAnchor[i])));
 
-  [shown.benefic, shown.malefic].forEach((side, i) => side.forEach((star, line) => addStar(star, columns[i]!, minorStart + line * minorLeading, 'minor', columnAnchor[i])));
-
-  tags.forEach((tag, i) => texts.push({ text: tag, x: padding, y: tagStart + i * CHART.tagLeading, anchor: 'start', role: 'annotation', weight: CHART_TYPOGRAPHY.annotation.weight }));
-
-  const stemBranch = `${palace.stem ?? ''} ${palace.branch}`.trim();
-  const footerY = height - 7;
-  texts.push({ text: stemBranch, x: padding, y: footerY, anchor: 'start', role: 'footer', weight: CHART_TYPOGRAPHY.footer.weight });
-  texts.push({ text: view.branchHan, x: padding + measure(stemBranch, 'footer', CHART_TYPOGRAPHY.footer.weight) + 10, y: footerY, anchor: 'start', role: 'cjk', weight: CHART_TYPOGRAPHY.cjk.weight });
-  if (palace.changSheng) texts.push({ text: palace.changSheng, x: width / 2 + 8, y: footerY, anchor: 'middle', role: 'footer', weight: CHART_TYPOGRAPHY.footer.weight });
+  const footerY = height - CHART.footerGap;
+  tags.forEach((tag, i) => texts.push({ text: tag, x: padding, y: footerY - (tags.length - i) * CHART.tagLeading - 2, anchor: 'start', role: 'annotation', weight: weightOf('annotation') }));
+  if (palace.changSheng) texts.push({ text: palace.changSheng, x: padding, y: footerY, anchor: 'start', role: 'footer', weight: weightOf('footer') });
   const months = palace.flowMonths?.map(item => item.month).join(', ');
-  if (months) texts.push({ text: `Tháng ${months}`, x: width - padding, y: footerY, anchor: 'end', role: 'footer', weight: CHART_TYPOGRAPHY.footer.weight });
+  if (months) texts.push({ text: `Tháng ${months}`, x: width - padding, y: footerY, anchor: 'end', role: 'footer', weight: weightOf('footer') });
 
   return { index: palace.index, branch: palace.branch, name: palace.name, x: column * width, y: row * height, width, height, texts, stars };
 }
 
-function metadataRows(chart: ChartData, school: School): Array<[string, string]> {
-  return [
-    ['Trường phái', school === 'nam-phai' ? 'Nam Phái' : 'Trung Châu'],
-    ['Dương lịch', `${chart.solar.day}/${chart.solar.month}/${chart.solar.year}, giờ ${chart.birthHourBranch}`],
-    ['Âm lịch', `${chart.lunar.day}/${chart.lunar.month}${chart.lunar.leap ? ' nhuận' : ''} năm ${chart.yearStem} ${chart.yearBranch}`],
-    ['Năm, tháng', `${chart.yearStem} ${chart.yearBranch}, ${chart.birthMonthStem} ${chart.birthMonthBranch}`],
-    ['Ngày, giờ', `${chart.birthDayStem} ${chart.birthDayBranch}, ${chart.birthHourStem} ${chart.birthHourBranch}`],
-    ['Mệnh, Cục', `${chart.menhElement}, ${chart.cuc.name}`],
-    ['Tương quan', chart.cucMenhRelation.label],
-    ['Âm dương', `${chart.yearPolarity}, đi ${chart.direction}`],
-    ['Năm xem', `${chart.annualYear}, ${chart.nominalAge} tuổi`],
+const HOURS = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
+const ELEMENTS: Array<[string, string]> = [['Mộc', '--element-moc'], ['Hỏa', '--element-hoa'], ['Thổ', '--element-tho'], ['Kim', '--element-kim'], ['Thủy', '--element-thuy']];
+
+/** Vùng giữa: thân chủ, bốn trụ, tám thông tin chính, Phi Hóa khi bật, chú giải. */
+function centerTexts(chart: ChartData, school: School, center: CellBounds, phiView?: PalaceView): ChartText[] {
+  const out: ChartText[] = [];
+  const add = (text: string, x: number, y: number, role: ChartTextRole, anchor: ChartText['anchor'] = 'start', extra: Partial<ChartText> = {}) =>
+    out.push({ text, x: center.x + x, y: center.y + y, anchor, role, weight: CHART_TYPOGRAPHY[role].weight, ...extra });
+  const muted = { token: '--muted', weight: CHART_WEIGHTS.centerLabel } as const;
+  const middle = center.width / 2;
+
+  add(`${chart.yearStem} ${chart.yearBranch}`, middle, 70, 'title', 'middle');
+  add(`${school === 'nam-phai' ? 'Nam Phái' : 'Trung Châu'}, ${chart.menhElement} mệnh, ${chart.cuc.name}`, middle, 102, 'center', 'middle', { token: '--gold' });
+
+  const hour = HOURS.indexOf(chart.birthHourBranch === 'Tị' ? 'Tỵ' : chart.birthHourBranch);
+  const pillars: Array<[string, string, string, string]> = [
+    ['Năm', String(chart.solar.year), `âm ${chart.lunar.year}`, `${chart.yearStem} ${chart.yearBranch}`],
+    ['Tháng', String(chart.solar.month), `âm ${chart.lunar.month}${chart.lunar.leap ? ' nhuận' : ''}`, `${chart.birthMonthStem} ${chart.birthMonthBranch}`],
+    ['Ngày', String(chart.solar.day), `âm ${chart.lunar.day}`, `${chart.birthDayStem} ${chart.birthDayBranch}`],
+    ['Giờ', hour < 0 ? chart.birthHourBranch : `${(hour * 2 + 23) % 24}–${(hour * 2 + 1) % 24}`, `giờ ${chart.birthHourBranch}`, `${chart.birthHourStem} ${chart.birthHourBranch}`],
   ];
+  pillars.forEach(([label, solar, lunar, stemBranch], i) => {
+    const x = 85 + i * 130;
+    add(label, x, 156, 'footer', 'middle', muted);
+    add(solar, x, 186, 'figure', 'middle');
+    add(lunar, x, 208, 'footer', 'middle', muted);
+    add(stemBranch, x, 234, 'center', 'middle', { token: '--gold' });
+  });
+
+  const name = (palace?: { name: string } | null) => palace?.name ?? 'Chưa có dữ liệu';
+  const facts: Array<[string, string]> = [
+    ['Bản mệnh', chart.menhElement], ['Cục', chart.cuc.name],
+    ['Mệnh và Cục', chart.cucMenhRelation.label], ['Âm dương', `${chart.yearPolarity}, đi ${chart.direction}`],
+    ['Thân cư', name(chart.palaces.find(palace => palace.index === chart.thanIndex))],
+    ['Đại vận hiện tại', chart.majorFortunePalace ? `${chart.majorFortunePalace.name}${chart.majorFortunePalace.majorFortune ? `, ${chart.majorFortunePalace.majorFortune.start}–${chart.majorFortunePalace.majorFortune.end}` : ''}` : name(null)],
+    ['Năm xem', `${chart.annualYear}, ${chart.annualStem} ${chart.annualBranch}`], ['Tuổi mụ', `${chart.nominalAge} tuổi`],
+  ];
+  facts.forEach(([label, value], i) => {
+    const x = i % 2 ? middle + 26 : 46;
+    const y = 290 + Math.floor(i / 2) * 47;
+    add(label, x, y, 'footer', 'start', muted);
+    add(value, x, y + 20, 'center');
+  });
+
+  if (phiView) {
+    add(`Phi Hóa từ cung ${phiView.palace.name}`, 46, 498, 'center', 'start', { token: '--gold' });
+    phiView.phiFlows.forEach((flow, i) => add(
+      `${flow.mutagen}: ${flow.starName}${flow.self ? ', tự hóa' : flow.target ? `, đến ${flow.target.name}` : ', chưa có đích'}`,
+      i % 2 ? middle + 26 : 46, 522 + Math.floor(i / 2) * 22, 'footer', 'start',
+      { identity: `phi|${phiView.palace.index}|${flow.mutagen}|${flow.starName}|${flow.target?.index ?? 'none'}` },
+    ));
+  }
+
+  ELEMENTS.forEach(([label, token], i) => add(label, middle + (i - 2) * 74, center.height - 44, 'footer', 'middle', { token, weight: CHART_WEIGHTS.centerEmphasis }));
+  add('M miếu, V vượng, Đ đắc, B bình, H hãm', middle, center.height - 20, 'footer', 'middle', muted);
+  return out;
 }
 
 /** Điểm chạm của mỗi cung trên viền vùng giữa. */
@@ -241,47 +290,22 @@ export function buildTraditionalChartLayout(
   options: ChartLayoutOptions = {},
 ): TraditionalChartLayout {
   const cellWidth = CHART.cellWidth;
-  const cellHeight = Math.max(CHART.baseCellHeight, ...views.map(view => {
-    const projection = projectPalaceStars(view.stars);
-    const minorRows = Math.max(projection.benefic.length, projection.malefic.length);
-    const tags = wrapLabels(temporalLabels(view), cellWidth - CHART.padding * 2, measure);
-    const minorStart = CHART.minorY + Math.max(0, projection.major.length - 1) * CHART.majorLeading;
-    return minorStart + Math.max(0, minorRows - 1) * CHART.minorLeading + CHART.tagGap + tags.length * CHART.tagLeading + CHART.footerGap + 12;
-  }));
+  const cellHeight = Math.ceil(Math.max(CHART.baseCellHeight, ...views.map(view => cellNeeds(view, measure).height)));
   const width = cellWidth * 4;
   const height = cellHeight * 4;
   const cells = views.map(view => buildCell(view, options, measure, cellHeight));
   const center = { x: cellWidth, y: cellHeight, width: cellWidth * 2, height: cellHeight * 2 };
   const grid = Array.from({ length: 16 }, (_, i) => ({ x: (i % 4) * cellWidth, y: Math.floor(i / 4) * cellHeight, width: cellWidth, height: cellHeight }));
 
-  const plaqueWidth = Math.min(420, center.width - 32);
-  const plaqueX = center.x + (center.width - plaqueWidth) / 2;
-  const plaqueY = center.y + 26;
-  const metadata: ChartText[] = [];
-  const plaques = [{ x: plaqueX, y: plaqueY, width: plaqueWidth, height: 290 }];
-  metadataRows(chart, school).forEach(([label, value], i) => {
-    const y = plaqueY + 34 + i * 29;
-    metadata.push({ text: label, x: plaqueX + 22, y, anchor: 'start', role: 'center', weight: CHART_WEIGHTS.centerLabel, token: '--muted' });
-    metadata.push({ text: value, x: plaqueX + 128, y, anchor: 'start', role: 'center', weight: CHART_TYPOGRAPHY.center.weight });
-  });
-
   const phiView = options.phiIndex == null ? undefined : views.find(view => view.palace.index === options.phiIndex);
-  if (phiView) {
-    plaques.push({ x: plaqueX, y: plaqueY + 302, width: plaqueWidth, height: 146 });
-    metadata.push({ text: `Phi Hóa từ cung ${phiView.palace.name}`, x: plaqueX + 22, y: plaqueY + 331, anchor: 'start', role: 'center', weight: CHART_WEIGHTS.centerEmphasis });
-    phiView.phiFlows.forEach((flow, i) => metadata.push({
-      text: `Hóa ${flow.mutagen}, ${flow.starName}${flow.self ? ', tự hóa' : flow.target ? ` đến ${flow.target.name}` : ', chưa có đích'}`,
-      x: plaqueX + 22, y: plaqueY + 358 + i * 24, anchor: 'start', role: 'center', weight: CHART_WEIGHTS.centerLabel,
-      identity: `phi|${phiView.palace.index}|${flow.mutagen}|${flow.starName}|${flow.target?.index ?? 'none'}`,
-    }));
-  }
+  const metadata = centerTexts(chart, school, center, phiView);
 
   const markerLabels: TraditionalChartLayout['markerLabels'] = [];
   for (const marker of chart.voidMarkers ?? []) {
     const a = cells.find(cell => cell.branch === marker.branches[0]);
     const b = cells.find(cell => cell.branch === marker.branches[1]);
     const midpoint = a && b ? sharedEdgeMidpoint(a, b) : null;
-    if (midpoint) markerLabels.push({ type: marker.type, ...midpoint, branches: marker.branches.slice(0, 2) });
+    if (midpoint) markerLabels.push({ type: marker.type, ...midpoint, branches: marker.branches.slice(0, 2), vertical: a!.y === b!.y });
   }
 
   const relationshipLines = (options.relationships ?? []).flatMap(relation => relation.targets
@@ -294,7 +318,7 @@ export function buildTraditionalChartLayout(
 
   return {
     width, height, columns: Array(4).fill(cellWidth), rows: Array(4).fill(cellHeight),
-    center, cells, grid, plaques, metadata, markerLabels, relationshipLines,
+    center, cells, grid, metadata, markerLabels, relationshipLines,
     starCount: cells.reduce((sum, cell) => sum + cell.stars.length, 0),
     phiCount: phiView?.phiFlows.length ?? 0,
     fontSizes,

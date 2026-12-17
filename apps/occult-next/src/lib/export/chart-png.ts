@@ -1,6 +1,6 @@
 import { settleRender } from './settle-render';
 
-const SVG_PROPERTIES = ['fill', 'stroke', 'stroke-width', 'stroke-dasharray', 'font-family', 'font-size', 'font-weight', 'text-anchor', 'dominant-baseline'] as const;
+const SVG_PROPERTIES = ['fill', 'fill-opacity', 'paint-order', 'stroke', 'stroke-opacity', 'stroke-width', 'stroke-dasharray', 'stroke-linejoin', 'font-family', 'font-size', 'font-weight', 'font-variant', 'letter-spacing', 'text-anchor', 'dominant-baseline'] as const;
 
 /**
  * html-to-image chép nguyên cây con của <svg> mà không tính style, nên màu đặt bằng

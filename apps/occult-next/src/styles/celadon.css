@@ -24,9 +24,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .desktop-nav a[aria-current='page'] { color: var(--text); background: none; font-weight: 600; border-color: var(--gold); }
 .theme-select { padding: 0 10px 0 14px; border: 1px solid var(--border); border-radius: 6px; background: transparent; color: var(--muted); }
 .theme-select select { max-width: none; font-size: 15px; font-weight: 500; }
-.app-footer { max-width: 1440px; margin: 28px auto 0; padding: 22px 40px; border-top: 1px solid var(--border); font-size: 14px; letter-spacing: 0; color: var(--muted); }
-.app-footer span:first-child { font: 500 16px/1.4 var(--font-display); color: var(--text); }
-.app-footer .app-version { padding: 4px 9px; border: 1px solid var(--border); color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+body { display: flex; flex-direction: column; min-height: 100dvh; }
+body > main, #main { width: 100%; }
+.app-footer { display: flex; justify-content: space-between; width: 100%; max-width: 1440px; margin: auto auto 0; padding: 20px 40px; border: 0; font-size: 14px; letter-spacing: 0; color: var(--faint); }
 .page-header { align-items: center; gap: 10px 12px; margin: 0 0 16px; }
 .page-title { margin-right: auto; }
 .page-header h1 { margin: 0; font: 500 40px/1.35 var(--font-display); }
@@ -35,7 +35,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .workspace { padding-top: 12px; padding-bottom: 48px; }
 .full-version { margin: 24px 0 0; border: 0; background: var(--surface); }
 .mobile-nav { border: 1px solid var(--border); border-radius: 16px; background: color-mix(in srgb, var(--surface) 94%, transparent); box-shadow: 0 8px 28px rgb(20 38 32 / 14%); backdrop-filter: blur(18px); }
-.mobile-nav a { min-height: 3.75rem; margin: 4px; border-radius: 11px; color: var(--muted); font-size: 11px; font-weight: 500; transition: background-color var(--motion-fast) ease, color var(--motion-fast) ease; }
+.mobile-nav a { min-height: 3.75rem; margin: 4px; border-radius: 11px; color: var(--muted); font-size: 11px; font-weight: 500; transition: none; }
 .mobile-nav a svg { color: currentColor; }
 .mobile-nav a[aria-current='page'] { color: var(--text); background: var(--elevated); }
 .mobile-nav a[aria-current='page']::before { display: none; }

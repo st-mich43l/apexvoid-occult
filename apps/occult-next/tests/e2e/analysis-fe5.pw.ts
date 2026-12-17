@@ -53,7 +53,7 @@ test('validates and resets the profile without replacing the generated chart', a
 });
 
 test('shows separate temporal identities and selects an available Phi Hóa flow', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.setViewportSize({ width: 1366, height: 768 });
   await page.goto('/tu-vi');
   await expect(page.getByRole('button', { name: 'Lập lá số' })).toBeEnabled();
   await page.getByRole('button', { name: 'Lập lá số' }).click();

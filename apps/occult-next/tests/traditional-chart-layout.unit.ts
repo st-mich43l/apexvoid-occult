@@ -5,7 +5,7 @@ import type { ChartTextRole } from '../src/lib/components/traditional-chart-layo
 import type { BirthInput, School } from '@/types/chart';
 
 const input: BirthInput = { solarDate: '1991-09-21', birthHour: 'Dậu', gender: 'female', timezone: '7', annualYear: '2026', flowBase: 'luu-nien' };
-const measure = (text: string, role: ChartTextRole) => text.length * (role === 'cjk' ? 11.5 : role === 'major' ? 8.1 : role === 'minor' ? 6.6 : 6.2);
+const measure = (text: string, role: ChartTextRole) => text.length * (role === 'major' ? 8.1 : role === 'minor' ? 6.6 : 6.2);
 
 describe('traditional chart layout geometry', () => {
   it('places a marker at the midpoint of a shared edge on every side', () => {

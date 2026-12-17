@@ -86,14 +86,14 @@ test('traditional palace anatomy, two schools, temporal filters, font glyphs and
     const fontStatus = await page.evaluate(async () => {
       await document.fonts.ready;
       return {
-        vietnamese: document.fonts.check('400 14px "Hanken Grotesk Variable"', 'Mệnh Thân Tử Vi Ất Đinh Quý'),
+        vietnamese: document.fonts.check('400 14px "Be Vietnam Pro"', 'Mệnh Thân Tử Vi Ất Đinh Quý'),
         han: document.fonts.check('400 14px "Noto Serif TC"', '子丑寅卯辰巳午未申酉戌亥'),
         family: getComputedStyle(document.querySelector('.traditional-chart text')!).fontFamily,
       };
     });
     expect(fontStatus.vietnamese).toBe(true);
     expect(fontStatus.han).toBe(true);
-    expect(fontStatus.family).toContain('Hanken Grotesk');
+    expect(fontStatus.family).toContain('Be Vietnam Pro');
 
     for (const appearance of ['dark', 'light'] as const) {
       await page.getByLabel('Giao diện', { exact: true }).selectOption(appearance);
