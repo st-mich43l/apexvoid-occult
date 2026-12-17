@@ -29,15 +29,22 @@
   } = $props();
 
   let measure = $state.raw<ReturnType<typeof browserTextMeasure> | null>(null);
+  // Điện thoại: lá số cao hơn, ô cung hẹp lại, để vừa khít bề ngang mà chữ vẫn lớn hơn. Ảnh xuất luôn dùng khổ đầy đủ.
+  let phone = $state(false);
+  let compact = $derived(phone && interactive);
 
   onMount(() => {
+    const media = window.matchMedia('(max-width: 760px)');
+    const syncPhone = () => { phone = media.matches; };
+    syncPhone(); media.addEventListener('change', syncPhone);
     void Promise.all([
       ...new Set(Object.values(CHART_TYPOGRAPHY).flatMap(({ family }) => [400, 500, 600, 700].map(weight => `${weight} 16px "${family}"`))),
     ].map(font => document.fonts.load(font, 'Lá số Tử Vi Mệnh Thân Thiên Đồng ĂÂĐÊÔƠƯ ăâđêôơư'))).then(() => document.fonts.ready).then(() => { measure = browserTextMeasure(); });
+    return () => media.removeEventListener('change', syncPhone);
   });
 
   let layout = $derived(measure && views.length
-    ? buildTraditionalChartLayout(views, chart, school, measure, { showAnnual, showMutagens: showTransformations, phiIndex: showPhi ? phiIndex : null, relationships })
+    ? buildTraditionalChartLayout(views, chart, school, measure, { showAnnual, showMutagens: showTransformations, phiIndex: showPhi ? phiIndex : null, relationships, compact })
     : null);
   let authoritativeColumns = $derived(views.flatMap(view => {
     const seen = new Set<string>();

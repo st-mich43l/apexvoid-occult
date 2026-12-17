@@ -49,7 +49,32 @@ for (const width of [360, 390, 430]) {
     await generate(page);
     expect(await page.locator('.traditional-chart-viewport').evaluate(region => region.scrollWidth <= region.clientWidth + 1)).toBe(true);
   });
+
+  test(`the phone chart is stretched taller so its text is larger at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await generate(page);
+    const metrics = await page.evaluate(() => {
+      const svg = document.querySelector<SVGSVGElement>('.traditional-chart')!;
+      const box = svg.getBoundingClientRect();
+      const scale = box.width / Number(svg.dataset.intrinsicWidth);
+      return {
+        aspect: Number(svg.dataset.intrinsicWidth) / Number(svg.dataset.intrinsicHeight),
+        minorPx: Number.parseFloat(getComputedStyle(document.querySelector('.traditional-palace .minor-star')!).fontSize) * scale,
+        pageFits: document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+      };
+    });
+    expect(metrics.aspect).toBeLessThan(0.75);
+    expect(metrics.minorPx).toBeGreaterThanOrEqual(5.8);
+    expect(metrics.pageFits).toBe(true);
+  });
 }
+
+test('the desktop chart keeps the full-width layout', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await generate(page);
+  const aspect = await page.locator('.traditional-chart').evaluate(svg => Number((svg as SVGSVGElement).dataset.intrinsicWidth) / Number((svg as SVGSVGElement).dataset.intrinsicHeight));
+  expect(aspect).toBeGreaterThan(0.8);
+});
 
 for (const width of [390, 1440]) {
   test(`the header shows the logo beside the wordmark at ${width}px`, async ({ page }) => {
