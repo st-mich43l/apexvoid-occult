@@ -37,6 +37,35 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .mobile-nav a[aria-current='page'] { color: var(--text); }
 .mobile-nav a[aria-current='page']::before { background: var(--gold); }
 
+/* Tử Vi và Bát Tự khi chưa lập lá số: form bên trái, la bàn theo giờ sinh bên phải */
+.workspace.entry { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; padding-top: 32px; }
+.workspace.entry .page-header { margin-bottom: 24px; }
+.workspace.entry .chart-column { order: -1; }
+.workspace.entry > :is(.profile, .bazi-profile-panel) { margin: 0; padding: 28px; border: 0; border-radius: 0; background: var(--surface); }
+.workspace.entry .profile-drawer-close { display: none; }
+.workspace.entry .profile form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; align-items: end; }
+.workspace.entry .profile form > :is(.profile-advanced, .profile-errors, .field-pair) { grid-column: 1 / -1; }
+.workspace.entry .field-pair { gap: 14px; }
+.workspace.entry .bazi-profile { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 14px; }
+.workspace.entry .bazi-date { grid-column: 1 / -1; gap: 14px; }
+.workspace.entry .full-version { justify-self: start; margin-top: 12px; padding: 10px 0; background: none; color: var(--muted); font-size: 15px; text-underline-offset: 5px; }
+.workspace.entry .full-version, .workspace.entry .full-version strong { text-decoration: underline; }
+.workspace.entry .full-version:has(strong) { text-decoration: none; }
+.workspace.entry .full-version small { font-size: 14px; }
+.entry-art { display: none; }
+.entry-art p { margin: 20px 0 0; font-size: 15px; color: var(--muted); text-align: center; }
+.profile input[type='number'] { appearance: textfield; }
+.profile input[type='number']::-webkit-inner-spin-button { display: none; }
+@media (min-width: 1024px) {
+  .workspace.entry { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 80px; }
+  .workspace.entry > * { grid-column: 1; }
+  .workspace.entry > :is(.chart-column, .page-header) { grid-column: 1 / -1; grid-row: 1; }
+  .workspace.entry > :is(.profile, .bazi-profile-panel) { grid-row: 2; }
+  .workspace.entry > .full-version { grid-row: 4; align-self: start; }
+  .workspace.entry > :is(.error, .draft-warning):not(.workspace-toast) { grid-row: 3; margin: 12px 0 0; }
+  .workspace.entry > .entry-art { display: block; grid-column: 2; grid-row: 2 / span 3; justify-self: center; align-self: start; width: min(100%, 600px); }
+}
+
 /* Trang chủ */
 .home { padding-top: 32px; padding-bottom: 72px; }
 .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 48px 72px; }

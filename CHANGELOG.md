@@ -24,6 +24,8 @@
 
 ### Sửa Lỗi (Fixed)
 
+- **Tử Vi**, **Bát Tự (Tứ Trụ)**: Trang nhập ngày sinh thẳng hàng với thanh điều hướng trên màn hình rộng, có la bàn chỉ giờ sinh đang chọn; hàng nút của lá số trải hết bề rộng trang.
+
 - **Tử Vi**: Lá số kéo dài hơn; chính tinh xếp mỗi sao một dòng, in đậm, căn giữa ô như bản cũ.
 - **Tử Vi**: Hai cột phụ tinh trong mỗi cung đối xứng (trái căn trái, phải căn phải), chính tinh đôi thẳng hàng với hai cột.
 
