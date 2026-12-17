@@ -1,6 +1,7 @@
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
 import { openWorkspaceOptions } from './helpers/workspace-actions';
+import { selectTheme } from './helpers/theme';
 
 const viewports = [
   { name: 'desktop-1366x768', width: 1366, height: 768 },
@@ -127,11 +128,13 @@ test('UX-8 complete star semantics and measured chart fit at the required viewpo
     await generate(page, school);
     for (const viewport of viewports) {
       await page.setViewportSize({ width: viewport.width, height: viewport.height });
+      const scrolls = viewport.width <= 760;
       await expect.poll(async () => {
         const metrics = await inspectChart(page);
-        return metrics.displayed.width <= metrics.viewport.width + 1
+        // Điện thoại (≤760px): lá số rộng hơn khung và kéo ngang để chữ đọc được.
+        return (scrolls ? metrics.displayed.width >= metrics.viewport.width : metrics.displayed.width <= metrics.viewport.width + 1)
           && metrics.displayed.height <= metrics.viewport.height + 1
-          && metrics.viewport.scrollWidth <= metrics.viewport.clientWidth + 1
+          && (scrolls || metrics.viewport.scrollWidth <= metrics.viewport.clientWidth + 1)
           && metrics.viewport.scrollHeight <= metrics.viewport.clientHeight + 1;
       }).toBe(true);
       const metrics = await inspectChart(page);
@@ -144,7 +147,7 @@ test('UX-8 complete star semantics and measured chart fit at the required viewpo
       expect(metrics.clippedText, `${school} ${viewport.name}: clipped palace text`).toEqual([]);
       expect(metrics.metadataInside).toBe(true);
       expect(metrics.phiRendered).toBe(metrics.phiExpected);
-      expect(metrics.viewport.scrollWidth).toBeLessThanOrEqual(metrics.viewport.clientWidth + 1);
+      if (!scrolls) expect(metrics.viewport.scrollWidth).toBeLessThanOrEqual(metrics.viewport.clientWidth + 1);
       expect(metrics.viewport.scrollHeight).toBeLessThanOrEqual(metrics.viewport.clientHeight + 1);
       expect(metrics.intrinsic.width / metrics.intrinsic.height).toBeLessThan(1);
       expect(metrics.fonts.beVietnamAverageWidth).toBeGreaterThan(0);
@@ -171,7 +174,7 @@ test('UX-8 complete star semantics and measured chart fit at the required viewpo
       });
       if (testInfo.project.name === 'chromium' && ['desktop-1366x768', 'desktop-1920x1080', 'owner-2048x1046', 'mobile-portrait-390x844'].includes(viewport.name)) {
         for (const appearance of ['dark', 'light'] as const) {
-          await page.getByLabel('Giao diện', { exact: true }).selectOption(appearance);
+          await selectTheme(page, appearance);
           await page.locator('.chart-toolbar .toolbar-actions select').selectOption(appearance);
           await page.screenshot({ path: testInfo.outputPath(`avo-ux8-${school}-${viewport.name}-${appearance}.png`), fullPage: false, animations: 'disabled' });
         }
@@ -293,7 +296,7 @@ test('dense synthetic profiles retain every authoritative star in its semantic c
       const densestBranch = await svg.locator('.traditional-palace').evaluateAll(nodes => nodes
         .map(node => ({ branch: (node as SVGGElement).dataset.branch ?? '', count: node.querySelectorAll('[data-star-identity]').length }))
         .sort((a, b) => b.count - a.count)[0]!.branch);
-      await page.getByLabel('Giao diện', { exact: true }).selectOption('dark');
+      await selectTheme(page, 'dark');
       await svg.locator(`.traditional-palace[data-branch="${densestBranch}"]`).screenshot({ path: testInfo.outputPath('avo-ux8-dense-palace-closeup-dark.png'), animations: 'disabled' });
     }
   }

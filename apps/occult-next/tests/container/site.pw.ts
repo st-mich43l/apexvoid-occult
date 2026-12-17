@@ -4,6 +4,7 @@
  */
 import { test, expect, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
+import { selectTheme } from '../e2e/helpers/theme';
 
 // Production sits behind a rate-limiting ingress; SITE_PACED=1 rehearses that over http.
 const paced = Boolean(process.env.SITE_PACED) || process.env.SITE_URL!.startsWith('https:');
@@ -78,7 +79,7 @@ test('native Bát Tự and Kinh Dịch articles work at their URLs', async ({ pa
 
 test('history, refresh and theme survive crossing between the applications', async ({ page }) => {
   await page.goto('/tu-vi');
-  await page.getByRole('combobox', { name: 'Giao diện', exact: true }).selectOption('light');
+  await selectTheme(page, 'light');
   const nav = page.getByRole('navigation', { name: 'Điều hướng chính' });
   await nav.getByRole('link', { name: 'Bát Tự' }).click();
   await expect(page.getByRole('heading', { name: 'Lá số Bát Tự' })).toBeVisible();

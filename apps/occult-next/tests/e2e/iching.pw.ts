@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { selectTheme } from './helpers/theme';
 
 const articles = [
   ['luc-hao-co-ban', 'Lục Hào Căn Bản', 'Cách Gieo Quẻ'],
@@ -35,12 +36,12 @@ test('diagrams have distinct marker ids and accessible titles', async ({page}) =
 
 test('all articles reflow at required widths in both appearances', async ({page,browserName}) => {
   test.skip(browserName !== 'chromium','responsive matrix uses Chromium'); test.setTimeout(180000);
-  for(const [slug] of articles) { await page.goto(`/kinh-dich/${slug}`); for(const width of [320,360,390,430,768,1024,1280,1440,1920,2560]) { await page.setViewportSize({width,height:900}); for(const theme of ['dark','light']) { await page.getByRole('combobox',{name:'Giao diện',exact:true}).selectOption(theme); expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth),`${slug} ${width} ${theme}`).toBe(true); } } }
+  for(const [slug] of articles) { await page.goto(`/kinh-dich/${slug}`); for(const width of [320,360,390,430,768,1024,1280,1440,1920,2560]) { await page.setViewportSize({width,height:900}); for(const theme of ['dark','light']) { await selectTheme(page, theme); expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth),`${slug} ${width} ${theme}`).toBe(true); } } }
 });
 
 test('articles pass representative automated accessibility checks', async ({page,browserName}) => {
   test.skip(browserName !== 'chromium','representative axe matrix uses Chromium'); test.setTimeout(180000);
-  for(const [slug] of articles) { for(const width of [390,1440]) { await page.setViewportSize({width,height:900}); await page.goto(`/kinh-dich/${slug}`); for(const theme of ['dark','light']) { await page.getByRole('combobox',{name:'Giao diện',exact:true}).selectOption(theme); const report = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze(); expect(report.violations,`${slug} ${width} ${theme}`).toEqual([]); } } }
+  for(const [slug] of articles) { for(const width of [390,1440]) { await page.setViewportSize({width,height:900}); await page.goto(`/kinh-dich/${slug}`); for(const theme of ['dark','light']) { await selectTheme(page, theme); const report = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze(); expect(report.violations,`${slug} ${width} ${theme}`).toEqual([]); } } }
 });
 
 test('mobile contents drawer supports focus and section navigation', async ({page}) => {

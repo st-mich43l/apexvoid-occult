@@ -91,6 +91,10 @@
   >{text.text}{#if text.suffix}<tspan class="brightness" dx="4">{text.suffix}</tspan>{/if}</text>
 {/snippet}
 
+{#snippet halo(text: ChartText)}
+  <text x={text.x} y={text.y} text-anchor={text.anchor} style={`font-family:"${CHART_TYPOGRAPHY[text.role].family}";font-size:${layout!.fontSizes[text.role]}px;font-weight:${text.weight}`}>{text.text}</text>
+{/snippet}
+
 <div class="traditional-chart-viewport" class:actual-size={viewMode === 'actual'} class:zoomed={zoomPercent > 100} style={`--chart-aspect-ratio:${layout ? layout.width / layout.height : 0.881}`} role="region" aria-label="Lá số Tử Vi đầy đủ mười hai cung">
   <div class="traditional-chart-stage">
   {#if layout}
@@ -150,6 +154,11 @@
       {#each layout.relationshipLines as line, i (i)}
         <line class={`relationship-line role-${line.role}`} x1={line.x1} y1={line.y1} x2={line.x2} y2={line.y2} />
       {/each}
+
+      <!-- Viền nền đặt riêng bên dưới chữ: paint-order trên chính chữ làm Firefox vẽ đè viền lên các chữ có dấu tiếng Việt. -->
+      <g class="metadata-halo" aria-hidden="true">
+        {#each layout.metadata as text, i (`${text.text}|${i}`)}{@render halo(text)}{/each}
+      </g>
 
       <g class="traditional-metadata" aria-label="Thông tin lá số">
         {#each layout.metadata as text, i (`${text.text}|${i}`)}
