@@ -37,7 +37,7 @@ jobs:
     name: gate
     runs-on: ubuntu-latest
     container:
-      image: mcr.microsoft.com/playwright:v1.66.0-noble
+      image: mcr.microsoft.com/playwright/python:v1.66.0-noble
     timeout-minutes: 20
     env:
       HOME: /root
@@ -59,12 +59,6 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             apps/occult-next/package-lock.json
-
-      - uses: actions/setup-python@v6
-        with:
-          python-version: '3.12'
-          cache: pip
-          cache-dependency-path: backend/requirements.txt
 
       - name: Install shared frontend dependencies
         run: npm ci
