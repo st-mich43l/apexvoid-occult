@@ -7,7 +7,7 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Docker](https://img.shields.io/badge/Docker-containers-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 
-A traditional metaphysics workspace for Tử Vi, Bát Tự and Kinh Dịch, with an celadon (men ngọc) visual identity. The native frontend in this branch is **3.0.0-alpha.12**; the [live application](https://fate.apexvoid.net) may run a different revision. Interpretations are educational and are not certain predictions or professional advice.
+A traditional metaphysics workspace for Tử Vi, Bát Tự and Kinh Dịch, with a celadon (men ngọc) visual identity. The native frontend in this branch is **3.0.0-alpha.15**; the [live application](https://fate.apexvoid.net) may run a different revision. Interpretations are educational and are not certain predictions or professional advice.
 
 ## Capabilities
 
@@ -92,24 +92,19 @@ The legacy React development command on port 5173 remains available while parity
 ## Verification
 
 ```bash
-npm run typecheck && npm run audit:dead-code && npm run api:check
-npm test && npm run build
+npm run test:essential
+npm run api:check
+npm run typecheck
 (cd backend && .venv/bin/python -m unittest discover -s tests)
 npm --prefix apps/occult-next run check
 npm --prefix apps/occult-next test
-npm --prefix apps/occult-next run build
-npm --prefix apps/occult-next run test:e2e
-node scripts/check-iching-content.mjs
-npm run release:monthly-flow-v1:gate
-npm run release:palace-overview:gate
-npm run research:major-fortune-v1:readiness
 ```
 
-Browser tests use controlled fixtures, not Gemini quota. The visual suite runs in the pinned Playwright container used by CI; see [deployment documentation](docs/frontend/avo-fe-3-deployment.md) for the pipeline and smoke tests. Domain golden fixtures are not silently updated.
+For the complete Vitest corpus, release/research gates, full browser matrix, benchmark and production-container stress checks, run the manually triggered **Extended Validation** workflow or use the commands in [CI/CD and rollback](docs/ci-cd.md). Browser tests use controlled fixtures, not Gemini quota. Domain golden fixtures are not silently updated.
 
 ## Release, privacy and roadmap
 
-Pull requests run validation; production releases use the existing GitHub Actions and Ansible workflow for `fate.apexvoid.net`, with post-deployment revision verification and rollback. The workflow can rebuild images after testing; the unresolved [frontend/backend digest-pair gap](docs/frontend/avo-fe-6-release-image-followup.md) is a stable-release blocker. Do not equate a local image test with a verified deployed digest.
+Pull requests run essential validation and cannot publish or deploy. Master releases build each production image once with the full commit SHA, deploy those tags through the shared Ansible playbook, and verify frontend/backend health and the served revision. Rollback is a separate manual workflow. See [CI/CD and rollback](docs/ci-cd.md).
 
 Assistant conversations are memory-only in the native interface, but chart context and questions go to the backend and Gemini. Backend observations and self-reported events may persist in MongoDB; clearing the interface does not erase those records. See [privacy details](docs/frontend/avo-fe-8-privacy.md).
 
