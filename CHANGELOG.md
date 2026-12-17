@@ -28,6 +28,7 @@
 - **Giao diện**: Chọn sáng, tối hoặc theo hệ thống bằng ba nút biểu tượng như apexvoid.net.
 - **Tử Vi**: Trên điện thoại lá số kéo dài theo chiều dọc: ô cung hẹp lại vừa nội dung, nên lá số vẫn vừa khít bề ngang mà chữ lớn hơn khoảng 40%.
 - **Giao diện**: Thêm logo cạnh chữ Apexvoid ở đầu trang.
+- **Giao diện**: La bàn ở trang chủ không còn ghi số khung giờ (ví dụ 17–19) cạnh giờ hiện tại.
 - **Trang chủ**: La bàn ghi rõ khung giờ hiện tại (ví dụ Thân 15–17) ngay trong ô đang sáng và tự chuyển khi sang giờ mới.
 - **Trang chủ**: Gỡ các dòng giải thích dưới tiêu đề, dưới ba vòng la bàn và ghi chú giờ hiện tại; tiêu đề chính vẫn có cho trình đọc màn hình.
 - **Tử Vi**: Khung Luận giải AI bỏ dòng thông báo gửi dữ liệu tới backend và Gemini; ô tùy chọn gửi thêm hồ sơ vẫn còn.
