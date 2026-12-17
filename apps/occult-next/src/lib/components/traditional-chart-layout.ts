@@ -11,17 +11,18 @@ export type TextMeasure = (text: string, role: ChartTextRole, weight: number) =>
  */
 export const CHART = {
   cellWidth: 280,
-  cellHeight: 304,
+  cellHeight: 340,
   width: 1120,
-  height: 1216,
+  height: 1360,
   padding: 13,
   rightColumn: 147,
   palaceY: 27,
   majorY: 52,
   minorY: 77,
-  minorEndY: 252,
-  tagY: 268,
-  footerY: 286,
+  majorLeading: 20,
+  minorEndY: 288,
+  tagY: 304,
+  footerY: 322,
   rowsPerSide: 12,
   maxLeading: 20,
 } as const;
@@ -191,15 +192,17 @@ function buildCell(view: PalaceView, options: ChartLayoutOptions, measure: TextM
   const shown = projectPalaceStars(view.stars, { showAnnual: options.showAnnual ?? true, showMutagens: options.showMutagens ?? true });
   const [fullLeft, fullRight] = balanceSides(every.benefic, every.malefic);
   const rows = Math.max(fullLeft.length, fullRight.length);
+  // Mỗi chính tinh một dòng, nên phụ tinh bắt đầu thấp hơn khi cung có nhiều chính tinh.
+  const minorStart = CHART.minorY + Math.max(0, every.major.length - 1) * CHART.majorLeading;
   const tags = wrapLabels(temporalLabels(view), width - padding * 2, measure);
   const end = CHART.minorEndY - Math.max(0, tags.length - 1) * 14;
-  const leading = Math.min(CHART.maxLeading, (end - CHART.minorY) / Math.max(1, rows - 1));
+  const leading = Math.min(CHART.maxLeading, (end - minorStart) / Math.max(1, rows - 1));
 
-  // Chính tinh: một sao nằm giữa ô; hai sao thẳng hàng với hai cột phụ tinh bên dưới.
-  if (shown.major.length) shown.major.forEach((star, i) => shown.major.length === 1 ? addStar(star, width / 2, CHART.majorY, 'major', 'middle') : addStar(star, columns[i % 2]!, CHART.majorY, 'major', columnAnchor[i % 2]));
+  // Chính tinh xếp dọc, mỗi sao một dòng, căn giữa ô.
+  if (shown.major.length) shown.major.forEach((star, i) => addStar(star, width / 2, CHART.majorY + i * CHART.majorLeading, 'major', 'middle'));
   else texts.push({ text: 'Vô chính diệu', x: width / 2, y: CHART.majorY, anchor: 'middle', role: 'major', weight: 400, token: '--muted' });
 
-  balanceSides(shown.benefic, shown.malefic).forEach((side, i) => side.forEach((star, line) => addStar(star, columns[i]!, CHART.minorY + line * leading, 'minor', columnAnchor[i])));
+  balanceSides(shown.benefic, shown.malefic).forEach((side, i) => side.forEach((star, line) => addStar(star, columns[i]!, minorStart + line * leading, 'minor', columnAnchor[i])));
 
   tags.forEach((tag, i) => texts.push({ text: tag, x: padding, y: CHART.tagY - (tags.length - 1 - i) * 14, anchor: 'start', role: 'annotation', weight: 600 }));
 
@@ -249,21 +252,22 @@ export function buildTraditionalChartLayout(
 
   const plaqueX = 370;
   const plaqueWidth = 380;
+  const plaqueY = cellHeight + 136;
   const metadata: ChartText[] = [];
-  const plaques = [{ x: plaqueX, y: 440, width: plaqueWidth, height: 290 }];
+  const plaques = [{ x: plaqueX, y: plaqueY, width: plaqueWidth, height: 290 }];
   metadataRows(chart, school).forEach(([label, value], i) => {
-    const y = 474 + i * 29;
+    const y = plaqueY + 34 + i * 29;
     metadata.push({ text: label, x: plaqueX + 22, y, anchor: 'start', role: 'center', weight: 400, token: '--muted' });
     metadata.push({ text: value, x: plaqueX + 128, y, anchor: 'start', role: 'center', weight: 500 });
   });
 
   const phiView = options.phiIndex == null ? undefined : views.find(view => view.palace.index === options.phiIndex);
   if (phiView) {
-    plaques.push({ x: plaqueX, y: 742, width: plaqueWidth, height: 146 });
-    metadata.push({ text: `Phi Hóa từ cung ${phiView.palace.name}`, x: plaqueX + 22, y: 771, anchor: 'start', role: 'center', weight: 600 });
+    plaques.push({ x: plaqueX, y: plaqueY + 302, width: plaqueWidth, height: 146 });
+    metadata.push({ text: `Phi Hóa từ cung ${phiView.palace.name}`, x: plaqueX + 22, y: plaqueY + 331, anchor: 'start', role: 'center', weight: 600 });
     phiView.phiFlows.forEach((flow, i) => metadata.push({
       text: `Hóa ${flow.mutagen}, ${flow.starName}${flow.self ? ', tự hóa' : flow.target ? ` đến ${flow.target.name}` : ', chưa có đích'}`,
-      x: plaqueX + 22, y: 798 + i * 24, anchor: 'start', role: 'center', weight: 400,
+      x: plaqueX + 22, y: plaqueY + 358 + i * 24, anchor: 'start', role: 'center', weight: 400,
       identity: `phi|${phiView.palace.index}|${flow.mutagen}|${flow.starName}|${flow.target?.index ?? 'none'}`,
     }));
   }

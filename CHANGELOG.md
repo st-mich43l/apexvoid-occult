@@ -24,6 +24,7 @@
 
 ### Sửa Lỗi (Fixed)
 
+- **Tử Vi**: Lá số kéo dài hơn; chính tinh xếp mỗi sao một dòng, in đậm, căn giữa ô như bản cũ.
 - **Tử Vi**: Hai cột phụ tinh trong mỗi cung đối xứng (trái căn trái, phải căn phải), chính tinh đôi thẳng hàng với hai cột.
 
 - **Tử Vi**: Viền focus của ô chọn giao diện nằm đúng khung nút trên điện thoại.
