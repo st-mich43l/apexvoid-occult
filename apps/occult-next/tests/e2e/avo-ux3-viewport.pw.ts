@@ -62,28 +62,19 @@ for (const viewport of acceptanceViewports) {
 
     expect(geometry.cells).toHaveLength(12);
     expect(geometry.transform).toBe('none');
-    // AVO-UX-6: dưới 761px lá số giữ cỡ đọc được (rộng 780px) và kéo ngang trong khung; trang không tràn ngang.
-    const scrollsSideways = viewport.width <= 760;
-    if (scrollsSideways) {
-      expect(geometry.chart.width).toBeGreaterThanOrEqual(779);
-      expect(geometry.scrollWidth).toBeGreaterThan(geometry.clientWidth);
-    } else {
-      expect(geometry.chart.left).toBeGreaterThanOrEqual(geometry.region.left - 1);
-      expect(geometry.chart.top).toBeGreaterThanOrEqual(geometry.region.top - 1);
-      expect(geometry.chart.right).toBeLessThanOrEqual(geometry.region.right + 1);
-      expect(geometry.chart.bottom).toBeLessThanOrEqual(geometry.region.bottom + 1);
-      expect(geometry.scrollWidth).toBeLessThanOrEqual(geometry.clientWidth + 1);
-    }
+    expect(geometry.chart.left).toBeGreaterThanOrEqual(geometry.region.left - 1);
+    expect(geometry.chart.top).toBeGreaterThanOrEqual(geometry.region.top - 1);
+    expect(geometry.chart.right).toBeLessThanOrEqual(geometry.region.right + 1);
+    expect(geometry.chart.bottom).toBeLessThanOrEqual(geometry.region.bottom + 1);
+    expect(geometry.scrollWidth).toBeLessThanOrEqual(geometry.clientWidth + 1);
     expect(geometry.scrollHeight).toBeLessThanOrEqual(geometry.clientHeight + 1);
     const pageGeometry = await page.evaluate(() => ({ width: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth }));
     expect(pageGeometry.width).toBeLessThanOrEqual(pageGeometry.clientWidth + 1);
     for (const cell of geometry.cells) {
+      expect(cell.left).toBeGreaterThanOrEqual(geometry.region.left - 1);
       expect(cell.top).toBeGreaterThanOrEqual(geometry.region.top - 1);
+      expect(cell.right).toBeLessThanOrEqual(geometry.region.right + 1);
       expect(cell.bottom).toBeLessThanOrEqual(geometry.region.bottom + 1);
-      if (!scrollsSideways) {
-        expect(cell.left).toBeGreaterThanOrEqual(geometry.region.left - 1);
-        expect(cell.right).toBeLessThanOrEqual(geometry.region.right + 1);
-      }
     }
     for (const part of geometry.essentials) {
       expect(part.width, JSON.stringify(part)).toBeGreaterThan(0);
@@ -147,17 +138,15 @@ test('every palace opens its detail without leaving the chart overview', async (
 test('resize, rotation, fonts, themes and temporal overlays keep the chart fitted', async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 768 });
   await generate(page);
-  // AVO-UX-6: dưới 761px lá số rộng 780px và kéo ngang trong khung, chỉ cần vừa theo chiều dọc.
-  const expectFit = async (sideways = false) => {
-    await expect.poll(() => page.locator('.traditional-chart-viewport').evaluate((region, sideways) => {
+  const expectFit = async () => {
+    await expect.poll(() => page.locator('.traditional-chart-viewport').evaluate(region => {
       const rect = region.querySelector('.traditional-chart')!.getBoundingClientRect();
       const bounds = region.getBoundingClientRect();
-      const horizontal = sideways ? rect.width >= 779 && region.scrollWidth > region.clientWidth : rect.left >= bounds.left - 1 && rect.right <= bounds.right + 1;
-      return horizontal && rect.top >= bounds.top - 1 && rect.bottom <= bounds.bottom + 1;
-    }, sideways)).toBe(true);
+      return rect.left >= bounds.left - 1 && rect.top >= bounds.top - 1 && rect.right <= bounds.right + 1 && rect.bottom <= bounds.bottom + 1;
+    })).toBe(true);
   };
   await page.setViewportSize({ width: 390, height: 844 });
-  await expectFit(true);
+  await expectFit();
   await page.setViewportSize({ width: 844, height: 390 });
   await expectFit();
   await page.setViewportSize({ width: 1366, height: 768 });
@@ -175,7 +164,7 @@ test('actual-size view permits intentional scrolling and fit returns to the view
   await generate(page);
   await page.getByRole('button', { name: 'Kích thước tự nhiên' }).click();
   await expect(page.locator('.traditional-chart-viewport')).toHaveClass(/actual-size/);
-  await expect.poll(() => page.locator('.traditional-chart-viewport').evaluate(node => node.scrollWidth > node.clientWidth)).toBe(true);
+  await expect.poll(() => page.locator('.traditional-chart-viewport').evaluate(node => node.scrollHeight > node.clientHeight)).toBe(true);
   await page.getByRole('button', { name: 'Vừa màn hình' }).click();
   await expect(page.locator('.traditional-chart-viewport')).not.toHaveClass(/actual-size/);
   await expect.poll(() => page.locator('.traditional-chart-viewport').evaluate(node => node.scrollHeight <= node.clientHeight + 1)).toBe(true);
