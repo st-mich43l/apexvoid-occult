@@ -26,8 +26,6 @@
 
 - **Tử Vi**: Hai cột phụ tinh trong mỗi cung đối xứng (trái căn trái, phải căn phải), chính tinh đôi thẳng hàng với hai cột.
 
-- **Tử Vi**: Lá số trên điện thoại giữ cỡ chữ đọc được (kéo ngang để xem đủ 12 cung) thay vì thu nhỏ còn khoảng 5px.
-
 - **Tử Vi**: Viền focus của ô chọn giao diện nằm đúng khung nút trên điện thoại.
 - **Tử Vi**: Chính tinh nằm giữa mỗi ô cung và cung an Thân hiện `<Thân>` trên lá số; bản đồ cung gọn trên điện thoại căn giữa tên cung và chính tinh.
 

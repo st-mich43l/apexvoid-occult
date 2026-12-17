@@ -129,7 +129,7 @@ test('mobile chart keeps every star available and opens readable palace details'
   await page.setViewportSize({ width: 390, height: 844 });
   await generate(page, 'nam-phai');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
-  expect(await page.locator('.traditional-chart-viewport').evaluate(node => node.scrollWidth > node.clientWidth && node.scrollHeight <= node.clientHeight + 1)).toBe(true); // AVO-UX-6: lá số mobile rộng 780px, kéo ngang trong khung
+  expect(await page.locator('.traditional-chart-viewport').evaluate(node => node.scrollWidth <= node.clientWidth + 1 && node.scrollHeight <= node.clientHeight + 1)).toBe(true);
   expect(await page.locator('.traditional-palace').first().evaluate(node => node.getBoundingClientRect().width)).toBeGreaterThanOrEqual(90);
   const starVisibility = await page.locator('.traditional-palace .minor-star').evaluateAll(stars => stars.every(star => getComputedStyle(star).visibility === 'visible' && star.getAttribute('aria-hidden') !== 'true'));
   expect(starVisibility).toBe(true);
