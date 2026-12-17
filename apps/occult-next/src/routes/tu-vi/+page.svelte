@@ -12,6 +12,7 @@
  import ExportChart from '../../lib/components/ExportChart.svelte';
  import ChartLegend from '../../lib/components/ChartLegend.svelte';
  import PageHeader from '../../lib/components/layout/PageHeader.svelte';
+ import EntryArt from '../../lib/components/EntryArt.svelte';
  import { EXTERNAL_LINK, FULL_TU_VI } from '../../lib/navigation/registry';
  import { warmChartFonts } from '../../lib/fonts/warm-chart-fonts';
  import { renderChartPng } from '../../lib/export/chart-png';
@@ -349,7 +350,7 @@
  }
 </script>
 <svelte:head><title>Lá số Tử Vi — ApexVoid Occult</title></svelte:head>
-<main id="main" class="workspace wrap" class:chart-workspace={!!chart} class:chart-entry={!chart} class:immersive={immersiveFallback} bind:this={chartWorkspace}>
+<main id="main" class="workspace wrap" class:chart-workspace={!!chart} class:entry={!chart} class:immersive={immersiveFallback} bind:this={chartWorkspace}>
  {#if error}<p class="error workspace-toast" role="alert">{error}</p>{:else if chart && dirty}<p class="draft-warning workspace-toast" role="status">Hồ sơ đã thay đổi nhưng chưa áp dụng. Lá số và bản xuất vẫn dùng thông tin đã lập.</p>{/if}
  <div aria-live="polite" class="sr-only">{chart ? 'Lá số đã được tạo.' : ''}</div>
  <p class="sr-only" role="status">{feedback}</p>
@@ -388,7 +389,7 @@
  </details>{/if}
 </div></details>
    {/if}
-   <button bind:this={profileToggle} class="outline-button" aria-expanded={formOpen} aria-controls="chart-profile" onclick={async () => { formOpen = !formOpen; if (formOpen) { await tick(); chartWorkspace.querySelector<HTMLElement>('#chart-profile button, #chart-profile input, #chart-profile select')?.focus(); } }}>Hồ sơ</button>
+   {#if chart}<button bind:this={profileToggle} class="outline-button" aria-expanded={formOpen} aria-controls="chart-profile" onclick={async () => { formOpen = !formOpen; if (formOpen) { await tick(); chartWorkspace.querySelector<HTMLElement>('#chart-profile button, #chart-profile input, #chart-profile select')?.focus(); } }}>Hồ sơ</button>{/if}
    {#if chart}
    <button class="outline-button" aria-pressed={fullscreen || immersiveFallback} onclick={toggleFullscreen}>{fullscreen || immersiveFallback ? 'Thoát toàn màn hình' : 'Toàn màn hình'}</button>
    <details bind:this={toolbarMoreMenu} class="toolbar-more"><summary class="outline-button">Thêm</summary><div class="toolbar-more-menu"><button type="button" onclick={openAnalysisFromToolbar}>Phân tích</button><button type="button" onclick={openAssistantFromToolbar}>Luận giải AI</button><button type="button" onclick={() => { closeToolbarMenu(); downloadText(); }}>Tải TXT</button><button type="button" onclick={() => { closeToolbarMenu(); copyText(); }}>Sao chép</button></div></details>
@@ -437,7 +438,7 @@
  {#if annualResult && activeAnalysis === 'annual-axes'}<section aria-label="Sáu trục năm"><h3>Sáu trục năm {annualResult.annualYear} · {annualResult.versions.engineVersion}</h3>{#if annualResult.releaseStage === 'experimental'}<p>Mô hình thử nghiệm, chưa hiệu chỉnh.</p>{/if}<Radar scores={ANNUAL_AXIS_DOMAIN_ORDER.map(domain => annualResult!.axes[domain].status === 'unavailable' ? null : annualResult!.axes[domain].score)} labels={ANNUAL_AXIS_DOMAIN_ORDER.map(domain => ANNUAL_AXIS_LABEL_VI[domain])}/><div class="analysis-list">{#each ANNUAL_AXIS_DOMAIN_ORDER as domain}{@const axis = annualResult.axes[domain]}<button type="button" class="outline-button" aria-pressed={selectedAxis === domain} onclick={() => selectedAxis = selectedAxis === domain ? null : domain}>{ANNUAL_AXIS_LABEL_VI[domain]} · {axis.status === 'unavailable' ? 'Chưa đủ dữ liệu' : `${axis.score.toFixed(1)} · ${ANNUAL_AXIS_BAND_LABEL_VI[axis.band]}${axis.status === 'partial-data' ? ' · một phần' : ''}`}</button>{/each}</div>{#if selectedAxis}<AnnualDetail axis={annualResult.axes[selectedAxis]} domain={selectedAxis}/>{/if}</section>{/if}
  <p>Các chi tiết đang chuyển đổi vẫn có trong <a class="inline-link" href={FULL_TU_VI.href} {...EXTERNAL_LINK}>{FULL_TU_VI.label.toLowerCase()}</a>.</p></dialog></div>
  {/if}
- {#if !chart}<a class="full-version" href={FULL_TU_VI.href} {...EXTERNAL_LINK}><span><strong>{FULL_TU_VI.label}</strong><small>{FULL_TU_VI.modules}, nhập lại thông tin sinh.</small></span></a>{/if}
+ {#if !chart}<EntryArt ring="tu-vi" birthHour={input.birthHour} /><a class="full-version" href={FULL_TU_VI.href} {...EXTERNAL_LINK}><span><strong>{FULL_TU_VI.label}</strong><small>{FULL_TU_VI.modules}, nhập lại thông tin sinh.</small></span></a>{/if}
 </main>
 <Dialog.Root bind:open={inspectorOpen}><Dialog.Portal><Dialog.Overlay class="dialog-overlay"/><Dialog.Content class="dialog-content" onCloseAutoFocus={(event) => { event.preventDefault(); requestAnimationFrame(() => chartWorkspace.querySelector<HTMLElement>(`.traditional-palace[data-palace-index="${selected}"]`)?.focus()); }}><div class="dialog-bar"><Dialog.Title>Chi tiết cung {current?.palace.name ?? ''}</Dialog.Title><div class="palace-detail-navigation"><button type="button" aria-label="Cung trước" onclick={() => navigatePalace(-1)}>‹ Trước</button><button type="button" aria-label="Cung sau" onclick={() => navigatePalace(1)}>Sau ›</button><Dialog.Close class="icon-button" aria-label="Đóng"><X size={20}/></Dialog.Close></div></div><Dialog.Description class="sr-only">Thông tin đầy đủ của cung được chọn; dùng nút trước và sau để chuyển cung.</Dialog.Description>{#if current}<PalaceInspector view={current} {showPhi} onPhi={(flow) => selectedPhi = flow}/>{/if}</Dialog.Content></Dialog.Portal></Dialog.Root>
 

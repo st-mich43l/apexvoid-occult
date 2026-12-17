@@ -108,7 +108,7 @@
 @media (max-width: 767.98px) {
   :root {
     --header-h: 3.5rem;
-    --mobile-nav-h: calc(3.5rem + 1px + env(safe-area-inset-bottom));
+    --mobile-nav-h: calc(5.25rem + env(safe-area-inset-bottom));
   }
   html {
     scroll-padding-bottom: var(--mobile-nav-h);
@@ -373,9 +373,6 @@ a.discipline:hover {
   }
 }
 @media (min-width: 1700px) {
-  .workspace.wrap {
-    max-width: 1900px;
-  }
   .workspace-grid {
     grid-template-columns: 280px minmax(0, 1fr) 320px;
   }

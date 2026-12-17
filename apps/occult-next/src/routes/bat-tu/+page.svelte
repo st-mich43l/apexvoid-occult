@@ -3,6 +3,7 @@
   import { buildBaziText } from '@/lib/bazi/bazi-text';
   import { DEFAULT_CONVENTIONS } from '@/lib/bazi/conventions';
   import PageHeader from '../../lib/components/layout/PageHeader.svelte';
+  import EntryArt from '../../lib/components/EntryArt.svelte';
   import Profile from '../../lib/features/bazi/Profile.svelte';
   import Pillars, { type PillarKey } from '../../lib/features/bazi/Pillars.svelte';
   import Elements from '../../lib/features/bazi/Elements.svelte';
@@ -70,7 +71,7 @@
   }
 </script>
 <svelte:head><title>Lá số Bát Tự — ApexVoid Occult</title></svelte:head>
-<main id="main" class="workspace wrap bazi-workspace">
+<main id="main" class="workspace wrap bazi-workspace" class:entry={!snapshot}>
   <PageHeader title="Lá số Bát Tự" description={snapshot ? `${snapshot.profile.gender === 'M' ? 'Nam' : 'Nữ'}, sinh ngày ${snapshot.profile.day} tháng ${snapshot.profile.month} năm ${snapshot.profile.year}, giờ ${snapshot.profile.birthHour}` : 'Nhập ngày giờ sinh để lập Tứ Trụ.'}>
     {#snippet actions()}{#if snapshot}
       <button type="button" class="outline-button" aria-expanded={formOpen} aria-controls="bazi-profile" onclick={() => formOpen = !formOpen}>{formOpen ? 'Đóng hồ sơ' : 'Sửa ngày sinh'}</button>
@@ -84,6 +85,7 @@
   {#if error}<p role="alert" class="error">{error}</p>{/if}
   {#if dirty}<p class="draft-warning" role="status">Hồ sơ đã thay đổi nhưng chưa áp dụng. Lá số và bản xuất dùng thông tin đã lập.</p>{/if}
   <div id="bazi-profile" class="bazi-profile-panel" hidden={!formOpen}><Profile bind:draft {ready} generated={!!snapshot} ongenerate={generate}/></div>
+  {#if !snapshot}<EntryArt ring="bat-tu" birthHour={draft.birthHour} />{/if}
   {#if snapshot}
     {@const chart = snapshot.chart}{@const civil = chart.metadata.civil}
     <Pillars {chart} bind:selected/>
