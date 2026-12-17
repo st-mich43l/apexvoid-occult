@@ -24,7 +24,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .desktop-nav a[aria-current='page'] { color: var(--text); background: none; font-weight: 600; border-color: var(--gold); }
 .theme-select { padding: 0 10px 0 14px; border: 1px solid var(--border); border-radius: 6px; background: transparent; color: var(--muted); }
 .theme-select select { max-width: none; font-size: 15px; font-weight: 500; }
-.app-footer { max-width: 1440px; margin: 0 auto; padding: 24px 40px; border: 0; font-size: 14px; letter-spacing: 0; color: var(--faint); }
+.app-footer { max-width: 1440px; margin: 28px auto 0; padding: 22px 40px; border-top: 1px solid var(--border); font-size: 14px; letter-spacing: 0; color: var(--muted); }
+.app-footer span:first-child { font: 500 16px/1.4 var(--font-display); color: var(--text); }
+.app-footer .app-version { padding: 4px 9px; border: 1px solid var(--border); color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
 .page-header { align-items: center; gap: 10px 12px; margin: 0 0 16px; }
 .page-title { margin-right: auto; }
 .page-header h1 { margin: 0; font: 500 40px/1.35 var(--font-display); }
@@ -32,10 +34,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .page-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
 .workspace { padding-top: 12px; padding-bottom: 48px; }
 .full-version { margin: 24px 0 0; border: 0; background: var(--surface); }
-.mobile-nav { border: 0; }
-.mobile-nav a { font-size: 13px; font-weight: 500; }
-.mobile-nav a[aria-current='page'] { color: var(--text); }
-.mobile-nav a[aria-current='page']::before { background: var(--gold); }
+.mobile-nav { border: 1px solid var(--border); border-radius: 16px; background: color-mix(in srgb, var(--surface) 94%, transparent); box-shadow: 0 8px 28px rgb(20 38 32 / 14%); backdrop-filter: blur(18px); }
+.mobile-nav a { min-height: 3.75rem; margin: 4px; border-radius: 11px; color: var(--muted); font-size: 11px; font-weight: 500; transition: background-color var(--motion-fast) ease, color var(--motion-fast) ease; }
+.mobile-nav a svg { color: currentColor; }
+.mobile-nav a[aria-current='page'] { color: var(--text); background: var(--elevated); }
+.mobile-nav a[aria-current='page']::before { display: none; }
 
 /* Tử Vi và Bát Tự khi chưa lập lá số: form bên trái, la bàn theo giờ sinh bên phải */
 .workspace.entry { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; padding-top: 32px; }
@@ -125,6 +128,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .app-header .brand { font-size: 22px; }
   .page-header h1 { font-size: 40px; }
   .app-footer { display: none; }
+  .workspace.entry { padding-top: 20px; }
+  .workspace.entry .page-header { margin-bottom: 12px; }
+  .workspace.entry > :is(.profile, .bazi-profile-panel) { padding: 20px; }
+  .workspace.entry .profile form, .workspace.entry .bazi-profile { gap: 14px 12px; }
+  .mobile-nav { left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 2px; }
+  .mobile-nav a { gap: 3px; }
   .ring-list { grid-template-columns: minmax(0, 1fr); }
   .subjects { margin-top: 64px; }
 }

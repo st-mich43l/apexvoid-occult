@@ -108,7 +108,7 @@
 @media (max-width: 767.98px) {
   :root {
     --header-h: 3.5rem;
-    --mobile-nav-h: calc(3.5rem + 1px + env(safe-area-inset-bottom));
+    --mobile-nav-h: calc(5.25rem + env(safe-area-inset-bottom));
   }
   html {
     scroll-padding-bottom: var(--mobile-nav-h);
