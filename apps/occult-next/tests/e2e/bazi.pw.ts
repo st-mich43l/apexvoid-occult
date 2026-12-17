@@ -25,7 +25,6 @@ test('generates the existing Lập Xuân fixture and preserves a separate draft'
   await page.getByRole('button', { name: /Trụ Tháng/ }).click();
   await expect(page.getByLabel('Chi tiết trụ')).toContainText('Bính Dần');
   await expect(page.getByLabel('Chi tiết trụ')).toContainText('Lộc Thần');
-  await page.getByRole('button', { name: 'Sửa ngày sinh' }).click();
   await page.getByRole('combobox', { name: 'Múi giờ', exact: true }).selectOption('8');
   await expect(page.getByText(/Hồ sơ đã thay đổi nhưng chưa áp dụng/)).toBeVisible();
   await page.getByRole('link', { name: /Trang chủ/ }).first().click();
@@ -57,7 +56,6 @@ test('copy and text exports use the generated chart after draft changes', async 
   await page.getByRole('button', { name: 'Lập lá số', exact: true }).click();
   await page.getByRole('button', { name: 'Sao chép', exact: true }).click();
   const before = await page.evaluate(() => (window as unknown as { copied: string }).copied);
-  await page.getByRole('button', { name: 'Sửa ngày sinh' }).click();
   await page.getByRole('combobox', { name: 'Múi giờ', exact: true }).selectOption('8');
   await page.getByRole('button', { name: 'Sao chép', exact: true }).click();
   expect(await page.evaluate(() => (window as unknown as { copied: string }).copied)).toBe(before);

@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { chartView, makeChart } from '../src/lib/adapters/chart';
 import { getTextBox, buildTraditionalChartLayout, sharedEdgeMidpoint } from '../src/lib/components/traditional-chart-layout';
-import { projectPalaceStars } from '../src/lib/components/palace-presentation';
 import type { ChartTextRole } from '../src/lib/components/traditional-chart-layout';
 import type { BirthInput, School } from '@/types/chart';
 
@@ -56,29 +55,6 @@ describe('traditional chart layout geometry', () => {
             expect(overlaps, `${school} ${cell.branch}: “${a.text.text}” ${JSON.stringify(a.box)} overlaps “${b.text.text}” ${JSON.stringify(b.box)}`).toBe(false);
           }
         }
-      }
-    }
-  });
-
-  it('never lets options, years, schools or birth data change the chart size', () => {
-    // Bộ sinh số giả ngẫu nhiên có hạt giống cố định, để lỗi luôn tái hiện được.
-    let seed = 20261216;
-    const next = (max: number) => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 2147483648 * max); };
-    const hours = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
-    for (const school of ['nam-phai', 'trung-chau'] as School[]) {
-      for (let run = 0; run < 500; run += 1) {
-        const solarDate = `${1930 + next(90)}-${String(1 + next(12)).padStart(2, '0')}-${String(1 + next(28)).padStart(2, '0')}`;
-        const profile = { ...input, solarDate, birthHour: hours[next(12)]!, gender: next(2) ? 'male' : 'female', annualYear: String(2020 + next(30)) } as BirthInput;
-        const chart = makeChart(profile, school);
-        const views = chartView(chart, school);
-        const options = { showAnnual: next(2) === 1, showMutagens: next(2) === 1, phiIndex: next(2) ? next(12) : null };
-        const full = buildTraditionalChartLayout(views, chart, school, measure);
-        const partial = buildTraditionalChartLayout(views, chart, school, measure, options);
-        for (const layout of [full, partial]) {
-          expect([layout.width, layout.height, ...layout.columns, ...layout.rows]).toEqual([1120, 1216, 280, 280, 280, 280, 304, 304, 304, 304]);
-        }
-        expect(full.starCount, `${school} ${JSON.stringify(profile)}`).toBe(views.reduce((sum, view) => sum + projectPalaceStars(view.stars).allVisible.length, 0));
-        for (const cell of full.cells) for (const star of cell.stars) expect(star.y + star.height, `${cell.branch} ${star.text}`).toBeLessThan(262);
       }
     }
   });

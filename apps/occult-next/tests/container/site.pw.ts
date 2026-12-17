@@ -32,7 +32,7 @@ async function expectPng(page: Page, button: string) {
 
 test('home leads to a generated and exportable chart', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Biết giờ sinh');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Khám phá bản mệnh');
   await page.getByRole('navigation', { name: 'Điều hướng chính' }).getByRole('link', { name: 'Tử Vi' }).click();
   await page.getByRole('button', { name: 'Lập lá số' }).click();
   await expect(page.locator('.traditional-palace')).toHaveCount(12);
@@ -53,7 +53,7 @@ test('the full Tử Vi application keeps its analysis, chat and export', async (
   await page.reload();
   await expect(page.getByRole('radio', { name: 'Trung Châu' })).toBeChecked();
   await page.getByRole('link', { name: '← Void Occult' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Biết giờ sinh');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Khám phá bản mệnh');
   expectClean(page);
 });
 
@@ -111,7 +111,7 @@ test('unknown addresses show a real not-found page', async ({ page }) => {
   expect(response!.status()).toBe(404);
   await expect(page.getByRole('heading', { level: 1, name: 'Không tìm thấy trang' })).toBeVisible();
   await page.getByRole('link', { name: 'Về trang chủ' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Biết giờ sinh');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Khám phá bản mệnh');
   // The 404 document itself is logged by the browser as a failed load.
   expectClean(page, /404/);
 });

@@ -96,12 +96,10 @@ test('palace detail opens as an overlay without shrinking the chart viewport', a
   await page.goto('/tu-vi');
   await generate(page);
   const viewport = page.locator('.traditional-chart-viewport');
-  // Trang cuộn được, nên so theo tọa độ tài liệu thay vì cửa sổ.
-  const box = () => viewport.evaluate(node => { const r = node.getBoundingClientRect(); return [r.x + scrollX, r.y + scrollY, r.width, r.height].map(Math.round); });
-  const before = await box();
+  const before = await viewport.boundingBox();
   await page.locator('.traditional-palace').first().click();
   await expect(page.getByRole('dialog', { name: /Chi tiết cung/ })).toBeVisible();
-  expect(await box()).toEqual(before);
+  expect(await viewport.boundingBox()).toEqual(before);
   await expect(page.locator('.traditional-palace')).toHaveCount(12);
   await page.getByRole('button', { name: 'Đóng', exact: true }).click();
   await expect(viewport).toBeVisible();

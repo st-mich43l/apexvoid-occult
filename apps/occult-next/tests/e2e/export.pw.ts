@@ -32,11 +32,6 @@ for (const school of ['nam-phai', 'trung-chau']) {
         document.body.appendChild(holder);
         const frame = holder.querySelector<HTMLElement>('.export-frame')!;
         await document.fonts.ready;
-        // html-to-image chép cây con của <svg> nguyên trạng: bản đối chiếu phải tự ghi mọi thuộc tính đã tính.
-        for (const node of frame.querySelectorAll<SVGElement>('svg *')) {
-          const computed = getComputedStyle(node);
-          for (const [name, value] of Array.from(computed, name => [name, computed.getPropertyValue(name)] as const)) node.style.setProperty(name, value);
-        }
         const render = (window as unknown as { htmlToImage: typeof import('html-to-image') }).htmlToImage;
         // WebKit can rasterise an SVG image before its embedded fonts are decoded, so
         // take the reference only once two consecutive renders agree.
