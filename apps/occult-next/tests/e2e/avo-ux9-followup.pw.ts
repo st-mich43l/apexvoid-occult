@@ -69,3 +69,37 @@ test('the home page keeps a screen-reader heading but no visible lead texts', as
   await expect(page.getByText('Vòng ngoài, 12 địa chi')).toHaveCount(0);
   await expect(page.getByText('ô được tô trên vòng ngoài')).toHaveCount(0);
 });
+
+for (const [hours, minutes, branch, range] of [
+  [15, 42, 'Thân', '15–17'],
+  [12, 0, 'Ngọ', '11–13'],
+  [23, 30, 'Tý', '23–1'],
+  [0, 30, 'Tý', '23–1'],
+  [1, 0, 'Sửu', '1–3'],
+] as const) {
+  test(`the home compass marks ${hours}:${String(minutes).padStart(2, '0')} as giờ ${branch} and names its range`, async ({ page }) => {
+    await page.clock.install({ time: new Date(2026, 11, 17, hours, minutes) });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await expect(page.locator('.slot-range')).toHaveText(range);
+    await expect(page.locator('.slot-range')).toHaveCount(1);
+    await expect(page.locator('.needle')).toHaveCount(0);
+    const label = await page.getByRole('img', { name: /La bàn ba vòng/ }).getAttribute('aria-label');
+    expect(label).toContain(`giờ ${branch}, ${range} giờ`);
+  });
+}
+
+test('the home compass follows the clock into the next giờ', async ({ page }) => {
+  await page.clock.install({ time: new Date(2026, 11, 17, 16, 59) });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await expect(page.locator('.slot-range')).toHaveText('15–17');
+  await page.clock.runFor(2 * 60_000);
+  await expect(page.locator('.slot-range')).toHaveText('17–19');
+});
+
+test('the entry compass keeps following the chosen birth hour and names no range', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/tu-vi');
+  await expect(page.locator('.slot-range')).toHaveCount(0);
+});

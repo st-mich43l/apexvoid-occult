@@ -46,7 +46,7 @@
     ready = true;
     const tick = () => { hour = Math.floor(((new Date().getHours() + 1) % 24) / 2); };
     tick();
-    const timer = setInterval(tick, 60_000);
+    const timer = setInterval(tick, 30_000);
     return () => clearInterval(timer);
   });
 
@@ -108,7 +108,7 @@
       <p class="hero-note">Ngày sinh chỉ được giữ trong bộ nhớ của trang.</p>
     </div>
     <div class="hero-art">
-      <LaBan ring={hovered ?? pinned} {hour} />
+      <LaBan ring={hovered ?? pinned} {hour} showRange />
       <div class="ring-list">
         {#each rings as item (item.id)}
           <button type="button" aria-pressed={pinned === item.id} onclick={() => pinned = pinned === item.id ? null : item.id}
