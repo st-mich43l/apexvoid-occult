@@ -116,7 +116,7 @@
 /* Toàn màn hình: vừa trọn 12 cung */
 .chart-workspace:fullscreen, .chart-workspace.immersive { display: block; max-width: none; height: 100dvh; padding: 12px 24px; overflow: auto; background: var(--bg); }
 :is(.chart-workspace:fullscreen, .chart-workspace.immersive) :is(.chart-side, .chart-foot, .palace-map) { display: none; }
-:is(.chart-workspace:fullscreen, .chart-workspace.immersive) .traditional-chart-viewport { width: min(100%, calc((100dvh - 96px) * 960 / 992)); margin: 0 auto; }
+:is(.chart-workspace:fullscreen, .chart-workspace.immersive) .traditional-chart-viewport { width: min(100%, calc((100dvh - 96px) * var(--chart-aspect-ratio, 0.765))); margin: 0 auto; }
 body.chart-immersive .app-header, body.chart-immersive .mobile-nav { display: none !important; }
 .chart-workspace.immersive { position: fixed; inset: 0; z-index: 50; }
 

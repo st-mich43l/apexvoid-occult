@@ -213,11 +213,22 @@ test('UX-8 filters, PNG export, inspector dock, zoom, and fullscreen retain comp
   const starCount = await chart.locator('[data-star-identity]').count();
   for (const theme of ['dark', 'light'] as const) {
     await page.locator('.chart-toolbar .toolbar-actions select').selectOption(theme);
+    const exportedIdentities = page.evaluate(() => new Promise<string[]>(resolve => {
+      const readExport = () => {
+        const svg = document.querySelector<SVGSVGElement>('.traditional-chart-export .traditional-chart');
+        if (!svg) return;
+        const identities = [...svg.querySelectorAll<SVGTextElement>('[data-star-identity]')].map(node => node.dataset.starIdentity ?? '');
+        if (identities.length > 0) { observer.disconnect(); resolve(identities); }
+      };
+      const observer = new MutationObserver(readExport);
+      observer.observe(document.body, { childList: true, subtree: true });
+      readExport();
+    }));
     const downloadPromise = page.waitForEvent('download');
     await page.getByRole('button', { name: 'PNG' }).click();
     const exported = page.locator('.traditional-chart-export .traditional-chart');
     await expect(exported).toHaveAttribute('data-expected-stars', String(starCount));
-    expect(await exported.locator('[data-star-identity]').count()).toBe(starCount);
+    expect(await exportedIdentities).toHaveLength(starCount);
     const png = await downloadPromise;
     await png.saveAs(testInfo.outputPath(`avo-ux8-full-detail-${theme}.png`));
     expect(await png.path()).toBeTruthy();
@@ -249,6 +260,13 @@ test('UX-8 filters, PNG export, inspector dock, zoom, and fullscreen retain comp
 
   await page.getByRole('button', { name: 'Toàn màn hình' }).click();
   await expect.poll(() => page.locator('.chart-workspace').evaluate(node => node.matches(':fullscreen') || node.classList.contains('immersive'))).toBe(true);
+  const immersiveBounds = await page.locator('.traditional-chart-viewport').evaluate(node => {
+    const viewport = node.getBoundingClientRect();
+    const chart = node.querySelector('svg')!.getBoundingClientRect();
+    return { viewport: { width: viewport.width, height: viewport.height }, chart: { width: chart.width, height: chart.height }, screen: { width: innerWidth, height: innerHeight } };
+  });
+  expect(immersiveBounds.chart.width).toBeLessThanOrEqual(immersiveBounds.screen.width);
+  expect(immersiveBounds.chart.height).toBeLessThanOrEqual(immersiveBounds.viewport.height + 1);
   await page.keyboard.press('Escape');
   await expect.poll(() => page.locator('.chart-workspace').evaluate(node => !node.matches(':fullscreen') && !node.classList.contains('immersive'))).toBe(true);
 });

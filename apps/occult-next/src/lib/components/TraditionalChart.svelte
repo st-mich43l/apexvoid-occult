@@ -123,7 +123,7 @@
   >{text.text}{#if text.suffix}<tspan class="brightness" dx="4">{text.suffix}</tspan>{/if}</text>
 {/snippet}
 
-<div bind:this={viewport} class="traditional-chart-viewport" class:actual-size={viewMode === 'actual'} class:zoomed={zoomPercent > 100} role="region" aria-label="Lá số Tử Vi đầy đủ mười hai cung">
+<div bind:this={viewport} class="traditional-chart-viewport" class:actual-size={viewMode === 'actual'} class:zoomed={zoomPercent > 100} style={`--chart-aspect-ratio:${layout ? layout.width / layout.height : 0.765}`} role="region" aria-label="Lá số Tử Vi đầy đủ mười hai cung">
   <div class="traditional-chart-stage">
   {#if layout}
     <svg
