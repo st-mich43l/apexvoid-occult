@@ -409,7 +409,6 @@
  {#if mode === 'overview'}
   <PalaceMap {views} {selected} onselect={choose} title={[`${chart.solar.day}/${chart.solar.month}/${chart.solar.year}, giờ ${chart.birthHourBranch}`, `${chart.menhElement}, ${chart.cuc.name}`, `${chart.annualYear}, ${chart.nominalAge} tuổi`]} />
   <details class="full-chart" bind:open={fullChartOpen}><summary>Lá số đầy đủ</summary>
-  <p class="chart-pan-hint">Lá số rộng hơn màn hình để chữ dễ đọc, kéo ngang để xem đủ mười hai cung.</p>
   <ChartGrid {views} {selected} onselect={choose} school={resultSchool} {chart} {showPhi} showAnnual={showAnnualStars} {showTransformations} phiSource={showPhi ? selectedPhi?.source.index ?? null : null} phiTarget={showPhi ? selectedPhi?.target?.index ?? null : null} temporal={temporalPalaces} {viewMode} {zoomPercent} relationships={showRelations ? relationshipGeometry : []} />
   </details>
  {:else}<div class="reading-mode"><ChartMetadata {chart} school={resultSchool}/><div class="reading-list">{#each displayViews as view}<button class:active={view.palace.index === selected} onclick={() => choose(view.palace.index)}>{view.palace.name}<span>{view.palace.branch}</span></button>{/each}</div>{#if current}<PalaceInspector view={current} {showPhi} onPhi={(flow) => selectedPhi = flow}/>{/if}</div>{/if}

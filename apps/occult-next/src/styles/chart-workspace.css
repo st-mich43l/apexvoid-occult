@@ -101,7 +101,6 @@
 .related-palaces strong { font-weight: 600; }
 .related-palaces small { font-size: 15px; color: var(--muted); }
 
-.chart-pan-hint { display: none; }
 .palace-detail { display: none; }
 .palace-detail h3 { margin: 24px 0 8px; font-size: 14px; color: var(--muted); }
 
@@ -171,10 +170,6 @@ body.chart-immersive .app-header, body.chart-immersive .mobile-nav { display: no
   .palace-map b { font-weight: 600; }
   .palace-map-center { grid-area: 2 / 2 / 4 / 4; display: flex; flex-direction: column; justify-content: center; padding: 0 12px; font-size: 14px; }
   .full-chart { margin: 20px -12px 0; }
-  .chart-workspace:not(:fullscreen, .immersive) .chart-pan-hint { display: block; margin: 0 12px 8px; color: var(--muted); font-size: 14px; line-height: 1.45; }
-  /* Lá số rộng hơn màn hình, kéo ngang để đọc: chữ lớn gấp đôi so với thu nhỏ vừa khít. */
-  .chart-workspace:not(:fullscreen, .immersive) .full-chart .traditional-chart-viewport:not(.actual-size) { width: 100%; aspect-ratio: auto; overflow: auto hidden; overscroll-behavior-x: contain; }
-  .chart-workspace:not(:fullscreen, .immersive) .full-chart .traditional-chart-viewport:not(.actual-size) .traditional-chart-stage { width: var(--chart-mobile-w, 720px); }
   .full-chart > summary { padding-left: 12px; }
   .full-chart > summary { display: list-item; min-height: 44px; font-size: 16px; font-weight: 600; cursor: pointer; }
   .workspace.chart-workspace { padding: 8px 20px 96px; }

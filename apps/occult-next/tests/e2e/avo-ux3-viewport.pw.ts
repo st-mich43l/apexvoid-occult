@@ -65,19 +65,16 @@ for (const viewport of acceptanceViewports) {
     expect(geometry.transform).toBe('none');
     expect(geometry.chart.left).toBeGreaterThanOrEqual(geometry.region.left - 1);
     expect(geometry.chart.top).toBeGreaterThanOrEqual(geometry.region.top - 1);
-    // Từ 760px trở xuống lá số rộng hơn màn hình và kéo ngang; chiều dọc vẫn phải vừa khít.
-    const scrolls = viewport.width <= 760;
-    if (scrolls) expect(geometry.chart.width).toBeGreaterThan(geometry.region.width);
-    else expect(geometry.chart.right).toBeLessThanOrEqual(geometry.region.right + 1);
+    expect(geometry.chart.right).toBeLessThanOrEqual(geometry.region.right + 1);
     expect(geometry.chart.bottom).toBeLessThanOrEqual(geometry.region.bottom + 1);
-    if (!scrolls) expect(geometry.scrollWidth).toBeLessThanOrEqual(geometry.clientWidth + 1);
+    expect(geometry.scrollWidth).toBeLessThanOrEqual(geometry.clientWidth + 1);
     expect(geometry.scrollHeight).toBeLessThanOrEqual(geometry.clientHeight + 1);
     const pageGeometry = await page.evaluate(() => ({ width: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth }));
     expect(pageGeometry.width).toBeLessThanOrEqual(pageGeometry.clientWidth + 1);
     for (const cell of geometry.cells) {
       expect(cell.left).toBeGreaterThanOrEqual(geometry.region.left - 1);
       expect(cell.top).toBeGreaterThanOrEqual(geometry.region.top - 1);
-      expect(cell.right).toBeLessThanOrEqual((scrolls ? geometry.chart : geometry.region).right + 1);
+      expect(cell.right).toBeLessThanOrEqual(geometry.region.right + 1);
       expect(cell.bottom).toBeLessThanOrEqual(geometry.region.bottom + 1);
     }
     for (const part of geometry.essentials) {
@@ -146,9 +143,7 @@ test('resize, rotation, fonts, themes and temporal overlays keep the chart fitte
     await expect.poll(() => page.locator('.traditional-chart-viewport').evaluate(region => {
       const rect = region.querySelector('.traditional-chart')!.getBoundingClientRect();
       const bounds = region.getBoundingClientRect();
-      // Điện thoại (≤760px): lá số rộng hơn khung và kéo ngang, chỉ chiều dọc phải vừa.
-      const rightFits = window.innerWidth <= 760 ? rect.width >= bounds.width : rect.right <= bounds.right + 1;
-      return rect.left >= bounds.left - 1 && rect.top >= bounds.top - 1 && rightFits && rect.bottom <= bounds.bottom + 1;
+      return rect.left >= bounds.left - 1 && rect.top >= bounds.top - 1 && rect.right <= bounds.right + 1 && rect.bottom <= bounds.bottom + 1;
     })).toBe(true);
   };
   await page.setViewportSize({ width: 390, height: 844 });

@@ -44,25 +44,28 @@ test('centre text carries no stroke, so Vietnamese glyphs are not overpainted in
 });
 
 for (const width of [360, 390, 430]) {
-  test(`the phone chart is wider than the screen so chart text stays readable at ${width}px`, async ({ page }) => {
+  test(`the phone chart fits the screen without sideways scrolling at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await generate(page);
-    const metrics = await page.evaluate(() => {
-      const region = document.querySelector<HTMLElement>('.traditional-chart-viewport')!;
-      const svg = document.querySelector<SVGSVGElement>('.traditional-chart')!;
-      const scale = svg.getBoundingClientRect().width / Number(svg.dataset.intrinsicWidth);
-      const minor = document.querySelector('.traditional-palace .minor-star')!;
-      return { scrolls: region.scrollWidth > region.clientWidth, minorPx: Number.parseFloat(getComputedStyle(minor).fontSize) * scale, pageFits: document.documentElement.scrollWidth <= document.documentElement.clientWidth };
-    });
-    expect(metrics.scrolls).toBe(true);
-    expect(metrics.pageFits).toBe(true);
-    expect(metrics.minorPx).toBeGreaterThanOrEqual(8.5);
-    await expect(page.locator('.chart-pan-hint')).toBeVisible();
+    expect(await page.locator('.traditional-chart-viewport').evaluate(region => region.scrollWidth <= region.clientWidth + 1)).toBe(true);
   });
 }
 
-test('the pan hint is phone-only', async ({ page }) => {
+for (const width of [390, 1440]) {
+  test(`the header shows the logo beside the wordmark at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/');
+    const brand = page.getByRole('link', { name: 'ApexVoid Occult — Trang chủ' });
+    await expect(brand.locator('svg.brand-logo')).toBeVisible();
+    await expect(brand).toContainText('Apexvoid');
+  });
+}
+
+test('the home page keeps a screen-reader heading but no visible lead texts', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await generate(page);
-  await expect(page.locator('.chart-pan-hint')).toBeHidden();
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Biết giờ sinh');
+  await expect(page.locator('.hero-lead, .ring-list span')).toHaveCount(0);
+  await expect(page.getByText('Vòng ngoài, 12 địa chi')).toHaveCount(0);
+  await expect(page.getByText('ô được tô trên vòng ngoài')).toHaveCount(0);
 });

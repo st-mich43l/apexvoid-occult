@@ -128,13 +128,11 @@ test('UX-8 complete star semantics and measured chart fit at the required viewpo
     await generate(page, school);
     for (const viewport of viewports) {
       await page.setViewportSize({ width: viewport.width, height: viewport.height });
-      const scrolls = viewport.width <= 760;
       await expect.poll(async () => {
         const metrics = await inspectChart(page);
-        // Điện thoại (≤760px): lá số rộng hơn khung và kéo ngang để chữ đọc được.
-        return (scrolls ? metrics.displayed.width >= metrics.viewport.width : metrics.displayed.width <= metrics.viewport.width + 1)
+        return metrics.displayed.width <= metrics.viewport.width + 1
           && metrics.displayed.height <= metrics.viewport.height + 1
-          && (scrolls || metrics.viewport.scrollWidth <= metrics.viewport.clientWidth + 1)
+          && metrics.viewport.scrollWidth <= metrics.viewport.clientWidth + 1
           && metrics.viewport.scrollHeight <= metrics.viewport.clientHeight + 1;
       }).toBe(true);
       const metrics = await inspectChart(page);
@@ -147,7 +145,7 @@ test('UX-8 complete star semantics and measured chart fit at the required viewpo
       expect(metrics.clippedText, `${school} ${viewport.name}: clipped palace text`).toEqual([]);
       expect(metrics.metadataInside).toBe(true);
       expect(metrics.phiRendered).toBe(metrics.phiExpected);
-      if (!scrolls) expect(metrics.viewport.scrollWidth).toBeLessThanOrEqual(metrics.viewport.clientWidth + 1);
+      expect(metrics.viewport.scrollWidth).toBeLessThanOrEqual(metrics.viewport.clientWidth + 1);
       expect(metrics.viewport.scrollHeight).toBeLessThanOrEqual(metrics.viewport.clientHeight + 1);
       expect(metrics.intrinsic.width / metrics.intrinsic.height).toBeLessThan(1);
       expect(metrics.fonts.beVietnamAverageWidth).toBeGreaterThan(0);

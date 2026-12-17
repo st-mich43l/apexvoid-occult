@@ -17,7 +17,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 /* Khung trang */
 .app-header { border: 0; background: var(--bg); }
 .app-header-inner { max-width: 1440px; min-height: 72px; padding-inline: 40px; gap: 32px; }
-.app-header .brand { font: 600 24px/1.3 var(--font-display); letter-spacing: 0; }
+.app-header .brand { display: inline-flex; align-items: center; gap: 10px; font: 600 24px/1.3 var(--font-display); letter-spacing: 0; }
+.app-header .brand-logo { display: block; flex: none; width: 34px; height: 34px; }
 .desktop-nav { gap: 0; }
 .desktop-nav a { min-height: 44px; padding: 0 14px; border-radius: 0; border-bottom: 2px solid transparent; color: var(--muted); font-size: 16px; font-weight: 400; }
 .desktop-nav a:hover { color: var(--text); }
@@ -126,6 +127,7 @@ body > main, #main { width: 100%; }
   .wrap, .app-header-inner, .app-footer { padding-inline: 20px; }
   .app-header-inner { min-height: 56px; }
   .app-header .brand { font-size: 22px; }
+  .app-header .brand-logo { width: 30px; height: 30px; }
   .page-header h1 { font-size: 40px; }
   .app-footer { display: none; }
   .workspace.entry { padding-top: 20px; }

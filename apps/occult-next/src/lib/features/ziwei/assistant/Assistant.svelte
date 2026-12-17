@@ -52,7 +52,7 @@
   {#each suggestions as topic}<button type="button" aria-label={`Gợi ý: ${topic}`} disabled={busy} onclick={() => question = `Hãy luận giải ${topic.toLocaleLowerCase('vi')} của lá số này theo quan niệm truyền thống.`}>{topic}</button>{/each}
  </div>
  <form onsubmit={(event) => { event.preventDefault(); void submit(); }}><label for="assistant-question">Câu hỏi của bạn</label><textarea id="assistant-question" rows="3" bind:value={question} onkeydown={keydown} disabled={busy} placeholder="Viết câu hỏi về lá số"></textarea><div class="composer-actions"><small>Enter để gửi</small>{#if busy}<button type="button" class="outline-button" onclick={() => controller?.abort()}>Dừng luận giải</button>{:else}<button type="submit" class="button" disabled={!question.trim()}>Gửi câu hỏi</button>{/if}</div></form>
- <details class="privacy"><summary>Câu hỏi và dữ liệu lá số được gửi tới backend và Gemini.</summary><p>Backend có thể lưu quan sát từ lá số và sự kiện tự thuật; xóa hội thoại tại đây không xóa các bản ghi đó. Nội dung mang tính học tập, không thay thế tư vấn chuyên môn. Lập lá số khác sẽ xóa hội thoại này.</p><label><input type="checkbox" bind:checked={includeProfile} disabled={busy}/> Gửi thêm tên, nghề nghiệp và tình trạng quan hệ từ hồ sơ</label></details>
+ <div class="privacy"><label><input type="checkbox" bind:checked={includeProfile} disabled={busy}/> Gửi thêm tên, nghề nghiệp và tình trạng quan hệ từ hồ sơ</label></div>
  {/if}
 </section>
 <style>
@@ -81,8 +81,6 @@
  .composer-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
  .composer-actions small { font-size: 14px; color: var(--muted); }
  .privacy { font-size: 14px; line-height: 1.55; color: var(--muted); }
- .privacy summary { cursor: pointer; }
- .privacy p { margin: 8px 0; }
  .privacy label { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text); }
  .privacy input { width: 20px; height: 20px; flex: none; accent-color: var(--gold); }
  .unavailable, .error { margin: 0; padding: 14px; background: var(--elevated); font-size: 15px; }
