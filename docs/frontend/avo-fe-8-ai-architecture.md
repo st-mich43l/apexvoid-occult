@@ -1,9 +1,0 @@
-# FE-8 native interpretation architecture
-
-The native Tử Vi workspace renders an assistant for its generated chart. `captureContext` serializes the authoritative chart through the existing `serializeChart` and `buildChartText` functions and captures the generated birth input and school; the form draft is never the source of chart context. Optional profile fields are sent only when explicitly selected. A generated input/school/year key destroys the old conversation and aborts its request when chart identity changes. Conversation and birth data remain in memory; normal navigation away destroys the conversation.
-
-`transport.ts` sends the generated OpenAPI request aliases to same-origin `/api/interpret`. A single 409 is parsed with the existing runtime parser; anchor, count, distinct years and 1900–2100 bounds are checked before the existing TypeScript core calculates foreign-year snapshots. A second 409 fails. It never changes year metadata in an existing chart. `stream.ts` decodes UTF-8 incrementally and parses SSE lines, preserving partial responses and requiring a done event. Request IDs, AbortController, cleanup, and a busy guard prevent stale updates. Only complete turns enter the bounded history; retry requires a user action.
-
-The UI renders model output as plain text, so raw HTML and links are not executed. Nam Phái is available through the existing backend; Trung Châu and unknown schools fail closed. Neither frontend availability nor a language-model answer establishes scientific validation. The backend retains final policy enforcement, rate limiting, school-aware retrieval, prompt construction and Gemini configuration.
-
-Validation and outstanding items are in [readiness](avo-fe-8-readiness.md). The [FE-7 content questions](avo-fe-7-content-parity.md) remain subject to expert review.

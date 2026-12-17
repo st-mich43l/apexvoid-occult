@@ -1,5 +1,0 @@
-# Follow-up: verify and deploy an immutable frontend/backend image pair
-
-FE-6 does not close the shared infrastructure gap identified in FE-5: container smoke can test one build and the reusable release workflow can subsequently rebuild its images. The shared digest deployment option accepts one image, while this product deploys a frontend/backend pair. A locally tested image ID is not a published digest or proof of a deployed image.
-
-Coordinate a backward-compatible change across `action-library` and `ansible-library`: build both images once, publish under immutable revision tags, record both registry digests as a release manifest, smoke-test those exact digests together, and pass both digests through deployment, revision verification and rollback. Preserve single-image callers and existing image/container/network conventions. Validate one- and two-image projects, failed smoke, partial publication, deployment failure and automatic rollback. Record deployed frontend and backend digests and verify both after deployment. Until then retain existing post-deployment verification and rollback; do not claim build-to-deployment digest identity.
