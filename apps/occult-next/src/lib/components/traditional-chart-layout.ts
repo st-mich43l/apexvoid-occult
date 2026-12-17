@@ -133,6 +133,7 @@ function starText(star: StarView): { text: string; suffix?: string; title: strin
 function temporalLabels(view: PalaceView): string[] {
   const { palace } = view;
   return [
+    palace.isThan ? '<Thân>' : '',
     palace.majorFortune?.active ? 'Đại vận hiện tại' : '',
     palace.isSmallLimitPalace ? 'Tiểu Hạn' : '',
     palace.isTaiTuePalace ? 'Lưu Thái Tuế' : '',
@@ -174,7 +175,6 @@ function buildCell(view: PalaceView, options: ChartLayoutOptions, measure: TextM
   const columnAnchor = ['start', 'end'] as const;
 
   texts.push({ text: palace.name, x: padding, y: CHART.palaceY, anchor: 'start', role: 'palace', weight: 600 });
-  if (palace.isThan) texts.push({ text: '<Thân>', x: padding + measure(palace.name, 'palace', 600) + 10, y: CHART.palaceY, anchor: 'start', role: 'annotation', weight: 600 });
   if (palace.majorFortune) texts.push({ text: `${palace.majorFortune.start}–${palace.majorFortune.end}`, x: width - padding, y: CHART.palaceY, anchor: 'end', role: 'header', weight: 400 });
 
   const addStar = (star: StarView, x: number, y: number, role: 'major' | 'minor', anchor: 'start' | 'middle' | 'end' = 'start') => {

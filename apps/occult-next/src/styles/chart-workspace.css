@@ -1,4 +1,6 @@
 /* Màn Tử Vi. Lá số là khối độc lập: bề rộng chỉ phụ thuộc cửa sổ, chiều cao theo tỉ lệ 1120:1360. */
+/* Lá số vừa trọn một màn hình: bề rộng theo chiều cao cửa sổ, không nhỏ hơn 840px để chữ còn đọc được. */
+.chart-workspace { --chart-fit: clamp(840px, calc((100dvh - 176px) * 1120 / 1360), 1120px); }
 .chart-workspace { display: grid; grid-template-columns: minmax(0, 1120px); justify-content: center; gap: 28px; max-width: 1640px; }
 .chart-column { min-width: 0; }
 .workspace.chart-entry { display: flex; flex-direction: column; align-items: flex-start; }
@@ -42,7 +44,7 @@
 /* Lá số */
 .chart-panel { padding: 0; background: none; }
 .full-chart > summary { display: none; }
-.traditional-chart-viewport { position: relative; width: 100%; aspect-ratio: 1120 / 1360; overflow: hidden; }
+.traditional-chart-viewport { position: relative; width: min(100%, var(--chart-fit, 1120px)); margin-inline: auto; aspect-ratio: 1120 / 1360; overflow: hidden; }
 .traditional-chart-viewport.actual-size, .traditional-chart-viewport.zoomed { overflow: auto; overscroll-behavior: contain; }
 .traditional-chart-stage { width: 100%; }
 .traditional-chart { display: block; max-width: none; height: auto; aspect-ratio: 1120 / 1360; margin: 0 auto; font-family: var(--font-chart); text-rendering: geometricPrecision; }
@@ -103,7 +105,8 @@
   .chart-workspace { grid-template-columns: 1120px 400px; }
   body:has(.chart-workspace) :is(.app-header-inner, .app-footer) { max-width: 1628px; }
   /* Tiêu đề trang cao 54px + 16px lề: cột bên bắt đầu ngang mép trên lá số và cao đúng bằng lá số. */
-  .chart-side { display: flex; flex-direction: column; gap: 2px; height: 1360px; margin-top: 70px; }
+  .chart-side { display: flex; flex-direction: column; gap: 2px; height: calc(var(--chart-fit) * 1360 / 1120); margin-top: 70px; margin-left: calc(var(--chart-fit) - 1120px); }
+  .traditional-chart-viewport { margin-inline: 0; }
   .palace-summary { display: block; padding: 20px 22px 8px; background: var(--surface); }
   .palace-summary h2 { margin: 0; font-size: 32px; line-height: 1.35; }
   .palace-summary p { margin: 0 0 14px; color: var(--muted); }
