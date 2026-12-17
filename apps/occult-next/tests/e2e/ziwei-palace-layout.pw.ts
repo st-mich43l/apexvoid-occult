@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { openWorkspaceOptions } from './helpers/workspace-actions';
+import { selectTheme } from './helpers/theme';
 
 async function generate(page: import('@playwright/test').Page, school: 'nam-phai' | 'trung-chau') {
   await page.goto('/tu-vi');
@@ -96,7 +97,7 @@ test('traditional palace anatomy, two schools, temporal filters, font glyphs and
     expect(fontStatus.family).toContain('Be Vietnam Pro');
 
     for (const appearance of ['dark', 'light'] as const) {
-      await page.getByLabel('Giao diện', { exact: true }).selectOption(appearance);
+      await selectTheme(page, appearance);
       if (appearance === 'dark') {
         await page.getByRole('button', { name: 'Hồ sơ', exact: true }).click();
         await page.getByRole('button', { name: 'Đóng hồ sơ' }).click();
@@ -129,7 +130,9 @@ test('mobile chart keeps every star available and opens readable palace details'
   await page.setViewportSize({ width: 390, height: 844 });
   await generate(page, 'nam-phai');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
-  expect(await page.locator('.traditional-chart-viewport').evaluate(node => node.scrollWidth <= node.clientWidth + 1 && node.scrollHeight <= node.clientHeight + 1)).toBe(true);
+  expect(await page.locator('.traditional-chart-viewport').evaluate(node => node.scrollHeight <= node.clientHeight + 1)).toBe(true);
+  // Lá số rộng hơn màn hình điện thoại để chữ đủ lớn, kéo ngang để đọc.
+  expect(await page.locator('.traditional-chart-viewport').evaluate(node => node.scrollWidth > node.clientWidth)).toBe(true);
   expect(await page.locator('.traditional-palace').first().evaluate(node => node.getBoundingClientRect().width)).toBeGreaterThanOrEqual(90);
   const starVisibility = await page.locator('.traditional-palace .minor-star').evaluateAll(stars => stars.every(star => getComputedStyle(star).visibility === 'visible' && star.getAttribute('aria-hidden') !== 'true'));
   expect(starVisibility).toBe(true);

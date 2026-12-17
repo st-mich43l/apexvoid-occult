@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readFile } from 'node:fs/promises';
+import { selectTheme } from './helpers/theme';
 
 test('real charts, school switch, inspector, themes and PNG export', async ({ page }, testInfo) => {
  await page.goto('/');
@@ -16,7 +17,7 @@ test('real charts, school switch, inspector, themes and PNG export', async ({ pa
  await page.getByLabel('Trường phái').selectOption('trung-chau');
  await page.getByRole('button',{name:'Cập nhật lá số'}).click();
  await expect(page.locator('.traditional-metadata')).toContainText('Trung Châu');
- await page.getByLabel('Giao diện', {exact:true}).selectOption('dark');
+ await selectTheme(page, 'dark');
  await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
  await page.reload();
  await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
@@ -68,7 +69,7 @@ test('system appearance follows OS changes and handles storage errors', async ({
  await expect(page.locator('html')).toHaveAttribute('data-theme','light');
  await page.emulateMedia({colorScheme:'dark'});
  await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
- await page.getByRole('combobox',{name:'Giao diện',exact:true}).selectOption('light');
+ await selectTheme(page, 'light');
  await expect(page.locator('html')).toHaveAttribute('data-theme','light');
 });
 
@@ -108,7 +109,7 @@ test('exports from reading mode in either appearance and preserves chart state',
    await download.saveAs(testInfo.outputPath(`export-${appearance}.png`));
  }
  expect(brightness[0]!).toBeGreaterThan(brightness[1]! + 100);
- await page.getByRole('combobox',{name:'Giao diện',exact:true}).selectOption('light');
+ await selectTheme(page, 'light');
  await expect(page.locator('.reading-list button')).toHaveCount(12);
  await page.setViewportSize({width:390,height:844});
  await expect(page.locator('.reading-list button')).toHaveCount(12);
@@ -136,13 +137,13 @@ test('theme and selected palace survive changes, navigation and resizing', async
  await expect(page.locator('.traditional-palace')).toHaveCount(12);
  const selected = page.locator('.traditional-palace[aria-pressed="true"]');
  const palaceIndex = await selected.getAttribute('data-palace-index');
- await page.getByRole('combobox',{name:'Giao diện',exact:true}).selectOption('light');
+ await selectTheme(page, 'light');
  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content','#D2DED4');
  await expect(selected).toHaveAttribute('data-palace-index', palaceIndex!);
  await page.setViewportSize({width:390,height:844});
  await expect(selected).toHaveAttribute('data-palace-index', palaceIndex!);
  const other=await context.newPage(); await other.goto('/');
- await other.getByRole('combobox',{name:'Giao diện',exact:true}).selectOption('dark');
+ await selectTheme(other, 'dark');
  await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
  await expect(selected).toHaveAttribute('data-palace-index', palaceIndex!);
  await other.close();
@@ -154,7 +155,7 @@ test('both appearances pass axe in chart, reading and drawer states', async ({pa
  await page.getByRole('button',{name:'Lập lá số'}).click();
  await expect(page.locator('.traditional-palace')).toHaveCount(12);
  for (const theme of ['light','dark']) {
-   await page.getByRole('combobox',{name:'Giao diện',exact:true}).selectOption(theme);
+   await selectTheme(page, theme);
    const chart = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
    expect(chart.violations, `chart accessibility in ${theme}`).toEqual([]);
  }
@@ -173,7 +174,7 @@ test('showcase and empty state axe in both themes', async ({page}) => {
  for (const path of ['/design-system','/tu-vi']) {
    await page.goto(path);
    for (const theme of ['light','dark','light','dark']) {
-     await page.getByRole('combobox',{name:'Giao diện',exact:true}).selectOption(theme);
+     await selectTheme(page, theme);
      const report = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
      expect(report.violations, `accessibility on ${path} immediately after switching to ${theme}`).toEqual([]);
    }

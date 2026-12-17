@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { openAnalysisDrawer } from './helpers/workspace-actions';
+import { selectTheme } from './helpers/theme';
 
 test('analysis modules are accessible in both appearances', async ({ page, browserName }, testInfo) => {
   test.skip(browserName !== 'chromium', 'representative axe and visual review uses pinned Chromium');
@@ -17,7 +18,7 @@ test('analysis modules are accessible in both appearances', async ({ page, brows
     ['Xem Lưu Nguyệt', 'Lưu Nguyệt'],
   ];
   for (const theme of ['light', 'dark']) {
-    await page.getByRole('combobox', { name: 'Giao diện', exact: true }).selectOption(theme);
+    await selectTheme(page, theme, { force: true });
     for (const [button, region] of modules) {
       await analysis.getByRole('button', { name: button, exact: true }).click();
       const panel = analysis.getByRole('region', { name: region, exact: true });

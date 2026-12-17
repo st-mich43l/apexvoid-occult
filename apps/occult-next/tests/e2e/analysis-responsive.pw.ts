@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { openAnalysisDrawer } from './helpers/workspace-actions';
+import { selectTheme } from './helpers/theme';
 
 test('analysis views fit the responsive workspace', async ({ page, browserName }, testInfo) => {
   test.setTimeout(120000);
@@ -19,7 +20,7 @@ test('analysis views fit the responsive workspace', async ({ page, browserName }
   for (const width of [320, 360, 390, 430, 768, 1024, 1280, 1440, 1920, 2560]) {
     await page.setViewportSize({ width, height: width < 768 ? 844 : 900 });
     for (const theme of ['light', 'dark']) {
-      await page.getByRole('combobox', { name: 'Giao diện', exact: true }).selectOption(theme);
+      await selectTheme(page, theme, { force: true });
       for (const [button, region, key] of modules) {
         await analysis.getByRole('button', { name: button, exact: true }).click();
         const panel = analysis.getByRole('region', { name: region, exact: true });

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { selectTheme } from './helpers/theme';
 
 const viewports = [
   { name: 'desktop-1280x720', width: 1280, height: 720 },
@@ -61,7 +62,7 @@ test('native chart geometry and complete star lists across supported viewports',
         expect(cell.height).toBeGreaterThan(0);
         expect(cell.x).toBeGreaterThanOrEqual(metrics.region.x - 1);
         expect(cell.y).toBeGreaterThanOrEqual(metrics.region.y - 1);
-        expect(cell.right).toBeLessThanOrEqual(metrics.region.right + 1);
+        expect(cell.right).toBeLessThanOrEqual((viewport.width <= 760 ? metrics.grid : metrics.region).right + 1);
         expect(cell.bottom).toBeLessThanOrEqual(metrics.region.bottom + 1);
       }
       const starTextFits = await page.locator('.traditional-palace').evaluateAll(cells => cells.every(cell => {
@@ -73,20 +74,20 @@ test('native chart geometry and complete star lists across supported viewports',
       }));
       expect(starTextFits).toBe(true);
 
-      await page.getByLabel('Giao diện', { exact: true }).selectOption('dark');
+      await selectTheme(page, 'dark');
       await page.screenshot({
         path: testInfo.outputPath(`avo-ux4-${school}-${viewport.name}-dark.png`),
         fullPage: false,
         animations: 'disabled',
       });
       if (['desktop-1366x768', 'desktop-1920x1080', 'desktop-2560x1440', 'mobile-390x844', 'mobile-landscape-844x390'].includes(viewport.name)) {
-        await page.getByLabel('Giao diện', { exact: true }).selectOption('light');
+        await selectTheme(page, 'light');
         await page.screenshot({
           path: testInfo.outputPath(`avo-ux4-${school}-${viewport.name}-light.png`),
           fullPage: false,
           animations: 'disabled',
         });
-        await page.getByLabel('Giao diện', { exact: true }).selectOption('dark');
+        await selectTheme(page, 'dark');
       }
 
       await page.getByRole('button', { name: 'Kích thước tự nhiên' }).click();

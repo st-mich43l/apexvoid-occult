@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { selectTheme } from './helpers/theme';
 
 test('Bát Tự responsive workspace, accessibility and profile privacy', async ({ page, browserName }, testInfo) => {
   test.skip(browserName !== 'chromium', 'representative responsive/axe matrix uses Chromium');
@@ -11,7 +12,7 @@ test('Bát Tự responsive workspace, accessibility and profile privacy', async 
   for (const width of [320, 360, 390, 430, 768, 1024, 1280, 1440, 1920, 2560]) {
     await page.setViewportSize({ width, height: width < 768 ? 844 : 900 });
     for (const theme of ['dark', 'light']) {
-      await page.getByRole('combobox', { name: 'Giao diện', exact: true }).selectOption(theme);
+      await selectTheme(page, theme);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px ${theme}`).toBe(true);
       if (width === 390 || width === 1440) {
         await expect.poll(async () => page.locator('.bazi-timeline').evaluate(element => { const active = element.querySelector('[aria-pressed="true"]'); if (!active) return true; const outer = element.getBoundingClientRect(); const inner = active.getBoundingClientRect(); return inner.left >= outer.left - 1 && inner.right <= outer.right + 1; })).toBe(true);

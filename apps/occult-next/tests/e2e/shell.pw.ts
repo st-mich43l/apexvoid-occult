@@ -1,9 +1,10 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { selectTheme, themeChoice } from './helpers/theme';
 
 const nav = (page: Page) => page.getByRole('navigation', { name: 'Điều hướng chính' });
 const noOverflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
-const theme = (page: Page) => page.getByRole('combobox', { name: 'Giao diện', exact: true });
+const theme = (page: Page) => page.getByRole('group', { name: 'Giao diện', exact: true });
 async function violations(page: Page) {
   const report = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   return report.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
@@ -19,7 +20,7 @@ for (const width of [320, 360, 390, 430, 768, 1024, 1280, 1440, 1920, 2560]) {
     for (const appearance of ['dark', 'light'] as const) {
       for (const path of ['/', '/tu-vi', '/kinh-dich']) {
         await page.goto(path);
-        await theme(page).selectOption(appearance);
+        await selectTheme(page, appearance);
         if (path === '/tu-vi') await generate(page);
         expect(await noOverflow(page), `${path} overflows in ${appearance}`).toBe(true);
         const tablet = width >= 768 && width < 1024;
@@ -36,7 +37,7 @@ test('system appearance follows the OS in every layout', async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ colorScheme: 'light' });
     await page.goto('/kinh-dich');
-    await expect(theme(page)).toHaveValue('system');
+    await expect(themeChoice(page, 'system')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
     await page.emulateMedia({ colorScheme: 'dark' });
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
@@ -186,7 +187,7 @@ test('unknown client routes render the not-found page', async ({ page }) => {
   await page.goto('/khong-co-trang-nay');
   await expect(page.getByRole('heading', { level: 1, name: 'Không tìm thấy trang' })).toBeVisible();
   for (const appearance of ['light', 'dark']) {
-    await theme(page).selectOption(appearance);
+    await selectTheme(page, appearance);
     expect(await violations(page)).toEqual([]);
   }
 });
@@ -197,7 +198,7 @@ for (const width of [390, 820, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
       for (const appearance of ['light', 'dark', 'light', 'dark'] as const) {
-        await theme(page).selectOption(appearance);
+        await selectTheme(page, appearance);
         expect(await violations(page), `${path} at ${width}px after switching to ${appearance}`).toEqual([]);
       }
     });
@@ -208,7 +209,7 @@ for (const appearance of ['light', 'dark'] as const) {
   test(`navigation drawer closes on Escape and passes axe in ${appearance}`, async ({ page }) => {
     await page.setViewportSize({ width: 820, height: 900 });
     await page.goto('/');
-    await theme(page).selectOption(appearance);
+    await selectTheme(page, appearance);
     const trigger = page.getByRole('button', { name: 'Mở điều hướng' });
     await trigger.click();
     const dialog = page.getByRole('dialog', { name: 'Điều hướng' });

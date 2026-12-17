@@ -65,7 +65,8 @@
 .chart-text .brightness { font-weight: 500; }
 .mutagen-badge { fill: var(--highlight-surface); }
 .center-seal { fill: var(--gold); fill-opacity: .22; font-family: var(--font-chart-han); pointer-events: none; }
-.traditional-metadata .chart-text { paint-order: stroke; stroke: var(--bg); stroke-width: 10px; stroke-linejoin: round; }
+.metadata-halo { pointer-events: none; }
+.metadata-halo text { fill: var(--bg); stroke: var(--bg); stroke-width: 10px; stroke-linejoin: round; }
 .relationship-line { stroke: var(--relationship); stroke-width: 1.5; stroke-opacity: .3; pointer-events: none; }
 .relationship-line.role-opposite { stroke-dasharray: 6 6; }
 .boundary-marker { pointer-events: none; }
@@ -169,6 +170,9 @@ body.chart-immersive .app-header, body.chart-immersive .mobile-nav { display: no
   .palace-map b { font-weight: 600; }
   .palace-map-center { grid-area: 2 / 2 / 4 / 4; display: flex; flex-direction: column; justify-content: center; padding: 0 12px; font-size: 14px; }
   .full-chart { margin: 20px -12px 0; }
+  /* Lá số rộng hơn màn hình, kéo ngang để đọc: chữ lớn gấp đôi so với thu nhỏ vừa khít. */
+  .chart-workspace:not(:fullscreen, .immersive) .full-chart .traditional-chart-viewport:not(.actual-size) { width: 100%; aspect-ratio: auto; overflow: auto hidden; overscroll-behavior-x: contain; }
+  .chart-workspace:not(:fullscreen, .immersive) .full-chart .traditional-chart-viewport:not(.actual-size) .traditional-chart-stage { width: var(--chart-mobile-w, 720px); }
   .full-chart > summary { padding-left: 12px; }
   .full-chart > summary { display: list-item; min-height: 44px; font-size: 16px; font-weight: 600; cursor: pointer; }
   .workspace.chart-workspace { padding: 8px 20px 96px; }
