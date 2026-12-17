@@ -1,0 +1,1170 @@
+[
+  {
+    "school": "nam-phai",
+    "viewport": "desktop-1366x768",
+    "intrinsic": {
+      "width": 960,
+      "height": 1256
+    },
+    "displayed": {
+      "width": 377,
+      "height": 493.234375
+    },
+    "fitScale": 0.39270252786624205,
+    "expectedStars": 123,
+    "renderedStars": 123,
+    "clippedStarCount": 0,
+    "clippedTextCount": 0,
+    "metadataInside": true,
+    "phiExpected": 0,
+    "phiRendered": 0,
+    "actualFontSizes": {
+      "palace": {
+        "intrinsic": 15,
+        "rendered": 5.890537917993631,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "700"
+      },
+      "major": {
+        "intrinsic": 20,
+        "rendered": 7.854050557324841,
+        "family": "\"Lora Variable\"",
+        "weight": "700"
+      },
+      "minor": {
+        "intrinsic": 15,
+        "rendered": 5.890537917993631,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "500"
+      },
+      "annotation": {
+        "intrinsic": 12,
+        "rendered": 4.712430334394904,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "600"
+      },
+      "footer": {
+        "intrinsic": 12,
+        "rendered": 4.712430334394904,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "600"
+      },
+      "center": {
+        "intrinsic": 14.5,
+        "rendered": 5.69418665406051,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "400"
+      },
+      "cjk": {
+        "intrinsic": 12,
+        "rendered": 4.712430334394904,
+        "family": "\"Noto Serif TC\"",
+        "weight": "400"
+      },
+      "minorBase": 15,
+      "minorDisplayed": 5.890537917993631
+    },
+    "fontWidthsAndCoverage": {
+      "beVietnamAverageWidth": 68.7,
+      "loraAverageWidth": 88.23333333333333,
+      "vietnameseGlyphs": true,
+      "loraLoaded": true,
+      "cjkGlyphs": true
+    }
+  },
+  {
+    "school": "nam-phai",
+    "viewport": "desktop-1440x900",
+    "intrinsic": {
+      "width": 960,
+      "height": 1256
+    },
+    "displayed": {
+      "width": 478,
+      "height": 625.375
+    },
+    "fitScale": 0.4979100318471338,
+    "expectedStars": 123,
+    "renderedStars": 123,
+    "clippedStarCount": 0,
+    "clippedTextCount": 0,
+    "metadataInside": true,
+    "phiExpected": 0,
+    "phiRendered": 0,
+    "actualFontSizes": {
+      "palace": {
+        "intrinsic": 15,
+        "rendered": 7.468650477707007,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "700"
+      },
+      "major": {
+        "intrinsic": 20,
+        "rendered": 9.958200636942676,
+        "family": "\"Lora Variable\"",
+        "weight": "700"
+      },
+      "minor": {
+        "intrinsic": 15,
+        "rendered": 7.468650477707007,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "500"
+      },
+      "annotation": {
+        "intrinsic": 12,
+        "rendered": 5.974920382165605,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "600"
+      },
+      "footer": {
+        "intrinsic": 12,
+        "rendered": 5.974920382165605,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "600"
+      },
+      "center": {
+        "intrinsic": 14.5,
+        "rendered": 7.21969546178344,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "400"
+      },
+      "cjk": {
+        "intrinsic": 12,
+        "rendered": 5.974920382165605,
+        "family": "\"Noto Serif TC\"",
+        "weight": "400"
+      },
+      "minorBase": 15,
+      "minorDisplayed": 7.468650477707007
+    },
+    "fontWidthsAndCoverage": {
+      "beVietnamAverageWidth": 68.7,
+      "loraAverageWidth": 88.23333333333333,
+      "vietnameseGlyphs": true,
+      "loraLoaded": true,
+      "cjkGlyphs": true
+    }
+  },
+  {
+    "school": "nam-phai",
+    "viewport": "desktop-1920x1080",
+    "intrinsic": {
+      "width": 960,
+      "height": 1256
+    },
+    "displayed": {
+      "width": 616,
+      "height": 805.921875
+    },
+    "fitScale": 0.6416575437898089,
+    "expectedStars": 123,
+    "renderedStars": 123,
+    "clippedStarCount": 0,
+    "clippedTextCount": 0,
+    "metadataInside": true,
+    "phiExpected": 0,
+    "phiRendered": 0,
+    "actualFontSizes": {
+      "palace": {
+        "intrinsic": 15,
+        "rendered": 9.624863156847134,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "700"
+      },
+      "major": {
+        "intrinsic": 20,
+        "rendered": 12.833150875796179,
+        "family": "\"Lora Variable\"",
+        "weight": "700"
+      },
+      "minor": {
+        "intrinsic": 15,
+        "rendered": 9.624863156847134,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "500"
+      },
+      "annotation": {
+        "intrinsic": 12,
+        "rendered": 7.699890525477707,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "600"
+      },
+      "footer": {
+        "intrinsic": 12,
+        "rendered": 7.699890525477707,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "600"
+      },
+      "center": {
+        "intrinsic": 14.5,
+        "rendered": 9.304034384952228,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "400"
+      },
+      "cjk": {
+        "intrinsic": 12,
+        "rendered": 7.699890525477707,
+        "family": "\"Noto Serif TC\"",
+        "weight": "400"
+      },
+      "minorBase": 15,
+      "minorDisplayed": 9.624863156847134
+    },
+    "fontWidthsAndCoverage": {
+      "beVietnamAverageWidth": 68.7,
+      "loraAverageWidth": 88.23333333333333,
+      "vietnameseGlyphs": true,
+      "loraLoaded": true,
+      "cjkGlyphs": true
+    }
+  },
+  {
+    "school": "nam-phai",
+    "viewport": "owner-2048x1046",
+    "intrinsic": {
+      "width": 960,
+      "height": 1256
+    },
+    "displayed": {
+      "width": 590,
+      "height": 771.90625
+    },
+    "fitScale": 0.6145750398089171,
+    "expectedStars": 123,
+    "renderedStars": 123,
+    "clippedStarCount": 0,
+    "clippedTextCount": 0,
+    "metadataInside": true,
+    "phiExpected": 0,
+    "phiRendered": 0,
+    "actualFontSizes": {
+      "palace": {
+        "intrinsic": 15,
+        "rendered": 9.218625597133757,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "700"
+      },
+      "major": {
+        "intrinsic": 20,
+        "rendered": 12.291500796178344,
+        "family": "\"Lora Variable\"",
+        "weight": "700"
+      },
+      "minor": {
+        "intrinsic": 15,
+        "rendered": 9.218625597133757,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "500"
+      },
+      "annotation": {
+        "intrinsic": 12,
+        "rendered": 7.374900477707006,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "600"
+      },
+      "footer": {
+        "intrinsic": 12,
+        "rendered": 7.374900477707006,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "600"
+      },
+      "center": {
+        "intrinsic": 14.5,
+        "rendered": 8.9113380772293,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "400"
+      },
+      "cjk": {
+        "intrinsic": 12,
+        "rendered": 7.374900477707006,
+        "family": "\"Noto Serif TC\"",
+        "weight": "400"
+      },
+      "minorBase": 15,
+      "minorDisplayed": 9.218625597133757
+    },
+    "fontWidthsAndCoverage": {
+      "beVietnamAverageWidth": 68.7,
+      "loraAverageWidth": 88.23333333333333,
+      "vietnameseGlyphs": true,
+      "loraLoaded": true,
+      "cjkGlyphs": true
+    }
+  },
+  {
+    "school": "nam-phai",
+    "viewport": "desktop-2560x1440",
+    "intrinsic": {
+      "width": 960,
+      "height": 1256
+    },
+    "displayed": {
+      "width": 891,
+      "height": 1165.71875
+    },
+    "fitScale": 0.9281200238853503,
+    "expectedStars": 123,
+    "renderedStars": 123,
+    "clippedStarCount": 0,
+    "clippedTextCount": 0,
+    "metadataInside": true,
+    "phiExpected": 0,
+    "phiRendered": 0,
+    "actualFontSizes": {
+      "palace": {
+        "intrinsic": 15,
+        "rendered": 13.921800358280255,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "700"
+      },
+      "major": {
+        "intrinsic": 20,
+        "rendered": 18.562400477707005,
+        "family": "\"Lora Variable\"",
+        "weight": "700"
+      },
+      "minor": {
+        "intrinsic": 15,
+        "rendered": 13.921800358280255,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "500"
+      },
+      "annotation": {
+        "intrinsic": 12,
+        "rendered": 11.137440286624203,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "600"
+      },
+      "footer": {
+        "intrinsic": 12,
+        "rendered": 11.137440286624203,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "600"
+      },
+      "center": {
+        "intrinsic": 14.5,
+        "rendered": 13.45774034633758,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "400"
+      },
+      "cjk": {
+        "intrinsic": 12,
+        "rendered": 11.137440286624203,
+        "family": "\"Noto Serif TC\"",
+        "weight": "400"
+      },
+      "minorBase": 15,
+      "minorDisplayed": 13.921800358280255
+    },
+    "fontWidthsAndCoverage": {
+      "beVietnamAverageWidth": 68.7,
+      "loraAverageWidth": 88.23333333333333,
+      "vietnameseGlyphs": true,
+      "loraLoaded": true,
+      "cjkGlyphs": true
+    }
+  },
+  {
+    "school": "nam-phai",
+    "viewport": "tablet-portrait-768x1024",
+    "intrinsic": {
+      "width": 960,
+      "height": 1256
+    },
+    "displayed": {
+      "width": 688,
+      "height": 900.125
+    },
+    "fitScale": 0.7166600318471338,
+    "expectedStars": 123,
+    "renderedStars": 123,
+    "clippedStarCount": 0,
+    "clippedTextCount": 0,
+    "metadataInside": true,
+    "phiExpected": 0,
+    "phiRendered": 0,
+    "actualFontSizes": {
+      "palace": {
+        "intrinsic": 15,
+        "rendered": 10.749900477707007,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "700"
+      },
+      "major": {
+        "intrinsic": 20,
+        "rendered": 14.333200636942676,
+        "family": "\"Lora Variable\"",
+        "weight": "700"
+      },
+      "minor": {
+        "intrinsic": 15,
+        "rendered": 10.749900477707007,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "500"
+      },
+      "annotation": {
+        "intrinsic": 12,
+        "rendered": 8.599920382165605,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "600"
+      },
+      "footer": {
+        "intrinsic": 12,
+        "rendered": 8.599920382165605,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "600"
+      },
+      "center": {
+        "intrinsic": 14.5,
+        "rendered": 10.39157046178344,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "400"
+      },
+      "cjk": {
+        "intrinsic": 12,
+        "rendered": 8.599920382165605,
+        "family": "\"Noto Serif TC\"",
+        "weight": "400"
+      },
+      "minorBase": 15,
+      "minorDisplayed": 10.749900477707007
+    },
+    "fontWidthsAndCoverage": {
+      "beVietnamAverageWidth": 68.7,
+      "loraAverageWidth": 88.23333333333333,
+      "vietnameseGlyphs": true,
+      "loraLoaded": true,
+      "cjkGlyphs": true
+    }
+  },
+  {
+    "school": "nam-phai",
+    "viewport": "mobile-portrait-390x844",
+    "intrinsic": {
+      "width": 960,
+      "height": 1256
+    },
+    "displayed": {
+      "width": 350,
+      "height": 457.90625
+    },
+    "fitScale": 0.3645750398089172,
+    "expectedStars": 123,
+    "renderedStars": 123,
+    "clippedStarCount": 0,
+    "clippedTextCount": 0,
+    "metadataInside": true,
+    "phiExpected": 0,
+    "phiRendered": 0,
+    "actualFontSizes": {
+      "palace": {
+        "intrinsic": 15,
+        "rendered": 5.468625597133758,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "700"
+      },
+      "major": {
+        "intrinsic": 20,
+        "rendered": 7.291500796178344,
+        "family": "\"Lora Variable\"",
+        "weight": "700"
+      },
+      "minor": {
+        "intrinsic": 15,
+        "rendered": 5.468625597133758,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "500"
+      },
+      "annotation": {
+        "intrinsic": 12,
+        "rendered": 4.374900477707007,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "600"
+      },
+      "footer": {
+        "intrinsic": 12,
+        "rendered": 4.374900477707007,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "600"
+      },
+      "center": {
+        "intrinsic": 14.5,
+        "rendered": 5.286338077229299,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "400"
+      },
+      "cjk": {
+        "intrinsic": 12,
+        "rendered": 4.374900477707007,
+        "family": "\"Noto Serif TC\"",
+        "weight": "400"
+      },
+      "minorBase": 15,
+      "minorDisplayed": 5.468625597133758
+    },
+    "fontWidthsAndCoverage": {
+      "beVietnamAverageWidth": 68.7,
+      "loraAverageWidth": 88.23333333333333,
+      "vietnameseGlyphs": true,
+      "loraLoaded": true,
+      "cjkGlyphs": true
+    }
+  },
+  {
+    "school": "nam-phai",
+    "viewport": "mobile-landscape-844x390",
+    "intrinsic": {
+      "width": 960,
+      "height": 1256
+    },
+    "displayed": {
+      "width": 764,
+      "height": 999.5625
+    },
+    "fitScale": 0.7958300159235668,
+    "expectedStars": 123,
+    "renderedStars": 123,
+    "clippedStarCount": 0,
+    "clippedTextCount": 0,
+    "metadataInside": true,
+    "phiExpected": 0,
+    "phiRendered": 0,
+    "actualFontSizes": {
+      "palace": {
+        "intrinsic": 15,
+        "rendered": 11.937450238853502,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "700"
+      },
+      "major": {
+        "intrinsic": 20,
+        "rendered": 15.916600318471337,
+        "family": "\"Lora Variable\"",
+        "weight": "700"
+      },
+      "minor": {
+        "intrinsic": 15,
+        "rendered": 11.937450238853502,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "500"
+      },
+      "annotation": {
+        "intrinsic": 12,
+        "rendered": 9.549960191082802,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "600"
+      },
+      "footer": {
+        "intrinsic": 12,
+        "rendered": 9.549960191082802,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "600"
+      },
+      "center": {
+        "intrinsic": 14.5,
+        "rendered": 11.539535230891719,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "400"
+      },
+      "cjk": {
+        "intrinsic": 12,
+        "rendered": 9.549960191082802,
+        "family": "\"Noto Serif TC\"",
+        "weight": "400"
+      },
+      "minorBase": 15,
+      "minorDisplayed": 11.937450238853502
+    },
+    "fontWidthsAndCoverage": {
+      "beVietnamAverageWidth": 68.7,
+      "loraAverageWidth": 88.23333333333333,
+      "vietnameseGlyphs": true,
+      "loraLoaded": true,
+      "cjkGlyphs": true
+    }
+  },
+  {
+    "school": "trung-chau",
+    "viewport": "desktop-1366x768",
+    "intrinsic": {
+      "width": 960,
+      "height": 1236
+    },
+    "displayed": {
+      "width": 383,
+      "height": 493.109375
+    },
+    "fitScale": 0.3989558050161812,
+    "expectedStars": 121,
+    "renderedStars": 121,
+    "clippedStarCount": 0,
+    "clippedTextCount": 0,
+    "metadataInside": true,
+    "phiExpected": 0,
+    "phiRendered": 0,
+    "actualFontSizes": {
+      "palace": {
+        "intrinsic": 15,
+        "rendered": 5.984337075242719,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "700"
+      },
+      "major": {
+        "intrinsic": 20,
+        "rendered": 7.979116100323624,
+        "family": "\"Lora Variable\"",
+        "weight": "700"
+      },
+      "minor": {
+        "intrinsic": 15,
+        "rendered": 5.984337075242719,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "500"
+      },
+      "annotation": {
+        "intrinsic": 12,
+        "rendered": 4.787469660194175,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "600"
+      },
+      "footer": {
+        "intrinsic": 12,
+        "rendered": 4.787469660194175,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "600"
+      },
+      "center": {
+        "intrinsic": 14.5,
+        "rendered": 5.7848591727346275,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "400"
+      },
+      "cjk": {
+        "intrinsic": 12,
+        "rendered": 4.787469660194175,
+        "family": "\"Noto Serif TC\"",
+        "weight": "400"
+      },
+      "minorBase": 15,
+      "minorDisplayed": 5.984337075242719
+    },
+    "fontWidthsAndCoverage": {
+      "beVietnamAverageWidth": 65.16666666666667,
+      "loraAverageWidth": 83.6,
+      "vietnameseGlyphs": true,
+      "loraLoaded": true,
+      "cjkGlyphs": true
+    }
+  },
+  {
+    "school": "trung-chau",
+    "viewport": "desktop-1440x900",
+    "intrinsic": {
+      "width": 960,
+      "height": 1236
+    },
+    "displayed": {
+      "width": 486,
+      "height": 625.71875
+    },
+    "fitScale": 0.5062449433656958,
+    "expectedStars": 121,
+    "renderedStars": 121,
+    "clippedStarCount": 0,
+    "clippedTextCount": 0,
+    "metadataInside": true,
+    "phiExpected": 0,
+    "phiRendered": 0,
+    "actualFontSizes": {
+      "palace": {
+        "intrinsic": 15,
+        "rendered": 7.5936741504854375,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "700"
+      },
+      "major": {
+        "intrinsic": 20,
+        "rendered": 10.124898867313917,
+        "family": "\"Lora Variable\"",
+        "weight": "700"
+      },
+      "minor": {
+        "intrinsic": 15,
+        "rendered": 7.5936741504854375,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "500"
+      },
+      "annotation": {
+        "intrinsic": 12,
+        "rendered": 6.074939320388349,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "600"
+      },
+      "footer": {
+        "intrinsic": 12,
+        "rendered": 6.074939320388349,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "600"
+      },
+      "center": {
+        "intrinsic": 14.5,
+        "rendered": 7.340551678802589,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "400"
+      },
+      "cjk": {
+        "intrinsic": 12,
+        "rendered": 6.074939320388349,
+        "family": "\"Noto Serif TC\"",
+        "weight": "400"
+      },
+      "minorBase": 15,
+      "minorDisplayed": 7.5936741504854375
+    },
+    "fontWidthsAndCoverage": {
+      "beVietnamAverageWidth": 65.16666666666667,
+      "loraAverageWidth": 83.6,
+      "vietnameseGlyphs": true,
+      "loraLoaded": true,
+      "cjkGlyphs": true
+    }
+  },
+  {
+    "school": "trung-chau",
+    "viewport": "desktop-1920x1080",
+    "intrinsic": {
+      "width": 960,
+      "height": 1236
+    },
+    "displayed": {
+      "width": 626,
+      "height": 805.96875
+    },
+    "fitScale": 0.6520782766990292,
+    "expectedStars": 121,
+    "renderedStars": 121,
+    "clippedStarCount": 0,
+    "clippedTextCount": 0,
+    "metadataInside": true,
+    "phiExpected": 0,
+    "phiRendered": 0,
+    "actualFontSizes": {
+      "palace": {
+        "intrinsic": 15,
+        "rendered": 9.781174150485437,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "700"
+      },
+      "major": {
+        "intrinsic": 20,
+        "rendered": 13.041565533980584,
+        "family": "\"Lora Variable\"",
+        "weight": "700"
+      },
+      "minor": {
+        "intrinsic": 15,
+        "rendered": 9.781174150485437,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "500"
+      },
+      "annotation": {
+        "intrinsic": 12,
+        "rendered": 7.82493932038835,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "600"
+      },
+      "footer": {
+        "intrinsic": 12,
+        "rendered": 7.82493932038835,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "600"
+      },
+      "center": {
+        "intrinsic": 14.5,
+        "rendered": 9.455135012135923,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "400"
+      },
+      "cjk": {
+        "intrinsic": 12,
+        "rendered": 7.82493932038835,
+        "family": "\"Noto Serif TC\"",
+        "weight": "400"
+      },
+      "minorBase": 15,
+      "minorDisplayed": 9.781174150485437
+    },
+    "fontWidthsAndCoverage": {
+      "beVietnamAverageWidth": 65.16666666666667,
+      "loraAverageWidth": 83.6,
+      "vietnameseGlyphs": true,
+      "loraLoaded": true,
+      "cjkGlyphs": true
+    }
+  },
+  {
+    "school": "trung-chau",
+    "viewport": "owner-2048x1046",
+    "intrinsic": {
+      "width": 960,
+      "height": 1236
+    },
+    "displayed": {
+      "width": 626,
+      "height": 805.96875
+    },
+    "fitScale": 0.6520782766990292,
+    "expectedStars": 121,
+    "renderedStars": 121,
+    "clippedStarCount": 0,
+    "clippedTextCount": 0,
+    "metadataInside": true,
+    "phiExpected": 0,
+    "phiRendered": 0,
+    "actualFontSizes": {
+      "palace": {
+        "intrinsic": 15,
+        "rendered": 9.781174150485437,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "700"
+      },
+      "major": {
+        "intrinsic": 20,
+        "rendered": 13.041565533980584,
+        "family": "\"Lora Variable\"",
+        "weight": "700"
+      },
+      "minor": {
+        "intrinsic": 15,
+        "rendered": 9.781174150485437,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "500"
+      },
+      "annotation": {
+        "intrinsic": 12,
+        "rendered": 7.82493932038835,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "600"
+      },
+      "footer": {
+        "intrinsic": 12,
+        "rendered": 7.82493932038835,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "600"
+      },
+      "center": {
+        "intrinsic": 14.5,
+        "rendered": 9.455135012135923,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "400"
+      },
+      "cjk": {
+        "intrinsic": 12,
+        "rendered": 7.82493932038835,
+        "family": "\"Noto Serif TC\"",
+        "weight": "400"
+      },
+      "minorBase": 15,
+      "minorDisplayed": 9.781174150485437
+    },
+    "fontWidthsAndCoverage": {
+      "beVietnamAverageWidth": 65.16666666666667,
+      "loraAverageWidth": 83.6,
+      "vietnameseGlyphs": true,
+      "loraLoaded": true,
+      "cjkGlyphs": true
+    }
+  },
+  {
+    "school": "trung-chau",
+    "viewport": "desktop-2560x1440",
+    "intrinsic": {
+      "width": 960,
+      "height": 1236
+    },
+    "displayed": {
+      "width": 905,
+      "height": 1165.1875
+    },
+    "fitScale": 0.9427083333333334,
+    "expectedStars": 121,
+    "renderedStars": 121,
+    "clippedStarCount": 0,
+    "clippedTextCount": 0,
+    "metadataInside": true,
+    "phiExpected": 0,
+    "phiRendered": 0,
+    "actualFontSizes": {
+      "palace": {
+        "intrinsic": 15,
+        "rendered": 14.140625,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "700"
+      },
+      "major": {
+        "intrinsic": 20,
+        "rendered": 18.854166666666668,
+        "family": "\"Lora Variable\"",
+        "weight": "700"
+      },
+      "minor": {
+        "intrinsic": 15,
+        "rendered": 14.140625,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "500"
+      },
+      "annotation": {
+        "intrinsic": 12,
+        "rendered": 11.3125,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "600"
+      },
+      "footer": {
+        "intrinsic": 12,
+        "rendered": 11.3125,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "600"
+      },
+      "center": {
+        "intrinsic": 14.5,
+        "rendered": 13.669270833333334,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "400"
+      },
+      "cjk": {
+        "intrinsic": 12,
+        "rendered": 11.3125,
+        "family": "\"Noto Serif TC\"",
+        "weight": "400"
+      },
+      "minorBase": 15,
+      "minorDisplayed": 14.140625
+    },
+    "fontWidthsAndCoverage": {
+      "beVietnamAverageWidth": 65.16666666666667,
+      "loraAverageWidth": 83.6,
+      "vietnameseGlyphs": true,
+      "loraLoaded": true,
+      "cjkGlyphs": true
+    }
+  },
+  {
+    "school": "trung-chau",
+    "viewport": "tablet-portrait-768x1024",
+    "intrinsic": {
+      "width": 960,
+      "height": 1236
+    },
+    "displayed": {
+      "width": 688,
+      "height": 885.796875
+    },
+    "fitScale": 0.7166641383495146,
+    "expectedStars": 121,
+    "renderedStars": 121,
+    "clippedStarCount": 0,
+    "clippedTextCount": 0,
+    "metadataInside": true,
+    "phiExpected": 0,
+    "phiRendered": 0,
+    "actualFontSizes": {
+      "palace": {
+        "intrinsic": 15,
+        "rendered": 10.749962075242719,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "700"
+      },
+      "major": {
+        "intrinsic": 20,
+        "rendered": 14.333282766990292,
+        "family": "\"Lora Variable\"",
+        "weight": "700"
+      },
+      "minor": {
+        "intrinsic": 15,
+        "rendered": 10.749962075242719,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "500"
+      },
+      "annotation": {
+        "intrinsic": 12,
+        "rendered": 8.599969660194175,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "600"
+      },
+      "footer": {
+        "intrinsic": 12,
+        "rendered": 8.599969660194175,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "600"
+      },
+      "center": {
+        "intrinsic": 14.5,
+        "rendered": 10.391630006067961,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "400"
+      },
+      "cjk": {
+        "intrinsic": 12,
+        "rendered": 8.599969660194175,
+        "family": "\"Noto Serif TC\"",
+        "weight": "400"
+      },
+      "minorBase": 15,
+      "minorDisplayed": 10.749962075242719
+    },
+    "fontWidthsAndCoverage": {
+      "beVietnamAverageWidth": 65.16666666666667,
+      "loraAverageWidth": 83.6,
+      "vietnameseGlyphs": true,
+      "loraLoaded": true,
+      "cjkGlyphs": true
+    }
+  },
+  {
+    "school": "trung-chau",
+    "viewport": "mobile-portrait-390x844",
+    "intrinsic": {
+      "width": 960,
+      "height": 1236
+    },
+    "displayed": {
+      "width": 350,
+      "height": 450.625
+    },
+    "fitScale": 0.3645833333333333,
+    "expectedStars": 121,
+    "renderedStars": 121,
+    "clippedStarCount": 0,
+    "clippedTextCount": 0,
+    "metadataInside": true,
+    "phiExpected": 0,
+    "phiRendered": 0,
+    "actualFontSizes": {
+      "palace": {
+        "intrinsic": 15,
+        "rendered": 5.46875,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "700"
+      },
+      "major": {
+        "intrinsic": 20,
+        "rendered": 7.291666666666666,
+        "family": "\"Lora Variable\"",
+        "weight": "700"
+      },
+      "minor": {
+        "intrinsic": 15,
+        "rendered": 5.46875,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "500"
+      },
+      "annotation": {
+        "intrinsic": 12,
+        "rendered": 4.375,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "600"
+      },
+      "footer": {
+        "intrinsic": 12,
+        "rendered": 4.375,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "600"
+      },
+      "center": {
+        "intrinsic": 14.5,
+        "rendered": 5.286458333333333,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "400"
+      },
+      "cjk": {
+        "intrinsic": 12,
+        "rendered": 4.375,
+        "family": "\"Noto Serif TC\"",
+        "weight": "400"
+      },
+      "minorBase": 15,
+      "minorDisplayed": 5.46875
+    },
+    "fontWidthsAndCoverage": {
+      "beVietnamAverageWidth": 65.16666666666667,
+      "loraAverageWidth": 83.6,
+      "vietnameseGlyphs": true,
+      "loraLoaded": true,
+      "cjkGlyphs": true
+    }
+  },
+  {
+    "school": "trung-chau",
+    "viewport": "mobile-landscape-844x390",
+    "intrinsic": {
+      "width": 960,
+      "height": 1236
+    },
+    "displayed": {
+      "width": 764,
+      "height": 983.640625
+    },
+    "fitScale": 0.795825748381877,
+    "expectedStars": 121,
+    "renderedStars": 121,
+    "clippedStarCount": 0,
+    "clippedTextCount": 0,
+    "metadataInside": true,
+    "phiExpected": 0,
+    "phiRendered": 0,
+    "actualFontSizes": {
+      "palace": {
+        "intrinsic": 15,
+        "rendered": 11.937386225728156,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "700"
+      },
+      "major": {
+        "intrinsic": 20,
+        "rendered": 15.916514967637541,
+        "family": "\"Lora Variable\"",
+        "weight": "700"
+      },
+      "minor": {
+        "intrinsic": 15,
+        "rendered": 11.937386225728156,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "500"
+      },
+      "annotation": {
+        "intrinsic": 12,
+        "rendered": 9.549908980582524,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "600"
+      },
+      "footer": {
+        "intrinsic": 12,
+        "rendered": 9.549908980582524,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "600"
+      },
+      "center": {
+        "intrinsic": 14.5,
+        "rendered": 11.539473351537216,
+        "family": "\"Be Vietnam Pro\"",
+        "weight": "400"
+      },
+      "cjk": {
+        "intrinsic": 12,
+        "rendered": 9.549908980582524,
+        "family": "\"Noto Serif TC\"",
+        "weight": "400"
+      },
+      "minorBase": 15,
+      "minorDisplayed": 11.937386225728156
+    },
+    "fontWidthsAndCoverage": {
+      "beVietnamAverageWidth": 65.16666666666667,
+      "loraAverageWidth": 83.6,
+      "vietnameseGlyphs": true,
+      "loraLoaded": true,
+      "cjkGlyphs": true
+    }
+  }
+]

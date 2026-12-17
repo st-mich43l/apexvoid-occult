@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { chartView, makeChart } from '../src/lib/adapters/chart';
-import { getTextBox, buildTraditionalChartLayout, sharedEdgeMidpoint } from '../src/lib/components/traditional-chart-layout';
+import { CHART, CHART_TYPOGRAPHY, getTextBox, buildTraditionalChartLayout, sharedEdgeMidpoint } from '../src/lib/components/traditional-chart-layout';
 import type { ChartTextRole } from '../src/lib/components/traditional-chart-layout';
 import type { BirthInput, School } from '@/types/chart';
 
@@ -41,7 +41,7 @@ describe('traditional chart layout geometry', () => {
       const chart = makeChart(input, school);
       const layout = buildTraditionalChartLayout(chartView(chart, school), chart, school, measure);
       for (const cell of layout.cells) {
-        const fontSize: Record<ChartTextRole, number> = { header: 11.5, palace: 14, major: 15, minor: 12.5, annotation: 10.5, footer: 11.5, center: 12, cjk: 11.5 };
+        const fontSize: Record<ChartTextRole, number> = Object.fromEntries(Object.entries(CHART_TYPOGRAPHY).map(([role, value]) => [role, value.size])) as Record<ChartTextRole, number>;
         const boxes = cell.texts.map(text => {
           const horizontal = getTextBox(text, measure);
           const size = fontSize[text.role];
@@ -56,6 +56,33 @@ describe('traditional chart layout geometry', () => {
           }
         }
       }
+    }
+  });
+
+  it('preserves authoritative star identities and their original semantic columns', () => {
+    for (const school of ['nam-phai', 'trung-chau'] as School[]) {
+      const chart = makeChart(input, school);
+      const views = chartView(chart, school);
+      const layout = buildTraditionalChartLayout(views, chart, school, measure);
+      for (const view of views) {
+        const cell = layout.cells.find(item => item.branch === view.palace.branch)!;
+        const seen = new Set<string>();
+        const expected = view.stars.filter(star => {
+          const { name, source, targetStar } = star.fact;
+          if (['Tuần', 'Triệt', 'Tuần Không', 'Triệt Không'].includes(name)) return false;
+          const identity = `${name}|${source ?? ''}|${targetStar ?? ''}`;
+          if (seen.has(identity)) return false;
+          seen.add(identity);
+          return true;
+        });
+        expect(cell.stars.map(star => star.identity).sort()).toEqual(expected.map(star => `${star.fact.name}|${star.fact.source ?? ''}|${star.fact.targetStar ?? ''}`).sort());
+        for (const star of expected.filter(item => item.fact.layer !== 'major')) {
+          const placed = cell.stars.find(item => item.identity === `${star.fact.name}|${star.fact.source ?? ''}|${star.fact.targetStar ?? ''}`)!;
+          expect(placed.x < cell.width / 2, `${star.fact.name} keeps its benefic/malefic side`).toBe(star.benefic);
+        }
+      }
+      expect(layout.width).toBe(CHART.cellWidth * 4);
+      expect(layout.height).toBe(layout.rows[0]! * 4);
     }
   });
 });

@@ -1,0 +1,84 @@
+[
+  {
+    "school": "Lá số Nam Phái, 123 sao, đủ mười hai cung",
+    "intrinsic": {
+      "width": 1120,
+      "height": 1360
+    },
+    "displayed": {
+      "x": 250,
+      "y": 154,
+      "width": 840,
+      "height": 1020
+    },
+    "palaces": 12,
+    "expectedStars": 123,
+    "renderedStars": 123,
+    "fonts": {
+      "palace": {
+        "fontSize": "17px",
+        "family": "\"Hanken Grotesk Variable\", \"Segoe UI\", Roboto, sans-serif",
+        "weight": "600",
+        "screenScale": 0.75
+      },
+      "major": {
+        "fontSize": "17.5px",
+        "family": "\"Hanken Grotesk Variable\", \"Segoe UI\", Roboto, sans-serif",
+        "weight": "600",
+        "screenScale": 0.75
+      },
+      "minor": {
+        "fontSize": "14px",
+        "family": "\"Hanken Grotesk Variable\", \"Segoe UI\", Roboto, sans-serif",
+        "weight": "400",
+        "screenScale": 0.75
+      }
+    },
+    "document": {
+      "width": 2048,
+      "height": 1046,
+      "scrollHeight": 1450
+    }
+  },
+  {
+    "school": "Lá số Trung Châu, 121 sao, đủ mười hai cung",
+    "intrinsic": {
+      "width": 1120,
+      "height": 1360
+    },
+    "displayed": {
+      "x": 250,
+      "y": 154,
+      "width": 840,
+      "height": 1020
+    },
+    "palaces": 12,
+    "expectedStars": 121,
+    "renderedStars": 121,
+    "fonts": {
+      "palace": {
+        "fontSize": "17px",
+        "family": "\"Hanken Grotesk Variable\", \"Segoe UI\", Roboto, sans-serif",
+        "weight": "600",
+        "screenScale": 0.75
+      },
+      "major": {
+        "fontSize": "17.5px",
+        "family": "\"Hanken Grotesk Variable\", \"Segoe UI\", Roboto, sans-serif",
+        "weight": "600",
+        "screenScale": 0.75
+      },
+      "minor": {
+        "fontSize": "14px",
+        "family": "\"Hanken Grotesk Variable\", \"Segoe UI\", Roboto, sans-serif",
+        "weight": "400",
+        "screenScale": 0.75
+      }
+    },
+    "document": {
+      "width": 2048,
+      "height": 1046,
+      "scrollHeight": 1450
+    }
+  }
+]
