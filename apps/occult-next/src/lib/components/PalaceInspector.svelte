@@ -7,7 +7,7 @@
   let groups = $derived(projectPalaceStars(view.stars));
   const layerLabel: Record<string, string> = {
     major: 'Chính tinh', soft: 'Cát tinh', wealth: 'Tài tinh', helper: 'Phụ tinh',
-    move: 'Thiên di', romance: 'Tình cảm', tough: 'Hung tinh', harm: 'Sát tinh', void: 'Không vong', annual: 'Sao lưu niên', cycle: 'Vòng sao',
+    move: 'Thiên di', romance: 'Tình cảm', tough: 'Hung tinh', harm: 'Sát tinh', void: 'Không vong', annual: 'Sao lưu niên', cycle: 'Vòng sao', mutagen: 'Tứ Hóa',
   };
 </script>
 

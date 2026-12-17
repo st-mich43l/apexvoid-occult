@@ -73,7 +73,7 @@ test('native Bát Tự uses internal navigation and legacy fallback is separate'
 });
 
 test('a generated chart survives leaving the workspace and coming back', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.setViewportSize({ width: 1366, height: 768 });
   await page.goto('/tu-vi');
   await expect(page.getByRole('button', { name: 'Lập lá số' })).toBeEnabled();
   await page.getByLabel('Trường phái').selectOption('trung-chau');
@@ -92,7 +92,7 @@ test('a generated chart survives leaving the workspace and coming back', async (
 });
 
 test('palace detail opens as an overlay without shrinking the chart viewport', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.setViewportSize({ width: 1366, height: 768 });
   await page.goto('/tu-vi');
   await generate(page);
   const viewport = page.locator('.traditional-chart-viewport');

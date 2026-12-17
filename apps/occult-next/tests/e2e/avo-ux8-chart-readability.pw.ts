@@ -62,7 +62,9 @@ async function inspectChart(page: Page) {
     for (const cell of cells) {
       const nodes = [...cell.querySelectorAll<SVGTextElement>('text')];
       for (let i = 0; i < nodes.length; i += 1) for (let j = i + 1; j < nodes.length; j += 1) {
-        const a = nodes[i]!.getBBox(); const b = nodes[j]!.getBBox();
+        // So phần mực của chữ, không so khung dòng: khung dòng của font luôn cao hơn con chữ.
+        const ink = (node: SVGTextElement) => { const box = node.getBBox(); const size = Number.parseFloat(getComputedStyle(node).fontSize); return { x: box.x, width: box.width, y: Number(node.getAttribute('y')) - size * 0.8, height: size }; };
+        const a = ink(nodes[i]!); const b = ink(nodes[j]!);
         if (a.width > 0 && b.width > 0 && a.x < b.x + b.width - 0.5 && b.x < a.x + a.width - 0.5 && a.y < b.y + b.height - 0.5 && b.y < a.y + a.height - 0.5) overlaps.push({ branch: cell.dataset.branch ?? '', first: `${nodes[i]!.textContent ?? ''} (${a.x},${a.y},${a.width},${a.height})`, second: `${nodes[j]!.textContent ?? ''} (${b.x},${b.y},${b.width},${b.height})` });
       }
     }
@@ -241,10 +243,8 @@ test('UX-8 filters, PNG export, inspector dock, zoom, and fullscreen retain comp
 
   if (testInfo.project.name === 'chromium') {
     await page.setViewportSize({ width: 2048, height: 1046 });
-    await page.getByRole('button', { name: 'Chi tiết cung' }).click();
-    await expect(page.locator('.chart-side')).toBeVisible();
-    await page.getByRole('button', { name: 'Chi tiết cung' }).click();
-    await expect(page.locator('.chart-side')).toBeHidden();
+    await expect(page.locator('.palace-detail .inspector-star')).not.toHaveCount(0);
+    await expect(page.getByLabel('Câu hỏi của bạn')).toBeVisible();
   }
 
   await page.getByLabel('Thu phóng lá số').evaluate((element: HTMLInputElement) => {
@@ -257,6 +257,7 @@ test('UX-8 filters, PNG export, inspector dock, zoom, and fullscreen retain comp
   await expect(page.locator('.traditional-chart-viewport')).toHaveClass(/actual-size/);
   expect(await chart.locator('[data-star-identity]').count()).toBe(starCount);
   await page.getByRole('button', { name: 'Vừa màn hình' }).click();
+  await page.getByLabel('Thu phóng lá số').fill('100');
 
   await page.getByRole('button', { name: 'Toàn màn hình' }).click();
   await expect.poll(() => page.locator('.chart-workspace').evaluate(node => node.matches(':fullscreen') || node.classList.contains('immersive'))).toBe(true);
@@ -279,7 +280,7 @@ test('dense synthetic profiles retain every authoritative star in its semantic c
     const expected = JSON.parse((await svg.getAttribute('data-authoritative-star-columns')) ?? '[]') as Array<{ branch: string; identity: string; column: string }>;
     const actual = await svg.locator('[data-star-identity]').evaluateAll(nodes => nodes.map(node => {
       const text = node as SVGTextElement;
-      return { branch: text.dataset.starCell, identity: text.dataset.starIdentity, column: text.classList.contains('major-star') ? 'major' : text.getBBox().x + text.getBBox().width / 2 < 120 ? 'benefic' : 'malefic' };
+      return { branch: text.dataset.starCell, identity: text.dataset.starIdentity, column: text.classList.contains('major-star') ? 'major' : text.getBBox().x + text.getBBox().width / 2 < 140 ? 'benefic' : 'malefic' };
     }));
     expect(actual.map(item => `${item.branch}|${item.identity}|${item.column}`).sort()).toEqual(expected.map(item => `${item.branch}|${item.identity}|${item.column}`).sort());
     expect(new Set(actual.map(item => `${item.branch}|${item.identity}`)).size).toBe(actual.length);

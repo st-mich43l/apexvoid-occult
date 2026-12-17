@@ -10,6 +10,7 @@ export function warmChartFonts(): void {
   const load = () => {
     for (const [font, sample] of [
       ['500 12px "Be Vietnam Pro"', `${SAMPLE_VIETNAMESE} ${SAMPLE_VIETNAMESE_EXTENDED}`],
+      ['600 14px "Be Vietnam Pro"', `${SAMPLE_VIETNAMESE} ${SAMPLE_VIETNAMESE_EXTENDED}`],
       ['700 14px "Be Vietnam Pro"', `${SAMPLE_VIETNAMESE} ${SAMPLE_VIETNAMESE_EXTENDED}`],
       ['700 20px "Lora Variable"', `${SAMPLE_VIETNAMESE} ${SAMPLE_VIETNAMESE_EXTENDED}`],
       ['400 14px "Noto Serif TC"', SAMPLE_BRANCHES]

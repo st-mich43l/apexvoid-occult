@@ -87,5 +87,5 @@
  .privacy input { width: 20px; height: 20px; flex: none; accent-color: var(--gold); }
  .unavailable, .error { margin: 0; padding: 14px; background: var(--elevated); font-size: 15px; }
  .error button { min-height: 36px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; background: none; }
- @media (max-width: 1639px) { .topics { flex-wrap: nowrap; flex: none; overflow-x: auto; padding-bottom: 4px; } .topics button { flex: none; white-space: nowrap; } header { padding-right: 44px; } }
+ @media (max-width: 1439px) { .topics { flex-wrap: nowrap; flex: none; overflow-x: auto; padding-bottom: 4px; } .topics button { flex: none; white-space: nowrap; } header { padding-right: 44px; } }
 </style>

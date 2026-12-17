@@ -29,23 +29,11 @@
   } = $props();
 
   let measure = $state.raw<ReturnType<typeof browserTextMeasure> | null>(null);
-  let viewport: HTMLDivElement;
 
   onMount(() => {
     void Promise.all([
-      document.fonts.load('500 12px "Be Vietnam Pro"', 'Lá số Tử Vi Mệnh Thân Thiên Đồng'),
-      document.fonts.load('700 20px "Lora Variable"', 'Lá số Tử Vi Mệnh Thân Thiên Đồng'),
-      document.fonts.load('400 14px "Noto Serif TC"', '子丑寅卯辰巳午未申酉戌亥'),
-    ]).then(() => document.fonts.ready).then(() => { measure = browserTextMeasure(); requestAnimationFrame(fitChart); });
-    const resize = new ResizeObserver(() => requestAnimationFrame(fitChart));
-    const column = viewport.closest<HTMLElement>('.chart-column');
-    if (column) resize.observe(column);
-    const head = column?.querySelector<HTMLElement>('.page-header');
-    const controls = column?.querySelector<HTMLElement>('.chart-foot');
-    if (head) resize.observe(head);
-    if (controls) resize.observe(controls);
-    window.addEventListener('resize', fitChart);
-    return () => { resize.disconnect(); window.removeEventListener('resize', fitChart); };
+      ...new Set(Object.values(CHART_TYPOGRAPHY).flatMap(({ family }) => [400, 500, 600, 700].map(weight => `${weight} 16px "${family}"`))),
+    ].map(font => document.fonts.load(font, 'Lá số Tử Vi Mệnh Thân Thiên Đồng ĂÂĐÊÔƠƯ ăâđêôơư'))).then(() => document.fonts.ready).then(() => { measure = browserTextMeasure(); });
   });
 
   let layout = $derived(measure && views.length
@@ -86,26 +74,6 @@
     (event.currentTarget as SVGGElement).focus({ preventScroll: true });
     onselect(index);
   }
-
-  function fitChart() {
-    if (!viewport) return;
-    const svg = viewport.querySelector<SVGSVGElement>('.traditional-chart');
-    const column = viewport.closest<HTMLElement>('.chart-column');
-    if (!svg || !column) return;
-    const intrinsicWidth = Number(svg.dataset.intrinsicWidth ?? 960);
-    const intrinsicHeight = Number(svg.dataset.intrinsicHeight ?? 992);
-    if (viewMode === 'actual') { viewport.style.width = `${intrinsicWidth}px`; return; }
-    const header = document.querySelector<HTMLElement>('.app-header')?.getBoundingClientRect().height ?? 0;
-    const pageHeading = column.querySelector<HTMLElement>('.page-header')?.getBoundingClientRect().height ?? 0;
-    const controls = column.querySelector<HTMLElement>('.chart-foot')?.getBoundingClientRect().height ?? 0;
-    const safeBottom = document.querySelector<HTMLElement>('.mobile-nav')?.getBoundingClientRect().height ?? 0;
-    const availableHeight = Math.max(180, window.innerHeight - header - pageHeading - controls - safeBottom - 36);
-    const constrained = window.innerWidth <= 900 || window.innerHeight <= 500;
-    const width = constrained ? column.clientWidth : Math.min(column.clientWidth, availableHeight * intrinsicWidth / intrinsicHeight);
-    viewport.style.width = `${Math.max(0, Math.floor(width))}px`;
-  }
-
-  $effect(() => { viewMode; zoomPercent; requestAnimationFrame(fitChart); });
 </script>
 
 {#snippet label(text: ChartText, extra: string, branch?: string)}
@@ -123,7 +91,7 @@
   >{text.text}{#if text.suffix}<tspan class="brightness" dx="4">{text.suffix}</tspan>{/if}</text>
 {/snippet}
 
-<div bind:this={viewport} class="traditional-chart-viewport" class:actual-size={viewMode === 'actual'} class:zoomed={zoomPercent > 100} style={`--chart-aspect-ratio:${layout ? layout.width / layout.height : 0.765}`} role="region" aria-label="Lá số Tử Vi đầy đủ mười hai cung">
+<div class="traditional-chart-viewport" class:actual-size={viewMode === 'actual'} class:zoomed={zoomPercent > 100} style={`--chart-aspect-ratio:${layout ? layout.width / layout.height : 0.881}`} role="region" aria-label="Lá số Tử Vi đầy đủ mười hai cung">
   <div class="traditional-chart-stage">
   {#if layout}
     <svg
@@ -177,20 +145,21 @@
         </g>
       {/each}
 
+      {#if !layout.phiCount}<text class="center-seal" aria-hidden="true" x={layout.center.x + layout.center.width / 2} y={layout.center.y + 548} text-anchor="middle" font-size="76">紫微</text>{/if}
+
       {#each layout.relationshipLines as line, i (i)}
         <line class={`relationship-line role-${line.role}`} x1={line.x1} y1={line.y1} x2={line.x2} y2={line.y2} />
       {/each}
 
       <g class="traditional-metadata" aria-label="Thông tin lá số">
-        {#each layout.plaques as plaque}<rect class="metadata-plaque" x={plaque.x} y={plaque.y} width={plaque.width} height={plaque.height} />{/each}
         {#each layout.metadata as text, i (`${text.text}|${i}`)}
           {@render label(text, text.identity ? 'phi-flow' : '')}
         {/each}
       </g>
 
       {#each layout.markerLabels as marker, i (`${marker.type}|${i}`)}
-        <g class="boundary-marker" data-boundary-marker={marker.type} transform={`translate(${marker.x} ${marker.y})`}>
-          <rect x="-26" y="-10" width="52" height="20" rx="3" />
+        <g class="boundary-marker" data-boundary-marker={marker.type} transform={`translate(${marker.x} ${marker.y})${marker.vertical ? ' rotate(-90)' : ''}`}>
+          <rect x="-25" y="-9" width="50" height="18" rx="3" />
           <text text-anchor="middle" dominant-baseline="central">{marker.type}</text>
           <title>{marker.type}: {marker.branches.join(' – ')}</title>
         </g>

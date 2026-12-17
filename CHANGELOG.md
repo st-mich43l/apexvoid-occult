@@ -24,6 +24,11 @@
 
 ### Sửa Lỗi (Fixed)
 
+- **Tử Vi**: Màn lá số dùng hết bề ngang: lá số, chi tiết đủ sao của cung và khung Luận giải AI nằm cạnh nhau, vừa một màn hình.
+- **Tử Vi**: Vùng giữa lá số hiện bốn trụ, đại vận, năm xem và chú giải màu; tên cung căn giữa như bản cũ.
+- **Tử Vi**: Ảnh PNG dùng đúng kiểu chữ của lá số trên màn hình.
+- **Trang chủ**: Chân trang gọn lại một dòng, luôn nằm ở đáy cửa sổ.
+
 - **Tử Vi**, **Bát Tự (Tứ Trụ)**: Trang nhập ngày sinh thẳng hàng với thanh điều hướng trên màn hình rộng, có la bàn chỉ giờ sinh đang chọn; hàng nút của lá số trải hết bề rộng trang.
 
 - **Tử Vi**: Lá số kéo dài hơn; chính tinh xếp mỗi sao một dòng, in đậm, căn giữa ô như bản cũ.

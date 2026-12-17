@@ -10,7 +10,6 @@
  import PalaceInspector from '../../lib/components/PalaceInspector.svelte';
  import ProfileForm from '../../lib/features/ziwei/profile/ProfileForm.svelte';
  import ExportChart from '../../lib/components/ExportChart.svelte';
- import ChartLegend from '../../lib/components/ChartLegend.svelte';
  import PageHeader from '../../lib/components/layout/PageHeader.svelte';
  import EntryArt from '../../lib/components/EntryArt.svelte';
  import { EXTERNAL_LINK, FULL_TU_VI } from '../../lib/navigation/registry';
@@ -72,10 +71,10 @@
  let showMonthly = $state(false);
  let error = $state('');
  let ready = $state(false);
- /** ≥ 1640px: chi tiết cung và chat nằm cố định ở cột bên, không phải lớp nổi. */
+ /** ≥ 1440px: chat nằm cố định cạnh lá số, không phải lớp nổi. */
  let wide = $state(false);
- let dockInspector = $state(false);
- let dockAssistant = $state(false);
+ /** ≥ 1900px: thêm cột chi tiết cung, đủ sao, giữa lá số và chat. */
+ let roomy = $state(false);
  let fullChartOpen = $state(true);
  let workspaceOptions: HTMLDetailsElement = $state()!;
  let chartWorkspace: HTMLElement = $state()!;
@@ -93,9 +92,12 @@
    const media = window.matchMedia('(max-width: 600px), (max-height: 500px)');
    const updateMobile = () => { mobileAssistant = media.matches; assistantOpen = false; };
    updateMobile(); media.addEventListener('change', updateMobile);
-   const wideMedia = window.matchMedia('(min-width: 1640px)');
+   const wideMedia = window.matchMedia('(min-width: 1440px)');
    const syncWide = () => { wide = wideMedia.matches; if (wide) { assistantOpen = false; inspectorOpen = false; } };
    syncWide(); wideMedia.addEventListener('change', syncWide);
+   const roomyMedia = window.matchMedia('(min-width: 1900px)');
+   const syncRoomy = () => { roomy = roomyMedia.matches; };
+   syncRoomy(); roomyMedia.addEventListener('change', syncRoomy);
    const phoneMedia = window.matchMedia('(max-width: 760px)');
    const syncPhone = () => { if (!phoneMedia.matches) fullChartOpen = true; };
    phoneMedia.addEventListener('change', syncPhone);
@@ -142,7 +144,7 @@
        } catch { error = 'Không thể khôi phục lá số trước đó.'; }
      }
    }
-   return () => { media.removeEventListener('change', updateMobile); wideMedia.removeEventListener('change', syncWide); phoneMedia.removeEventListener('change', syncPhone); document.removeEventListener('pointerdown', closeOptionsOutside); document.removeEventListener('fullscreenchange', syncFullscreen); document.removeEventListener('keydown', exitFallbackOnEscape); document.body.classList.remove('chart-immersive'); rememberWorkspace({ input: normalizeDraft($state.snapshot(input)), school, context: $state.snapshot(profileContext), analysisModule: activeAnalysis, generated: chart && generatedInput ? { input: { ...generatedInput }, school: resultSchool } : null, selected, mode }); analysisCache.reset(); analysisRequest++; availabilityRequest++; };
+   return () => { media.removeEventListener('change', updateMobile); wideMedia.removeEventListener('change', syncWide); roomyMedia.removeEventListener('change', syncRoomy); phoneMedia.removeEventListener('change', syncPhone); document.removeEventListener('pointerdown', closeOptionsOutside); document.removeEventListener('fullscreenchange', syncFullscreen); document.removeEventListener('keydown', exitFallbackOnEscape); document.body.classList.remove('chart-immersive'); rememberWorkspace({ input: normalizeDraft($state.snapshot(input)), school, context: $state.snapshot(profileContext), analysisModule: activeAnalysis, generated: chart && generatedInput ? { input: { ...generatedInput }, school: resultSchool } : null, selected, mode }); analysisCache.reset(); analysisRequest++; availabilityRequest++; };
  });
  let exporting = $state(false);
  let exportTheme: 'light' | 'dark' = $state('dark');
@@ -280,7 +282,7 @@
    analysisCloseButton?.focus();
  }
  async function openAssistantDrawer(restoreTarget?: HTMLElement | null) {
-   if (wide && dockAssistant) { chartWorkspace.querySelector<HTMLElement>('#assistant-question')?.focus(); return; }
+   if (wide) { chartWorkspace.querySelector<HTMLElement>('#assistant-question')?.focus(); return; }
    previousFocus = restoreTarget ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
    assistantOpen = true;
    await tick();
@@ -352,13 +354,16 @@
  }
 </script>
 <svelte:head><title>Lá số Tử Vi — ApexVoid Occult</title></svelte:head>
-<main id="main" class="workspace wrap" class:chart-workspace={!!chart} class:entry={!chart} class:immersive={immersiveFallback} class:docked-inspector={dockInspector || (wide && dockAssistant)} bind:this={chartWorkspace}>
+{#snippet relatedPalaces()}
+   <div class="related-palaces">{#each frame?.nodes.filter(node => node.role !== 'focus') ?? [] as node (node.palaceBranch)}{@const view = views.find(item => item.palace.branch === node.palaceBranch)}{#if view}<button type="button" onclick={() => choose(view.palace.index)}><span><strong>{view.palace.name}</strong> <small>{node.role === 'opposite' ? 'xung chiếu' : 'tam hợp'}</small></span><span>{view.stars.filter(star => star.fact.layer === 'major').map(star => star.fact.name).join(', ') || 'Vô chính diệu'}</span></button>{/if}{/each}</div>
+{/snippet}
+<main id="main" class="workspace wrap" class:chart-workspace={!!chart} class:entry={!chart} class:immersive={immersiveFallback} bind:this={chartWorkspace}>
  {#if error}<p class="error workspace-toast" role="alert">{error}</p>{:else if chart && dirty}<p class="draft-warning workspace-toast" role="status">Hồ sơ đã thay đổi nhưng chưa áp dụng. Lá số và bản xuất vẫn dùng thông tin đã lập.</p>{/if}
  <div aria-live="polite" class="sr-only">{chart ? 'Lá số đã được tạo.' : ''}</div>
  <p class="sr-only" role="status">{feedback}</p>
  {#if formOpen}<aside id="chart-profile" class="profile panel" role={chart ? 'dialog' : undefined} aria-modal={chart ? 'true' : undefined} aria-label={chart ? 'Hồ sơ lá số' : undefined} onkeydown={chart ? trapDialogFocus : undefined} transition:fade={{duration:160}}><div class="panel-heading"><button type="button" class="profile-drawer-close" aria-label="Đóng hồ sơ" onclick={closeProfile}><X size={18}/></button><h2>Hồ sơ lá số</h2><p>Thông tin được tính trên thiết bị của bạn.</p></div><ProfileForm bind:input bind:school bind:context={profileContext} {ready} generated={!!chart} ongenerate={generate}/><p class="privacy-note">Dữ liệu sinh không được đưa vào đường dẫn.</p></aside>{/if}
  <div class="chart-column">
- <PageHeader title="Lá số Tử Vi" description={chart ? '' : 'Nhập ngày giờ sinh để lập lá số.'}>
+ <PageHeader title="Lá số Tử Vi" description={chart ? `${generatedInput?.gender === 'female' ? 'Nữ' : 'Nam'}, ${chart.solar.day}/${chart.solar.month}/${chart.solar.year}, giờ ${chart.birthHourBranch}` : 'Nhập ngày giờ sinh để lập lá số.'}>
   {#snippet actions()}
    {#if chart}
    <div class="year-stepper" role="group" aria-label="Năm xem hạn"><button type="button" class="outline-button" onclick={() => changeYear(-1)} disabled={exporting || chart.annualYear <= 1900} aria-label="Năm trước">‹</button><strong>Năm {chart.annualYear}</strong><button type="button" class="outline-button" onclick={() => changeYear(1)} disabled={exporting || chart.annualYear >= 2100} aria-label="Năm sau">›</button></div>
@@ -407,24 +412,24 @@
   <ChartGrid {views} {selected} onselect={choose} school={resultSchool} {chart} {showPhi} showAnnual={showAnnualStars} {showTransformations} phiSource={showPhi ? selectedPhi?.source.index ?? null : null} phiTarget={showPhi ? selectedPhi?.target?.index ?? null : null} temporal={temporalPalaces} {viewMode} {zoomPercent} relationships={showRelations ? relationshipGeometry : []} />
   </details>
  {:else}<div class="reading-mode"><ChartMetadata {chart} school={resultSchool}/><div class="reading-list">{#each displayViews as view}<button class:active={view.palace.index === selected} onclick={() => choose(view.palace.index)}>{view.palace.name}<span>{view.palace.branch}</span></button>{/each}</div>{#if current}<PalaceInspector view={current} {showPhi} onPhi={(flow) => selectedPhi = flow}/>{/if}</div>{/if}
- <div class="chart-foot"><ChartLegend /><p class="brightness-key">M miếu, V vượng, Đ đắc, B bình, H hãm</p>
-  {#if showPhi && selectedPhi}<p class="brightness-key" role="status">Phi {selectedPhi.mutagen}, {selectedPhi.starName}: {selectedPhi.source.name} → {selectedPhi.target?.name ?? 'Chưa có đích'}{selectedPhi.self ? ', tự hóa' : ''}</p>{/if}
-  <div class="chart-toolbar"><div class="mode-control" role="group" aria-label="Cách xem"><button type="button" aria-pressed={mode === 'overview'} class:active={mode === 'overview'} onclick={() => mode = 'overview'}>Tổng quan</button><button type="button" aria-pressed={mode === 'reading'} class:active={mode === 'reading'} onclick={() => mode = 'reading'}>Đọc từng cung</button></div><div class="toolbar-actions"><button type="button" onclick={() => wide ? dockInspector = !dockInspector : openInspector()} aria-pressed={wide && dockInspector}>Chi tiết cung</button>{#if wide}<button type="button" onclick={() => dockAssistant = !dockAssistant} aria-pressed={dockAssistant}>Trợ lý bên cạnh</button>{/if}<label><span class="sr-only">Giao diện ảnh xuất</span><select bind:value={exportTheme}><option value="dark">Ảnh tối</option><option value="light">Ảnh sáng</option></select></label><button type="button" onclick={() => viewMode = viewMode === 'fit' ? 'actual' : 'fit'} aria-pressed={viewMode === 'actual'}>{viewMode === 'fit' ? 'Kích thước tự nhiên' : 'Vừa màn hình'}</button><label class="zoom-control"><span>Thu phóng</span><input aria-label="Thu phóng lá số" type="range" min="75" max="250" step="25" bind:value={zoomPercent}/><output>{zoomPercent}%</output></label></div></div>
+ <div class="chart-foot">  {#if showPhi && selectedPhi}<p class="brightness-key" role="status">Phi {selectedPhi.mutagen}, {selectedPhi.starName}: {selectedPhi.source.name} → {selectedPhi.target?.name ?? 'Chưa có đích'}{selectedPhi.self ? ', tự hóa' : ''}</p>{/if}
+  <div class="chart-toolbar"><div class="mode-control" role="group" aria-label="Cách xem"><button type="button" aria-pressed={mode === 'overview'} class:active={mode === 'overview'} onclick={() => mode = 'overview'}>Tổng quan</button><button type="button" aria-pressed={mode === 'reading'} class:active={mode === 'reading'} onclick={() => mode = 'reading'}>Đọc từng cung</button></div><div class="toolbar-actions">{#if !roomy}<button type="button" onclick={openInspector}>Chi tiết cung</button>{/if}<label><span class="sr-only">Giao diện ảnh xuất</span><select bind:value={exportTheme}><option value="dark">Ảnh tối</option><option value="light">Ảnh sáng</option></select></label><button type="button" onclick={() => viewMode = viewMode === 'fit' ? 'actual' : 'fit'} aria-pressed={viewMode === 'actual'}>{viewMode === 'fit' ? 'Kích thước tự nhiên' : 'Vừa màn hình'}</button><label class="zoom-control"><span>Thu phóng</span><input aria-label="Thu phóng lá số" type="range" min="75" max="250" step="25" bind:value={zoomPercent}/><output>{zoomPercent}%</output></label></div></div>
  </div>
  </section>
  {/if}
  </div>
  {#if chart && generatedInput}
- <aside class="chart-side" class:is-docked={dockInspector || (wide && dockAssistant)} aria-label="Chi tiết cung và luận giải">
+ <aside class="chart-side" aria-label="Chi tiết cung và luận giải">
   <section class="palace-summary" aria-live="polite">
    {#if current}<h2>{current.palace.name}</h2>
    <p>{current.palace.stem} {current.palace.branch}{current.palace.majorFortune ? `, đại vận ${current.palace.majorFortune.start}–${current.palace.majorFortune.end} tuổi` : ''}</p>
-   <div class="related-palaces">{#each frame?.nodes.filter(node => node.role !== 'focus') ?? [] as node (node.palaceBranch)}{@const view = views.find(item => item.palace.branch === node.palaceBranch)}{#if view}<button type="button" onclick={() => choose(view.palace.index)}><span><strong>{view.palace.name}</strong> <small>{node.role === 'opposite' ? 'xung chiếu' : 'tam hợp'}</small></span><span>{view.stars.filter(star => star.fact.layer === 'major').map(star => star.fact.name).join(', ') || 'Vô chính diệu'}</span></button>{/if}{/each}</div>
+   {@render relatedPalaces()}
    <button type="button" class="text-link" onclick={openInspector}>Xem đủ sao của cung</button>{/if}
   </section>
+  {#if roomy && current}<section class="palace-detail" aria-label="Chi tiết cung đang chọn"><PalaceInspector view={current} {showPhi} onPhi={(flow) => selectedPhi = flow}/><h3>Cung liên quan</h3>{@render relatedPalaces()}</section>{/if}
   <button type="button" class="button assistant-launcher" onclick={() => openAssistantDrawer()}>Hỏi về lá số</button>
-  <div class="drawer-backdrop assistant-backdrop" class:open={assistantOpen} class:docked={wide && dockAssistant} hidden={!assistantOpen && !(wide && dockAssistant)}>
-   <div class="assistant-drawer dialog-content" role={wide && dockAssistant ? undefined : 'dialog'} aria-modal={wide && dockAssistant ? undefined : 'true'} aria-label={wide && dockAssistant ? undefined : 'Trợ lý Tử Vi'} onkeydown={wide && dockAssistant ? undefined : trapDialogFocus}>
+  <div class="drawer-backdrop assistant-backdrop" class:open={assistantOpen} class:docked={wide} hidden={!assistantOpen && !(wide)}>
+   <div class="assistant-drawer dialog-content" role={wide ? undefined : 'dialog'} aria-modal={wide ? undefined : 'true'} aria-label={wide ? undefined : 'Trợ lý Tử Vi'} onkeydown={wide ? undefined : trapDialogFocus}>
     <button bind:this={assistantCloseButton} class="icon-button assistant-close" aria-label="Đóng trợ lý" onclick={() => closeDrawer('assistant')}><X size={20}/></button>
     <Assistant {chart} input={generatedInput} school={resultSchool} profile={profileContext} palace={current?.palace.name ?? ''} />
    </div>
