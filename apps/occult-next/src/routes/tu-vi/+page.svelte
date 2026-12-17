@@ -74,6 +74,8 @@
  let ready = $state(false);
  /** ≥ 1640px: chi tiết cung và chat nằm cố định ở cột bên, không phải lớp nổi. */
  let wide = $state(false);
+ let dockInspector = $state(false);
+ let dockAssistant = $state(false);
  let fullChartOpen = $state(true);
  let workspaceOptions: HTMLDetailsElement = $state()!;
  let chartWorkspace: HTMLElement = $state()!;
@@ -278,7 +280,7 @@
    analysisCloseButton?.focus();
  }
  async function openAssistantDrawer(restoreTarget?: HTMLElement | null) {
-   if (wide) { chartWorkspace.querySelector<HTMLElement>('#assistant-question')?.focus(); return; }
+   if (wide && dockAssistant) { chartWorkspace.querySelector<HTMLElement>('#assistant-question')?.focus(); return; }
    previousFocus = restoreTarget ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
    assistantOpen = true;
    await tick();
@@ -350,7 +352,7 @@
  }
 </script>
 <svelte:head><title>Lá số Tử Vi — ApexVoid Occult</title></svelte:head>
-<main id="main" class="workspace wrap" class:chart-workspace={!!chart} class:entry={!chart} class:immersive={immersiveFallback} bind:this={chartWorkspace}>
+<main id="main" class="workspace wrap" class:chart-workspace={!!chart} class:entry={!chart} class:immersive={immersiveFallback} class:docked-inspector={dockInspector || (wide && dockAssistant)} bind:this={chartWorkspace}>
  {#if error}<p class="error workspace-toast" role="alert">{error}</p>{:else if chart && dirty}<p class="draft-warning workspace-toast" role="status">Hồ sơ đã thay đổi nhưng chưa áp dụng. Lá số và bản xuất vẫn dùng thông tin đã lập.</p>{/if}
  <div aria-live="polite" class="sr-only">{chart ? 'Lá số đã được tạo.' : ''}</div>
  <p class="sr-only" role="status">{feedback}</p>
@@ -407,13 +409,13 @@
  {:else}<div class="reading-mode"><ChartMetadata {chart} school={resultSchool}/><div class="reading-list">{#each displayViews as view}<button class:active={view.palace.index === selected} onclick={() => choose(view.palace.index)}>{view.palace.name}<span>{view.palace.branch}</span></button>{/each}</div>{#if current}<PalaceInspector view={current} {showPhi} onPhi={(flow) => selectedPhi = flow}/>{/if}</div>{/if}
  <div class="chart-foot"><ChartLegend /><p class="brightness-key">M miếu, V vượng, Đ đắc, B bình, H hãm</p>
   {#if showPhi && selectedPhi}<p class="brightness-key" role="status">Phi {selectedPhi.mutagen}, {selectedPhi.starName}: {selectedPhi.source.name} → {selectedPhi.target?.name ?? 'Chưa có đích'}{selectedPhi.self ? ', tự hóa' : ''}</p>{/if}
-  <div class="chart-toolbar"><div class="mode-control" role="group" aria-label="Cách xem"><button type="button" aria-pressed={mode === 'overview'} class:active={mode === 'overview'} onclick={() => mode = 'overview'}>Tổng quan</button><button type="button" aria-pressed={mode === 'reading'} class:active={mode === 'reading'} onclick={() => mode = 'reading'}>Đọc từng cung</button></div><div class="toolbar-actions"><label><span class="sr-only">Giao diện ảnh xuất</span><select bind:value={exportTheme}><option value="dark">Ảnh tối</option><option value="light">Ảnh sáng</option></select></label><button type="button" onclick={() => viewMode = viewMode === 'fit' ? 'actual' : 'fit'} aria-pressed={viewMode === 'actual'}>{viewMode === 'fit' ? 'Kích thước tự nhiên' : 'Vừa màn hình'}</button><label class="zoom-control"><span>Thu phóng</span><input aria-label="Thu phóng lá số" type="range" min="75" max="250" step="25" bind:value={zoomPercent}/><output>{zoomPercent}%</output></label></div></div>
+  <div class="chart-toolbar"><div class="mode-control" role="group" aria-label="Cách xem"><button type="button" aria-pressed={mode === 'overview'} class:active={mode === 'overview'} onclick={() => mode = 'overview'}>Tổng quan</button><button type="button" aria-pressed={mode === 'reading'} class:active={mode === 'reading'} onclick={() => mode = 'reading'}>Đọc từng cung</button></div><div class="toolbar-actions"><button type="button" onclick={() => wide ? dockInspector = !dockInspector : openInspector()} aria-pressed={wide && dockInspector}>Chi tiết cung</button>{#if wide}<button type="button" onclick={() => dockAssistant = !dockAssistant} aria-pressed={dockAssistant}>Trợ lý bên cạnh</button>{/if}<label><span class="sr-only">Giao diện ảnh xuất</span><select bind:value={exportTheme}><option value="dark">Ảnh tối</option><option value="light">Ảnh sáng</option></select></label><button type="button" onclick={() => viewMode = viewMode === 'fit' ? 'actual' : 'fit'} aria-pressed={viewMode === 'actual'}>{viewMode === 'fit' ? 'Kích thước tự nhiên' : 'Vừa màn hình'}</button><label class="zoom-control"><span>Thu phóng</span><input aria-label="Thu phóng lá số" type="range" min="75" max="250" step="25" bind:value={zoomPercent}/><output>{zoomPercent}%</output></label></div></div>
  </div>
  </section>
  {/if}
  </div>
  {#if chart && generatedInput}
- <aside class="chart-side" aria-label="Chi tiết cung và luận giải">
+ <aside class="chart-side" class:is-docked={dockInspector || (wide && dockAssistant)} aria-label="Chi tiết cung và luận giải">
   <section class="palace-summary" aria-live="polite">
    {#if current}<h2>{current.palace.name}</h2>
    <p>{current.palace.stem} {current.palace.branch}{current.palace.majorFortune ? `, đại vận ${current.palace.majorFortune.start}–${current.palace.majorFortune.end} tuổi` : ''}</p>
@@ -421,8 +423,8 @@
    <button type="button" class="text-link" onclick={openInspector}>Xem đủ sao của cung</button>{/if}
   </section>
   <button type="button" class="button assistant-launcher" onclick={() => openAssistantDrawer()}>Hỏi về lá số</button>
-  <div class="drawer-backdrop assistant-backdrop" class:open={assistantOpen} class:docked={wide} hidden={!wide && !assistantOpen}>
-   <div class="assistant-drawer dialog-content" role={wide ? undefined : 'dialog'} aria-modal={wide ? undefined : 'true'} aria-label={wide ? undefined : 'Trợ lý Tử Vi'} onkeydown={wide ? undefined : trapDialogFocus}>
+  <div class="drawer-backdrop assistant-backdrop" class:open={assistantOpen} class:docked={wide && dockAssistant} hidden={!assistantOpen && !(wide && dockAssistant)}>
+   <div class="assistant-drawer dialog-content" role={wide && dockAssistant ? undefined : 'dialog'} aria-modal={wide && dockAssistant ? undefined : 'true'} aria-label={wide && dockAssistant ? undefined : 'Trợ lý Tử Vi'} onkeydown={wide && dockAssistant ? undefined : trapDialogFocus}>
     <button bind:this={assistantCloseButton} class="icon-button assistant-close" aria-label="Đóng trợ lý" onclick={() => closeDrawer('assistant')}><X size={20}/></button>
     <Assistant {chart} input={generatedInput} school={resultSchool} profile={profileContext} palace={current?.palace.name ?? ''} />
    </div>

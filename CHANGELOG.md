@@ -48,6 +48,8 @@
 
 ### Cải Thiện (Changed)
 
+- **Tử Vi**: Khôi phục bố cục lá số truyền thống, giữ sao đúng cột cát/hung, tự tăng chiều cao theo mật độ và dùng Be Vietnam Pro/Lora với khổ biểu đồ vừa vùng nhìn.
+
 - **Tử Vi**: Giao diện men ngọc mới, chữ tiếng Việt rõ dấu ở mọi cỡ; lá số có khổ cố định, không còn co giãn khi bật tắt tùy chọn hay đổi năm xem.
 - **Tử Vi**: Khung Luận giải AI nằm ngay cạnh lá số trên màn hình rộng và mở bằng một nút trên máy nhỏ; Phi Hóa mặc định tắt.
 - **Tử Vi**: Lập lá số ngay từ trang chủ; trên điện thoại có bản đồ mười hai cung dễ đọc.

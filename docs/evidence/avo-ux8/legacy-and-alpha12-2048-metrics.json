@@ -1,0 +1,214 @@
+[
+  {
+    "implementation": "legacy",
+    "school": "nam-phai",
+    "width": 2048,
+    "height": 1046,
+    "chart": {
+      "x": 28,
+      "y": 196,
+      "width": 856.921875,
+      "height": 965.984375
+    },
+    "palaceCount": 12,
+    "majorCount": 14,
+    "minorCount": 109,
+    "starCount": 123,
+    "palaces": [
+      {
+        "width": 214.23040771484375,
+        "height": 241.49609375
+      }
+    ],
+    "fonts": {
+      "palace": {
+        "size": "10.5px",
+        "family": "\"Noto Serif\", \"Times New Roman\", serif, serif",
+        "weight": "800",
+        "screenScale": 0.9737745715725806
+      },
+      "major": {
+        "size": "15px",
+        "family": "\"Noto Serif\", \"Times New Roman\", serif, serif",
+        "weight": "800",
+        "screenScale": 0.9737745715725806
+      },
+      "minor": {
+        "size": "10.4px",
+        "family": "\"Noto Serif\", \"Times New Roman\", serif, serif",
+        "weight": "600",
+        "screenScale": 0.9737745715725806
+      },
+      "footer": {
+        "size": "8.5px",
+        "family": "\"Noto Serif\", \"Times New Roman\", serif, serif",
+        "weight": "600",
+        "screenScale": 0.9737745715725806
+      }
+    },
+    "visibleTextNodes": 159
+  },
+  {
+    "implementation": "native",
+    "school": "nam-phai",
+    "width": 2048,
+    "height": 1046,
+    "chart": {
+      "x": 670.5,
+      "y": 154,
+      "width": 707,
+      "height": 771.796875
+    },
+    "palaceCount": 12,
+    "majorCount": 16,
+    "minorCount": 109,
+    "starCount": 123,
+    "expectedStars": 123,
+    "palaces": [
+      {
+        "width": 175.27447509765625,
+        "height": 191.476318359375
+      }
+    ],
+    "fonts": {
+      "palace": {
+        "size": "15px",
+        "family": "\"Be Vietnam Pro\", sans-serif",
+        "weight": "600",
+        "screenScale": 0.7364473998091603
+      },
+      "major": {
+        "size": "18px",
+        "family": "\"Lora Variable\", \"Times New Roman\", serif",
+        "weight": "800",
+        "screenScale": 0.7364473998091603
+      },
+      "minor": {
+        "size": "14px",
+        "family": "\"Be Vietnam Pro\", sans-serif",
+        "weight": "500",
+        "screenScale": 0.7364473998091603
+      },
+      "footer": {
+        "size": "12px",
+        "family": "\"Be Vietnam Pro\", sans-serif",
+        "weight": "600",
+        "screenScale": 0.7364473998091603
+      }
+    },
+    "textCount": 221,
+    "clippedTextCount": 0,
+    "viewport": {
+      "width": 2048,
+      "height": 1046,
+      "scrollWidth": 2048,
+      "scrollHeight": 1202
+    }
+  },
+  {
+    "implementation": "legacy",
+    "school": "trung-chau",
+    "width": 2048,
+    "height": 1046,
+    "chart": {
+      "x": 28,
+      "y": 196,
+      "width": 856.921875,
+      "height": 965.984375
+    },
+    "palaceCount": 12,
+    "majorCount": 14,
+    "minorCount": 107,
+    "starCount": 121,
+    "palaces": [
+      {
+        "width": 214.23040771484375,
+        "height": 241.49609375
+      }
+    ],
+    "fonts": {
+      "palace": {
+        "size": "10.5px",
+        "family": "\"Noto Serif\", \"Times New Roman\", serif, serif",
+        "weight": "800",
+        "screenScale": 0.9737745715725806
+      },
+      "major": {
+        "size": "15px",
+        "family": "\"Noto Serif\", \"Times New Roman\", serif, serif",
+        "weight": "800",
+        "screenScale": 0.9737745715725806
+      },
+      "minor": {
+        "size": "10.4px",
+        "family": "\"Noto Serif\", \"Times New Roman\", serif, serif",
+        "weight": "600",
+        "screenScale": 0.9737745715725806
+      },
+      "footer": {
+        "size": "8.5px",
+        "family": "\"Noto Serif\", \"Times New Roman\", serif, serif",
+        "weight": "600",
+        "screenScale": 0.9737745715725806
+      }
+    },
+    "visibleTextNodes": 157
+  },
+  {
+    "implementation": "native",
+    "school": "trung-chau",
+    "width": 2048,
+    "height": 1046,
+    "chart": {
+      "x": 665,
+      "y": 154,
+      "width": 718,
+      "height": 771.84375
+    },
+    "palaceCount": 12,
+    "majorCount": 16,
+    "minorCount": 107,
+    "starCount": 121,
+    "expectedStars": 121,
+    "palaces": [
+      {
+        "width": 178.00274658203125,
+        "height": 191.465087890625
+      }
+    ],
+    "fonts": {
+      "palace": {
+        "size": "15px",
+        "family": "\"Be Vietnam Pro\", sans-serif",
+        "weight": "600",
+        "screenScale": 0.7479106104651163
+      },
+      "major": {
+        "size": "18px",
+        "family": "\"Lora Variable\", \"Times New Roman\", serif",
+        "weight": "800",
+        "screenScale": 0.7479106104651163
+      },
+      "minor": {
+        "size": "14px",
+        "family": "\"Be Vietnam Pro\", sans-serif",
+        "weight": "500",
+        "screenScale": 0.7479106104651163
+      },
+      "footer": {
+        "size": "12px",
+        "family": "\"Be Vietnam Pro\", sans-serif",
+        "weight": "600",
+        "screenScale": 0.7479106104651163
+      }
+    },
+    "textCount": 229,
+    "clippedTextCount": 0,
+    "viewport": {
+      "width": 2048,
+      "height": 1046,
+      "scrollWidth": 2048,
+      "scrollHeight": 1202
+    }
+  }
+]

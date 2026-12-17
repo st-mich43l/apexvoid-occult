@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import type { ChartData, School } from '@/types/chart';
   import type { PalaceView } from '../adapters/chart';
-  import { browserTextMeasure, buildTraditionalChartLayout, type ChartText } from './traditional-chart-layout';
+  import { browserTextMeasure, buildTraditionalChartLayout, CHART_TYPOGRAPHY, type ChartText } from './traditional-chart-layout';
 
   let {
     views, selected, onselect, school, chart, showPhi = false, showAnnual = true, showTransformations = true,
@@ -29,18 +29,45 @@
   } = $props();
 
   let measure = $state.raw<ReturnType<typeof browserTextMeasure> | null>(null);
+  let viewport: HTMLDivElement;
 
   onMount(() => {
     void Promise.all([
-      document.fonts.load('400 14px "Hanken Grotesk Variable"', 'Lá số Tử Vi Mệnh Thân Thiên Đồng'),
-      document.fonts.load('600 17px "Hanken Grotesk Variable"', 'Lá số Tử Vi Mệnh Thân Thiên Đồng'),
+      document.fonts.load('500 12px "Be Vietnam Pro"', 'Lá số Tử Vi Mệnh Thân Thiên Đồng'),
+      document.fonts.load('700 20px "Lora Variable"', 'Lá số Tử Vi Mệnh Thân Thiên Đồng'),
       document.fonts.load('400 14px "Noto Serif TC"', '子丑寅卯辰巳午未申酉戌亥'),
-    ]).then(() => document.fonts.ready).then(() => { measure = browserTextMeasure(); });
+    ]).then(() => document.fonts.ready).then(() => { measure = browserTextMeasure(); requestAnimationFrame(fitChart); });
+    const resize = new ResizeObserver(() => requestAnimationFrame(fitChart));
+    const column = viewport.closest<HTMLElement>('.chart-column');
+    if (column) resize.observe(column);
+    const head = column?.querySelector<HTMLElement>('.page-header');
+    const controls = column?.querySelector<HTMLElement>('.chart-foot');
+    if (head) resize.observe(head);
+    if (controls) resize.observe(controls);
+    window.addEventListener('resize', fitChart);
+    return () => { resize.disconnect(); window.removeEventListener('resize', fitChart); };
   });
 
   let layout = $derived(measure && views.length
     ? buildTraditionalChartLayout(views, chart, school, measure, { showAnnual, showMutagens: showTransformations, phiIndex: showPhi ? phiIndex : null, relationships })
     : null);
+  let authoritativeColumns = $derived(views.flatMap(view => {
+    const seen = new Set<string>();
+    return view.stars.filter(star => {
+      const { name, source, targetStar } = star.fact;
+      if (['Tuần', 'Triệt', 'Tuần Không', 'Triệt Không'].includes(name)) return false;
+      if (!showAnnual && star.annual) return false;
+      if (!showTransformations && source?.endsWith('-mutagen')) return false;
+      const identity = `${name}|${source ?? ''}|${targetStar ?? ''}`;
+      if (seen.has(identity)) return false;
+      seen.add(identity);
+      return true;
+    }).map(star => ({
+      branch: view.palace.branch,
+      identity: `${star.fact.name}|${star.fact.source ?? ''}|${star.fact.targetStar ?? ''}`,
+      column: star.fact.layer === 'major' ? 'major' : star.benefic ? 'benefic' : 'malefic',
+    }));
+  }));
   let phiTargets = $derived(showPhi ? (views.find(view => view.palace.index === phiIndex)?.phiFlows ?? []).flatMap(flow => flow.target && !flow.self ? [flow.target.index] : []) : []);
   let related = $derived(relationships.flatMap(relation => relation.targets.map(target => target.branch)));
   // Khung ngoài do CSS giữ tỉ lệ; thu phóng chỉ đổi bề rộng của SVG bên trong khung.
@@ -59,6 +86,26 @@
     (event.currentTarget as SVGGElement).focus({ preventScroll: true });
     onselect(index);
   }
+
+  function fitChart() {
+    if (!viewport) return;
+    const svg = viewport.querySelector<SVGSVGElement>('.traditional-chart');
+    const column = viewport.closest<HTMLElement>('.chart-column');
+    if (!svg || !column) return;
+    const intrinsicWidth = Number(svg.dataset.intrinsicWidth ?? 960);
+    const intrinsicHeight = Number(svg.dataset.intrinsicHeight ?? 992);
+    if (viewMode === 'actual') { viewport.style.width = `${intrinsicWidth}px`; return; }
+    const header = document.querySelector<HTMLElement>('.app-header')?.getBoundingClientRect().height ?? 0;
+    const pageHeading = column.querySelector<HTMLElement>('.page-header')?.getBoundingClientRect().height ?? 0;
+    const controls = column.querySelector<HTMLElement>('.chart-foot')?.getBoundingClientRect().height ?? 0;
+    const safeBottom = document.querySelector<HTMLElement>('.mobile-nav')?.getBoundingClientRect().height ?? 0;
+    const availableHeight = Math.max(180, window.innerHeight - header - pageHeading - controls - safeBottom - 36);
+    const constrained = window.innerWidth <= 900 || window.innerHeight <= 500;
+    const width = constrained ? column.clientWidth : Math.min(column.clientWidth, availableHeight * intrinsicWidth / intrinsicHeight);
+    viewport.style.width = `${Math.max(0, Math.floor(width))}px`;
+  }
+
+  $effect(() => { viewMode; zoomPercent; requestAnimationFrame(fitChart); });
 </script>
 
 {#snippet label(text: ChartText, extra: string, branch?: string)}
@@ -71,11 +118,12 @@
     data-phi-identity={branch ? undefined : text.identity}
     aria-label={text.title}
     x={text.x} y={text.y} text-anchor={text.anchor}
-    style={`fill:${fill(text)};font-size:${layout!.fontSizes[text.role]}px;font-weight:${text.weight}`}
+    data-font-family={CHART_TYPOGRAPHY[text.role].family}
+    style={`fill:${fill(text)};font-family:"${CHART_TYPOGRAPHY[text.role].family}";font-size:${layout!.fontSizes[text.role]}px;font-weight:${text.weight}`}
   >{text.text}{#if text.suffix}<tspan class="brightness" dx="4">{text.suffix}</tspan>{/if}</text>
 {/snippet}
 
-<div class="traditional-chart-viewport" class:actual-size={viewMode === 'actual'} class:zoomed={zoomPercent > 100} role="region" aria-label="Lá số Tử Vi đầy đủ mười hai cung">
+<div bind:this={viewport} class="traditional-chart-viewport" class:actual-size={viewMode === 'actual'} class:zoomed={zoomPercent > 100} role="region" aria-label="Lá số Tử Vi đầy đủ mười hai cung">
   <div class="traditional-chart-stage">
   {#if layout}
     <svg
@@ -85,6 +133,7 @@
       data-intrinsic-height={layout.height}
       data-expected-stars={layout.starCount}
       data-projected-star-identities={JSON.stringify(layout.cells.flatMap(cell => cell.stars.map(star => `${cell.branch}|${star.identity}`)))}
+      data-authoritative-star-columns={JSON.stringify(authoritativeColumns)}
       data-phi-count={layout.phiCount}
       data-center-x={layout.center.x}
       data-center-y={layout.center.y}

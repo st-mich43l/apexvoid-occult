@@ -173,7 +173,7 @@ jobs:
         run: node scripts/bundle-size.mjs > bundle-report.json
 
       - name: Core traditional chart acceptance (Chromium, Firefox, WebKit)
-        run: npx playwright test tests/e2e/avo-ux5-traditional-chart.pw.ts
+        run: npx playwright test tests/e2e/avo-ux8-chart-readability.pw.ts
 
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
