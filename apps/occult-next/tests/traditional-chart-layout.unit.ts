@@ -85,4 +85,49 @@ describe('traditional chart layout geometry', () => {
       expect(layout.height).toBe(layout.rows[0]! * 4);
     }
   });
+
+  it('compact (phone) layout is narrower and taller, keeps every star on its side and never overlaps text', () => {
+    const fontSize = Object.fromEntries(Object.entries(CHART_TYPOGRAPHY).map(([role, value]) => [role, value.size])) as Record<ChartTextRole, number>;
+    for (const school of ['nam-phai', 'trung-chau'] as School[]) {
+      const chart = makeChart(input, school);
+      const views = chartView(chart, school);
+      const full = buildTraditionalChartLayout(views, chart, school, measure);
+      const compact = buildTraditionalChartLayout(views, chart, school, measure, { compact: true });
+      expect(compact.columns[0]!).toBeGreaterThanOrEqual(200);
+      expect(compact.columns[0]!).toBeLessThan(CHART.cellWidth);
+      expect(compact.width).toBe(compact.columns[0]! * 4);
+      expect(compact.width / compact.height).toBeLessThan(full.width / full.height);
+      expect(compact.starCount).toBe(full.starCount);
+      for (const cell of compact.cells) {
+        const boxes = cell.texts.map(text => {
+          const horizontal = getTextBox(text, measure);
+          return { text, box: { ...horizontal, top: text.y - fontSize[text.role] * 0.8, bottom: text.y + fontSize[text.role] * 0.2 } };
+        });
+        for (const { text, box } of boxes) {
+          expect(box.left, `${cell.branch} “${text.text}” inside left edge`).toBeGreaterThanOrEqual(-0.5);
+          expect(box.right, `${cell.branch} “${text.text}” inside right edge`).toBeLessThanOrEqual(cell.width + 0.5);
+        }
+        for (let first = 0; first < boxes.length; first += 1) for (let second = first + 1; second < boxes.length; second += 1) {
+          const a = boxes[first]!; const b = boxes[second]!;
+          expect(a.box.left < b.box.right && b.box.left < a.box.right && a.box.top < b.box.bottom && b.box.top < a.box.bottom, `${school} ${cell.branch}: “${a.text.text}” overlaps “${b.text.text}”`).toBe(false);
+        }
+        for (const star of cell.stars.filter(item => !item.identity.startsWith('Vô'))) expect(star.x).toBeGreaterThanOrEqual(-0.5);
+      }
+      // Vùng giữa nằm gọn trong khung và không chồng nhau, cả khi bật Phi Hóa.
+      const withPhi = buildTraditionalChartLayout(views, chart, school, measure, { compact: true, phiIndex: views[0]!.palace.index });
+      const centre = withPhi.metadata.map(text => ({ text, box: getTextBox(text, measure) }));
+      for (const { text, box } of centre) {
+        expect(box.left, `centre “${text.text}”`).toBeGreaterThanOrEqual(withPhi.center.x - 0.5);
+        expect(box.right, `centre “${text.text}”`).toBeLessThanOrEqual(withPhi.center.x + withPhi.center.width + 0.5);
+      }
+    }
+  });
+
+  it('the full layout is unchanged unless compact is asked for', () => {
+    const chart = makeChart(input, 'nam-phai');
+    const views = chartView(chart, 'nam-phai');
+    const plain = buildTraditionalChartLayout(views, chart, 'nam-phai', measure);
+    expect(buildTraditionalChartLayout(views, chart, 'nam-phai', measure, { compact: false })).toEqual(plain);
+    expect(plain.width).toBe(CHART.cellWidth * 4);
+  });
 });
