@@ -1,4 +1,4 @@
-/* Màn Tử Vi. Lá số là khối độc lập: bề rộng chỉ phụ thuộc cửa sổ, chiều cao theo tỉ lệ 1120:1216. */
+/* Màn Tử Vi. Lá số là khối độc lập: bề rộng chỉ phụ thuộc cửa sổ, chiều cao theo tỉ lệ 1120:1360. */
 .chart-workspace { display: grid; grid-template-columns: minmax(0, 1120px); justify-content: center; gap: 28px; max-width: 1640px; }
 .chart-column { min-width: 0; }
 .workspace.chart-entry { display: flex; flex-direction: column; align-items: flex-start; }
@@ -42,10 +42,10 @@
 /* Lá số */
 .chart-panel { padding: 0; background: none; }
 .full-chart > summary { display: none; }
-.traditional-chart-viewport { position: relative; width: 100%; aspect-ratio: 1120 / 1216; overflow: hidden; }
+.traditional-chart-viewport { position: relative; width: 100%; aspect-ratio: 1120 / 1360; overflow: hidden; }
 .traditional-chart-viewport.actual-size, .traditional-chart-viewport.zoomed { overflow: auto; overscroll-behavior: contain; }
 .traditional-chart-stage { width: 100%; }
-.traditional-chart { display: block; max-width: none; height: auto; aspect-ratio: 1120 / 1216; margin: 0 auto; font-family: var(--font-chart); text-rendering: geometricPrecision; }
+.traditional-chart { display: block; max-width: none; height: auto; aspect-ratio: 1120 / 1360; margin: 0 auto; font-family: var(--font-chart); text-rendering: geometricPrecision; }
 .traditional-chart-background { fill: var(--bg); }
 .palace-surface { fill: var(--chart); stroke: none; }
 .traditional-palace { cursor: pointer; outline: none; }
@@ -66,7 +66,7 @@
 .boundary-marker { pointer-events: none; }
 .boundary-marker rect { fill: var(--accent); }
 .boundary-marker text { fill: var(--on-accent); font: 600 13.5px var(--font-chart); }
-.traditional-chart-export .traditional-chart-viewport { width: 1120px; height: 1216px; overflow: visible; }
+.traditional-chart-export .traditional-chart-viewport { width: 1120px; height: 1360px; overflow: visible; }
 .export-frame:has(.traditional-chart-export) { width: max-content; padding: 32px; background: var(--bg); }
 
 .chart-foot { margin-top: 14px; }
@@ -103,7 +103,7 @@
   .chart-workspace { grid-template-columns: 1120px 400px; }
   body:has(.chart-workspace) :is(.app-header-inner, .app-footer) { max-width: 1628px; }
   /* Tiêu đề trang cao 54px + 16px lề: cột bên bắt đầu ngang mép trên lá số và cao đúng bằng lá số. */
-  .chart-side { display: flex; flex-direction: column; gap: 2px; height: 1216px; margin-top: 70px; }
+  .chart-side { display: flex; flex-direction: column; gap: 2px; height: 1360px; margin-top: 70px; }
   .palace-summary { display: block; padding: 20px 22px 8px; background: var(--surface); }
   .palace-summary h2 { margin: 0; font-size: 32px; line-height: 1.35; }
   .palace-summary p { margin: 0 0 14px; color: var(--muted); }
@@ -117,7 +117,7 @@
 /* Toàn màn hình: vừa trọn 12 cung */
 .chart-workspace:fullscreen, .chart-workspace.immersive { display: block; max-width: none; height: 100dvh; padding: 12px 24px; overflow: auto; background: var(--bg); }
 :is(.chart-workspace:fullscreen, .chart-workspace.immersive) :is(.chart-side, .chart-foot, .palace-map) { display: none; }
-:is(.chart-workspace:fullscreen, .chart-workspace.immersive) .traditional-chart-viewport { width: min(100%, calc((100dvh - 96px) * 1120 / 1216)); margin: 0 auto; }
+:is(.chart-workspace:fullscreen, .chart-workspace.immersive) .traditional-chart-viewport { width: min(100%, calc((100dvh - 96px) * 1120 / 1360)); margin: 0 auto; }
 body.chart-immersive .app-header, body.chart-immersive .mobile-nav { display: none !important; }
 .chart-workspace.immersive { position: fixed; inset: 0; z-index: 50; }
 
