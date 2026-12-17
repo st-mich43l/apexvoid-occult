@@ -64,8 +64,6 @@ test('traditional palace anatomy, two schools, temporal filters, font glyphs and
     await page.getByLabel('Tứ Hóa', { exact: true }).uncheck();
     expect(await page.locator('.traditional-palace [data-star-identity*="mutagen"]').count()).toBe(0);
     await page.getByLabel('Tứ Hóa', { exact: true }).check();
-    await expect(page.getByLabel('Phi Hóa', { exact: true })).not.toBeChecked();
-    await page.getByLabel('Phi Hóa', { exact: true }).check();
 
     for (const [key, layer] of [['natal', 'Bản mệnh'], ['major', 'Đại Vận'], ['annual', 'Lưu Niên'], ['small', 'Tiểu Hạn'], ['month', 'Lưu Nguyệt']] as const) {
       const control = page.getByRole('button', { name: layer, exact: true });
@@ -86,14 +84,14 @@ test('traditional palace anatomy, two schools, temporal filters, font glyphs and
     const fontStatus = await page.evaluate(async () => {
       await document.fonts.ready;
       return {
-        vietnamese: document.fonts.check('400 14px "Hanken Grotesk Variable"', 'Mệnh Thân Tử Vi Ất Đinh Quý'),
+        vietnamese: document.fonts.check('400 12.5px "Roboto Condensed Variable"', 'Mệnh Thân Tử Vi Ất Đinh Quý'),
         han: document.fonts.check('400 14px "Noto Serif TC"', '子丑寅卯辰巳午未申酉戌亥'),
         family: getComputedStyle(document.querySelector('.traditional-chart text')!).fontFamily,
       };
     });
     expect(fontStatus.vietnamese).toBe(true);
     expect(fontStatus.han).toBe(true);
-    expect(fontStatus.family).toContain('Hanken Grotesk');
+    expect(fontStatus.family).toContain('Roboto Condensed');
 
     for (const appearance of ['dark', 'light'] as const) {
       await page.getByLabel('Giao diện', { exact: true }).selectOption(appearance);

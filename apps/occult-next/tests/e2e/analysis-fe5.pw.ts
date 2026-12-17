@@ -58,7 +58,6 @@ test('shows separate temporal identities and selects an available Phi Hóa flow'
   await expect(page.getByRole('button', { name: 'Lập lá số' })).toBeEnabled();
   await page.getByRole('button', { name: 'Lập lá số' }).click();
   await openWorkspaceOptions(page);
-  await page.getByLabel('Phi Hóa', { exact: true }).check();
   await page.getByRole('button', { name: 'Lưu Nguyệt', exact: true }).click();
   await expect(page.getByText('Vị trí cung tháng; không phải Can Chi lịch của tháng.')).toBeVisible();
   const month = page.locator('.temporal-control button').filter({ hasText: /Tháng \d/ }).first();
