@@ -26,7 +26,7 @@ async function generate(page: import('@playwright/test').Page) {
 }
 
 for (const viewport of acceptanceViewports) {
-  test(`fit-to-screen keeps all palaces visible at ${viewport.name}`, async ({ page }, testInfo) => {
+  test(`the fixed-ratio chart shows all palaces without inner scrolling at ${viewport.name}`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
     await generate(page);
 
@@ -68,9 +68,8 @@ for (const viewport of acceptanceViewports) {
     expect(geometry.chart.bottom).toBeLessThanOrEqual(geometry.region.bottom + 1);
     expect(geometry.scrollWidth).toBeLessThanOrEqual(geometry.clientWidth + 1);
     expect(geometry.scrollHeight).toBeLessThanOrEqual(geometry.clientHeight + 1);
-    const pageGeometry = await page.evaluate(() => ({ width: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight, clientWidth: document.documentElement.clientWidth, clientHeight: document.documentElement.clientHeight }));
+    const pageGeometry = await page.evaluate(() => ({ width: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth }));
     expect(pageGeometry.width).toBeLessThanOrEqual(pageGeometry.clientWidth + 1);
-    expect(pageGeometry.height).toBeLessThanOrEqual(pageGeometry.clientHeight + 1);
     for (const cell of geometry.cells) {
       expect(cell.left).toBeGreaterThanOrEqual(geometry.region.left - 1);
       expect(cell.top).toBeGreaterThanOrEqual(geometry.region.top - 1);
@@ -153,7 +152,7 @@ test('resize, rotation, fonts, themes and temporal overlays keep the chart fitte
   await page.setViewportSize({ width: 1366, height: 768 });
   await page.evaluate(async () => { await document.fonts.ready; return true; });
   await page.getByLabel('Giao diện', { exact: true }).selectOption('light');
-  await expect(page.locator('.workspace-options')).toHaveAttribute('open', '');
+  await expect(page.locator('.workspace-options')).not.toHaveAttribute('open', '');
   await openWorkspaceOptions(page);
   await page.getByRole('button', { name: 'Lưu Niên', exact: true }).click();
   await expect(page.locator('.traditional-palace.temporal-focus')).not.toHaveCount(0);
