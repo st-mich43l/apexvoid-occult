@@ -1,9 +1,0 @@
-# Celestial Atelier design foundation
-
-The design uses an editorial serif for display headings, a Vietnamese-capable sans for controls, warm gold details, quiet borders and a traditional 4×4 palace perimeter. `src/styles.css` owns semantic dark/light variables and supports system preference; `src/app.html` resolves the initial theme before paint. The appearance selector reacts to operating-system changes in system mode and catches storage failures. Fontsource Manrope and Lora packages are OFL-1.1 and locally bundled, including Vietnamese subsets. CJK currently relies on system fallback; a verified CJK font and export coverage remain open.
-
-Desktop places profile, chart and inspector side by side; narrower layouts remove the permanent inspector in favor of a Bits UI dialog, which becomes a bottom sheet on mobile. The overview keeps the established chart branch geometry in a locally scrollable container. The alternative reading mode uses the same adapter and presents one selected palace. Palette changes use semantic tokens; this prototype does not yet implement the required full astrology-specific semantic color system or relationship overlays.
-
-Controls target visible focus, labels and reduced-motion behavior. Axe homepage smoke checks do not substitute for screen-reader review, full WCAG contrast audit, real-device validation or chart-state accessibility testing. Typography and chart density need further review at 320px and when zoomed; viewport verification is not yet complete.
-
-An automated Chromium capture of all ten requested viewport sizes in both themes found 12 palace buttons and no page-level horizontal overflow in each of 20 runs. The 320px chart screenshot revealed crowding in the heading, followed by a CSS adjustment; that adjustment requires a fresh visual review. Chart overview content is intentionally horizontally scrollable; this does not establish that all chart text is comfortably readable or unclipped.

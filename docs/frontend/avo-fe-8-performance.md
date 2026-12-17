@@ -1,7 +1,0 @@
-# FE-8 performance observations
-
-These are local laboratory measurements, not field INP, real-device responsiveness or Gemini latency. The mobile viewport was 390×844 in the pinned Chromium container against the local production preview. Seven warm dialog opens measured 40–59 ms, median 43 ms, including browser automation. A controlled 100-event stream spaced by 10 ms completed in 1,329 ms including automation; 100 synchronous scroll-position changes took 0.1 ms and the observer recorded no long tasks in that run. The artificial interval dominates stream completion, so this is not an LLM or network latency estimate. [Raw observation](avo-fe-8-evidence/performance.json).
-
-Separately, the streaming parser processed 1,000 SSE delta events (31,022 UTF-8 bytes in 128-byte chunks) in seven Node runs of 3.43, 1.18, 1.06, 0.73, 1.07, 0.87 and 0.62 ms; callbacks were included, DOM rendering was not. These small local samples establish neither a device budget nor scalability. The generated assistant code is bundled with the Tử Vi route and shared dependencies; an independently attributable assistant transfer size was not measured.
-
-The homepage bundle report for the candidate measured 53,312 bytes gzipped JavaScript and 12,374 bytes CSS, within the existing 150,000 / 50,000 byte budgets. Baseline FE-7 reported 53,280 / 12,319 bytes. No field or matched-device comparison of unrelated routes has been performed. The FE-7 article font-transfer and CLS follow-up remains open.
