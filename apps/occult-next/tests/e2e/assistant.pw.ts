@@ -5,7 +5,7 @@ test('uses generated chart, renders untrusted output as text, and clears on char
  let body: any;
  await page.route('**/api/interpret', async route => { body = route.request().postDataJSON(); await route.fulfill({ status: 200, contentType: 'text/event-stream', body: 'event: delta\ndata: "Tử Vi <img src=x onerror=alert(1)>"\n\nevent: done\ndata: {}\n\n' }); });
  await page.goto('/tu-vi'); await page.getByRole('button',{name:'Lập lá số',exact:true}).click(); await openAssistantDrawer(page);
- await expect(page.getByRole('heading',{name:'Đối thoại cùng lá số'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Luận giải AI'})).toBeVisible();
  const year = await page.locator('.assistant .context').innerText();
  await page.getByLabel('Câu hỏi của bạn').fill('Tổng quan'); await page.getByRole('button',{name:'Gửi câu hỏi'}).click();
  await expect(page.getByLabel('Luận giải AI')).toContainText('Tử Vi <img');
