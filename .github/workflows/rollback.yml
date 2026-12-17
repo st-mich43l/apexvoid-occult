@@ -1,0 +1,124 @@
+name: Rollback
+
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Full SHA of a previously published commit on master.
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apexvoid-occult-production
+  cancel-in-progress: false
+
+jobs:
+  rollback:
+    name: Deploy previous images
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Require a master dispatch and full revision SHA
+        env:
+          REF: ${{ github.ref }}
+          REVISION: ${{ inputs.revision }}
+        run: |
+          [[ "$REF" == refs/heads/master ]] || { echo '::error::Run rollback from master.'; exit 1; }
+          [[ "$REVISION" =~ ^[0-9a-f]{40}$ ]] || { echo '::error::revision must be a full 40-character SHA.'; exit 1; }
+
+      - uses: actions/checkout@v5
+        with:
+          ref: master
+          fetch-depth: 0
+          show-progress: false
+
+      - name: Authorize the revision and select its published image tag
+        id: target
+        env:
+          REVISION: ${{ inputs.revision }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git cat-file -e "$REVISION^{commit}"
+          git merge-base --is-ancestor "$REVISION" origin/master || {
+            echo '::error::Revision is not an ancestor of master.'
+            exit 1
+          }
+          echo "$DOCKERHUB_TOKEN" | docker login docker.io -u mich43l --password-stdin
+          frontend_full="docker.io/mich43l/apexvoid-occult-frontend:$REVISION"
+          backend_full="docker.io/mich43l/apexvoid-occult-backend:$REVISION"
+          if docker manifest inspect "$frontend_full" >/dev/null 2>&1 \
+            && docker manifest inspect "$backend_full" >/dev/null 2>&1; then
+            image_tag="$REVISION"
+          else
+            # Earlier releases used seven-character SHA tags.
+            short="${REVISION::7}"
+            frontend_short="docker.io/mich43l/apexvoid-occult-frontend:$short"
+            backend_short="docker.io/mich43l/apexvoid-occult-backend:$short"
+            if docker manifest inspect "$frontend_full" >/dev/null 2>&1 \
+              || docker manifest inspect "$backend_full" >/dev/null 2>&1; then
+              echo '::error::Only one full-SHA image exists; refusing to mix revisions.'
+              exit 1
+            fi
+            docker manifest inspect "$frontend_short" >/dev/null \
+              || { echo "::error::Frontend image is missing for $REVISION"; exit 1; }
+            docker manifest inspect "$backend_short" >/dev/null \
+              || { echo "::error::Backend image is missing for $REVISION"; exit 1; }
+            image_tag="$short"
+          fi
+          echo "image_tag=$image_tag" >> "$GITHUB_OUTPUT"
+          echo "Authorized $REVISION using image tag $image_tag"
+
+      - name: Checkout the matching deployment template
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.revision }}
+          path: .rollback-source
+          show-progress: false
+
+      - uses: actions/checkout@v5
+        with:
+          repository: st-mich43l/ansible-library
+          ref: master
+          path: .ansible-library
+          show-progress: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install deployment tooling
+        run: |
+          python -m pip install ansible-core
+          ansible-galaxy collection install --no-cache \
+            'git+https://github.com/ansible-collections/ansible.posix.git,2.2.2'
+
+      - name: Deploy both images from the same revision
+        working-directory: .ansible-library
+        env:
+          VAULT_PASS: ${{ secrets.ANSIBLE_VAULT_PASSWORD }}
+          IMAGE_TAG: ${{ steps.target.outputs.image_tag }}
+        run: |
+          set -euo pipefail
+          test -n "$VAULT_PASS" || { echo '::error::ANSIBLE_VAULT_PASSWORD is not set'; exit 1; }
+          ansible-playbook playbooks/deploy.yml \
+            -e project=apexvoid-occult \
+            -e src_base="$GITHUB_WORKSPACE/.rollback-source" \
+            -e image_tag="$IMAGE_TAG" \
+            --vault-password-file <(printf '%s' "$VAULT_PASS")
+
+      - name: Verify rolled back health and revision
+        env:
+          REVISION: ${{ inputs.revision }}
+        run: |
+          legacy=''
+          if ! git cat-file -e "$REVISION:deploy/frontend.Dockerfile" 2>/dev/null \
+            || ! git show "$REVISION:deploy/frontend.Dockerfile" | grep -q 'version.json'; then
+            legacy='--allow-legacy'
+          fi
+          node scripts/smoke-site.mjs "$PUBLIC_URL" \
+            --healthy-at "$REVISION" $legacy --wait 180
+          echo "Rolled back production to $REVISION" >> "$GITHUB_STEP_SUMMARY"

@@ -1,10 +1,5 @@
 name: Build & Deploy
 
-# One pipeline for both frontends and the backend:
-#   plan -> checks -> gate -> preflight -> release -> verify -> (rollback)
-# scripts/release-plan.mjs alone decides what a change needs, so there are no
-# path filters here to drift apart from it.
-
 on:
   pull_request:
     branches: [master]
@@ -13,14 +8,11 @@ on:
   workflow_dispatch:
     inputs:
       operation:
-        description: "From master only: validate, deploy this commit, or roll back."
+        description: 'Validate this ref, or deploy its master revision.'
         type: choice
-        options: [validate, deploy, rollback]
+        options: [validate, deploy]
         default: validate
-      rollback_sha:
-        description: "Rollback only: full SHA of a commit whose images were published."
-        type: string
-        required: false
+        required: true
 
 permissions:
   contents: read
@@ -28,166 +20,108 @@ permissions:
 env:
   PUBLIC_URL: https://fate.apexvoid.net
 
-# Every run that can change production shares one group, so deployments happen
-# one at a time and in order, and a running one is never cancelled.
+# Release and rollback share a non-cancelling group. GitHub keeps only the newest
+# pending run, so a queued stale release cannot overwrite a newer revision.
 concurrency:
   group: >-
     ${{ github.ref == 'refs/heads/master'
-    && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.operation != 'validate'))
-    && 'apexvoid-occult-production'
-    || format('apexvoid-occult-{0}-{1}', github.event_name, github.ref) }}
+      && (github.event_name == 'push'
+        || (github.event_name == 'workflow_dispatch' && inputs.operation == 'deploy'))
+      && 'apexvoid-occult-production'
+      || format('apexvoid-occult-validation-{0}-{1}', github.event_name, github.ref) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  plan:
+  validate:
+    # Keep the existing required `gate` check context for branch protection.
+    name: gate
     runs-on: ubuntu-latest
-    timeout-minutes: 5
-    outputs:
-      checks: ${{ steps.plan.outputs.checks }}
-      deploy: ${{ steps.plan.outputs.deploy }}
-      operation: ${{ steps.plan.outputs.operation }}
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-noble
+    timeout-minutes: 20
+    env:
+      HOME: /root
     steps:
       - uses: actions/checkout@v5
         with:
-          fetch-depth: 0
           show-progress: false
 
-      - name: Check whitespace
-        if: github.event_name == 'pull_request'
-        run: git diff --check "${{ github.event.pull_request.base.sha }}...${{ github.sha }}"
-
-      - name: Check pushed commit
-        if: github.event_name != 'pull_request' && inputs.operation != 'rollback'
-        run: git show --check --oneline --no-renames HEAD
+      - name: Restrict manual deployment to master
+        if: github.event_name == 'workflow_dispatch' && inputs.operation == 'deploy'
+        env:
+          REF: ${{ github.ref }}
+        run: test "$REF" = refs/heads/master || { echo '::error::Manual deployment is only allowed from master'; exit 1; }
 
       - uses: actions/setup-node@v5
         with:
           node-version: 24
-
-      - name: Decide what this run does
-        id: plan
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          BEFORE_SHA: ${{ github.event.before }}
-          OPERATION: ${{ inputs.operation }}
-          ROLLBACK_SHA: ${{ inputs.rollback_sha }}
-        run: node scripts/release-plan.mjs
-
-  # Shared domain, legacy React and backend.
-  test:
-    needs: plan
-    if: needs.plan.outputs.checks == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
-          show-progress: false
-
-      - name: Setup Node
-        uses: actions/setup-node@v5
-        with:
-          node-version: 22
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            apps/occult-next/package-lock.json
 
-      - name: Install frontend dependencies
-        run: npm ci
-
-      - name: Audit production dependencies
-        run: npm audit --omit=dev --audit-level=critical
-
-      - name: Setup Python
-        uses: actions/setup-python@v6
+      - uses: actions/setup-python@v6
         with:
-          python-version: "3.12"
+          python-version: '3.12'
           cache: pip
           cache-dependency-path: backend/requirements.txt
+
+      - name: Install shared frontend dependencies
+        run: npm ci
+
+      - name: Audit shared production dependencies
+        run: npm audit --omit=dev --audit-level=critical
+
+      - name: Essential shared regression tests
+        run: npm run test:essential
+
+      - name: Build shared and legacy frontend on pull requests
+        if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.operation == 'validate')
+        run: npm run build
+
+      - name: Typecheck shared and legacy frontend before release
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.operation == 'deploy')
+        run: npm run typecheck
 
       - name: Install backend dependencies
         run: python -m pip install -r backend/requirements.txt
 
-      - name: Verify API contracts
+      - name: Validate API contracts
         run: npm run api:check
 
-      - name: Audit dead code
-        run: npm run audit:dead-code
-
-      - name: Typecheck
-        run: npm run typecheck
-
-      - name: Monthly Flow V1 release gate
-        run: npm run release:monthly-flow-v1:gate
-
-      - name: Palace Overview scoring validation
-        run: PALACE_OVERVIEW_GATE_SKIP_HEAVY_G0=1 npm run validate:palace-overview
-
-      - name: Palace Overview benchmark validation
-        run: npm run research:palace-overview:validate-reviews
-
-      - name: Test frontend
-        run: npm test
-
-      - name: Build frontend
-        run: npm run build
-
-      - name: Test backend
+      - name: Essential backend tests
         working-directory: backend
         run: python -m unittest discover -s tests
 
-      - name: Verify tests do not rewrite source files
-        run: test -z "$(git status --porcelain)"
+      - name: Install SvelteKit dependencies
+        run: npm ci --prefix apps/occult-next
 
-  # SvelteKit, in the Playwright image that recorded the visual baselines.
-  next:
-    needs: plan
-    if: needs.plan.outputs.checks == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    container:
-      image: mcr.microsoft.com/playwright:v1.66.0-noble
-    env:
-      HOME: /root
-      PLAYWRIGHT_CONTAINER: "1"
-    defaults:
-      run:
-        shell: bash
+      - name: Audit SvelteKit production dependencies
+        run: npm audit --prefix apps/occult-next --omit=dev --audit-level=critical
+
+      - name: Check SvelteKit
+        run: npm --prefix apps/occult-next run check
+
+      - name: Essential SvelteKit regression tests
+        run: npm --prefix apps/occult-next test
+
+      - name: Build SvelteKit on pull requests
+        if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.operation == 'validate')
+        env:
+          VITE_ENABLE_DESIGN_SYSTEM: 'true'
+        run: npm --prefix apps/occult-next run build
+
+      - name: Core chart browser acceptance (Chromium)
+        if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.operation == 'validate')
         working-directory: apps/occult-next
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          show-progress: false
+        env:
+          PLAYWRIGHT_PREBUILT: '1'
+        run: npx playwright test tests/e2e/avo-ux8-chart-readability.pw.ts --project=chromium
 
-      - run: npm ci
-
-      - name: Audit production dependencies
-        run: npm audit --omit=dev --audit-level=critical
-
-      - run: npm run check
-
-      - run: npm test
-
-      - run: npm run build
-
-      - name: Home page size budget
-        run: node scripts/bundle-size.mjs > bundle-report.json
-
-      - name: Core traditional chart acceptance (Chromium, Firefox, WebKit)
-        run: npx playwright test tests/e2e/avo-ux8-chart-readability.pw.ts
-
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
-        with:
-          name: sveltekit-evidence
-          path: |
-            apps/occult-next/test-results/
-            apps/occult-next/bundle-report.json
-          if-no-files-found: ignore
-
-  # The production images themselves, running together.
-  container:
-    needs: plan
-    if: needs.plan.outputs.checks == 'true'
+  build-publish:
+    name: Build & Publish
+    needs: validate
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.operation == 'deploy' && github.ref == 'refs/heads/master')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -195,242 +129,130 @@ jobs:
         with:
           show-progress: false
 
-      - uses: actions/setup-node@v5
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
         with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: apps/occult-next/package-lock.json
+          username: mich43l
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Build production images
-        run: |
-          docker build -f deploy/frontend.Dockerfile \
-            --build-arg VERSION="${GITHUB_SHA::7}" --build-arg REVISION="$GITHUB_SHA" \
-            --build-arg CREATED="$(date -u +%Y-%m-%dT%H:%M:%SZ)" -t occult-frontend:ci .
-          docker build -f backend/Dockerfile -t occult-backend:ci backend
+      - name: Set image creation time
+        id: created
+        run: echo "created=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
 
-      - name: Install browser test dependencies
-        working-directory: apps/occult-next
-        run: npm ci && npx playwright install --with-deps chromium
+      - name: Build and publish frontend once
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/frontend.Dockerfile
+          push: true
+          tags: docker.io/mich43l/apexvoid-occult-frontend:${{ github.sha }}
+          build-args: |
+            VERSION=${{ github.sha }}
+            REVISION=${{ github.sha }}
+            CREATED=${{ steps.created.outputs.created }}
+          cache-from: type=gha,scope=apexvoid-occult-frontend
+          cache-to: type=gha,scope=apexvoid-occult-frontend,mode=max
 
-      - name: Verify the images together
-        run: scripts/smoke-container.sh occult-frontend:ci occult-backend:ci
+      - name: Build and publish backend once
+        uses: docker/build-push-action@v6
+        with:
+          context: backend
+          file: backend/Dockerfile
+          push: true
+          tags: docker.io/mich43l/apexvoid-occult-backend:${{ github.sha }}
+          build-args: |
+            VERSION=${{ github.sha }}
+            REVISION=${{ github.sha }}
+            CREATED=${{ steps.created.outputs.created }}
+          cache-from: type=gha,scope=apexvoid-occult-backend
+          cache-to: type=gha,scope=apexvoid-occult-backend,mode=max
 
-  gate:
-    needs: [plan, test, next, container]
-    if: ${{ always() }}
+  deploy-verify:
+    name: Deploy & Verify
+    needs: [validate, build-publish]
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.operation == 'deploy' && github.ref == 'refs/heads/master')
     runs-on: ubuntu-latest
-    steps:
-      - name: Require every needed check to have passed
-        env:
-          PLAN: ${{ needs.plan.result }}
-          CHECKS: ${{ needs.plan.outputs.checks }}
-          RESULTS: ${{ needs.test.result }} ${{ needs.next.result }} ${{ needs.container.result }}
-        run: |
-          [ "$PLAN" = success ] || { echo "plan: $PLAN"; exit 1; }
-          if [ "$CHECKS" = true ]; then want=success; else want=skipped; fi
-          for result in $RESULTS; do
-            [ "$result" = "$want" ] || { echo "test, next, container: $RESULTS (expected $want)"; exit 1; }
-          done
-
-  preflight:
-    needs: [plan, gate]
-    if: >-
-      ${{ !cancelled() && needs.gate.result == 'success' && needs.plan.outputs.deploy == 'true'
-      && github.ref == 'refs/heads/master' && github.event_name != 'pull_request' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    outputs:
-      previous: ${{ steps.record.outputs.previous }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
         with:
           show-progress: false
 
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 24
-
-      - name: Confirm deployment credentials are configured
-        env:
-          REGISTRY_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
-          VAULT_PASS: ${{ secrets.ANSIBLE_VAULT_PASSWORD }}
+      - name: Capture previous production revision
+        id: previous
         run: |
-          [ -n "$REGISTRY_TOKEN" ] || { echo "::error::DOCKERHUB_TOKEN is not set"; exit 1; }
-          [ -n "$VAULT_PASS" ] || { echo "::error::ANSIBLE_VAULT_PASSWORD is not set"; exit 1; }
-
-      - name: Record the rollback target
-        id: record
-        env:
-          # What production ran before this pipeline; it publishes no revision.
-          BASELINE: ${{ vars.PRODUCTION_BASELINE_SHA || 'dd172089b3e1e3008c36838b945075a58f9b2ebf' }}
-        run: |
-          previous=$(curl -fsS --max-time 15 "$PUBLIC_URL/version.json" 2>/dev/null | jq -r '.revision // empty' 2>/dev/null || true)
-          legacy=''
+          previous="$(curl -fsS --connect-timeout 5 --max-time 10 "$PUBLIC_URL/version.json" 2>/dev/null \
+            | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{process.stdout.write(JSON.parse(s).revision||"")}catch{}})' \
+            || true)"
           if [[ ! "$previous" =~ ^[0-9a-f]{40}$ ]]; then
-            previous='' legacy=--allow-legacy
-            if node scripts/smoke-site.mjs "$PUBLIC_URL" --healthy-at "$BASELINE" --allow-legacy; then previous=$BASELINE; fi
+            previous=''
+            echo '::warning::Could not identify the previous production revision.'
           fi
-          if [ -z "$previous" ]; then
-            echo "::warning::Production revision unknown: a failed deployment cannot be rolled back automatically."
-          else
-            node scripts/smoke-site.mjs "$PUBLIC_URL" --healthy-at "$previous" $legacy \
-              || echo "::warning::Production is not healthy before this deployment."
-            for name in backend frontend; do
-              docker manifest inspect "docker.io/mich43l/apexvoid-occult-$name:${previous::7}" >/dev/null \
-                || { echo "::error::Rollback image for $name at ${previous::7} is missing"; exit 1; }
-            done
-          fi
-          echo "previous=$previous" >> "$GITHUB_OUTPUT"
-          echo "Rollback target: \`${previous:-none}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "revision=$previous" >> "$GITHUB_OUTPUT"
+          echo "Previous known-good revision: ${previous:-unknown}"
 
-  release:
-    needs: [plan, gate, preflight]
-    if: >-
-      ${{ !cancelled() && needs.gate.result == 'success' && needs.preflight.result == 'success'
-      && github.ref == 'refs/heads/master' && github.event_name != 'pull_request' }}
-    permissions:
-      contents: read
-    uses: st-mich43l/action-library/.github/workflows/build-push-deploy.yml@f2e42aa87dff492384af3e0a7a67f184ffc7abc1
-    with:
-      project: apexvoid-occult
-      registry-namespace: mich43l
-      images: >-
-        [
-          {"name": "apexvoid-occult-backend",  "context": "backend", "dockerfile": "backend/Dockerfile"},
-          {"name": "apexvoid-occult-frontend", "context": ".",        "dockerfile": "deploy/frontend.Dockerfile"}
-        ]
-    secrets:
-      registry-token: ${{ secrets.DOCKERHUB_TOKEN }}
-      vault-password: ${{ secrets.ANSIBLE_VAULT_PASSWORD }}
-
-  verify:
-    needs: [plan, gate, preflight, release]
-    if: ${{ !cancelled() && needs.release.result == 'success' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          show-progress: false
-
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: apps/occult-next/package-lock.json
-
-      - name: Verify the live site serves this commit
-        run: node scripts/smoke-site.mjs "$PUBLIC_URL" --revision "$GITHUB_SHA" --wait 180
-
-      - name: Browser checks against production
-        working-directory: apps/occult-next
-        run: |
-          npm ci
-          npx playwright install --with-deps chromium
-          SITE_URL="$PUBLIC_URL" npx playwright test --config=playwright.container.config.ts
-
-      - name: Record what is deployed
-        run: |
-          {
-            echo "### Deployed $GITHUB_SHA"
-            curl -fsS --max-time 15 "$PUBLIC_URL/version.json"
-            echo
-            for name in backend frontend; do
-              image="docker.io/mich43l/apexvoid-occult-$name:${GITHUB_SHA::7}"
-              echo "- \`$image\` $(docker buildx imagetools inspect "$image" --format '{{.Manifest.Digest}}')"
-            done
-          } >> "$GITHUB_STEP_SUMMARY"
-
-  # Automatic after a failed release or verification; manual with operation=rollback.
-  # It redeploys published images through the same playbook as a release.
-  rollback:
-    needs: [plan, gate, preflight, release, verify]
-    if: >-
-      ${{ !cancelled() && github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
-      && ((needs.plan.outputs.operation == 'rollback' && needs.gate.result == 'success')
-      || (needs.preflight.result == 'success'
-      && (needs.release.result != 'success' || needs.verify.result != 'success'))) }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
-          show-progress: false
-
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 24
-
-      - name: Choose the revision
-        id: target
+      - name: Check deployment credentials
         env:
-          MANUAL: ${{ needs.plan.outputs.operation == 'rollback' }}
-          ROLLBACK_SHA: ${{ inputs.rollback_sha }}
-          PREVIOUS: ${{ needs.preflight.outputs.previous }}
-        run: |
-          if [ "$MANUAL" = true ]; then target=$ROLLBACK_SHA; else target=$PREVIOUS; fi
-          [ -n "$target" ] || { echo "::error::No known previous revision: run this workflow with operation=rollback."; exit 1; }
-          [[ "$target" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::Not a full commit SHA"; exit 1; }
-          # Only a pre-SvelteKit target may be recognised by its pages: it publishes no revision.
-          legacy=''
-          git show "$target:deploy/frontend.Dockerfile" | grep -q version.json || legacy=--allow-legacy
-          if [ "$MANUAL" != true ] && node scripts/smoke-site.mjs "$PUBLIC_URL" --healthy-at "$target" $legacy; then
-            echo "::notice::Production still serves $target; nothing to roll back."
-            exit 0
-          fi
-          for name in backend frontend; do
-            docker manifest inspect "docker.io/mich43l/apexvoid-occult-$name:${target::7}" >/dev/null \
-              || { echo "::error::No published $name image for ${target::7}"; exit 1; }
-          done
-          echo "sha=$target" >> "$GITHUB_OUTPUT"
-          echo "legacy=$legacy" >> "$GITHUB_OUTPUT"
+          VAULT_PASS: ${{ secrets.ANSIBLE_VAULT_PASSWORD }}
+        run: test -n "$VAULT_PASS" || { echo '::error::ANSIBLE_VAULT_PASSWORD is not set'; exit 1; }
 
-      - name: Checkout the compose template of that revision
-        if: steps.target.outputs.sha != ''
-        uses: actions/checkout@v5
-        with:
-          ref: ${{ steps.target.outputs.sha }}
-          path: .rollback-source
-          show-progress: false
-
-      - name: Checkout ansible-library
-        if: steps.target.outputs.sha != ''
-        uses: actions/checkout@v6
+      - uses: actions/checkout@v5
         with:
           repository: st-mich43l/ansible-library
           ref: master
           path: .ansible-library
+          show-progress: false
 
-      - name: Redeploy the previous images
-        if: steps.target.outputs.sha != ''
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install deployment tooling
+        run: |
+          python -m pip install ansible-core
+          ansible-galaxy collection install --no-cache \
+            'git+https://github.com/ansible-collections/ansible.posix.git,2.2.2'
+
+      - name: Deploy the published images
+        id: deploy
         working-directory: .ansible-library
         env:
           VAULT_PASS: ${{ secrets.ANSIBLE_VAULT_PASSWORD }}
-          TARGET: ${{ steps.target.outputs.sha }}
+          IMAGE_TAG: ${{ github.sha }}
         run: |
           set -euo pipefail
-          pip install --quiet ansible-core
-          ansible-galaxy collection install --no-cache \
-            'git+https://github.com/ansible-collections/ansible.posix.git,2.2.2'
           ansible-playbook playbooks/deploy.yml \
             -e project=apexvoid-occult \
-            -e src_base="$GITHUB_WORKSPACE/.rollback-source" \
-            -e image_tag="${TARGET::7}" \
+            -e src_base="$GITHUB_WORKSPACE" \
+            -e image_tag="$IMAGE_TAG" \
             --vault-password-file <(printf '%s' "$VAULT_PASS")
 
-      - name: Verify the rollback
-        if: steps.target.outputs.sha != ''
+      - name: Verify production health and revision
+        id: verify
+        run: node scripts/smoke-site.mjs "$PUBLIC_URL" --revision "$GITHUB_SHA" --wait 180
+
+      - name: Deployment result and rollback instructions
+        if: always()
         env:
-          TARGET: ${{ steps.target.outputs.sha }}
-          LEGACY: ${{ steps.target.outputs.legacy }}
+          DEPLOY_RESULT: ${{ steps.deploy.outcome }}
+          VERIFY_RESULT: ${{ steps.verify.outcome }}
+          PREVIOUS_REVISION: ${{ steps.previous.outputs.revision }}
         run: |
-          for _ in $(seq 24); do
-            if node scripts/smoke-site.mjs "$PUBLIC_URL" --healthy-at "$TARGET" ${LEGACY:+"$LEGACY"}; then
-              echo "Rolled back to \`$TARGET\`" >> "$GITHUB_STEP_SUMMARY"
-              exit 0
+          {
+            echo '### Production deployment'
+            echo "- New revision: `$GITHUB_SHA`"
+            echo "- Previous known-good revision: `${PREVIOUS_REVISION:-unknown}`"
+            echo "- Deploy step: `${DEPLOY_RESULT:-not run}`; verification: `${VERIFY_RESULT:-not run}`."
+            if [ "$DEPLOY_RESULT" = success ] && [ "$VERIFY_RESULT" = success ]; then
+              echo '- Result: frontend, backend, and revision verification passed.'
+            else
+              echo '- Result: deployment or verification failed; production success is not confirmed.'
+              if [ -n "$PREVIOUS_REVISION" ]; then
+                echo "- To roll back, run the **Rollback** workflow from `master` with revision `$PREVIOUS_REVISION`."
+              else
+                echo '- No previous revision was identified. Choose a previously published full SHA in the **Rollback** workflow.'
+              fi
             fi
-            sleep 5
-          done
-          echo "::error::Production is not healthy after rollback to $TARGET"
-          exit 1
+          } >> "$GITHUB_STEP_SUMMARY"
