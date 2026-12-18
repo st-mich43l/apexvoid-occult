@@ -31,7 +31,7 @@
  import type { AnnualAxisDomain } from '@/lib/ziwei/analysis/contracts/annual-axes';
  import type { AnalyzeAllPalacesResult } from '@/lib/ziwei/analysis/modules/palace-overview/analyze-all-palaces';
  import { ANNUAL_AXIS_DOMAIN_ORDER, ANNUAL_AXIS_LABEL_VI, ANNUAL_AXIS_BAND_LABEL_VI } from '@/components/ziwei/annual-axes/labels';
- let input: BirthInput = $state({ solarDate: '1991-09-21', birthHour: 'Dậu', gender: 'female', timezone: '7', annualYear: String(new Date().getFullYear()), flowBase: 'luu-nien' });
+ let input: BirthInput = $state({ solarDate: '1991-09-21', birthHour: 'Dậu', gender: 'female', timezone: '7', annualYear: String(new Date().getFullYear()), flowBase: 'dai-van' });
  let school: School = $state('nam-phai');
  let profileContext = $state({ name: '', occupation: '', relationship: '' });
  let resultSchool: School = $state('nam-phai');

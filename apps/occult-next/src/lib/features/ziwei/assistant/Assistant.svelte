@@ -39,7 +39,7 @@
 </script>
 <section class="assistant" aria-label="Khung hỏi đáp">
  <header><h2 id="assistant-title">Luận giải AI</h2><button type="button" class="assistant-clear" onclick={clear} disabled={!messages.length && !busy}>Xóa hội thoại</button></header>
- <p class="context">{school === 'nam-phai' ? 'Nam Phái' : 'Trung Châu'}, năm {chart.annualYear}, {input.gender === 'female' ? 'Nữ' : 'Nam'}, {input.flowBase === 'luu-nien' ? 'Lưu Niên' : input.flowBase === 'tieu-han' ? 'Tiểu Hạn' : 'Đại Vận'}</p>
+ <p class="context">{school === 'nam-phai' ? 'Nam Phái' : 'Trung Châu'}, năm {chart.annualYear}, {input.gender === 'female' ? 'Nữ' : 'Nam'}, {input.flowBase === 'luu-nien' ? 'Lưu Niên' : input.flowBase === 'tieu-han' ? 'Tiểu Hạn' : 'Lưu Niên Đại Vận'}</p>
  {#if school !== 'nam-phai'}<p class="unavailable" role="status">Luận giải AI cho Trung Châu chưa có knowledge pack được kiểm chứng. Phép lập lá số vẫn có sẵn.</p>{:else}
  <!-- svelte-ignore a11y_no_noninteractive_tabindex: keyboard users need to scroll the conversation -->
  <div class="conversation" bind:this={box} onscroll={onScroll} role="region" aria-label="Hội thoại luận giải" tabindex="0">
