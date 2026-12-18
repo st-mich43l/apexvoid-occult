@@ -65,9 +65,10 @@ Frontend React proxy `/api` và `/health` sang `http://localhost:8000` (xem
 | Biến | Mặc định | Mô tả |
 |------|----------|-------|
 | `GEMINI_API_KEY` | *(bắt buộc)* | API key Google Gemini — chỉ ở backend |
-| `GEMINI_MODEL` | `gemini-3.6-flash` | Model dùng để luận giải (thinking model) |
-| `GEMINI_THINKING_BUDGET` | *(xem `llm.py`)* | Ngân sách suy luận: `0` tắt · `-1` động · `>0` giới hạn |
-| `GEMINI_MAX_OUTPUT_TOKENS` | *(xem `llm.py`)* | Giới hạn token đầu ra |
+| `GEMINI_MODEL` | `gemini-4-hydrogen` | Model dùng để luận giải; hỗ trợ GenerateContent streaming |
+| `GEMINI_THINKING_LEVEL` | `medium` | Mức suy luận Gemini 4: `low`, `medium`, `high`, `xhigh` |
+| `GEMINI_THINKING_BUDGET` | `8192` | Ngân sách token cho Gemini 3.x: `0` tắt · `-1` động · `>0` giới hạn |
+| `GEMINI_MAX_OUTPUT_TOKENS` | `65536` | Tổng giới hạn token suy luận và câu trả lời Gemini 4 |
 | `ALLOW_ORIGINS` | `*` | CORS origins (phân tách bằng dấu phẩy) |
 
 ## 🧪 Test (không cần cài lib)

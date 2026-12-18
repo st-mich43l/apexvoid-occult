@@ -62,6 +62,8 @@
 
 ### Cải Thiện (Changed)
 
+- **Backend**: Chuyển luận giải sang Gemini 4 Hydrogen, giữ streaming và cấu hình mức suy luận phù hợp với API mới.
+
 - **Hạ tầng**: Pull request chạy bộ kiểm tra thiết yếu; triển khai dùng hai ảnh gắn SHA, kiểm tra sức khỏe gọn và quy trình khôi phục thủ công.
 
 - **Tử Vi**: Khôi phục bố cục lá số truyền thống, giữ sao đúng cột cát/hung, tự tăng chiều cao theo mật độ và dùng Be Vietnam Pro/Lora với khổ biểu đồ vừa vùng nhìn.

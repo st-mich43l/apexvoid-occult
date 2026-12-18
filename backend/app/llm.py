@@ -9,25 +9,45 @@ class LLMError(RuntimeError):
   pass
 
 
-# gemini-3.6-flash hỗ trợ thinking. BẬT thinking để luận giải sâu hơn, nhưng phải
-# chừa đủ token cho câu trả lời: max_output_tokens >= thinking_budget + độ dài đáp án.
+# Gemini 3.x dùng thinking_budget; Gemini 4 dùng thinking_level.
 #   thinking_budget:  0 = tắt | -1 = động (model tự quyết, cần max_output cao) | >0 = giới hạn
-# Mặc định: suy luận tối đa 8192 token, tổng output 24576 -> luôn dư ~16k cho đáp án (không cụt).
+# Gemini 4 shares its output limit across thinking and response tokens.
 DEFAULT_THINKING_BUDGET = 8192
-DEFAULT_MAX_OUTPUT_TOKENS = 24576
+DEFAULT_THINKING_LEVEL = "medium"
+DEFAULT_MAX_OUTPUT_TOKENS = 65536
 DEFAULT_TEMPERATURE = 0.75
 
 
 class GeminiClient:
   def __init__(self, api_key: str, model: str,
                thinking_budget: int = DEFAULT_THINKING_BUDGET,
+               thinking_level: str = DEFAULT_THINKING_LEVEL,
                max_output_tokens: int = DEFAULT_MAX_OUTPUT_TOKENS,
                temperature: float = DEFAULT_TEMPERATURE):
     self.api_key = api_key
     self.model = model
     self.thinking_budget = thinking_budget
+    self.thinking_level = thinking_level
     self.max_output_tokens = max_output_tokens
     self.temperature = temperature
+
+  def _generation_config(self, types, system: str):
+    options = {
+      "system_instruction": system,
+      "max_output_tokens": self.max_output_tokens,
+    }
+    if self.model.startswith("gemini-4-"):
+      options["thinking_config"] = types.ThinkingConfig(
+        thinking_level=self.thinking_level,
+        include_thoughts=False,
+      )
+    else:
+      options["temperature"] = self.temperature
+      options["thinking_config"] = types.ThinkingConfig(
+        thinking_budget=self.thinking_budget,
+        include_thoughts=False,
+      )
+    return types.GenerateContentConfig(**options)
 
   def stream(self, system: str, contents: list[dict]) -> Iterator[str]:
     try:
@@ -37,15 +57,7 @@ class GeminiClient:
       raise LLMError("Chưa cài google-genai (pip install google-genai).") from e
 
     client = genai.Client(api_key=self.api_key)
-    cfg = types.GenerateContentConfig(
-      system_instruction=system,
-      temperature=self.temperature,
-      max_output_tokens=self.max_output_tokens,
-      thinking_config=types.ThinkingConfig(
-        thinking_budget=self.thinking_budget,
-        include_thoughts=False,   # model suy luận nội bộ; chỉ stream câu trả lời
-      ),
-    )
+    cfg = self._generation_config(types, system)
     stream = client.models.generate_content_stream(
       model=self.model, contents=contents, config=cfg
     )
@@ -60,15 +72,7 @@ class GeminiClient:
       raise LLMError("Chưa cài google-genai (pip install google-genai).") from e
 
     client = genai.Client(api_key=self.api_key)
-    cfg = types.GenerateContentConfig(
-      system_instruction=system,
-      temperature=self.temperature,
-      max_output_tokens=self.max_output_tokens,
-      thinking_config=types.ThinkingConfig(
-        thinking_budget=self.thinking_budget,
-        include_thoughts=False,
-      ),
-    )
+    cfg = self._generation_config(types, system)
     stream = await client.aio.models.generate_content_stream(
       model=self.model, contents=contents, config=cfg
     )
@@ -111,9 +115,10 @@ def get_client() -> GeminiClient:
   key = os.getenv("GEMINI_API_KEY", "").strip()
   if not key:
     raise LLMError("Thiếu GEMINI_API_KEY (đặt trong backend/.env).")
-  model = os.getenv("GEMINI_MODEL", "gemini-3.6-flash").strip()
+  model = os.getenv("GEMINI_MODEL", "gemini-4-hydrogen").strip()
   return GeminiClient(
     key, model,
     thinking_budget=_int_env("GEMINI_THINKING_BUDGET", DEFAULT_THINKING_BUDGET),
+    thinking_level=os.getenv("GEMINI_THINKING_LEVEL", DEFAULT_THINKING_LEVEL).strip().lower(),
     max_output_tokens=_int_env("GEMINI_MAX_OUTPUT_TOKENS", DEFAULT_MAX_OUTPUT_TOKENS),
   )
