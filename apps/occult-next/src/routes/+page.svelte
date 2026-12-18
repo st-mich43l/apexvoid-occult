@@ -62,7 +62,7 @@
       const { makeChart } = await import('../lib/adapters/chart');
       const saved = recallWorkspace();
       const school = saved?.school ?? 'nam-phai';
-      const base: BirthInput = saved?.input ?? { solarDate, birthHour, gender, timezone: '7', annualYear: String(new Date().getFullYear()), flowBase: 'luu-nien' };
+      const base: BirthInput = saved?.input ?? { solarDate, birthHour, gender, timezone: '7', annualYear: String(new Date().getFullYear()), flowBase: 'dai-van' };
       const input: BirthInput = { ...base, solarDate, birthHour, gender };
       const chart = makeChart(input, school);
       rememberWorkspace({ input, school, context: saved?.context, generated: { input: { ...input }, school }, selected: chart.menhIndex, mode: 'overview' });
