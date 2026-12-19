@@ -11,6 +11,12 @@ describe('workspace snapshot', () => {
     expect(hasUnappliedChanges({ ...input, birthHour: 'Sửu' }, 'nam-phai', generated)).toBe(true);
     expect(hasUnappliedChanges(input, 'trung-chau', generated)).toBe(true);
   });
+  it('recognizes optional profile changes awaiting application', () => {
+    const context = { name: 'Synthetic', occupation: '', relationship: '' };
+    const generated = { input, school: 'nam-phai' as const, context };
+    expect(hasUnappliedChanges(input, 'nam-phai', generated, { ...context })).toBe(false);
+    expect(hasUnappliedChanges(input, 'nam-phai', generated, { ...context, occupation: 'Changed' })).toBe(true);
+  });
   it('normalizes numeric browser bindings and retains the distinct draft and chart identity', () => {
     const numeric = { ...input, timezone: 7, annualYear: 2026 } as unknown as BirthInput;
     expect(normalizeDraft(numeric)).toEqual(input);

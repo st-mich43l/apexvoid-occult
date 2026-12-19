@@ -25,6 +25,8 @@
   let feedback = $state('');
   let exporting = $state(false);
   let exportTheme: 'dark' | 'light' = $state('dark');
+  let capturedTheme: 'dark' | 'light' = $state('dark');
+  let exportError = $state('');
   let exportElement: HTMLDivElement = $state()!;
   let dirty = $derived(hasDraftChanges(draft, (snapshot as BaziSnapshot | null)?.profile ?? null));
   onMount(() => {
@@ -43,7 +45,7 @@
       const next = calculateProfile($state.snapshot(draft));
       snapshot = next; selected = 'day'; selectedLuck = currentLuckIndex(next.chart, new Date());
       selectedYear = next.chart.luck.annualYears.find(item => item.year === new Date().getFullYear())?.year ?? null;
-      error = ''; feedback = ''; formOpen = false;
+      error = ''; exportError = ''; feedback = ''; formOpen = false;
     } catch { error = 'Không thể lập lá số. Vui lòng kiểm tra thông tin sinh.'; }
   }
   function downloadText() {
@@ -59,6 +61,8 @@
   }
   async function exportPng() {
     if (!snapshot) return;
+    capturedTheme = exportTheme;
+    exportError = '';
     exporting = true;
     try {
       await tick();
@@ -66,7 +70,7 @@
       const blob = await renderChartPng(exportElement);
       const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = 'la-so-bat-tu.png'; link.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000); feedback = 'Đã xuất ảnh.';
-    } catch { feedback = 'Không thể xuất ảnh. Vui lòng thử lại.'; }
+    } catch { exportError = 'Không thể xuất ảnh. Vui lòng thử lại.'; }
     finally { exporting = false; }
   }
 </script>
@@ -82,6 +86,7 @@
     {/if}{/snippet}
   </PageHeader>
   <p role="status" class="sr-only">{feedback}</p>
+  {#if exportError}<p role="alert" class="error">{exportError}</p>{/if}
   {#if error}<p role="alert" class="error">{error}</p>{/if}
   {#if dirty}<p class="draft-warning" role="status">Hồ sơ đã thay đổi nhưng chưa áp dụng. Lá số và bản xuất dùng thông tin đã lập.</p>{/if}
   <div id="bazi-profile" class="bazi-profile-panel" hidden={!formOpen}><Profile bind:draft {ready} generated={!!snapshot} ongenerate={generate}/></div>
@@ -100,4 +105,4 @@
   {/if}
   <a class="full-version" href="/legacy/bat-tu" rel="external" data-sveltekit-reload>Mở phiên bản Bát Tự trước đây, nhập lại thông tin sinh</a>
 </main>
-{#if exporting && snapshot}<div class="export-holder" data-theme={exportTheme} aria-hidden="true"><div class="bazi-export-frame" bind:this={exportElement}><ExportChart {snapshot}/></div></div>{/if}
+{#if exporting && snapshot}<div class="export-holder" data-theme={capturedTheme} aria-hidden="true"><div class="bazi-export-frame" bind:this={exportElement}><ExportChart {snapshot}/></div></div>{/if}

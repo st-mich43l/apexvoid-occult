@@ -24,6 +24,11 @@
 
 ### Sửa Lỗi (Fixed)
 
+- **Tử Vi**: Luận giải dùng ngữ cảnh của lá số đã lập và bắt đầu hội thoại mới khi đổi lá số hoặc năm xem.
+- **Tử Vi**: Chuyển thẻ phân tích khi đang tải vẫn hiện kết quả của thẻ mới.
+- **Tử Vi**, **Bát Tự (Tứ Trụ)**: Ảnh giữ giao diện đã chọn khi bấm xuất. Bát Tự hiện thông báo nếu không thể xuất ảnh.
+- **Backend**: Luận giải báo lỗi khi Gemini không trả lời dù đã có thông báo ghi nhận sự kiện.
+
 - **Tử Vi**: Vùng giữa lá số không còn vỡ chữ có dấu tiếng Việt trên Firefox.
 - **Giao diện**: Chọn sáng, tối hoặc theo hệ thống bằng ba nút biểu tượng như apexvoid.net.
 - **Tử Vi**: Trên điện thoại lá số kéo dài theo chiều dọc: ô cung hẹp lại vừa nội dung, nên lá số vẫn vừa khít bề ngang mà chữ lớn hơn khoảng 40%.
@@ -62,6 +67,9 @@
 - **Hạ tầng**: Địa chỉ không tồn tại trả về trang 404 thay vì trang chủ.
 
 ### Cải Thiện (Changed)
+
+- **Tử Vi**: Giải thích dữ liệu được gửi và có thể được lưu ngay cạnh nút gửi câu hỏi.
+- **Tử Vi**: Chi tiết Sáu trục khí vận của Trung Châu hiện loại bằng chứng đã có.
 
 - **Backend**: Chuyển luận giải sang Gemini 4 Hydrogen, giữ streaming và cấu hình mức suy luận phù hợp với API mới.
 

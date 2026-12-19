@@ -314,16 +314,21 @@ async def interpret(req: InterpretRequest, request: Request):
     try:
       async def _run():
         async for chunk in client.stream_async(system, contents):
-          yield f"event: delta\ndata: {json.dumps(chunk)}\n\n"
+          yield chunk
 
       generator = _run()
       LLM_TIMEOUT_S = float(os.getenv("LLM_TIMEOUT_S", "120"))
+      has_answer = False
       while True:
         try:
           chunk = await asyncio.wait_for(generator.__anext__(), timeout=LLM_TIMEOUT_S)
-          yield chunk
+          has_answer = has_answer or bool(chunk.strip())
+          yield f"event: delta\ndata: {json.dumps(chunk)}\n\n"
         except StopAsyncIteration:
-          yield "event: done\ndata: {}\n\n"
+          if has_answer:
+            yield "event: done\ndata: {}\n\n"
+          else:
+            yield 'event: error\ndata: {"message":"Backend không trả về nội dung."}\n\n'
           break
 
     except Exception:

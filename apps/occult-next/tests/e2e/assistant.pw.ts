@@ -18,6 +18,43 @@ test('uses generated chart, renders untrusted output as text, and clears on char
  await expect(page.getByRole('dialog',{name:'Trợ lý Tử Vi'})).toHaveCount(0);
  const updatedAssistant = await openAssistantDrawer(page);
  await expect(updatedAssistant.locator('.assistant .context')).toContainText('2030');
+ await expect(updatedAssistant.getByLabel('Hội thoại luận giải')).not.toContainText('Tử Vi <img');
+ await updatedAssistant.getByLabel('Câu hỏi của bạn').fill('Tổng quan năm mới');
+ await updatedAssistant.getByRole('button', { name: 'Gửi câu hỏi' }).click();
+ await expect(updatedAssistant.getByLabel('Luận giải AI')).toContainText('Tử Vi <img');
+ expect(body.chart.annualYear).toBe(2030);
+ expect(body.history).toEqual([]);
+});
+
+test('shares optional profile fields only from the applied chart', async ({ page }) => {
+ const profiles: Array<{ name: string }> = [];
+ await page.route('**/api/interpret', async route => {
+   profiles.push(route.request().postDataJSON().profile);
+   await route.fulfill({ contentType: 'text/event-stream', body: 'event: delta\ndata: "Kết quả thử"\n\nevent: done\ndata: {}\n\n' });
+ });
+ await page.goto('/tu-vi');
+ if (!await page.locator('.profile-advanced').evaluate((details: HTMLDetailsElement) => details.open)) {
+   await page.locator('.profile-advanced > summary').click();
+ }
+ await page.getByLabel('Tên', { exact: true }).fill('Applied synthetic profile');
+ await page.getByRole('button', { name: 'Lập lá số', exact: true }).click();
+ await page.getByRole('button', { name: 'Hồ sơ', exact: true }).click();
+ if (!await page.locator('.profile-advanced').evaluate((details: HTMLDetailsElement) => details.open)) {
+   await page.locator('.profile-advanced > summary').click();
+ }
+ await page.getByLabel('Tên', { exact: true }).fill('Draft synthetic profile');
+ await page.getByRole('button', { name: 'Đóng hồ sơ', exact: true }).click();
+ const assistant = await openAssistantDrawer(page);
+ const sharing = assistant.getByRole('checkbox', { name: /Gửi thêm tên/ });
+ await expect(sharing).not.toBeChecked();
+ for (const [index, name] of ['', 'Applied synthetic profile'].entries()) {
+   if (index) await sharing.check();
+   await assistant.getByRole('textbox', { name: 'Câu hỏi của bạn' }).fill('Câu hỏi thử');
+   await assistant.getByRole('button', { name: 'Gửi câu hỏi' }).click();
+   await expect(assistant.getByText('Kết quả thử', { exact: true })).toHaveCount(index + 1);
+   expect(profiles[index]?.name).toBe(name);
+ }
+ await expect(assistant.getByRole('link', { name: 'Cách xử lý dữ liệu' })).toHaveAttribute('href', '/privacy');
 });
 
 test('Trung Châu is unavailable before sending', async ({ page }) => {
