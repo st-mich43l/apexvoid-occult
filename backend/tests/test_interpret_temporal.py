@@ -1,5 +1,6 @@
 """Interpret temporal handshake side effects + school gate order (PR #250)."""
 from __future__ import annotations
+import json
 import unittest
 from pathlib import Path
 import sys
@@ -88,6 +89,30 @@ class TestInterpretTemporal(unittest.TestCase):
       })
       self.assertNotEqual(r.status_code, 409)
       self.assertEqual(r.status_code, 400)
+
+  def test_empty_provider_stream_cannot_complete_with_only_event_confirmation(self):
+    async def empty_stream(*_args):
+      for chunk in ("", " "):
+        yield chunk
+
+    event = {"year": 2025, "palace": "Quan Lộc", "valence": "positive",
+             "domain": "career", "note": "synthetic"}
+    client = MagicMock(stream_async=empty_stream)
+    with patch("app.main.parse_event", return_value=event), \
+         patch("app.main.store.record_event", new_callable=AsyncMock), \
+         patch("app.main.store.record_observation", new_callable=AsyncMock), \
+         patch("app.main.get_client", return_value=client):
+      response = self.client.post("/api/interpret", json={
+        "question": "Tổng quan sự nghiệp",
+        "chartText": "synthetic",
+        "chart": _minimal_chart(),
+      })
+    self.assertEqual(response.status_code, 200)
+    self.assertIn("event: delta", response.text)
+    first_data = response.text.splitlines()[1].removeprefix("data: ")
+    self.assertIn("Đã ghi nhận", json.loads(first_data))
+    self.assertIn("event: error", response.text)
+    self.assertNotIn("event: done", response.text)
 
 
 if __name__ == "__main__":
