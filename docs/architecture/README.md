@@ -39,8 +39,7 @@ constants remain authoritative.
 
 Root [`README.md`](../../README.md) stays product-facing: summary + links only.
 
-Research folders under [`research/annual-axes/`](../../research/annual-axes/)
-own **decisions and provenance**, not the global architecture narrative.
+The [research lifecycle](research-lifecycle.md) records where Annual Axes decisions and provenance are maintained.
 
 ## Core principle
 

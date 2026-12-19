@@ -11,7 +11,7 @@ export interface WorkspaceMemory {
   school: School;
   context?: ProfileContext;
   analysisModule?: 'palace-overview' | 'annual-axes' | 'major-fortune' | 'monthly-flow' | null;
-  generated: { input: BirthInput; school: School } | null;
+  generated: { input: BirthInput; school: School; context?: ProfileContext } | null;
   selected: number;
   mode: 'overview' | 'reading';
 }
@@ -25,8 +25,10 @@ export function normalizeDraft(input: BirthInput): BirthInput {
   return { ...input, timezone: String(input.timezone ?? ''), annualYear: String(input.annualYear ?? '') };
 }
 
-export function hasUnappliedChanges(draft: BirthInput, school: School, generated: WorkspaceMemory['generated']): boolean {
+export function hasUnappliedChanges(draft: BirthInput, school: School, generated: WorkspaceMemory['generated'], context?: ProfileContext): boolean {
   if (!generated) return false;
   const normalized = normalizeDraft(draft);
-  return school !== generated.school || (Object.keys(normalized) as Array<keyof BirthInput>).some((key) => normalized[key] !== generated.input[key]);
+  const applied = generated.context;
+  const contextChanged = context && (['name', 'occupation', 'relationship'] as const).some(key => context[key] !== (applied?.[key] ?? ''));
+  return !!contextChanged || school !== generated.school || (Object.keys(normalized) as Array<keyof BirthInput>).some((key) => normalized[key] !== generated.input[key]);
 }

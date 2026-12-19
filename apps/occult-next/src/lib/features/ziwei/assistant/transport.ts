@@ -4,7 +4,22 @@ import type { SubmissionContext } from './context';
 import { readInterpretation } from './stream';
 
 export type RequestPhase = 'idle'|'preparing'|'requesting'|'temporal'|'streaming'|'completed'|'cancelled'|'failed';
+// Bound the entire request, including negotiation and streaming.
+export const INTERPRETATION_DEADLINE_MS = 180_000;
 export async function interpret(ctx: SubmissionContext, question: string, history: ApiHistoryTurn[], signal: AbortSignal, phase: (state: RequestPhase) => void, delta: (text: string) => void): Promise<string> {
+  const deadline = new AbortController();
+  const timer = setTimeout(() => deadline.abort(), INTERPRETATION_DEADLINE_MS);
+  try {
+    return await requestInterpretation(ctx, question, history, AbortSignal.any([signal, deadline.signal]), phase, delta);
+  } catch (error) {
+    if (deadline.signal.aborted && !signal.aborted) throw new Error('Luận giải đã quá thời gian chờ. Vui lòng thử lại.');
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function requestInterpretation(ctx: SubmissionContext, question: string, history: ApiHistoryTurn[], signal: AbortSignal, phase: (state: RequestPhase) => void, delta: (text: string) => void): Promise<string> {
   const body: ApiInterpretRequest = { question, chart: ctx.chart, chartText: ctx.chartText, profile: ctx.profile, history: history.slice(-6), temporalSnapshots: null };
   const send = (request: ApiInterpretRequest) => fetch('/api/interpret', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(request), signal });
   phase('requesting');

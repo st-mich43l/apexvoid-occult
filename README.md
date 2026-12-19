@@ -7,15 +7,15 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Docker](https://img.shields.io/badge/Docker-containers-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 
-A traditional metaphysics workspace for Tử Vi, Bát Tự and Kinh Dịch, with a celadon (men ngọc) visual identity. The native frontend in this branch is **3.0.0-alpha.15**; the [live application](https://fate.apexvoid.net) may run a different revision. Interpretations are educational and are not certain predictions or professional advice.
+A traditional metaphysics workspace for Tử Vi, Bát Tự and Kinh Dịch, with a celadon (men ngọc) visual identity. The native frontend in this branch is **3.0.0-alpha.16**; the [live application](https://fate.apexvoid.net) may run a different revision. Interpretations are educational and are not certain predictions or professional advice.
 
 ## Capabilities
 
 - **Tử Vi:** generate school-aware charts locally, fit all twelve palaces into the available workspace, inspect full palace details and temporal layers, and export text or images. The native assistant uses the generated chart, streams interpretation through the existing backend, and supports cancellation and explicit retry. AI narratives are supported for Nam Phái; Trung Châu has no verified narrative knowledge pack and is unavailable for AI.
-- **Bát Tự:** generate Four Pillars, inspect elements and luck periods, and export the chart. Calendar and conventions are described in [Bát Tự architecture](docs/frontend/avo-fe-6-bazi-architecture.md).
-- **Kinh Dịch:** browse and search three native Lục Hào articles, save bookmarks and reading progress locally, and use responsive reading controls. [Content parity](docs/frontend/avo-fe-7-content-parity.md) identifies claims requiring expert review.
+- **Bát Tự:** generate Four Pillars, inspect elements and luck periods, and export the chart. Calendar and conventions are described in [release readiness](docs/release-readiness.md#native-and-compatibility-parity).
+- **Kinh Dịch:** browse and search three native Lục Hào articles, save bookmarks and reading progress locally, and use responsive reading controls. See the [article verification reference](docs/release-readiness.md#kinh-dich-content-reference).
 
-Calculation is deterministic TypeScript; analysis and LLM narratives have separate contracts and evidence limits. The released Annual Axes route reports `0.11.0` for Nam Phái and `0.2.0` for Trung Châu; Monthly Flow production routing is `0.3.0` for supported Nam Phái. Major Fortune uses the released ordinal integration; its V1 research candidate requires provenance rebuilding. Monthly Flow V1 is `GO_SHADOW` and Palace Overview research remains `NO_GO`; these research decisions do not promote those candidates to production. Availability depends on school, flags and valid knowledge. See the [analysis architecture](docs/architecture/README.md) and [FE-5 readiness](docs/frontend/avo-fe-5-readiness.md).
+Calculation is deterministic TypeScript; analysis and LLM narratives have separate contracts and evidence limits. The released Annual Axes route reports `0.11.0` for Nam Phái and `0.2.0` for Trung Châu; Monthly Flow production routing is `0.3.0` for supported Nam Phái. Major Fortune uses the released ordinal integration; its V1 research candidate requires provenance rebuilding. Monthly Flow V1 is `GO_SHADOW` and Palace Overview research remains `NO_GO`; these research decisions do not promote those candidates to production. Availability depends on school, flags and valid knowledge. See the [analysis architecture](docs/architecture/README.md).
 
 ## Architecture
 
@@ -32,7 +32,7 @@ flowchart LR
   F --> M[(MongoDB observations and reported events)]
 ```
 
-The frontend image serves native SvelteKit and a temporary React compatibility build. FastAPI owns narrative policy, prompt construction, rate limiting and server-side Gemini access. MongoDB stores some chart-derived observations and self-reported events. See [AI architecture](docs/frontend/avo-fe-8-ai-architecture.md) and [privacy](docs/frontend/avo-fe-8-privacy.md).
+The frontend image serves native SvelteKit and a temporary React compatibility build. FastAPI owns narrative policy, prompt construction, rate limiting and server-side Gemini access. MongoDB stores some chart-derived observations and self-reported events. See [system architecture](docs/architecture/ziwei-system.md) and [data handling](docs/privacy.md).
 
 | Route | Owner |
 | --- | --- |
@@ -51,7 +51,7 @@ src/                    React compatibility app, TypeScript calculation and anal
 backend/                FastAPI, narrative knowledge, Gemini client and persistence
 deploy/                 production frontend Dockerfile and Nginx routing
 docs/architecture/     authoritative domain architecture
-docs/frontend/          migration evidence, readiness and deployment reports
+docs/release-readiness.md  native parity and remaining release gates
 scripts/                contract, release and container smoke checks
 ```
 
@@ -106,6 +106,6 @@ For the complete Vitest corpus, release/research gates, full browser matrix, ben
 
 Pull requests run essential validation and cannot publish or deploy. Master releases build each production image once with the full commit SHA, deploy those tags through the shared Ansible playbook, and verify frontend/backend health and the served revision. Rollback is a separate manual workflow. See [CI/CD and rollback](docs/ci-cd.md).
 
-Assistant conversations are memory-only in the native interface, but chart context and questions go to the backend and Gemini. Backend observations and self-reported events may persist in MongoDB; clearing the interface does not erase those records. See [privacy details](docs/frontend/avo-fe-8-privacy.md).
+Assistant conversations are memory-only in the native interface, but chart context and questions go to the backend and Gemini. Backend observations and self-reported events may persist in MongoDB; clearing the interface does not erase those records. See [privacy details](docs/privacy.md).
 
-The next phase should finish native/legacy parity, complete expert and visual acceptance, real-device and assistive-technology checks, improve FE-7 reading performance, and resolve immutable image-pair deployment before considering legacy removal. See [FE-8 readiness](docs/frontend/avo-fe-8-readiness.md), [FE-7 readiness](docs/frontend/avo-fe-7-readiness.md), and [deployment and rollback](docs/frontend/avo-fe-3-deployment.md).
+The next phase should finish native/legacy parity, complete expert and visual acceptance, real-device and assistive-technology checks, improve FE-7 reading performance, and resolve immutable image-pair deployment before considering legacy removal. See [release readiness](docs/release-readiness.md) and [deployment and rollback](docs/ci-cd.md).

@@ -34,6 +34,7 @@
  let input: BirthInput = $state({ solarDate: '1991-09-21', birthHour: 'Dậu', gender: 'female', timezone: '7', annualYear: String(new Date().getFullYear()), flowBase: 'dai-van' });
  let school: School = $state('nam-phai');
  let profileContext = $state({ name: '', occupation: '', relationship: '' });
+ let generatedProfile = $state({ name: '', occupation: '', relationship: '' });
  let resultSchool: School = $state('nam-phai');
  let chart: ChartData | null = $state(null);
  let generatedInput: BirthInput | null = $state(null);
@@ -137,6 +138,7 @@
          chart = makeChart(saved.generated.input, saved.generated.school);
          formOpen = false;
          generatedInput = { ...saved.generated.input };
+         generatedProfile = { ...saved.generated.context ?? { name: '', occupation: '', relationship: '' } };
          resultSchool = saved.generated.school;
          yearDraft = String(chart.annualYear);
          selected = saved.selected;
@@ -144,14 +146,15 @@
        } catch { error = 'Không thể khôi phục lá số trước đó.'; }
      }
    }
-   return () => { media.removeEventListener('change', updateMobile); wideMedia.removeEventListener('change', syncWide); roomyMedia.removeEventListener('change', syncRoomy); phoneMedia.removeEventListener('change', syncPhone); document.removeEventListener('pointerdown', closeOptionsOutside); document.removeEventListener('fullscreenchange', syncFullscreen); document.removeEventListener('keydown', exitFallbackOnEscape); document.body.classList.remove('chart-immersive'); rememberWorkspace({ input: normalizeDraft($state.snapshot(input)), school, context: $state.snapshot(profileContext), analysisModule: activeAnalysis, generated: chart && generatedInput ? { input: { ...generatedInput }, school: resultSchool } : null, selected, mode }); analysisCache.reset(); analysisRequest++; availabilityRequest++; };
+   return () => { media.removeEventListener('change', updateMobile); wideMedia.removeEventListener('change', syncWide); roomyMedia.removeEventListener('change', syncRoomy); phoneMedia.removeEventListener('change', syncPhone); document.removeEventListener('pointerdown', closeOptionsOutside); document.removeEventListener('fullscreenchange', syncFullscreen); document.removeEventListener('keydown', exitFallbackOnEscape); document.body.classList.remove('chart-immersive'); rememberWorkspace({ input: normalizeDraft($state.snapshot(input)), school, context: $state.snapshot(profileContext), analysisModule: activeAnalysis, generated: chart && generatedInput ? { input: { ...generatedInput }, school: resultSchool, context: $state.snapshot(generatedProfile) } : null, selected, mode }); analysisCache.reset(); analysisRequest++; availabilityRequest++; };
  });
  let exporting = $state(false);
  let exportTheme: 'light' | 'dark' = $state('dark');
+ let exportOptions = $state({ theme: 'dark' as 'dark' | 'light', selected: 0, showPhi: false, showAnnual: true, showTransformations: true });
  let exportElement: HTMLDivElement = $state()!;
  let views = $derived(chart ? chartView(chart, resultSchool) : []);
  let displayViews = $derived(views.map(view => ({ ...view, stars: view.stars.filter(star => (showTransformations || !(star.fact.source ?? '').endsWith('-mutagen')) && (showAnnualStars || !star.annual)) })));
- let dirty = $derived(hasUnappliedChanges(input, school, generatedInput ? { input: generatedInput, school: resultSchool } : null));
+ let dirty = $derived(hasUnappliedChanges(input, school, generatedInput ? { input: generatedInput, school: resultSchool, context: generatedProfile } : null, profileContext));
  let current = $derived(displayViews.find(v => v.palace.index === selected) ?? displayViews[0]);
  let temporalPalaces = $derived.by(() => {
    if (!chart) return [];
@@ -184,6 +187,9 @@
  function resetAnalysis() { analysisCache.reset(); activeAnalysis = null; pendingAnalysis = null; selectedPhi = null; temporalLayer = 'natal'; selectedMonth = null; selectedMajor = null; showMajor = false; showMonthly = false; analysisRequest++; annualResult = null; palaceResult = null; selectedAxis = null; analysisError = ''; analysisLoading = false; }
  function openAnalysis(kind: AnalysisModule) {
    activeAnalysis = kind;
+   analysisError = '';
+   analysisRequest++;
+   analysisLoading = false;
    if (kind === 'major-fortune') showMajor = true;
    else if (kind === 'monthly-flow') showMonthly = true;
    else if ((kind === 'annual-axes' && !annualResult) || (kind === 'palace-overview' && !palaceResult)) void loadAnalysis(kind);
@@ -199,10 +205,14 @@
      const result = analyzeAnnualAxes(snapshot, { school: snapshotSchool });
      if (result.versions.engineVersion !== gate.version) throw new Error('invalid annual analysis version');
      return result;
-   }).then(result => { annualResult = result; return result; });
+   }).then(result => {
+     if (chart !== snapshot || resultSchool !== snapshotSchool) throw new Error('stale chart analysis');
+     annualResult = result;
+     return result;
+   });
  }
  async function loadAnalysis(kind: 'annual-axes' | 'palace-overview') {
-   if (!chart || analysisLoading) return;
+   if (!chart) return;
    const state = availability.find(item => item.module === kind);
    if (!state || state.status !== 'available') { analysisError = 'Phân tích này hiện chưa khả dụng.'; return; }
    const snapshot = chart; const snapshotSchool = resultSchool; const request = ++analysisRequest;
@@ -228,7 +238,7 @@
    try {
      const snapshot = normalizeDraft($state.snapshot(input));
      const next = makeChart(snapshot, school);
-     chart = next; generatedInput = snapshot; resultSchool = school; selected = next.menhIndex; yearDraft = String(next.annualYear);
+     chart = next; generatedInput = snapshot; generatedProfile = $state.snapshot(profileContext); resultSchool = school; selected = next.menhIndex; yearDraft = String(next.annualYear);
      error = ''; feedback = ''; resetAnalysis(); loadAvailability(resultSchool);
      formOpen = false;
    } catch { error = 'Vui lòng kiểm tra ngày sinh, giờ sinh, múi giờ và năm xem hạn.'; }
@@ -315,8 +325,8 @@
  }
  function trapDialogFocus(event: KeyboardEvent) {
    if (event.key !== 'Tab' || !(event.currentTarget instanceof HTMLElement)) return;
-   const focusable = [...event.currentTarget.querySelectorAll<HTMLElement>('a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), [tabindex="0"]')]
-     .filter(element => !element.hasAttribute('hidden'));
+   const focusable = [...event.currentTarget.querySelectorAll<HTMLElement>('a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), summary, [tabindex="0"]')]
+     .filter(element => element.tabIndex >= 0 && element.getClientRects().length > 0 && getComputedStyle(element).visibility === 'visible');
    if (!focusable.length) return;
    const first = focusable[0]!;
    const last = focusable.at(-1)!;
@@ -331,6 +341,7 @@
  }
  async function exportPng() {
    if (!chart) return;
+   exportOptions = { theme: exportTheme, selected, showPhi, showAnnual: showAnnualStars, showTransformations };
    exporting = true; error = '';
    try {
      await tick();
@@ -431,13 +442,15 @@
   <div class="drawer-backdrop assistant-backdrop" class:open={assistantOpen} class:docked={wide} hidden={!assistantOpen && !(wide)}>
    <div class="assistant-drawer dialog-content" role={wide ? undefined : 'dialog'} aria-modal={wide ? undefined : 'true'} aria-label={wide ? undefined : 'Trợ lý Tử Vi'} onkeydown={wide ? undefined : trapDialogFocus}>
     <button bind:this={assistantCloseButton} class="icon-button assistant-close" aria-label="Đóng trợ lý" onclick={() => closeDrawer('assistant')}><X size={20}/></button>
-    <Assistant {chart} input={generatedInput} school={resultSchool} profile={profileContext} palace={current?.palace.name ?? ''} />
+    {#key generatedInput}
+      <Assistant {chart} input={generatedInput} school={resultSchool} profile={generatedProfile} palace={current?.palace.name ?? ''} />
+    {/key}
    </div>
   </div>
  </aside>
  <div class="drawer-backdrop analysis-backdrop" class:open={analysisOpen} hidden={!analysisOpen}><dialog open class="availability panel analysis-drawer" aria-modal="true" aria-label="Phân tích lá số" onkeydown={trapDialogFocus}><header class="dialog-bar"><strong>Phân tích lá số</strong><button bind:this={analysisCloseButton} class="icon-button" aria-label="Đóng phân tích" onclick={() => closeDrawer('analysis')}><X size={20}/></button></header><div class="availability-status">{#if availabilityLoading}<span>Đang kiểm tra trạng thái…</span>{/if}{#each availability as item}<span>{moduleLabels[item.module as keyof typeof moduleLabels]} · {item.status === 'available' ? `Có sẵn (${item.version})` : 'Chưa có sẵn'}</span>{/each}</div>
  <p>Lá số đã lập · {resultSchool === 'nam-phai' ? 'Nam Phái' : 'Trung Châu'} · Năm {chart.annualYear}</p><p>Phân tích cấu trúc thử nghiệm; không phải dự đoán đã được hiệu chỉnh.</p>
- <div class="analysis-actions"><button class="outline-button" type="button" disabled={analysisLoading || availability.find(item => item.module === 'palace-overview')?.status !== 'available'} aria-pressed={activeAnalysis === 'palace-overview'} onclick={() => openAnalysis('palace-overview')}>Xem tổng quan cung</button><button class="outline-button" type="button" disabled={analysisLoading || availability.find(item => item.module === 'annual-axes')?.status !== 'available'} aria-pressed={activeAnalysis === 'annual-axes'} onclick={() => openAnalysis('annual-axes')}>Xem sáu trục năm</button><button class="outline-button" type="button" disabled={availability.find(item => item.module === 'major-fortune')?.status !== 'available'} aria-pressed={activeAnalysis === 'major-fortune'} onclick={() => openAnalysis('major-fortune')}>Xem Đại Vận</button><button class="outline-button" type="button" disabled={resultSchool === 'nam-phai' && availability.find(item => item.module === 'monthly-flow')?.status !== 'available'} aria-pressed={activeAnalysis === 'monthly-flow'} onclick={() => openAnalysis('monthly-flow')}>Xem Lưu Nguyệt</button></div>
+ <div class="analysis-actions"><button class="outline-button" type="button" disabled={availability.find(item => item.module === 'palace-overview')?.status !== 'available'} aria-pressed={activeAnalysis === 'palace-overview'} onclick={() => openAnalysis('palace-overview')}>Xem tổng quan cung</button><button class="outline-button" type="button" disabled={availability.find(item => item.module === 'annual-axes')?.status !== 'available'} aria-pressed={activeAnalysis === 'annual-axes'} onclick={() => openAnalysis('annual-axes')}>Xem sáu trục năm</button><button class="outline-button" type="button" disabled={availability.find(item => item.module === 'major-fortune')?.status !== 'available'} aria-pressed={activeAnalysis === 'major-fortune'} onclick={() => openAnalysis('major-fortune')}>Xem Đại Vận</button><button class="outline-button" type="button" disabled={resultSchool === 'nam-phai' && availability.find(item => item.module === 'monthly-flow')?.status !== 'available'} aria-pressed={activeAnalysis === 'monthly-flow'} onclick={() => openAnalysis('monthly-flow')}>Xem Lưu Nguyệt</button></div>
  {#if showMajor}<div hidden={activeAnalysis !== 'major-fortune'}><MajorFortune {chart} school={resultSchool}/></div>{/if}
  {#if showMonthly && generatedInput}<div hidden={activeAnalysis !== 'monthly-flow'}><MonthlyFlow {chart} school={resultSchool} timezone={Number(generatedInput.timezone)} getAnnual={getAnnualResult}/></div>{/if}
  {#if analysisLoading}<p role="status">Đang tải phân tích…</p>{/if}{#if analysisError}<p role="alert">{analysisError}</p>{/if}
@@ -449,4 +462,4 @@
 </main>
 <Dialog.Root bind:open={inspectorOpen}><Dialog.Portal><Dialog.Overlay class="dialog-overlay"/><Dialog.Content class="dialog-content" onCloseAutoFocus={(event) => { event.preventDefault(); requestAnimationFrame(() => chartWorkspace.querySelector<HTMLElement>(`.traditional-palace[data-palace-index="${selected}"]`)?.focus()); }}><div class="dialog-bar"><Dialog.Title>Chi tiết cung {current?.palace.name ?? ''}</Dialog.Title><div class="palace-detail-navigation"><button type="button" aria-label="Cung trước" onclick={() => navigatePalace(-1)}>‹ Trước</button><button type="button" aria-label="Cung sau" onclick={() => navigatePalace(1)}>Sau ›</button><Dialog.Close class="icon-button" aria-label="Đóng"><X size={20}/></Dialog.Close></div></div><Dialog.Description class="sr-only">Thông tin đầy đủ của cung được chọn; dùng nút trước và sau để chuyển cung.</Dialog.Description>{#if current}<PalaceInspector view={current} {showPhi} onPhi={(flow) => selectedPhi = flow}/>{/if}</Dialog.Content></Dialog.Portal></Dialog.Root>
 
-{#if exporting && chart}<div class="export-holder" data-theme={exportTheme} aria-hidden="true"><div class="export-frame" bind:this={exportElement}><ExportChart {views} {selected} school={resultSchool} {chart} {showPhi} showAnnual={showAnnualStars} {showTransformations} /></div></div>{/if}
+{#if exporting && chart}<div class="export-holder" data-theme={exportOptions.theme} aria-hidden="true"><div class="export-frame" bind:this={exportElement}><ExportChart {views} selected={exportOptions.selected} school={resultSchool} {chart} showPhi={exportOptions.showPhi} showAnnual={exportOptions.showAnnual} showTransformations={exportOptions.showTransformations} /></div></div>{/if}
