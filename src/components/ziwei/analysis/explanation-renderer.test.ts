@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { loadPalaceOverviewKnowledgeV1 } from "@/lib/ziwei/analysis/knowledge";
-import { formatContribution, renderExplanationKey } from "./explanation-renderer";
+import { formatContribution, renderExplanationKey } from "@/lib/ziwei/presentation/explanation-renderer";
 
 describe("renderExplanationKey — minor-star family fallback", () => {
   it("resolves every real catalog minor-star explanationKey to a described label, not the bare fallback", () => {

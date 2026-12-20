@@ -26,7 +26,8 @@
   {#if notice}<p role="status">{notice}</p>{/if}
   <label>Giờ sinh <select disabled={!ready} bind:value={draft.birthHour}>{#each BRANCHES as hour, index}<option value={hour}>{hour} {han[index]} · {ranges[index]}</option>{/each}</select></label>
   <label>Giới tính <select disabled={!ready} bind:value={draft.gender}><option value="F">Nữ</option><option value="M">Nam</option></select></label>
-  <label>Múi giờ <select disabled={!ready} bind:value={draft.timezone}><option value={7}>UTC+7</option><option value={8}>UTC+8</option></select></label>
+  <label>Múi giờ <select disabled={!ready} bind:value={draft.timezone} aria-describedby="bazi-timezone-guidance"><option value={7}>UTC+7</option><option value={8}>UTC+8</option></select></label>
+  <small id="bazi-timezone-guidance">Nếu sinh ở miền Nam Việt Nam trong giai đoạn 1959–1975, chọn UTC+8.</small>
   <p>Giờ dân dụng theo chi được dùng để an trụ. Kinh độ mặc định {DEFAULT_MANUAL_LONGITUDE}°E chỉ là tham chiếu, chưa chọn nơi sinh.</p>
   <button type="submit" disabled={!ready}>{generated ? 'Cập nhật lá số' : 'Lập lá số'}</button><button type="button" disabled={!ready} onclick={() => {draft = defaultProfile(); error = ''; notice = '';}}>Đặt lại hồ sơ</button>
 </form>

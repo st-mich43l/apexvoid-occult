@@ -15,7 +15,7 @@ import {
   formatAxisContribution,
   formatContribution,
   renderExplanationKey,
-} from "./explanation-renderer";
+} from "@/lib/ziwei/presentation/explanation-renderer";
 import "./palace-overview-radar.css";
 
 const CX = 180;

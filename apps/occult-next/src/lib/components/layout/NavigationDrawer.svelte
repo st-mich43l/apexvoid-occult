@@ -2,7 +2,7 @@
   import { Dialog } from 'bits-ui';
   import { X, ArrowRight } from '@lucide/svelte';
   import { page } from '$app/state';
-  import { EXTERNAL_LINK, FULL_TU_VI, PRIMARY_NAV, isActive, linkAttributes } from '../../navigation/registry';
+  import { EXTERNAL_LINK, LEGACY_TU_VI, PRIMARY_NAV, isActive, linkAttributes } from '../../navigation/registry';
 
   let { open = $bindable(false), returnFocus }: { open?: boolean; returnFocus: () => void } = $props();
 
@@ -27,7 +27,7 @@
           <a href={item.href} {...linkAttributes(item.owner)} aria-current={isActive(item, page.url.pathname) ? 'page' : undefined} onclick={() => { open = false; }}>{item.label}<ArrowRight size={16} aria-hidden="true" /></a>
         {/each}
       </nav>
-      <a class="drawer-full" href={FULL_TU_VI.href} {...EXTERNAL_LINK}><strong>{FULL_TU_VI.label}</strong><span>Tử Vi · {FULL_TU_VI.modules}</span></a>
+      <a class="drawer-full" href={LEGACY_TU_VI.href} {...EXTERNAL_LINK}><strong>{LEGACY_TU_VI.label}</strong><span>Tử Vi · {LEGACY_TU_VI.modules}</span></a>
     </Dialog.Content>
   </Dialog.Portal>
 </Dialog.Root>

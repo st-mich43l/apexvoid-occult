@@ -12,7 +12,7 @@
  import ExportChart from '../../lib/components/ExportChart.svelte';
  import PageHeader from '../../lib/components/layout/PageHeader.svelte';
  import EntryArt from '../../lib/components/EntryArt.svelte';
- import { EXTERNAL_LINK, FULL_TU_VI } from '../../lib/navigation/registry';
+ import { EXTERNAL_LINK, LEGACY_TU_VI } from '../../lib/navigation/registry';
  import { warmChartFonts } from '../../lib/fonts/warm-chart-fonts';
  import { renderChartPng } from '../../lib/export/chart-png';
  import { hasUnappliedChanges, normalizeDraft, recallWorkspace, rememberWorkspace } from '../../lib/chart/workspace-memory';
@@ -26,11 +26,11 @@
  import Radar from '../../lib/features/ziwei/visualization/Radar.svelte';
  import AnnualDetail from '../../lib/features/ziwei/analysis/AnnualDetail.svelte';
  import { AnalysisCache } from '../../lib/features/ziwei/analysis/analysis-cache';
- import { renderExplanationKey } from '@/components/ziwei/analysis/explanation-renderer';
+ import { renderExplanationKey } from '@/lib/ziwei/presentation/explanation-renderer';
  import type { AnnualAxesResult } from '@/lib/ziwei/analysis/modules/annual-axes';
  import type { AnnualAxisDomain } from '@/lib/ziwei/analysis/contracts/annual-axes';
  import type { AnalyzeAllPalacesResult } from '@/lib/ziwei/analysis/modules/palace-overview/analyze-all-palaces';
- import { ANNUAL_AXIS_DOMAIN_ORDER, ANNUAL_AXIS_LABEL_VI, ANNUAL_AXIS_BAND_LABEL_VI } from '@/components/ziwei/annual-axes/labels';
+ import { ANNUAL_AXIS_DOMAIN_ORDER, ANNUAL_AXIS_LABEL_VI, ANNUAL_AXIS_BAND_LABEL_VI } from '@/lib/ziwei/presentation/annual-axes-labels';
  let input: BirthInput = $state({ solarDate: '1991-09-21', birthHour: 'Dậu', gender: 'female', timezone: '7', annualYear: String(new Date().getFullYear()), flowBase: 'dai-van' });
  let school: School = $state('nam-phai');
  let profileContext = $state({ name: '', occupation: '', relationship: '' });
@@ -456,9 +456,9 @@
  {#if analysisLoading}<p role="status">Đang tải phân tích…</p>{/if}{#if analysisError}<p role="alert">{analysisError}</p>{/if}
  {#if palaceResult && activeAnalysis === 'palace-overview'}<section aria-label="Tổng quan cung thử nghiệm"><h3>Tổng quan cung · thử nghiệm</h3><p>Điểm cấu trúc đóng băng; chưa được hiệu chỉnh theo dữ liệu chuyên gia.</p><Radar scores={orderedPalaceResults.map(result => result.score)} labels={orderedPalaceResults.map(result => result.palaceName)}/><div class="analysis-list">{#each orderedPalaceResults as result}<button type="button" class="outline-button" onclick={() => choose(result.palaceIndex)}>{result.palaceName} · {result.score.toFixed(1)} · {palaceBandLabels[result.band]}</button>{/each}</div>{#if orderedPalaceResults.find(result => result.palaceIndex === selected)}{@const selectedResult = orderedPalaceResults.find(result => result.palaceIndex === selected)!}<p>{selectedResult.palaceName}: {selectedResult.score.toFixed(1)} · {palaceBandLabels[selectedResult.band]}</p><ul>{#each [...selectedResult.topSupportDrivers, ...selectedResult.topPressureDrivers] as evidence}<li>{renderExplanationKey(evidence.explanationKey, evidence.label)} · {evidence.palaceName}</li>{/each}</ul><details><summary>Toàn bộ bằng chứng</summary><ul>{#each selectedResult.allEvidence as evidence}<li>{renderExplanationKey(evidence.explanationKey, evidence.label)} · {evidence.palaceName}</li>{/each}</ul></details>{/if}</section>{/if}
  {#if annualResult && activeAnalysis === 'annual-axes'}<section aria-label="Sáu trục năm"><h3>Sáu trục năm {annualResult.annualYear} · {annualResult.versions.engineVersion}</h3>{#if annualResult.releaseStage === 'experimental'}<p>Mô hình thử nghiệm, chưa hiệu chỉnh.</p>{/if}<Radar scores={ANNUAL_AXIS_DOMAIN_ORDER.map(domain => annualResult!.axes[domain].status === 'unavailable' ? null : annualResult!.axes[domain].score)} labels={ANNUAL_AXIS_DOMAIN_ORDER.map(domain => ANNUAL_AXIS_LABEL_VI[domain])}/><div class="analysis-list">{#each ANNUAL_AXIS_DOMAIN_ORDER as domain}{@const axis = annualResult.axes[domain]}<button type="button" class="outline-button" aria-pressed={selectedAxis === domain} onclick={() => selectedAxis = selectedAxis === domain ? null : domain}>{ANNUAL_AXIS_LABEL_VI[domain]} · {axis.status === 'unavailable' ? 'Chưa đủ dữ liệu' : `${axis.score.toFixed(1)} · ${ANNUAL_AXIS_BAND_LABEL_VI[axis.band]}${axis.status === 'partial-data' ? ' · một phần' : ''}`}</button>{/each}</div>{#if selectedAxis}<AnnualDetail axis={annualResult.axes[selectedAxis]} domain={selectedAxis}/>{/if}</section>{/if}
- <p>Các chi tiết đang chuyển đổi vẫn có trong <a class="inline-link" href={FULL_TU_VI.href} {...EXTERNAL_LINK}>{FULL_TU_VI.label.toLowerCase()}</a>.</p></dialog></div>
+ <p><a class="inline-link" href={LEGACY_TU_VI.href} {...EXTERNAL_LINK}>{LEGACY_TU_VI.label}</a></p></dialog></div>
  {/if}
- {#if !chart}<EntryArt ring="tu-vi" birthHour={input.birthHour} /><a class="full-version" href={FULL_TU_VI.href} {...EXTERNAL_LINK}><span><strong>{FULL_TU_VI.label}</strong><small>{FULL_TU_VI.modules}, nhập lại thông tin sinh.</small></span></a>{/if}
+ {#if !chart}<EntryArt ring="tu-vi" birthHour={input.birthHour} /><a class="full-version" href={LEGACY_TU_VI.href} {...EXTERNAL_LINK}><span><strong>{LEGACY_TU_VI.label}</strong><small>{LEGACY_TU_VI.modules}, nhập lại thông tin sinh.</small></span></a>{/if}
 </main>
 <Dialog.Root bind:open={inspectorOpen}><Dialog.Portal><Dialog.Overlay class="dialog-overlay"/><Dialog.Content class="dialog-content" onCloseAutoFocus={(event) => { event.preventDefault(); requestAnimationFrame(() => chartWorkspace.querySelector<HTMLElement>(`.traditional-palace[data-palace-index="${selected}"]`)?.focus()); }}><div class="dialog-bar"><Dialog.Title>Chi tiết cung {current?.palace.name ?? ''}</Dialog.Title><div class="palace-detail-navigation"><button type="button" aria-label="Cung trước" onclick={() => navigatePalace(-1)}>‹ Trước</button><button type="button" aria-label="Cung sau" onclick={() => navigatePalace(1)}>Sau ›</button><Dialog.Close class="icon-button" aria-label="Đóng"><X size={20}/></Dialog.Close></div></div><Dialog.Description class="sr-only">Thông tin đầy đủ của cung được chọn; dùng nút trước và sau để chuyển cung.</Dialog.Description>{#if current}<PalaceInspector view={current} {showPhi} onPhi={(flow) => selectedPhi = flow}/>{/if}</Dialog.Content></Dialog.Portal></Dialog.Root>
 

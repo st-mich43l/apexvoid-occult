@@ -24,6 +24,8 @@
 
 ### Sửa Lỗi (Fixed)
 
+- **Giao diện**: Trình đọc màn hình đọc được giờ hiện tại trên la bàn trang chủ. La bàn vẫn giữ cách hiển thị gọn.
+
 - **Tử Vi**: Luận giải dùng ngữ cảnh của lá số đã lập và bắt đầu hội thoại mới khi đổi lá số hoặc năm xem.
 - **Tử Vi**: Chuyển thẻ phân tích khi đang tải vẫn hiện kết quả của thẻ mới.
 - **Tử Vi**, **Bát Tự (Tứ Trụ)**: Ảnh giữ giao diện đã chọn khi bấm xuất. Bát Tự hiện thông báo nếu không thể xuất ảnh.
@@ -67,6 +69,9 @@
 - **Hạ tầng**: Địa chỉ không tồn tại trả về trang 404 thay vì trang chủ.
 
 ### Cải Thiện (Changed)
+
+- **Bát Tự (Tứ Trụ)**: Hiện hướng dẫn chọn múi giờ UTC+8 ngay trong hồ sơ.
+- **Tử Vi**: Ghi rõ đường dẫn mở giao diện Tử Vi trước đây.
 
 - **Tử Vi**: Giải thích dữ liệu được gửi và có thể được lưu ngay cạnh nút gửi câu hỏi.
 - **Tử Vi**: Chi tiết Sáu trục khí vận của Trung Châu hiện loại bằng chứng đã có.

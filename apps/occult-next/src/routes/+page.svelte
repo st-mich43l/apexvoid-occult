@@ -108,7 +108,7 @@
       <p class="hero-note">Ngày sinh chỉ được giữ trong bộ nhớ của trang.</p>
     </div>
     <div class="hero-art">
-      <LaBan ring={hovered ?? pinned} {hour} />
+      <LaBan ring={hovered ?? pinned} {hour} announceCurrentHour />
       <div class="ring-list">
         {#each rings as item (item.id)}
           <button type="button" aria-pressed={pinned === item.id} onclick={() => pinned = pinned === item.id ? null : item.id}

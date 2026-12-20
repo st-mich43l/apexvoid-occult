@@ -4,7 +4,7 @@ import type {
   AnnualAxisResult,
 } from "@/lib/ziwei/analysis/modules/annual-axes";
 import { AnnualAxisDetail as AnnualAxisDetailLegacy } from "./AnnualAxisDetail";
-import { ANNUAL_AXIS_BAND_LABEL_VI, ANNUAL_AXIS_LABEL_VI } from "./labels";
+import { ANNUAL_AXIS_BAND_LABEL_VI, ANNUAL_AXIS_LABEL_VI } from "@/lib/ziwei/presentation/annual-axes-labels";
 
 export interface AnnualAxisDetailCurrentProps {
   domain: AnnualAxisDomain;

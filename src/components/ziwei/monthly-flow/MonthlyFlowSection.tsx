@@ -4,7 +4,7 @@ import { type MonthlyFlowAnalysis, analyzeMonthlyFlow } from "@/lib/ziwei/analys
 import { resolveActualCurrentMonthKey, resolveDefaultSelectedMonthKey } from "@/lib/ziwei/analysis/modules/monthly-flow/production";
 import { analyzeAnnualAxes } from "@/lib/ziwei/analysis/modules/annual-axes";
 import { MonthlyFlowTimelineChart } from "./MonthlyFlowTimelineChart";
-import { formatMonthViewLabel } from "./labels";
+import { formatMonthViewLabel } from "@/lib/ziwei/presentation/monthly-flow-labels";
 import "./monthly-flow.css";
 
 export interface MonthlyFlowSectionProps {

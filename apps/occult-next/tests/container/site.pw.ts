@@ -43,7 +43,7 @@ test('home leads to a generated and exportable chart', async ({ page }) => {
 
 test('the full Tử Vi application keeps its analysis, chat and export', async ({ page }) => {
   await page.goto('/tu-vi');
-  await page.getByRole('link', { name: /Mở bản phân tích đầy đủ/ }).first().click();
+  await page.getByRole('link', { name: /Mở bản Tử Vi trước đây/ }).first().click();
   await expect(page).toHaveURL(/\/legacy\/tu-vi$/);
   await expect(page.getByRole('img', { name: /Lá số Tử Vi/ }).first()).toBeVisible();
   await expect(page.locator('.chat-section').first()).toBeVisible();

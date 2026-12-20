@@ -4,7 +4,7 @@ import type { MonthlyFlowV03MonthSummary } from "@/lib/ziwei/analysis/modules/mo
 import {
   formatMonthShortLabel,
   formatMonthViewLabel,
-} from "./labels";
+} from "@/lib/ziwei/presentation/monthly-flow-labels";
 
 export interface MonthlyFlowTimelineChartProps {
   summaries: MonthlyFlowV03MonthSummary[];
