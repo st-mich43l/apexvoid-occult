@@ -81,3 +81,32 @@ test('Bát Tự alias resolves to the native workspace', async ({ page }) => {
   await expect(page).toHaveURL(/\/bat-tu$/);
   await expect(page.getByRole('heading', { name: 'Lá số Bát Tự' })).toBeVisible();
 });
+
+test('shows uncertain charts at Lập Xuân and uses the explicit offset for exact birth time', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto('/bat-tu');
+  await page.getByRole('combobox', { name: 'Năm', exact: true }).selectOption('2024');
+  await page.getByRole('combobox', { name: 'Tháng', exact: true }).selectOption('2');
+  await page.getByRole('combobox', { name: 'Ngày', exact: true }).selectOption('4');
+  await page.getByRole('combobox', { name: 'Giờ sinh', exact: true }).selectOption('Thân');
+  await page.getByRole('button', { name: 'Lập lá số', exact: true }).click();
+  const range = page.getByRole('region', { name: 'Khoảng giờ sinh' });
+  await expect(range).toContainText('Quý Mão');
+  await expect(range).toContainText('Giáp Thìn');
+  const luck = page.getByRole('region', { name: 'Đại Vận Bát Tự' });
+  await expect(luck).toContainText('Ước tính theo khoảng giờ sinh');
+  await expect(luck.getByText('Đối chiếu lịch Gregorian', { exact: false })).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Sửa ngày sinh' }).click();
+  await page.getByRole('combobox', { name: 'Độ chính xác' }).selectOption('exact');
+  await page.getByLabel('Giờ và phút sinh').fill('15:30');
+  await page.getByLabel('Độ lệch UTC khác').fill('+07:06:30');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await page.getByRole('button', { name: 'Cập nhật lá số' }).click();
+  await expect(range).toHaveCount(0);
+  const calendar = page.getByRole('region', { name: 'Thông tin lịch' });
+  await expect(calendar).toContainText('15:30, giờ Thân, UTC+07:06:30');
+  await calendar.getByText('Quy ước tính', { exact: true }).click();
+  await expect(calendar).toContainText('2024-02-04 08:23:30 UTC');
+  await expect(luck.getByText('Đối chiếu lịch Gregorian', { exact: false })).toBeVisible();
+});

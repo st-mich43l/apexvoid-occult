@@ -1,9 +1,9 @@
 /* Trang Bát Tự: nạp riêng theo route, thay toàn bộ bản cũ. */
 .bazi-workspace { max-width: 1440px; }
-.bazi-profile label, .bazi-controls label { display: grid; gap: 6px; }
+.bazi-profile label, .bazi-controls label { display: grid; gap: 6px; min-width: 0; }
 .bazi-profile h2 { grid-column: 1 / -1; margin: 0; font: 500 28px/1.35 var(--font-display); }
 .bazi-profile-panel { border: 0; border-radius: 0; background: var(--surface); }
-.bazi-profile select, .bazi-controls select { width: 100%; min-width: 0; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+.bazi-profile :is(select, input), .bazi-controls select { width: 100%; min-width: 0; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
 .bazi-profile button, .bazi-controls button, .bazi-year-list button { padding: 0 14px; border: 1px solid var(--border); color: var(--text); }
 .bazi-date { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; border: 0; }
 .bazi-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
@@ -28,7 +28,7 @@
 .bazi-profile p, .bazi-profile .error { grid-column: 1 / -1; margin: 0; font-size: 15px; }
 .bazi-profile label, .bazi-controls label { font-size: 16px; font-weight: 500; }
 .bazi-date { grid-column: span 2; }
-.bazi-profile select, .bazi-controls select { min-height: 48px; padding: 0 10px; border-radius: 6px; font-size: 16px; }
+.bazi-profile :is(select, input), .bazi-controls select { min-height: 48px; padding: 0 10px; border-radius: 6px; font-size: 16px; }
 .bazi-profile button, .bazi-controls button, .bazi-year-list button { min-height: 44px; border-radius: 6px; background: transparent; font-size: 15px; font-weight: 600; }
 .bazi-profile button[type='submit'] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
 .pillar-scroll { margin-top: 0; }

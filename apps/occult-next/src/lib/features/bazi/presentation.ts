@@ -23,4 +23,10 @@ function clock(date: Date): { time: string; day: string } {
 }
 /** trueSolarTime của engine đã là giờ địa phương đặt trong trường UTC: không cộng múi giờ, không gắn Z. */
 export function trueSolarLabel(date: Date, longitude: number): string { const value = clock(date); return `${value.time} ngày ${value.day}, tại kinh độ ${String(longitude).replace('.', ',')}°Đ`; }
-export function zonedLabel(date: Date, timezone: number): string { const value = clock(new Date(date.getTime() + timezone * 3_600_000)); return `${value.time} ngày ${value.day}, UTC+${timezone}`; }
+export function zonedLabel(date: Date, timezone: number): string {
+  const seconds = Math.round(Math.abs(timezone) * 3600);
+  const suffix = new Date(seconds * 1000).toISOString().slice(11, seconds % 60 ? 19 : 16);
+  const offset = Number.isInteger(timezone) ? String(Math.abs(timezone)) : suffix;
+  const value = clock(new Date(date.getTime() + Math.sign(timezone) * seconds * 1000));
+  return `${value.time} ngày ${value.day}, UTC${timezone < 0 ? '-' : '+'}${offset}`;
+}
