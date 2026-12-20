@@ -4,6 +4,9 @@
 
 ### Thêm Mới (Added)
 
+- **Bát Tự (Tứ Trụ)**: Nhập giờ và phút sinh, độ lệch UTC lịch sử và kinh độ. Khi chỉ biết khoảng giờ, lá số ghi rõ giờ đại diện và hiển thị các phương án qua ranh tiết khí hoặc ngày.
+- **Bát Tự (Tứ Trụ)**: Bổ sung đối chiếu Khởi Vận theo lịch Gregorian và các khoảng Đại Vận, Lưu Niên đang thẩm định. Quy ước hiện hành tiếp tục được dùng cho lá số chính.
+
 - **Tử Vi**: Mở lá số ở chế độ toàn màn hình và chuyển qua chi tiết từng cung ngay trong biểu đồ.
 
 - **Tử Vi**: Luận giải AI theo lá số đã lập, với hội thoại trực tiếp và thông báo dữ liệu được gửi đi.

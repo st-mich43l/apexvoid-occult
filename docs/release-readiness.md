@@ -1,6 +1,6 @@
 # Native release readiness
 
-The native frontend is SvelteKit 3.0.0-alpha.16. The React compatibility application remains at 2.0.1. Both consume the shared TypeScript chart, calendar and analysis modules. FastAPI handles narratives, and Nginx serves the two frontends and proxies API requests. See the [system architecture](architecture/README.md), [data handling](privacy.md), and [deployment](ci-cd.md).
+The native frontend is SvelteKit 3.0.0-alpha.18. The React compatibility application remains at 2.0.1. Both consume the shared TypeScript chart, calendar and analysis modules. FastAPI handles narratives, and Nginx serves the two frontends and proxies API requests. See the [system architecture](architecture/README.md), [data handling](privacy.md), and [deployment](ci-cd.md).
 
 The AVO-STAB-1 baseline is master `ebe256305aa1325442af36a1f6005a043b7f82dc`, native 3.0.0-alpha.15. Production health at baseline reported Gemini 4 Hydrogen. Real-provider inference for this release requires explicit authorization for a billable request.
 
