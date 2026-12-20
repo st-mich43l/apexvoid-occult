@@ -3,7 +3,7 @@
   import type { ChartData, School } from '@/types/chart';
   import type { AnnualAxesResult } from '@/lib/ziwei/analysis/modules/annual-axes';
   import type { MonthlyFlowAnalysis } from '@/lib/ziwei/analysis/modules/monthly-flow/production';
-  import { formatMonthViewLabel } from '@/components/ziwei/monthly-flow/labels';
+  import { formatMonthViewLabel } from '@/lib/ziwei/presentation/monthly-flow-labels';
   let { chart, school, timezone, getAnnual }: { chart: ChartData; school: School; timezone: number; getAnnual: () => Promise<AnnualAxesResult> } = $props();
   let analysis: MonthlyFlowAnalysis | null = $state(null);
   let selected: string | null = $state(null);

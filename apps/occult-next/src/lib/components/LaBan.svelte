@@ -2,20 +2,19 @@
   export type Ring = 'tu-vi' | 'bat-tu' | 'kinh-dich';
   const BRANCHES = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
   // Nam ở trên, theo chiều kim đồng hồ. hour: 0 = Tý … 11 = Hợi, null trước khi trang chạy ở client.
-  // showRange: ghi khung giờ (ví dụ 15–17) ngay trong ô đang sáng.
-  let { ring = null, hour = null, showRange = false }: { ring?: Ring | null; hour?: number | null; showRange?: boolean } = $props();
+  // The home compass announces the current time without changing visible labels.
+  let { ring = null, hour = null, announceCurrentHour = false }: { ring?: Ring | null; hour?: number | null; announceCurrentHour?: boolean } = $props();
   const opacity = (name: Ring) => (!ring || ring === name ? 1 : 0.28);
-  let slot = $derived(hour === null || !showRange ? null : { text: `${(hour * 2 + 23) % 24}–${(hour * 2 + 1) % 24}` });
-  let label = $derived(slot === null || hour === null
+  let label = $derived(hour === null || !announceCurrentHour
     ? 'La bàn ba vòng: mười hai địa chi, mười thiên can và tám quẻ, phương Nam ở trên'
-    : `La bàn ba vòng, phương Nam ở trên. Bây giờ là giờ ${BRANCHES[hour]}, ${slot.text} giờ.`);
+    : `La bàn ba vòng, phương Nam ở trên. Bây giờ là giờ ${BRANCHES[hour]}, ${(hour * 2 + 23) % 24}–${(hour * 2 + 1) % 24} giờ.`);
 </script>
 <svg viewBox="0 0 640 640" role="img" aria-label={label} style="display: block; width: 100%; height: auto">
 <circle cx="320" cy="320" r="314" fill="var(--surface)"/>
 <path d="M320.0 22.0L320.0 6.0M351.1 23.6L352.4 11.7M382.0 28.5L384.5 16.8M412.1 36.6L415.8 25.2M441.2 47.8L446.1 36.8M469.0 61.9L477.0 48.1M495.2 78.9L502.2 69.2M519.4 98.5L527.4 89.6M541.5 120.6L550.4 112.6M561.1 144.8L570.8 137.8M578.1 171.0L591.9 163.0M592.2 198.8L603.2 193.9M603.4 227.9L614.8 224.2M611.5 258.0L623.2 255.5M616.4 288.9L628.3 287.6M618.0 320.0L634.0 320.0M616.4 351.1L628.3 352.4M611.5 382.0L623.2 384.5M603.4 412.1L614.8 415.8M592.2 441.2L603.2 446.1M578.1 469.0L591.9 477.0M561.1 495.2L570.8 502.2M541.5 519.4L550.4 527.4M519.4 541.5L527.4 550.4M495.2 561.1L502.2 570.8M469.0 578.1L477.0 591.9M441.2 592.2L446.1 603.2M412.1 603.4L415.8 614.8M382.0 611.5L384.5 623.2M351.1 616.4L352.4 628.3M320.0 618.0L320.0 634.0M288.9 616.4L287.6 628.3M258.0 611.5L255.5 623.2M227.9 603.4L224.2 614.8M198.8 592.2L193.9 603.2M171.0 578.1L163.0 591.9M144.8 561.1L137.8 570.8M120.6 541.5L112.6 550.4M98.5 519.4L89.6 527.4M78.9 495.2L69.2 502.2M61.9 469.0L48.1 477.0M47.8 441.2L36.8 446.1M36.6 412.1L25.2 415.8M28.5 382.0L16.8 384.5M23.6 351.1L11.7 352.4M22.0 320.0L6.0 320.0M23.6 288.9L11.7 287.6M28.5 258.0L16.8 255.5M36.6 227.9L25.2 224.2M47.8 198.8L36.8 193.9M61.9 171.0L48.1 163.0M78.9 144.8L69.2 137.8M98.5 120.6L89.6 112.6M120.6 98.5L112.6 89.6M144.8 78.9L137.8 69.2M171.0 61.9L163.0 48.1M198.8 47.8L193.9 36.8M227.9 36.6L224.2 25.2M258.0 28.5L255.5 16.8M288.9 23.6L287.6 11.7" stroke="var(--muted)" stroke-width="1.5"/>
 <g class="ring" opacity={opacity('tu-vi')}>
 <circle cx="320" cy="320" r="292" fill="var(--elevated)"/>
-{#if hour !== null}<path d="M244.4 37.9A292 292 0 0 1 395.6 37.9L376.9 107.5A220 220 0 0 0 263.1 107.5Z" fill="var(--highlight-surface)" transform={`rotate(${hour * 30 + 180} 320 320)`}/>{/if}
+{#if hour !== null}<path data-active-hour={BRANCHES[hour]} d="M244.4 37.9A292 292 0 0 1 395.6 37.9L376.9 107.5A220 220 0 0 0 263.1 107.5Z" fill="var(--highlight-surface)" transform={`rotate(${hour * 30 + 180} 320 320)`}/>{/if}
 <path d="M376.9 107.5L395.6 37.9M475.6 164.4L526.5 113.5M532.5 263.1L602.1 244.4M532.5 376.9L602.1 395.6M475.6 475.6L526.5 526.5M376.9 532.5L395.6 602.1M263.1 532.5L244.4 602.1M164.4 475.6L113.5 526.5M107.5 376.9L37.9 395.6M107.5 263.1L37.9 244.4M164.4 164.4L113.5 113.5M263.1 107.5L244.4 37.9" stroke="var(--bg)" stroke-width="2"/>
 <text x="320.0" y="70.0" font-size="36" text-anchor="middle" fill="var(--text)" font-weight="500" class="bazi-han">午</text>
 <text x="448.0" y="104.3" font-size="36" text-anchor="middle" fill="var(--text)" font-weight="500" class="bazi-han">未</text>
@@ -31,7 +30,7 @@
 <text x="192.0" y="104.3" font-size="36" text-anchor="middle" fill="var(--text)" font-weight="500" class="bazi-han">巳</text>
 {#each BRANCHES as name, i (name)}
 {@const angle = (i * 30 + 180) * Math.PI / 180}
-<text x={Math.round((320 + 256 * Math.sin(angle) + (slot && i === hour ? 9 * Math.sin(angle) : 0)) * 10) / 10} y={Math.round((346 - 256 * Math.cos(angle)) * 10) / 10} font-size="15" text-anchor="middle" fill="var(--text)" font-weight="500">{name}{#if slot && i === hour}<tspan class="slot-range" dx="4" font-size="12" fill="var(--gold)" font-weight="600">{slot.text}</tspan>{/if}</text>
+<text x={Math.round((320 + 256 * Math.sin(angle)) * 10) / 10} y={Math.round((346 - 256 * Math.cos(angle)) * 10) / 10} font-size="15" text-anchor="middle" fill="var(--text)" font-weight="500">{name}</text>
 {/each}
 </g>
 <circle cx="320" cy="320" r="220" fill="var(--bg)"/>

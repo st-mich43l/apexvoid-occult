@@ -102,15 +102,16 @@ for (const [hours, minutes, branch, range] of [
   [0, 30, 'Tý', '23–1'],
   [1, 0, 'Sửu', '1–3'],
 ] as const) {
-  test(`the home compass marks ${hours}:${String(minutes).padStart(2, '0')} as giờ ${branch} and names its range`, async ({ page }) => {
+  test(`the home compass marks ${hours}:${String(minutes).padStart(2, '0')} as giờ ${branch} without a visible range`, async ({ page }) => {
     await page.clock.install({ time: new Date(2026, 11, 17, hours, minutes) });
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
-    await expect(page.locator('.slot-range')).toHaveText(range);
-    await expect(page.locator('.slot-range')).toHaveCount(1);
-    await expect(page.locator('.needle')).toHaveCount(0);
-    const label = await page.getByRole('img', { name: /La bàn ba vòng/ }).getAttribute('aria-label');
-    expect(label).toContain(`giờ ${branch}, ${range} giờ`);
+    const compass = page.getByRole('img', { name: /La bàn ba vòng/ });
+    await expect(compass).toHaveAccessibleName(new RegExp(`giờ ${branch}, ${range} giờ`));
+    await expect(compass.locator('[data-active-hour]')).toHaveAttribute('data-active-hour', branch);
+    await expect(compass.locator('.slot-range, .needle')).toHaveCount(0);
+    await expect(compass.getByText(/\d+–\d+/)).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1440);
   });
 }
 
@@ -118,9 +119,21 @@ test('the home compass follows the clock into the next giờ', async ({ page }) 
   await page.clock.install({ time: new Date(2026, 11, 17, 16, 59) });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  await expect(page.locator('.slot-range')).toHaveText('15–17');
+  const compass = page.getByRole('img', { name: /La bàn ba vòng/ });
+  const sector = compass.locator('[data-active-hour]');
+  await expect(sector).toHaveAttribute('data-active-hour', 'Thân');
+  await expect(sector).toHaveAttribute('transform', 'rotate(420 320 320)');
   await page.clock.runFor(2 * 60_000);
-  await expect(page.locator('.slot-range')).toHaveText('17–19');
+  await expect(sector).toHaveAttribute('data-active-hour', 'Dậu');
+  await expect(sector).toHaveAttribute('transform', 'rotate(450 320 320)');
+  await expect(compass).toHaveAccessibleName(/giờ Dậu, 17–19 giờ/);
+  await page.clock.setFixedTime(new Date(2026, 11, 17, 23, 59, 50));
+  await page.clock.runFor(30_000);
+  await expect(sector).toHaveAttribute('data-active-hour', 'Tý');
+  await page.clock.setFixedTime(new Date(2026, 11, 18, 0, 0, 20));
+  await page.clock.runFor(30_000);
+  await expect(sector).toHaveAttribute('data-active-hour', 'Tý');
+  await expect(compass).toHaveAccessibleName(/giờ Tý, 23–1 giờ/);
 });
 
 test('the entry compass keeps following the chosen birth hour and names no range', async ({ page }) => {

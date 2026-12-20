@@ -7,7 +7,7 @@ import {
 } from "@/lib/ziwei/analysis/modules/annual-axes";
 import { AnnualAxesRadar } from "./AnnualAxesRadar";
 import { AnnualAxisDetailCurrent } from "./AnnualAxisDetailCurrent";
-import { ANNUAL_AXIS_BAND_LABEL_VI, ANNUAL_AXIS_DOMAIN_ORDER, ANNUAL_AXIS_LABEL_VI } from "./labels";
+import { ANNUAL_AXIS_BAND_LABEL_VI, ANNUAL_AXIS_DOMAIN_ORDER, ANNUAL_AXIS_LABEL_VI } from "@/lib/ziwei/presentation/annual-axes-labels";
 import "./annual-axes.css";
 
 export interface AnnualAxesSectionProps {

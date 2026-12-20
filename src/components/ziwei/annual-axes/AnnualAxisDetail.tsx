@@ -1,10 +1,11 @@
+import { ANNUAL_EVIDENCE_CATEGORY_VI, ANNUAL_EVIDENCE_ROLE_VI, ANNUAL_EVIDENCE_LAYER_VI } from "@/lib/ziwei/presentation/annual-axes-labels";
 import type {
   AnnualAxisResult,
   AnnualAxisEvidence,
   AnnualAxisV08Evidence,
   AnnualAxisPalaceContributionTraceV08,
 } from "@/lib/ziwei/analysis/modules/annual-axes";
-import { ANNUAL_AXIS_BAND_LABEL_VI, ANNUAL_AXIS_LABEL_VI } from "./labels";
+import { ANNUAL_AXIS_BAND_LABEL_VI, ANNUAL_AXIS_LABEL_VI } from "@/lib/ziwei/presentation/annual-axes-labels";
 import type { AnnualAxisDomain } from "@/lib/ziwei/analysis";
 import {
   formatPalaceStars,
@@ -12,31 +13,11 @@ import {
   shouldShowCoverage,
 } from "./v08-display";
 
-const CATEGORY_LABEL_VI: Record<AnnualAxisEvidence["category"], string> = {
-  star: "Sao",
-  mutagen: "Tứ Hóa",
-  "focal-marker": "Điểm chú",
-  "annual-focus": "Trọng tâm năm",
-  interaction: "Tương tác",
-};
-
-const ROLE_LABEL_VI: Record<AnnualAxisEvidence["frameRole"], string> = {
-  focus: "Bản cung",
-  opposite: "Đối cung",
-  trine: "Tam hợp",
-};
-
-const LAYER_LABEL_VI: Record<AnnualAxisEvidence["layer"], string> = {
-  annual: "Lưu niên",
-  "major-fortune": "Đại vận",
-  "natal-activated": "Bản mệnh",
-};
-
 function EvidenceLine({ e }: { e: AnnualAxisEvidence }) {
   return (
     <li>
-      <strong>{e.targetPalaceName}</strong> · {CATEGORY_LABEL_VI[e.category]} ·{" "}
-      {ROLE_LABEL_VI[e.frameRole]} · {LAYER_LABEL_VI[e.layer]}
+      <strong>{e.targetPalaceName}</strong> · {ANNUAL_EVIDENCE_CATEGORY_VI[e.category]} ·{" "}
+      {ANNUAL_EVIDENCE_ROLE_VI[e.frameRole]} · {ANNUAL_EVIDENCE_LAYER_VI[e.layer]}
     </li>
   );
 }

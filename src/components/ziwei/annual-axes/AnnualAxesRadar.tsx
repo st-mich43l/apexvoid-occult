@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import type { AnnualAxesResult, AnnualAxisResult } from "@/lib/ziwei/analysis/modules/annual-axes";
-import { ANNUAL_AXIS_DOMAIN_ORDER, ANNUAL_AXIS_LABEL_VI } from "./labels";
+import { ANNUAL_AXIS_DOMAIN_ORDER, ANNUAL_AXIS_LABEL_VI } from "@/lib/ziwei/presentation/annual-axes-labels";
 
 const CX = 210;
 const CY = 210;

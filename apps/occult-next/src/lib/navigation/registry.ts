@@ -21,11 +21,11 @@ export const PRIMARY_NAV: readonly NavItem[] = [
   { id: 'kinh-dich', label: 'Kinh Dịch', href: '/kinh-dich', owner: 'svelte', alsoActiveOn: [] }
 ];
 
-/** The complete Tử Vi application that is still React until its modules migrate. */
-export const FULL_TU_VI = {
+/** Direct access to the existing compatibility frontend. */
+export const LEGACY_TU_VI = {
   href: '/legacy/tu-vi',
-  label: 'Mở bản phân tích đầy đủ',
-  modules: 'Chi tiết phân tích còn đang chuyển đổi'
+  label: 'Mở bản Tử Vi trước đây',
+  modules: 'Giao diện tương thích'
 } as const;
 
 
