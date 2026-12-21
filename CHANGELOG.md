@@ -27,6 +27,8 @@
 
 ### Sửa Lỗi (Fixed)
 
+- **Hạ tầng**: Khôi phục bản dựng Docker dùng để triển khai giao diện.
+
 - **Giao diện**: Trình đọc màn hình đọc được giờ hiện tại trên la bàn trang chủ. La bàn vẫn giữ cách hiển thị gọn.
 
 - **Tử Vi**: Luận giải dùng ngữ cảnh của lá số đã lập và bắt đầu hội thoại mới khi đổi lá số hoặc năm xem.

@@ -11,6 +11,8 @@ COPY package.json package-lock.json .npmrc ./
 RUN npm ci
 COPY index.html tsconfig*.json vite.config.ts ./
 COPY src ./src
+# The legacy TypeScript build checks the AVB-1 regression test imports.
+COPY scripts/avb-1/reference.json ./scripts/avb-1/reference.json
 COPY public ./public
 RUN npm run build -- --base=/legacy/
 
