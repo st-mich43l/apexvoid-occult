@@ -146,12 +146,12 @@ export function compareBazi() {
 
 /** Khác nguồn Hoa nhưng đúng truyền bản Nam Phái — không phải lỗi. */
 export const VARIANT_STARS: Record<School, string[]> = {
-  "nam-phai": ["Thiên Khôi", "Thiên Việt", "Thiên Quý"],
+  "nam-phai": ["Thiên Khôi", "Thiên Việt", "Thiên Quý", "Hỏa Tinh", "Linh Tinh"],
   "trung-chau": [],
 };
 
 /** Phát hiện còn mở: mỗi lần sửa một quy tắc thì xóa khỏi đây, không thêm vào để cho xanh. */
 export const OPEN_STARS: Record<School, string[]> = {
-  "nam-phai": ["Linh Tinh", "Giải Thần"],
+  "nam-phai": [],
   "trung-chau": ["Thiên Quý", "Thiên Sứ", "Thiên Thương"],
 };
