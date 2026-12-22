@@ -9,7 +9,8 @@ import { getNayin } from "./nayin";
 import { getVoids, isVoid } from "./voids";
 import { getConceptionPillar, getLifePalace } from "./derived-pillars";
 import { getSymbolicStars, type SymbolicStar } from "./symbolic-stars";
-import type { Pillar } from "../calendar/sexagenary";
+import { BRANCHES, type Pillar } from "../calendar/sexagenary";
+import { isAfterZhongQi } from "../calendar/solar-terms";
 import { type AnnualYear, getAnnualYears } from "./annual-years";
 import { buildCivilCalendarDisplay } from "./civil-display";
 
@@ -95,7 +96,10 @@ export function generateBaziChart(
   };
 
   const conceptionPillar = getConceptionPillar(chart.month);
-  const lifePalacePillar = getLifePalace(chart.year.stem, chart.month.branch, chart.hour.branch);
+  const lifePalaceMonth = conventions.lifePalaceMonth === "zhongQi" && isAfterZhongQi(date)
+    ? BRANCHES[(BRANCHES.indexOf(chart.month.branch) + 1) % 12]!
+    : chart.month.branch;
+  const lifePalacePillar = getLifePalace(chart.year.stem, lifePalaceMonth, chart.hour.branch);
 
   const luckInfo = getLuckPillars(date, chart.month, chart.isYangGender, dayMaster, conventions);
 

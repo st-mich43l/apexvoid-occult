@@ -42,11 +42,11 @@ describe.each(["nam-phai", "trung-chau"] as const)("Tử Vi so với iztro: %s",
 });
 
 describe("Bát Tự so với lunar-typescript", () => {
-  it("khớp Tứ Trụ và Thai Nguyên; Mệnh Cung và tàng can Tị còn mở", () => {
+  it("khớp Tứ Trụ, Thai Nguyên, Mệnh Cung và tàng can", () => {
     const result = compareBazi();
     expect(result.pillars).toBe(0);
     expect(result.conception).toBe(0);
-    expect(result.lifePalace).toBe(result.compared); // CÒN MỞ: lệch 100%
-    expect(result.hiddenStemOrder).toEqual(["Tị"]); // CÒN MỞ
+    expect(result.lifePalace).toBe(0);
+    expect(result.hiddenStemOrder).toEqual([]);
   });
 });

@@ -27,6 +27,9 @@
 
 ### Sửa Lỗi (Fixed)
 
+- **Bát Tự (Tứ Trụ)**: Mệnh Cung trước đây luôn lệch sang cung đối diện, nay an đúng và có xét Trung Khí của tháng sinh.
+- **Bát Tự (Tứ Trụ)**: Tàng can của Tị nay xếp Canh là Trung khí, Mậu là Dư khí. Điểm Ngũ Hành và Dụng Thần của lá số có chi Tị có thể thay đổi.
+
 - **Tử Vi**: Lá số Trung Châu an Thiên Quý theo chiều thuận và đổi chỗ Thiên Sứ, Thiên Thương cho Âm Nam, Dương Nữ.
 
 - **Tử Vi**: Lá số Nam Phái an Hỏa Tinh, Linh Tinh đúng chiều cho Âm Nam và Dương Nữ, và an Giải Thần đồng cung Phượng Các theo tuổi. Điểm và luận giải của những lá số này có thể thay đổi.

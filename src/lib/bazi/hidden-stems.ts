@@ -27,8 +27,9 @@ const HIDDEN_STEMS: Record<string, HiddenStem[]> = {
   ],
   Tị: [
     { stem: "Bính", type: "Bản khí" },
-    { stem: "Mậu", type: "Trung khí" },
-    { stem: "Canh", type: "Dư khí" }
+    // Cùng quy luật Dần, Thân, Hợi: can Trường Sinh tại chi là Trung khí, Mậu là Dư khí.
+    { stem: "Canh", type: "Trung khí" },
+    { stem: "Mậu", type: "Dư khí" }
   ],
   Ngọ: [
     { stem: "Đinh", type: "Bản khí" },

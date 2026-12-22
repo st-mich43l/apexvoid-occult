@@ -27,9 +27,9 @@ describe("Bazi Full Engine Calculation", () => {
     expect(chart.derived.conception.pillar.stem).toBe("Đinh");
     expect(chart.derived.conception.pillar.branch).toBe("Tị");
     
-    // Mệnh Cung (Tháng Dần=3, Giờ Thân=9. 14 - (3+9) = 2 -> Sửu. Giáp Kỷ -> Bính Dần... -> Đinh Sửu)
-    expect(chart.derived.lifePalace.pillar.stem).toBe("Đinh");
-    expect(chart.derived.lifePalace.pillar.branch).toBe("Sửu");
+    // Mệnh Cung (trước Vũ Thủy. Dần=1, Thân=7. 14 - (1+7) = 6 -> Mùi. Năm Giáp độn Bính Dần -> Tân Mùi)
+    expect(chart.derived.lifePalace.pillar.stem).toBe("Tân");
+    expect(chart.derived.lifePalace.pillar.branch).toBe("Mùi");
     
     // Đại Vận Khởi Vận
     // Dương Nam, đi thuận. Lập Xuân (4/2), tiết tiếp là Kinh Trập (~5/3).

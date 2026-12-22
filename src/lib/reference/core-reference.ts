@@ -5,6 +5,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { generateBaziChart } from "@/lib/bazi/bazi-engine";
+import { DEFAULT_CONVENTIONS } from "@/lib/bazi/conventions";
 import { getHiddenStems } from "@/lib/bazi/hidden-stems";
 import { solarToLunar } from "@/lib/calendar/lunar-vn";
 import { BRANCHES, STEMS, type Pillar } from "@/lib/calendar/sexagenary";
@@ -131,7 +132,10 @@ export function compareBazi() {
   const result = { compared: bazi.length, pillars: 0, conception: 0, lifePalace: 0, hiddenStemOrder: [] as string[] };
   for (const item of bazi) {
     const [year, month, day, hour, minute] = item.wall;
-    const chart = generateBaziChart(new Date(Date.UTC(year, month - 1, day, hour - 8, minute)), 120, 480, "M");
+    const chart = generateBaziChart(new Date(Date.UTC(year, month - 1, day, hour - 8, minute)), 120, 480, "M", {
+      ...DEFAULT_CONVENTIONS,
+      lifePalaceMonth: "jieQi", // lunar-typescript không chuyển tháng sau Trung Khí
+    });
     const pillars = [chart.year, chart.month, chart.day, chart.hour].map(han);
     if (pillars.join() !== item.pillars.join()) result.pillars++;
     if (han(chart.derived.conception.pillar) !== item.conception) result.conception++;
