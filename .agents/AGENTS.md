@@ -41,6 +41,7 @@ Không đạt thì:
 
 - Bản mới lệch snapshot dù **một field** = **bug của bản mới**, không phải "snapshot cần cập nhật".
 - **CẤM sửa snapshot.** Dừng, báo cáo.
+- **Ngoại lệ duy nhất — golden v2** (chủ repo duyệt 2026-12-22): khi nguồn đối chứng **độc lập** chứng minh engine gốc sai và thầy đã duyệt đúng thay đổi đó, ca bị ảnh hưởng được thay thế trong `tests/golden/v2/`. File v1 (`tests/golden/tuvi-*.json`) không bao giờ đổi. Mỗi thay đổi phải khai trong `scripts/golden-v2-changes.ts` kèm nguồn và phạm vi trường được phép khác; lệch ngoài phạm vi = bug.
 - Nếu tin engine cũ có bug: viết **bug-for-bug compatible** (giữ nguyên hành vi sai), ghi vào PR mục `## Nghi vấn bug engine cũ`, chờ quyết. **Lá số của người dùng không được đổi trong im lặng.**
 
 ## 4. Chống bịa (quan trọng nhất với tri thức huyền học)
