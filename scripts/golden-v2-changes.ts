@@ -13,7 +13,17 @@ interface ApprovedChange {
   strip(output: unknown): unknown;
 }
 
-const APPROVED: ApprovedChange[] = [];
+const lunarOf = (output: unknown) => JSON.stringify((output as { lunar?: unknown }).lunar);
+
+const APPROVED: ApprovedChange[] = [
+  {
+    // Nguồn: Hồ Ngọc Đức, "Thuật toán tính âm lịch" + scripts/core-reference/lunar-months.json.
+    reason: "Sửa dấu số hạng 0,0161 và 0,0004 trong công thức Sóc: ngày âm của ca này trước đây sai.",
+    schools: ["nam-phai", "trung-chau"],
+    applies: (before, after) => lunarOf(before) !== lunarOf(after),
+    strip: () => null, // ngày âm đổi thì cả lá số an lại
+  },
+];
 
 export function reasonsForChange(school: School, id: string, before: unknown, after: unknown): string[] {
   const reasons: string[] = [];
