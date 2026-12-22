@@ -150,14 +150,8 @@ export const VARIANT_STARS: Record<School, string[]> = {
   "trung-chau": [],
 };
 
-/** Bác Sĩ (gốc) và Phi Liêm (đối cung) đứng yên dù đổi chiều nên không có ở đây. */
-const BAC_SI_RING = [
-  "Lực Sĩ", "Thanh Long", "Tiểu Hao", "Tướng Quân", "Tấu Thư",
-  "Hỷ Thần", "Bệnh Phù", "Đại Hao", "Phục Binh", "Quan Phủ",
-];
-
 /** Phát hiện còn mở: mỗi lần sửa một quy tắc thì xóa khỏi đây, không thêm vào để cho xanh. */
 export const OPEN_STARS: Record<School, string[]> = {
-  "nam-phai": ["Linh Tinh", "Giải Thần", ...BAC_SI_RING],
+  "nam-phai": ["Linh Tinh", "Giải Thần"],
   "trung-chau": ["Thiên Quý", "Thiên Sứ", "Thiên Thương"],
 };

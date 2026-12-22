@@ -1,7 +1,7 @@
 {
   "annualYear": 2026,
   "status": "partial",
-  "baselineScore": 70.9,
+  "baselineScore": 56.1,
   "months": [
     {
       "monthKey": "Canh Dần",
@@ -9,8 +9,8 @@
       "focusPalaceIndex": 5,
       "calendarStem": "Canh",
       "calendarBranch": "Dần",
-      "score": 48.4,
-      "band": "stable",
+      "score": 33.6,
+      "band": "obstructed",
       "reasonCodes": [
         "ji-collision-policy-pending",
         "monthly-transformations-partial",
@@ -18,7 +18,7 @@
       ],
       "collisionCount": 1,
       "breakdown": {
-        "annualBaseline": 70.9,
+        "annualBaseline": 56.1,
         "palace": {
           "raw": -15,
           "capped": -15,
@@ -45,11 +45,11 @@
         "localActivation": -22.5,
         "annualEnvelope": {
           "radius": 30,
-          "floor": 40.900000000000006,
-          "ceiling": 100
+          "floor": 26.1,
+          "ceiling": 86.1
         },
-        "rawMonthlyScore": 48.400000000000006,
-        "finalMonthlyScore": 48.4,
+        "rawMonthlyScore": 33.6,
+        "finalMonthlyScore": 33.6,
         "clippedByAnnualFloor": false,
         "clippedByAnnualCeiling": false
       }
@@ -60,14 +60,14 @@
       "focusPalaceIndex": 6,
       "calendarStem": "Tân",
       "calendarBranch": "Mão",
-      "score": 64.7,
-      "band": "favorable",
+      "score": 49.9,
+      "band": "stable",
       "reasonCodes": [
         "palace-element-policy-partial"
       ],
       "collisionCount": 0,
       "breakdown": {
-        "annualBaseline": 70.9,
+        "annualBaseline": 56.1,
         "palace": {
           "raw": 10,
           "capped": 10,
@@ -98,11 +98,11 @@
         "localActivation": -6.25,
         "annualEnvelope": {
           "radius": 30,
-          "floor": 40.900000000000006,
-          "ceiling": 100
+          "floor": 26.1,
+          "ceiling": 86.1
         },
-        "rawMonthlyScore": 64.65,
-        "finalMonthlyScore": 64.7,
+        "rawMonthlyScore": 49.85,
+        "finalMonthlyScore": 49.9,
         "clippedByAnnualFloor": false,
         "clippedByAnnualCeiling": false
       }
@@ -113,14 +113,14 @@
       "focusPalaceIndex": 7,
       "calendarStem": "Nhâm",
       "calendarBranch": "Thìn",
-      "score": 48.3,
-      "band": "stable",
+      "score": 33.5,
+      "band": "obstructed",
       "reasonCodes": [
         "palace-element-policy-partial"
       ],
       "collisionCount": 0,
       "breakdown": {
-        "annualBaseline": 70.9,
+        "annualBaseline": 56.1,
         "palace": {
           "raw": -10,
           "capped": -10,
@@ -169,11 +169,11 @@
         "localActivation": -22.625,
         "annualEnvelope": {
           "radius": 30,
-          "floor": 40.900000000000006,
-          "ceiling": 100
+          "floor": 26.1,
+          "ceiling": 86.1
         },
-        "rawMonthlyScore": 48.275000000000006,
-        "finalMonthlyScore": 48.3,
+        "rawMonthlyScore": 33.475,
+        "finalMonthlyScore": 33.5,
         "clippedByAnnualFloor": false,
         "clippedByAnnualCeiling": false
       }
@@ -184,8 +184,8 @@
       "focusPalaceIndex": 8,
       "calendarStem": "Quý",
       "calendarBranch": "Tỵ",
-      "score": 67.8,
-      "band": "favorable",
+      "score": 53,
+      "band": "stable",
       "reasonCodes": [
         "ji-collision-policy-pending",
         "monthly-transformations-partial",
@@ -193,7 +193,7 @@
       ],
       "collisionCount": 1,
       "breakdown": {
-        "annualBaseline": 70.9,
+        "annualBaseline": 56.1,
         "palace": {
           "raw": -20,
           "capped": -20,
@@ -240,11 +240,11 @@
         "localActivation": -3.125,
         "annualEnvelope": {
           "radius": 30,
-          "floor": 40.900000000000006,
-          "ceiling": 100
+          "floor": 26.1,
+          "ceiling": 86.1
         },
-        "rawMonthlyScore": 67.775,
-        "finalMonthlyScore": 67.8,
+        "rawMonthlyScore": 52.975,
+        "finalMonthlyScore": 53,
         "clippedByAnnualFloor": false,
         "clippedByAnnualCeiling": false
       }
@@ -255,7 +255,7 @@
       "focusPalaceIndex": 9,
       "calendarStem": "Giáp",
       "calendarBranch": "Ngọ",
-      "score": 90.9,
+      "score": 76.1,
       "band": "breakthrough",
       "reasonCodes": [
         "palace-element-policy-partial",
@@ -263,7 +263,7 @@
       ],
       "collisionCount": 0,
       "breakdown": {
-        "annualBaseline": 70.9,
+        "annualBaseline": 56.1,
         "palace": {
           "raw": 0,
           "capped": 0,
@@ -294,11 +294,11 @@
         "localActivation": 20,
         "annualEnvelope": {
           "radius": 30,
-          "floor": 40.900000000000006,
-          "ceiling": 100
+          "floor": 26.1,
+          "ceiling": 86.1
         },
-        "rawMonthlyScore": 90.9,
-        "finalMonthlyScore": 90.9,
+        "rawMonthlyScore": 76.1,
+        "finalMonthlyScore": 76.1,
         "clippedByAnnualFloor": false,
         "clippedByAnnualCeiling": false
       }
@@ -309,14 +309,14 @@
       "focusPalaceIndex": 10,
       "calendarStem": "Ất",
       "calendarBranch": "Mùi",
-      "score": 100,
+      "score": 86.1,
       "band": "breakthrough",
       "reasonCodes": [
         "palace-element-policy-partial"
       ],
       "collisionCount": 0,
       "breakdown": {
-        "annualBaseline": 70.9,
+        "annualBaseline": 56.1,
         "palace": {
           "raw": 10,
           "capped": 10,
@@ -365,11 +365,11 @@
         "localActivation": 31.75,
         "annualEnvelope": {
           "radius": 30,
-          "floor": 40.900000000000006,
-          "ceiling": 100
+          "floor": 26.1,
+          "ceiling": 86.1
         },
-        "rawMonthlyScore": 102.65,
-        "finalMonthlyScore": 100,
+        "rawMonthlyScore": 87.85,
+        "finalMonthlyScore": 86.1,
         "clippedByAnnualFloor": false,
         "clippedByAnnualCeiling": true
       }
@@ -380,8 +380,8 @@
       "focusPalaceIndex": 11,
       "calendarStem": "Bính",
       "calendarBranch": "Thân",
-      "score": 64.7,
-      "band": "favorable",
+      "score": 49.9,
+      "band": "stable",
       "reasonCodes": [
         "ji-collision-policy-pending",
         "monthly-transformations-partial",
@@ -389,7 +389,7 @@
       ],
       "collisionCount": 1,
       "breakdown": {
-        "annualBaseline": 70.9,
+        "annualBaseline": 56.1,
         "palace": {
           "raw": 10,
           "capped": 10,
@@ -426,11 +426,11 @@
         "localActivation": -6.25,
         "annualEnvelope": {
           "radius": 30,
-          "floor": 40.900000000000006,
-          "ceiling": 100
+          "floor": 26.1,
+          "ceiling": 86.1
         },
-        "rawMonthlyScore": 64.65,
-        "finalMonthlyScore": 64.7,
+        "rawMonthlyScore": 49.85,
+        "finalMonthlyScore": 49.9,
         "clippedByAnnualFloor": false,
         "clippedByAnnualCeiling": false
       }
@@ -441,15 +441,15 @@
       "focusPalaceIndex": 0,
       "calendarStem": "Đinh",
       "calendarBranch": "Dậu",
-      "score": 60.7,
-      "band": "favorable",
+      "score": 45.9,
+      "band": "stable",
       "reasonCodes": [
         "palace-element-policy-partial",
         "palace-main-star-policy-partial"
       ],
       "collisionCount": 0,
       "breakdown": {
-        "annualBaseline": 70.9,
+        "annualBaseline": 56.1,
         "palace": {
           "raw": 0,
           "capped": 0,
@@ -489,11 +489,11 @@
         "localActivation": -10.25,
         "annualEnvelope": {
           "radius": 30,
-          "floor": 40.900000000000006,
-          "ceiling": 100
+          "floor": 26.1,
+          "ceiling": 86.1
         },
-        "rawMonthlyScore": 60.650000000000006,
-        "finalMonthlyScore": 60.7,
+        "rawMonthlyScore": 45.85,
+        "finalMonthlyScore": 45.9,
         "clippedByAnnualFloor": false,
         "clippedByAnnualCeiling": false
       }
@@ -504,14 +504,14 @@
       "focusPalaceIndex": 1,
       "calendarStem": "Mậu",
       "calendarBranch": "Tuất",
-      "score": 95.9,
+      "score": 81.1,
       "band": "breakthrough",
       "reasonCodes": [
         "palace-element-policy-partial"
       ],
       "collisionCount": 0,
       "breakdown": {
-        "annualBaseline": 70.9,
+        "annualBaseline": 56.1,
         "palace": {
           "raw": 25,
           "capped": 25,
@@ -532,11 +532,11 @@
         "localActivation": 25,
         "annualEnvelope": {
           "radius": 30,
-          "floor": 40.900000000000006,
-          "ceiling": 100
+          "floor": 26.1,
+          "ceiling": 86.1
         },
-        "rawMonthlyScore": 95.9,
-        "finalMonthlyScore": 95.9,
+        "rawMonthlyScore": 81.1,
+        "finalMonthlyScore": 81.1,
         "clippedByAnnualFloor": false,
         "clippedByAnnualCeiling": false
       }
@@ -547,14 +547,14 @@
       "focusPalaceIndex": 2,
       "calendarStem": "Kỷ",
       "calendarBranch": "Hợi",
-      "score": 40.9,
+      "score": 26.1,
       "band": "obstructed",
       "reasonCodes": [
         "palace-element-policy-partial"
       ],
       "collisionCount": 0,
       "breakdown": {
-        "annualBaseline": 70.9,
+        "annualBaseline": 56.1,
         "palace": {
           "raw": -25,
           "capped": -25,
@@ -594,11 +594,11 @@
         "localActivation": -40.125,
         "annualEnvelope": {
           "radius": 30,
-          "floor": 40.900000000000006,
-          "ceiling": 100
+          "floor": 26.1,
+          "ceiling": 86.1
         },
-        "rawMonthlyScore": 30.775000000000006,
-        "finalMonthlyScore": 40.9,
+        "rawMonthlyScore": 15.975000000000001,
+        "finalMonthlyScore": 26.1,
         "clippedByAnnualFloor": true,
         "clippedByAnnualCeiling": false
       }
@@ -609,7 +609,7 @@
       "focusPalaceIndex": 3,
       "calendarStem": "Canh",
       "calendarBranch": "Tý",
-      "score": 70.7,
+      "score": 55.9,
       "band": "favorable",
       "reasonCodes": [
         "ji-collision-policy-pending",
@@ -618,7 +618,7 @@
       ],
       "collisionCount": 1,
       "breakdown": {
-        "annualBaseline": 70.9,
+        "annualBaseline": 56.1,
         "palace": {
           "raw": -10,
           "capped": -10,
@@ -655,11 +655,11 @@
         "localActivation": -0.25,
         "annualEnvelope": {
           "radius": 30,
-          "floor": 40.900000000000006,
-          "ceiling": 100
+          "floor": 26.1,
+          "ceiling": 86.1
         },
-        "rawMonthlyScore": 70.65,
-        "finalMonthlyScore": 70.7,
+        "rawMonthlyScore": 55.85,
+        "finalMonthlyScore": 55.9,
         "clippedByAnnualFloor": false,
         "clippedByAnnualCeiling": false
       }
@@ -670,14 +670,14 @@
       "focusPalaceIndex": 4,
       "calendarStem": "Tân",
       "calendarBranch": "Sửu",
-      "score": 100,
+      "score": 86.1,
       "band": "breakthrough",
       "reasonCodes": [
         "palace-element-policy-partial"
       ],
       "collisionCount": 0,
       "breakdown": {
-        "annualBaseline": 70.9,
+        "annualBaseline": 56.1,
         "palace": {
           "raw": 25,
           "capped": 25,
@@ -726,11 +726,11 @@
         "localActivation": 59.75,
         "annualEnvelope": {
           "radius": 30,
-          "floor": 40.900000000000006,
-          "ceiling": 100
+          "floor": 26.1,
+          "ceiling": 86.1
         },
-        "rawMonthlyScore": 130.65,
-        "finalMonthlyScore": 100,
+        "rawMonthlyScore": 115.85,
+        "finalMonthlyScore": 86.1,
         "clippedByAnnualFloor": false,
         "clippedByAnnualCeiling": true
       }

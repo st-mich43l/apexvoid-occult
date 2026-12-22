@@ -222,14 +222,15 @@ function addMonthDayHourStars(palaces: Palace[], month: number, day: number, hou
   addStar(palaces, BRANCHES.indexOf("Thìn") + hourIndex - day + 2, "Thiên Quý", "helper");
 }
 
-function addLuGroup(palaces: Palace[], stem: string, source = "natal"): void {
+function addLuGroup(palaces: Palace[], stem: string, source: "natal" | "annual", directionSign: 1 | -1): void {
   const lu = getLuIndex(stem);
   const prefix = source === "annual" ? "Lưu " : "";
   addStar(palaces, lu, `${prefix}Lộc Tồn`, source === "annual" ? "annual" : "wealth", source);
   addStar(palaces, lu + 1, `${prefix}Kình Dương`, source === "annual" ? "annual" : "tough", source);
   addStar(palaces, lu - 1, `${prefix}Đà La`, source === "annual" ? "annual" : "tough", source);
-  // Vòng Bác Sĩ (Nam Phái) luôn an thuận theo Lộc Tồn
-  if(source === "natal") addCycle(palaces, lu, DOCTOR_CYCLE, 1, "cycle");
+  // Vòng Bác Sĩ khởi tại Lộc Tồn: Dương Nam Âm Nữ thuận, Âm Nam Dương Nữ nghịch.
+  // Nguồn: Vân Đằng Thái Thứ Lang, Tử Vi Đẩu Số Tân Biên, mục 8.4 "Lộc Tồn tinh hệ", tr. 9–10 (bản chép điện tử).
+  if(source === "natal") addCycle(palaces, lu, DOCTOR_CYCLE, directionSign, "cycle");
 }
 
 function getSmallLimitStartIndex(yearBranch: string): number {
@@ -375,7 +376,7 @@ function buildChartData(input: ZiweiCalculationInput): ChartData {
   addMonthDayHourStars(palaces, month, day, hourIndex);
   addHoaLinhStars(palaces, yearBranch, hourIndex);
   addStemStars(palaces, yearStem);
-  addLuGroup(palaces, yearStem);
+  addLuGroup(palaces, yearStem, "natal", directionSign);
   addYearBranchStars(palaces, yearBranch);
   addLifeStars(palaces, menhIndex, thanIndex, yearBranch, month, hourIndex);
   addChangSheng(palaces, cuc, directionSign);
@@ -384,7 +385,7 @@ function buildChartData(input: ZiweiCalculationInput): ChartData {
   addFixedPalaceStars(palaces);
 
   addStemStars(palaces, annual.stem, "annual");
-  addLuGroup(palaces, annual.stem, "annual");
+  addLuGroup(palaces, annual.stem, "annual", directionSign);
   addYearBranchStars(palaces, annual.branch, "annual");
 
   const natalMutagens = resolveMutagenRecords(TU_HOA, yearStem, palaces);

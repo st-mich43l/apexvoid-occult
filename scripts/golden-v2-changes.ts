@@ -15,6 +15,21 @@ interface ApprovedChange {
 
 const lunarOf = (output: unknown) => JSON.stringify((output as { lunar?: unknown }).lunar);
 
+const BAC_SI_RING = new Set([
+  "Bác Sĩ", "Lực Sĩ", "Thanh Long", "Tiểu Hao", "Tướng Quân", "Tấu Thư",
+  "Phi Liêm", "Hỷ Thần", "Bệnh Phù", "Đại Hao", "Phục Binh", "Quan Phủ",
+]);
+
+/** Che tên 12 sao vòng Bác Sĩ; mỗi cung luôn có đúng một sao nên mọi thứ khác phải y nguyên. */
+function maskBacSiRing(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(maskBacSiRing);
+  if (value === null || typeof value !== "object") return value;
+  const entries = Object.entries(value as Record<string, unknown>);
+  return Object.fromEntries(
+    entries.map(([key, v]) => [key, key === "name" && BAC_SI_RING.has(v as string) ? "*" : maskBacSiRing(v)]),
+  );
+}
+
 const APPROVED: ApprovedChange[] = [
   {
     // Nguồn: Hồ Ngọc Đức, "Thuật toán tính âm lịch" + scripts/core-reference/lunar-months.json.
@@ -22,6 +37,13 @@ const APPROVED: ApprovedChange[] = [
     schools: ["nam-phai", "trung-chau"],
     applies: (before, after) => lunarOf(before) !== lunarOf(after),
     strip: () => null, // ngày âm đổi thì cả lá số an lại
+  },
+  {
+    // Nguồn: Tử Vi Đẩu Số Tân Biên, mục 8.4, tr. 9–10.
+    reason: "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ.",
+    schools: ["nam-phai"],
+    applies: (_before, after) => (after as { directionSign: number }).directionSign === -1,
+    strip: maskBacSiRing,
   },
 ];
 
