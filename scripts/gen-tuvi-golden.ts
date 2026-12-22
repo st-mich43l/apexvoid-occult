@@ -2,8 +2,12 @@
  * Sinh / kiểm tra golden snapshot cho 2 engine Tử Vi (nam-phai, trung-chau).
  *
  * Sử dụng:
- *   npx tsx scripts/gen-tuvi-golden.ts            # sinh (ghi đè) tests/golden/tuvi-*.json
- *   npx tsx scripts/gen-tuvi-golden.ts --verify    # so kết quả hiện tại với snapshot đã lưu, KHÔNG ghi đè
+ *   npx tsx --tsconfig tsconfig.app.json scripts/gen-tuvi-golden.ts            # ghi tests/golden/v2/tuvi-*.json
+ *   npx tsx --tsconfig tsconfig.app.json scripts/gen-tuvi-golden.ts --verify    # so kết quả hiện tại với snapshot đã lưu, KHÔNG ghi đè
+ *
+ * tests/golden/tuvi-*.json (v1) đóng băng, script này không bao giờ ghi vào đó.
+ * v2 chỉ chứa ca khác v1. Mọi trường khác v1 phải thuộc phạm vi một thay đổi đã
+ * được duyệt trong golden-v2-changes.ts, nếu không script dừng và không ghi gì.
  *
  * Từ Commit 2 (cắt dây DOM), 2 engine đã export `calculate(input)` bình thường —
  * không còn cần dựng jsdom/window.TuViEngines nữa, chỉ import thẳng và gọi.
@@ -13,6 +17,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { GOLDEN_CASES, type GoldenBirthInput } from "./golden-cases";
+import { reasonsForChange } from "./golden-v2-changes";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -72,8 +77,23 @@ interface GoldenFile {
   cases: Array<{ id: string; label: string; input: GoldenBirthInput; output: unknown }>;
 }
 
-function goldenFilePath(school: School): string {
-  return path.join(GOLDEN_DIR, `tuvi-${school}.json`);
+interface GoldenV2File {
+  cases: Array<{ id: string; reasons: string[]; output: unknown }>;
+}
+
+const v2FilePath = (school: School) => path.join(GOLDEN_DIR, "v2", `tuvi-${school}.json`);
+
+function readV1(school: School): GoldenFile {
+  return JSON.parse(readFileSync(path.join(GOLDEN_DIR, `tuvi-${school}.json`), "utf-8")) as GoldenFile;
+}
+
+/** v1 với các ca đã được v2 thay thế. */
+function readCurrent(school: School): GoldenFile {
+  const v2 = JSON.parse(readFileSync(v2FilePath(school), "utf-8")) as GoldenV2File;
+  const superseded = new Map(v2.cases.map((c) => [c.id, c.output]));
+  return {
+    cases: readV1(school).cases.map((c) => (superseded.has(c.id) ? { ...c, output: superseded.get(c.id) } : c)),
+  };
 }
 
 function isPlainObject(v: unknown): v is Record<string, unknown> {
@@ -143,7 +163,7 @@ async function main() {
   const verify = process.argv.includes("--verify");
   const harness = await loadEngines();
 
-  mkdirSync(GOLDEN_DIR, { recursive: true });
+  mkdirSync(path.join(GOLDEN_DIR, "v2"), { recursive: true });
 
   let anyMismatch = false;
 
@@ -157,8 +177,7 @@ async function main() {
     }));
 
     if (verify) {
-      const filePath = goldenFilePath(school);
-      const existing = JSON.parse(readFileSync(filePath, "utf-8")) as GoldenFile;
+      const existing = readCurrent(school);
       const byId = new Map(existing.cases.map((c) => [c.id, c]));
 
       let mismatches = 0;
@@ -183,9 +202,19 @@ async function main() {
       }
       printCoverage(school, records);
     } else {
-      const file: GoldenFile = { cases: records };
-      writeFileSync(goldenFilePath(school), JSON.stringify(file, null, 2) + "\n", "utf-8");
-      console.log(`  [${school}] đã ghi ${records.length} ca vào ${goldenFilePath(school)}`);
+      const v1 = new Map(readV1(school).cases.map((c) => [c.id, c.output]));
+      const file: GoldenV2File = { cases: [] };
+      for (const rec of records) {
+        if (!v1.has(rec.id)) throw new Error(`[${school}] ca "${rec.id}" không có trong v1`);
+        if (!firstDiff(rec.output, v1.get(rec.id))) continue;
+        file.cases.push({
+          id: rec.id,
+          reasons: reasonsForChange(school, rec.id, v1.get(rec.id), rec.output),
+          output: rec.output,
+        });
+      }
+      writeFileSync(v2FilePath(school), JSON.stringify(file, null, 2) + "\n", "utf-8");
+      console.log(`  [${school}] đã ghi ${file.cases.length} ca thay thế vào ${v2FilePath(school)}`);
       printCoverage(school, records);
     }
   }
@@ -197,7 +226,7 @@ async function main() {
   if (verify) {
     console.log("\n✅ VERIFY THÀNH CÔNG — khớp 100% snapshot ở mọi ca.");
   } else {
-    console.log("\n✅ Đã sinh xong golden snapshot. Vui lòng duyệt trước khi sang Task 2.");
+    console.log("\n✅ Đã ghi golden v2. Cần thầy duyệt diff trước khi merge.");
   }
 }
 

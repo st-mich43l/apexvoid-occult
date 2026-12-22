@@ -4,7 +4,8 @@
  * Shared physical calendar primitive — owned by `calendar/`, consumed by
  * Zi Wei engines and Bát Tự civil display. Do not re-implement in school engines.
  *
- * Includes the VN lunar patch for Aug 2026 (Bính Ngọ month 7).
+ * New-moon and solar-longitude formulas: Hồ Ngọc Đức, "Thuật toán tính âm lịch"
+ * (after Meeus). Checked day by day against scripts/core-reference/lunar-months.json.
  */
 
 import { jdFromDate } from "./julian";
@@ -18,9 +19,6 @@ export interface LunarDate {
 }
 
 function newMoonDay(k: number, timeZone: number): number {
-  // Bản vá lỗi lịch âm Việt Nam: Tháng 7 âm lịch năm Bính Ngọ 2026.
-  // Tránh việc ngày 12/8 dương lịch (JD 2461265) bị tính nhầm thành mùng 1.
-  if (timeZone === 7 && k === 1566) return 2461266;
   const T = k / 1236.85;
   const T2 = T * T;
   const T3 = T2 * T;
@@ -31,12 +29,12 @@ function newMoonDay(k: number, timeZone: number): number {
   const Mpr = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
   const F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
   let C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * dr * M);
-  C1 -= 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(2 * dr * Mpr);
+  C1 += -0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(2 * dr * Mpr);
   C1 -= 0.0004 * Math.sin(3 * dr * Mpr);
   C1 += 0.0104 * Math.sin(2 * dr * F) - 0.0051 * Math.sin((M + Mpr) * dr);
-  C1 -= 0.0074 * Math.sin((M - Mpr) * dr) + 0.0004 * Math.sin((2 * F + M) * dr);
+  C1 += -0.0074 * Math.sin((M - Mpr) * dr) + 0.0004 * Math.sin((2 * F + M) * dr);
   C1 -= 0.0004 * Math.sin((2 * F - M) * dr);
-  C1 -= 0.0004 * Math.sin((2 * F + Mpr) * dr);
+  C1 -= 0.0006 * Math.sin((2 * F + Mpr) * dr);
   C1 += 0.0010 * Math.sin((2 * F - Mpr) * dr) + 0.0005 * Math.sin((2 * Mpr + M) * dr);
   const deltaT =
     T < -11
@@ -91,8 +89,10 @@ export function solarToLunar(
 ): LunarDate {
   const dayNumber = jdFromDate(day, month, year);
   const k = Math.floor((dayNumber - 2415021.076998695) / 29.530588853);
-  let monthStart = newMoonDay(k + 1, timeZone);
-  if (monthStart > dayNumber) monthStart = newMoonDay(k, timeZone);
+  // k is a mean-lunation estimate; the true new moon can fall on either side of it.
+  let lunation = k + 1;
+  let monthStart = newMoonDay(lunation, timeZone);
+  while (monthStart > dayNumber) monthStart = newMoonDay(--lunation, timeZone);
   let a11 = lunarMonth11(year, timeZone);
   let b11 = a11;
   let lunarYear: number;

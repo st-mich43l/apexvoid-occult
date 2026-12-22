@@ -27,6 +27,8 @@
 
 ### Sửa Lỗi (Fixed)
 
+- **Tử Vi**, **Bát Tự (Tứ Trụ)**: Sửa ngày âm lịch bị lệch ở khoảng 1,8% ngày sinh từ 1950 đến 2026, ví dụ Tết Đinh Hợi 2007 nay đúng ngày 17/2. Lá số Tử Vi của các ngày sinh này sẽ thay đổi.
+
 - **Hạ tầng**: Khôi phục bản dựng Docker dùng để triển khai giao diện.
 
 - **Giao diện**: Trình đọc màn hình đọc được giờ hiện tại trên la bàn trang chủ. La bàn vẫn giữ cách hiển thị gọn.

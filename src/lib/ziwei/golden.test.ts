@@ -28,9 +28,23 @@ interface GoldenFile {
   cases: GoldenCaseRecord[];
 }
 
+interface SupersededCase {
+  id: string;
+  reasons: string[];
+  output: unknown;
+}
+
+const readGolden = <T>(file: string): T =>
+  JSON.parse(readFileSync(path.join(GOLDEN_DIR, file), "utf-8")) as T;
+
+const loadV2 = (school: "nam-phai" | "trung-chau") =>
+  readGolden<{ cases: SupersededCase[] }>(`v2/tuvi-${school}.json`).cases;
+
+/** v1 đóng băng; v2 chỉ chứa ca đã được duyệt thay thế, kèm lý do. */
 function loadGolden(school: "nam-phai" | "trung-chau"): GoldenFile {
-  const raw = readFileSync(path.join(GOLDEN_DIR, `tuvi-${school}.json`), "utf-8");
-  return JSON.parse(raw) as GoldenFile;
+  const v2 = new Map(loadV2(school).map((c) => [c.id, c.output]));
+  const v1 = readGolden<GoldenFile>(`tuvi-${school}.json`);
+  return { cases: v1.cases.map((c) => (v2.has(c.id) ? { ...c, output: v2.get(c.id) } : c)) };
 }
 
 /**
@@ -64,6 +78,15 @@ describe.each([
   { school: "trung-chau" as const, calculate: calculateTrungChau },
 ])("golden snapshot: $school", ({ school, calculate }) => {
   const golden = loadGolden(school);
+
+  it("every v2 case supersedes a v1 case, differs from it and states why", () => {
+    const v1 = new Map(readGolden<GoldenFile>(`tuvi-${school}.json`).cases.map((c) => [c.id, c.output]));
+    for (const c of loadV2(school)) {
+      expect(v1.has(c.id), c.id).toBe(true);
+      expect(c.output, c.id).not.toEqual(v1.get(c.id));
+      expect(c.reasons.length, c.id).toBeGreaterThan(0);
+    }
+  });
 
   it("has golden cases to check", () => {
     expect(golden.cases.length).toBeGreaterThan(0);
