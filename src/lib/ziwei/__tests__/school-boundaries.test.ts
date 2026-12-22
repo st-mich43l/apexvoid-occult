@@ -99,16 +99,33 @@ describe("school boundaries — Linh Tinh direction (SCHOOL_ALGORITHM)", () => {
   });
 });
 
-describe("school boundaries — Bác Sĩ direction (SCHOOL_ALGORITHM)", () => {
-  it("when directionSign is -1, Nam Lực Sĩ is forward of Bác Sĩ; TC is reverse", () => {
+describe("Bác Sĩ direction — same rule in both schools", () => {
+  it("Âm Nam (directionSign -1): Lực Sĩ is one palace behind Bác Sĩ", () => {
     const nam = getEngine("nam-phai")!.calculate(FIXTURE_2013_DAU);
     const tc = getEngine("trung-chau")!.calculate(FIXTURE_2013_DAU);
     expect(nam.directionSign).toBe(-1);
     expect(tc.directionSign).toBe(-1);
     expect(natalStarBranch(nam, "Bác Sĩ")).toBe("Tý");
-    expect(natalStarBranch(nam, "Lực Sĩ")).toBe("Sửu");
+    expect(natalStarBranch(nam, "Lực Sĩ")).toBe("Hợi");
     expect(natalStarBranch(tc, "Bác Sĩ")).toBe("Tý");
     expect(natalStarBranch(tc, "Lực Sĩ")).toBe("Hợi");
+  });
+});
+
+describe("Bác Sĩ ring — Nam Phái, all four polarity/gender cases", () => {
+  // Giáp (1984) Lộc Tồn tại Dần, Ất (1985) tại Mão. Vị trí suy tay từ quy tắc, không lấy từ engine.
+  it.each([
+    ["Dương Nam", "15/06/1984", "male", "Dần", "Mão", "Hợi"],
+    ["Dương Nữ", "15/06/1984", "female", "Dần", "Sửu", "Tỵ"],
+    ["Âm Nam", "15/06/1985", "male", "Mão", "Dần", "Ngọ"],
+    ["Âm Nữ", "15/06/1985", "female", "Mão", "Thìn", "Tý"],
+  ] as const)("%s", (_label, solarDate, gender, bacSi, lucSi, daiHao) => {
+    const chart = getEngine("nam-phai")!.calculate({
+      solarDate, gender, birthHour: "Ngọ", timezone: "7", annualYear: "2026", flowBase: "luu-nien",
+    });
+    expect(natalStarBranch(chart, "Bác Sĩ")).toBe(bacSi);
+    expect(natalStarBranch(chart, "Lực Sĩ")).toBe(lucSi);
+    expect(natalStarBranch(chart, "Đại Hao")).toBe(daiHao);
   });
 });
 
