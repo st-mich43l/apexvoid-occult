@@ -13,6 +13,7 @@
     "api:generate": "npm run api:generate:openapi && npm run api:generate:types",
     "api:check": "tsx --tsconfig tsconfig.app.json scripts/api-contract-check.ts",
     "audit:dead-code": "knip",
+    "verify:core-reference": "tsx --tsconfig tsconfig.app.json scripts/core-reference-report.ts",
     "test:essential": "vitest run --config vitest.essential.config.ts",
     "dev": "vite --port 5173 --strictPort",
     "build": "tsc -b && vite build",
