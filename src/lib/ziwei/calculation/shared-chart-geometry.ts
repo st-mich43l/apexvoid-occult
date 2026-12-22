@@ -154,13 +154,14 @@ export function addVoidStars(palaces: ZiweiWorkingPalace[], markers: ChartVoidMa
   });
 }
 
-export function addFixedPalaceStars(palaces: ZiweiWorkingPalace[]): void {
+/** `swapThuongSu`: Thiên Thương tại Tật Ách, Thiên Sứ tại Nô Bộc (Trung Châu, Âm Nam Dương Nữ). */
+export function addFixedPalaceStars(palaces: ZiweiWorkingPalace[], swapThuongSu = false): void {
   addStarAtBranch(palaces, "Thìn", "Thiên La", "void");
   addStarAtBranch(palaces, "Tuất", "Địa Võng", "void");
   const illnessPalace = palaces.find(palace => palace.name === "Tật Ách");
-  if(illnessPalace) addStar(palaces, illnessPalace.index, "Thiên Sứ", "harm");
+  if(illnessPalace) addStar(palaces, illnessPalace.index, swapThuongSu ? "Thiên Thương" : "Thiên Sứ", "harm");
   const servantPalace = palaces.find(palace => palace.name === "Nô Bộc");
-  if(servantPalace) addStar(palaces, servantPalace.index, "Thiên Thương", "harm");
+  if(servantPalace) addStar(palaces, servantPalace.index, swapThuongSu ? "Thiên Sứ" : "Thiên Thương", "harm");
 }
 
 export function addChangSheng(palaces: ZiweiWorkingPalace[], cuc: { element: string }, directionSign: number): void {

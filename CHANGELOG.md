@@ -27,6 +27,8 @@
 
 ### Sửa Lỗi (Fixed)
 
+- **Tử Vi**: Lá số Trung Châu an Thiên Quý theo chiều thuận và đổi chỗ Thiên Sứ, Thiên Thương cho Âm Nam, Dương Nữ.
+
 - **Tử Vi**: Lá số Nam Phái an Hỏa Tinh, Linh Tinh đúng chiều cho Âm Nam và Dương Nữ, và an Giải Thần đồng cung Phượng Các theo tuổi. Điểm và luận giải của những lá số này có thể thay đổi.
 
 - **Tử Vi**: Lá số Nam Phái an vòng Bác Sĩ theo chiều nghịch cho Âm Nam và Dương Nữ. Các sao Lực Sĩ, Thanh Long, Tiểu Hao, Đại Hao, Phục Binh... của những lá số này đổi cung.

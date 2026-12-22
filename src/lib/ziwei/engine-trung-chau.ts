@@ -203,7 +203,9 @@ function addTCKhoaDanh(palaces: Palace[], yearStem: string, month: number, day: 
   addStar(palaces, BRANCHES.indexOf("Thìn") + month - 1 + day - 1, "Tam Thai", "helper");
   addStar(palaces, BRANCHES.indexOf("Tuất") - (month - 1) - (day - 1), "Bát Tọa", "helper");
   addStar(palaces, BRANCHES.indexOf("Tuất") - hourIndex + day - 2, "Ân Quang", "helper");
-  addStar(palaces, BRANCHES.indexOf("Thìn") + hourIndex - day + 2, "Thiên Quý", "helper");
+  // Ân Quang, Thiên Quý đều đếm thuận từ Văn Xương, Văn Khúc đến ngày sinh rồi lùi một cung.
+  // Nguồn: Vương Đình Chi, Trung Châu phái Tử Vi Đẩu Số sơ cấp giảng nghĩa, An tinh khẩu quyết, mục 35.
+  addStar(palaces, BRANCHES.indexOf("Thìn") + hourIndex + day - 2, "Thiên Quý", "helper");
   addStar(palaces, BRANCHES.indexOf("Ngọ") + hourIndex, "Thai Phụ", "helper");
   addStar(palaces, BRANCHES.indexOf("Dần") + hourIndex, "Phong Cáo", "helper");
   const support = STEM_SUPPORT[yearStem] ?? { ThiênQuan: "", ThiênPhúc: "" };
@@ -361,7 +363,8 @@ function buildChartData(input: ZiweiCalculationInput): ChartData {
   addCycle(palaces, getTuongTinhIndex(yearBranch), TUONG_TINH_CYCLE, 1, "cycle"); // Vòng Tướng Tinh (Phàn An, Tức Thần, Vong Thần...)
   const voidMarkers = getVoidMarkers(yearStem, yearBranch);
   addVoidStars(palaces, voidMarkers); // Tuần, Triệt
-  addFixedPalaceStars(palaces); // Thiên La, Địa Võng, Thiên Sứ, Thiên Thương
+  // Thiên La, Địa Võng, Thiên Sứ, Thiên Thương. Âm Nam Dương Nữ thì Thương, Sứ hoán vị (cùng nguồn, mục 33).
+  addFixedPalaceStars(palaces, directionSign === -1);
   addStar(palaces, BRANCHES.indexOf(yearBranch) - (month - 1) + hourIndex, "Đẩu Quân", "harm");
   addStarAtBranch(palaces, LUU_HA_BY_STEM[yearStem] ?? "", "Lưu Hà", "harm");
   addStar(palaces, getThienKhongIndex(yearBranch), "Thiên Không", "void");

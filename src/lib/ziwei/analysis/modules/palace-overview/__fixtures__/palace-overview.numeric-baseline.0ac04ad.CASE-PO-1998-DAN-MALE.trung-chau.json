@@ -3,6 +3,10 @@
   "baselineCommit": "0ac04ad0875dd3de5b03036d8a673fa6b00b8a08",
   "caseId": "CASE-PO-1998-DAN-MALE",
   "school": "trung-chau",
+  "physicalFactMigrationPr": 262,
+  "classification": "PHYSICAL_FACT_CORRECTION_PROPAGATION",
+  "notes": "Trung Châu Mậu/Nhâm Khoa correction (APPROVE_MAU_AND_NHAM). Palace Overview formulas/weights unchanged.",
+  "trungChauStarCorrection": "Thiên Quý đếm thuận; Thiên Sứ, Thiên Thương hoán vị với Âm Nam, Dương Nữ. Giá trị khớp runtime 0ac04ad với đúng các sửa đổi này; công thức và trọng số giữ nguyên.",
   "palaces": [
     {
       "palaceName": "Tật Ách",
@@ -28,20 +32,20 @@
       "palaceName": "Tài Bạch",
       "palaceIndex": 1,
       "palaceBranch": "Mão",
-      "score": 62.9,
+      "score": 64.2,
       "band": "supportive",
-      "intensity": 91.3,
+      "intensity": 91.6,
       "rawAxes": {
-        "support": 19.879,
+        "support": 20.341,
         "pressure": 15.660249999999998,
-        "stability": 11.578500000000002,
-        "activation": 18.299124999999993
+        "stability": 11.698500000000003,
+        "activation": 18.374124999999992
       },
       "axes": {
-        "support": 75.8,
+        "support": 76.6,
         "pressure": 67.3,
-        "activation": 78.2,
-        "stability": 81
+        "activation": 78.4,
+        "stability": 81.2
       }
     },
     {
@@ -68,20 +72,20 @@
       "palaceName": "Phu Thê",
       "palaceIndex": 3,
       "palaceBranch": "Tỵ",
-      "score": 41.3,
+      "score": 41.1,
       "band": "guarded",
       "intensity": 92,
       "rawAxes": {
-        "support": 16.525175,
+        "support": 16.449575000000003,
         "pressure": 19.335525,
-        "stability": 6.458000000000003,
-        "activation": 19.681875
+        "stability": 6.434000000000003,
+        "activation": 19.672875
       },
       "axes": {
-        "support": 69.3,
+        "support": 69.1,
         "pressure": 74.9,
         "activation": 80.6,
-        "stability": 69.2
+        "stability": 69.1
       }
     },
     {
@@ -148,20 +152,20 @@
       "palaceName": "Phúc Đức",
       "palaceIndex": 7,
       "palaceBranch": "Dậu",
-      "score": 55.6,
+      "score": 53.9,
       "band": "balanced",
-      "intensity": 89.4,
+      "intensity": 89.1,
       "rawAxes": {
-        "support": 17.547574999999995,
+        "support": 16.987575,
         "pressure": 15.748475000000001,
-        "stability": 9.225999999999997,
-        "activation": 15.978285000000003
+        "stability": 9.025999999999996,
+        "activation": 15.928285000000002
       },
       "axes": {
-        "support": 71.4,
+        "support": 70.3,
         "pressure": 67.5,
-        "activation": 73.6,
-        "stability": 76
+        "activation": 73.5,
+        "stability": 75.6
       }
     },
     {
@@ -228,24 +232,21 @@
       "palaceName": "Thiên Di",
       "palaceIndex": 11,
       "palaceBranch": "Sửu",
-      "score": 48.3,
+      "score": 48.1,
       "band": "guarded",
       "intensity": 89.5,
       "rawAxes": {
-        "support": 16.13135,
+        "support": 16.055750000000003,
         "pressure": 16.669199999999996,
-        "stability": 7.2855,
-        "activation": 16.857130000000005
+        "stability": 7.2615,
+        "activation": 16.848130000000005
       },
       "axes": {
-        "support": 68.4,
+        "support": 68.2,
         "pressure": 69.6,
-        "activation": 75.5,
+        "activation": 75.4,
         "stability": 71.3
       }
     }
-  ],
-  "physicalFactMigrationPr": 262,
-  "classification": "PHYSICAL_FACT_CORRECTION_PROPAGATION",
-  "notes": "Trung Châu Mậu/Nhâm Khoa correction (APPROVE_MAU_AND_NHAM). Palace Overview formulas/weights unchanged."
+  ]
 }
