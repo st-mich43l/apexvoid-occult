@@ -90,6 +90,14 @@ export interface BaziConventions {
   };
 
   /**
+   * Tháng dùng để đếm Mệnh Cung.
+   * - "zhongQi": Sinh sau Trung Khí thì tính sang tháng kế tiếp (Tam Mệnh Thông Hội).
+   * - "jieQi": Luôn dùng chi của trụ tháng.
+   * Default: "zhongQi"
+   */
+  lifePalaceMonth: "zhongQi" | "jieQi";
+
+  /**
    * Quy ước tính tuổi trong các bảng lưu niên.
    * - "nominal": Tuổi Mụ (Năm tra cứu - Năm sinh + 1)
    * - "chronological": Tuổi thực (Năm tra cứu - Năm sinh)
@@ -138,6 +146,7 @@ export const DEFAULT_CONVENTIONS: BaziConventions = {
     thongQuanMinEachPct: 22,
     thongQuanMinCombinedPct: 50,
   },
+  lifePalaceMonth: "zhongQi",
   annualAgeMethod: "nominal",
   elementWeights: {
     heavenlyStem: 1.0,

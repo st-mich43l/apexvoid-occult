@@ -218,3 +218,9 @@ export function getMonthBranchAt(date: Date): number {
   // Tháng Dần = chi Dần = index 2 trong BRANCHES.
   return (2 + monthOffset) % 12;
 }
+
+/** Thời điểm này đã qua Trung Khí của tháng tiết khí hiện tại chưa (kinh độ 330, 0, 30, ...). */
+export function isAfterZhongQi(date: Date): boolean {
+  const longitude = getSolarLongitude(date.getTime() / 86400000 + 2440587.5);
+  return (longitude + 360 - 315) % 30 >= 15;
+}

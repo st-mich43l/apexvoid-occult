@@ -20,33 +20,27 @@ export function getConceptionPillar(monthPillar: Pillar): Pillar {
 }
 
 /**
- * Tính Mệnh Cung.
- * Mệnh Cung có nhiều dị bản. Ở đây tạm thời dùng hệ Nguồn B:
- * Quy ước: Tý=1, Sửu=2, Dần=3, Mão=4, Thìn=5, Tị=6, Ngọ=7, Mùi=8, Thân=9, Dậu=10, Tuất=11, Hợi=12.
- * Chỉ số Mệnh Cung = 14 - (Chỉ số Tháng + Chỉ số Giờ).
- * Nếu kết quả <= 0 thì cộng 12. Nếu kết quả > 12 thì trừ 12 (thực tế 14 - x luôn <= 12 vì tháng >=1, giờ >=1).
- * Can Mệnh Cung: Dùng Ngũ Hổ Độn (tính từ Can Năm) để tìm Can của Chi Mệnh Cung (giống như tính tháng).
- * 
- * TODO pending review: Cân nhắc thêm cấu hình `conventions.ts` nếu cần hỗ trợ Nguồn A (Đếm Mão) 
- * hoặc các biến thể khác.
- * 
+ * Tính Mệnh Cung theo Tam Mệnh Thông Hội: khởi tháng Giêng tại Tý đếm nghịch đến tháng sinh,
+ * đặt giờ sinh tại đó rồi đếm thuận đến Mão.
+ * Công thức tương đương: Dần=1 ... Sửu=12, Mệnh Cung = 14 (hoặc 26) - (tháng + giờ).
+ * Can Mệnh Cung: Ngũ Hổ Độn từ can năm, giống can tháng.
+ *
  * @param yearStem Can năm sinh (để độn can Mệnh Cung)
- * @param monthBranch Chi tháng sinh
+ * @param monthBranch Chi tháng dùng để đếm, xem `BaziConventions.lifePalaceMonth`
  * @param hourBranch Chi giờ sinh
  */
 export function getLifePalace(yearStem: string, monthBranch: string, hourBranch: string): Pillar {
-  const monthIdx = BRANCHES.indexOf(monthBranch) + 1;
-  const hourIdx = BRANCHES.indexOf(hourBranch) + 1;
+  const monthIndex = BRANCHES.indexOf(monthBranch);
+  const hourIndex = BRANCHES.indexOf(hourBranch);
   const yearStemIdx = STEMS.indexOf(yearStem);
 
-  if (monthIdx === 0 || hourIdx === 0 || yearStemIdx === -1) return { stem: "", branch: "" };
+  if (monthIndex === -1 || hourIndex === -1 || yearStemIdx === -1) return { stem: "", branch: "" };
 
-  let lifePalaceBranchIdx = 14 - (monthIdx + hourIdx);
-  while (lifePalaceBranchIdx <= 0) lifePalaceBranchIdx += 12;
-  while (lifePalaceBranchIdx > 12) lifePalaceBranchIdx -= 12;
+  const fromDan = (index: number) => ((index + 10) % 12) + 1;
+  const count = (26 - fromDan(monthIndex) - fromDan(hourIndex)) % 12 || 12;
 
-  // Trở lại index 0-11
-  const lpBranchIndex = lifePalaceBranchIdx - 1;
+  // Đổi số đếm từ Dần=1 về index 0-11 của BRANCHES (Tý=0)
+  const lpBranchIndex = (count + 1) % 12;
   const lpBranch = BRANCHES[lpBranchIndex] ?? "";
 
   // Tìm can của Mệnh Cung bằng Ngũ Hổ Độn

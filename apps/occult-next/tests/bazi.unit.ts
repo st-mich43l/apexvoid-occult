@@ -15,7 +15,7 @@ describe('Bát Tự input and presentation boundary', () => {
     ]);
     expect(chart.voids).toEqual(['Thìn', 'Tị']);
     expect(chart.derived.conception.pillar).toEqual({ stem: 'Đinh', branch: 'Tị' });
-    expect(chart.derived.lifePalace.pillar).toEqual({ stem: 'Đinh', branch: 'Sửu' });
+    expect(chart.derived.lifePalace.pillar).toEqual({ stem: 'Tân', branch: 'Mùi' });
   });
   it('preserves the pre-Lập Xuân regression fixture at the representative Mùi hour', () => {
     const { chart } = calculateProfile({ ...fixture, birthHour: 'Mùi' });
