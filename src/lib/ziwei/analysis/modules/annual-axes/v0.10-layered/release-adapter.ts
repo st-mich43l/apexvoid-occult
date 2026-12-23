@@ -14,7 +14,7 @@ import type {
   AnnualAxisNamPhaiV10Result,
   AnnualAxisTraceV10,
 } from "../released-types";
-import { analyzeAnnualAxesNamPhaiV10 } from "./analyze";
+import { analyzeAnnualAxesNamPhaiV12 } from "../v0.12/analyze";
 import type { V10DomainTrace } from "./types";
 
 function resolveBand(band: string | null): AnnualAxisBand | null {
@@ -61,13 +61,13 @@ function adaptAxis(axis: V10DomainTrace): AnnualAxisNamPhaiV10Result {
   if (axis.status === "unavailable" || axis.finalScore == null || band == null) {
     return {
       domain: axis.domain,
-      engine: "v0.11",
+      engine: "v0.12",
       status: "unavailable",
       score: null,
       band: null,
       reasonCodes:
         axis.finalScore != null && band == null
-          ? [...axis.reasonCodes, "invalid-v0.11-band"]
+          ? [...axis.reasonCodes, "invalid-v0.12-band"]
           : axis.reasonCodes,
       v10Trace,
     };
@@ -75,7 +75,7 @@ function adaptAxis(axis: V10DomainTrace): AnnualAxisNamPhaiV10Result {
 
   return {
     domain: axis.domain,
-    engine: "v0.11",
+    engine: "v0.12",
     status: axis.status === "partial" ? "partial-data" : "available",
     score: axis.finalScore,
     band,
@@ -85,7 +85,7 @@ function adaptAxis(axis: V10DomainTrace): AnnualAxisNamPhaiV10Result {
 }
 
 function adaptDiagnostics(
-  source: ReturnType<typeof analyzeAnnualAxesNamPhaiV10>["diagnostics"],
+  source: ReturnType<typeof analyzeAnnualAxesNamPhaiV12>["diagnostics"],
 ): AnnualAxesDiagnostics {
   const diagnostics = emptyAnnualAxesDiagnostics();
   diagnostics.missingRequiredAnnualFacts.push(
@@ -112,18 +112,19 @@ function resolveAnnualFocusSummary(chart: ChartData): AnnualFocusSummary | null 
 }
 
 /**
- * Runtime adapter for the released Nam Phái V0.11 domain engine.
+ * Runtime adapter for the released Nam Phái V0.12 domain engine.
  *
- * Locked release profile: layered-balanced + legacy AnnualDomainProjection.
- * Implementation lives under `v0.10-layered/` (HISTORICAL_RUNTIME_DEPENDENCY
- * path name); version strings / module id are V0.11.
+ * Locked release profile: CONTROL-LAYERED-BALANCED (0.30 / 0.25 / 0.35 / 0.10,
+ * same weights as V0.11) + legacy AnnualDomainProjection.
+ * V0.12 differs from V0.11 only in the natal layer: direction is damped by
+ * evidence mass, so one minor star can no longer saturate the layer at ±1.
  * V0.8 remains a frozen annual-trigger / research-control kernel only.
  * Static natal foundation is independent of Palace Overview.
- * V0.12 / V0.13 are research-only and are not selected here.
+ * V0.11 stays reachable for comparison; V0.13 is research-only.
  */
 export function analyzeAnnualAxesNamPhaiCurrent(chart: ChartData): AnnualAxesResult {
-  const result = analyzeAnnualAxesNamPhaiV10(chart, {
-    profileId: "layered-balanced",
+  const result = analyzeAnnualAxesNamPhaiV12(chart, {
+    profileId: "CONTROL-LAYERED-BALANCED",
     projectionVariant: "legacy",
     includeControl: false,
   });
@@ -159,7 +160,7 @@ export function analyzeAnnualAxesNamPhaiCurrent(chart: ChartData): AnnualAxesRes
       supportsDomainScoring,
       supportsAnnualFocus: annualFocus !== null,
       domainAnchorCoordinate: "natal-palace-name",
-      domainAnchorProvenance: "nam-phai-v0.11-annual-domain-projection",
+      domainAnchorProvenance: "nam-phai-v0.12-annual-domain-projection",
       primaryAnnualFocus: "annual-major-fortune",
     },
     annualFocus,

@@ -44,7 +44,7 @@ for (const school of ['nam-phai', 'trung-chau']) {
     const annual = analysis.getByRole('button', { name: 'Xem sáu trục năm' });
     await expect(annual).toBeEnabled();
     await annual.click();
-    await expect(page.getByRole('region', { name: 'Sáu trục năm' })).toContainText(school === 'nam-phai' ? '0.11.0' : '0.2.0');
+    await expect(page.getByRole('region', { name: 'Sáu trục năm' })).toContainText(school === 'nam-phai' ? '0.12.0' : '0.2.0');
     await analysis.getByRole('button', { name: 'Đóng phân tích' }).click();
     await openWorkspaceOptions(page);
     await page.getByRole('button', { name: 'Năm sau' }).click();

@@ -13,7 +13,7 @@ export interface AnnualAxisDetailCurrentProps {
 }
 
 function isV11(axis: AnnualAxisResult): axis is AnnualAxisNamPhaiV10Result {
-  return axis.engine === "v0.11";
+  return axis.engine === "v0.12";
 }
 
 export function AnnualAxisDetailCurrent({

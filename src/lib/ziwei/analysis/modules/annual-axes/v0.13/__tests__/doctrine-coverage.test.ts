@@ -125,11 +125,11 @@ describe("Annual Axes V0.13 static-domain coverage", () => {
     }
   });
 
-  it("does not alter the released V0.11 route", () => {
+  it("does not alter the released V0.12 route", () => {
     const chart = calculateNamPhai(CASE_AA10_M1998_DAN_2026);
     const released = analyzeAnnualAxes(chart, { school: "nam-phai" });
     const candidate = analyzeAnnualAxesNamPhaiV13(chart);
-    expect(released.versions.engineVersion).toBe("0.11.0");
+    expect(released.versions.engineVersion).toBe("0.12.0");
     expect(candidate.versions.engineVersion).toBe(V13_ENGINE_VERSION);
     expect(candidate.candidateId).toBe(V13_CANDIDATE_ID);
     for (const axis of Object.values(candidate.axes)) {

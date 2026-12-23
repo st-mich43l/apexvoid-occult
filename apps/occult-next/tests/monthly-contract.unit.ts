@@ -8,8 +8,8 @@ it('accepts the released annual result in the production monthly contract', () =
   const annual = analyzeAnnualAxes(chart, { school: 'nam-phai' });
   const options: AnalyzeMonthlyFlowOptions = { school: 'nam-phai', annualAxesResult: annual };
   const result = analyzeMonthlyFlow(chart, options);
-  expect(annual.versions.engineVersion).toBe('0.11.0');
+  expect(annual.versions.engineVersion).toBe('0.12.0');
   expect(result.version).toBe('0.3.0');
-  expect(result.annualBaseline?.sourceEngineVersion).toBe('0.11.0');
+  expect(result.annualBaseline?.sourceEngineVersion).toBe('0.12.0');
   expect(result.monthSummaries.length).toBeGreaterThan(0);
 });

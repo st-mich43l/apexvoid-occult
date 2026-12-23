@@ -27,6 +27,8 @@
 
 ### Sửa Lỗi (Fixed)
 
+- **Tử Vi**: Điểm sáu lĩnh vực theo năm của lá số Nam Phái không còn bị một phụ tinh trong lá số gốc chi phối. Điểm nay phản ánh năm đang xem rõ hơn và bớt cực đoan; mức nền của Lưu Nguyệt đổi theo.
+
 - **Bát Tự (Tứ Trụ)**: Mệnh Cung trước đây luôn lệch sang cung đối diện, nay an đúng và có xét Trung Khí của tháng sinh.
 - **Bát Tự (Tứ Trụ)**: Tàng can của Tị nay xếp Canh là Trung khí, Mậu là Dư khí. Điểm Ngũ Hành và Dụng Thần của lá số có chi Tị có thể thay đổi.
 

@@ -15,7 +15,7 @@ Status describes the audited behavior. Runtime and device acceptance are separat
 | Tử Vi presentation | PASS in source | The twelve palace view and inspector project shared facts for Mệnh/Thân, stars and dignity, Tứ Hóa/Phi Hóa, Tuần/Triệt, Vô Chính Diệu, Tràng Sinh, Can Chi and center metadata. Device fit and typography require browser and visual review. |
 | Temporal navigation | PASS in source | Natal, Đại Vận, Lưu Niên, Tiểu Hạn and Lưu Nguyệt overlays consume generated facts. View-year changes clear stale period selections. |
 | Palace Overview | PASS in source | Frozen V1.2 result, qualitative band, and evidence remain available. |
-| Annual Axes | PASS in source | Nam Phái 0.11.0 and Trung Châu 0.2.0 retain the released routes. Native includes the compatibility evidence category for Trung Châu. Nam Phái reports coverage by layer. |
+| Annual Axes | PASS in source | Nam Phái 0.12.0 and Trung Châu 0.2.0 retain the released routes. Native includes the compatibility evidence category for Trung Châu. Nam Phái reports coverage by layer. |
 | Major Fortune | PASS in source | Released ordinal integration 0.5.5 includes period, band, coverage and evidence. |
 | Monthly Flow | PASS / UNSUPPORTED_BY_DESIGN | Nam Phái 0.3.0 retains the monthly timeline, breakdown and limitations. Trung Châu monthly scoring is unavailable. |
 | Bát Tự | PASS in source | Shared Four Pillars, Can Chi, Tàng Can, Ngũ Hành, Thập Thần, Nạp Âm, Trường Sinh, Thần Sát, derived pillars, true solar time reference, solar terms, Dụng Thần reasoning, Đại Vận and Lưu Niên. |

@@ -71,8 +71,8 @@ Path root: `src/lib/ziwei/analysis/knowledge/annual-axes/`
 | Asset | Lifecycle | Consumer | Authority |
 | --- | --- | --- | --- |
 | `v0.8/` | FROZEN_CONTROL / shared kernel | V0.11 annual trigger, research | Frozen formula |
-| `v0.10/` (strings `0.11.0`) | RELEASED profile/projection | V0.11 | Engineering policy |
-| `v0.12/` | FROZEN_CONTROL | V0.12 research | Registry engineering |
+| `v0.10/` (strings `0.11.0`) | Shared projection/resonance | V0.11, V0.12 | Engineering policy |
+| `v0.12/` | RELEASED, FROZEN_CONTROL | V0.12 | Registry engineering |
 | `v0.13/` | ACTIVE_RESEARCH | V0.13 only | Doctrine snapshot + engineering ordinal |
 | Root `annual-*.v0.json` packs | HISTORICAL_RUNTIME_DEPENDENCY / Trung Châu & legacy | Legacy analyze path / loaders | Do not treat as V0.11 identity |
 | `loader.ts` / `schema.ts` | SHARED_INFRASTRUCTURE | Knowledge load | — |

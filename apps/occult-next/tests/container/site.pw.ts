@@ -129,7 +129,7 @@ test('the production workspace opens released analysis and preserves school rout
   const availability = analysis.locator('.availability-status');
   for (const [button, region, release] of [
     ['Xem tổng quan cung', 'Tổng quan cung thử nghiệm', 'Cấu trúc 12 cung · Có sẵn (1.1.0-experimental)'],
-    ['Xem sáu trục năm', 'Sáu trục năm', 'Sáu trục khí vận · Có sẵn (0.11.0)'],
+    ['Xem sáu trục năm', 'Sáu trục năm', 'Sáu trục khí vận · Có sẵn (0.12.0)'],
     ['Xem Đại Vận', 'Đại Vận', 'Đại Vận · Có sẵn (0.5.5)'],
     ['Xem Lưu Nguyệt', 'Lưu Nguyệt', 'Lưu Nguyệt · Có sẵn (0.3.0)'],
   ]) {

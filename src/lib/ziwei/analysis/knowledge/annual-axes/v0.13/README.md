@@ -19,4 +19,4 @@ Annual/Lưu stars, annual mutagens, Major Fortune mutagens, and monthly/daily fa
 
 The ordinal-to-point mapping in `profile.nam-phai.v0.13.json` is an explicit engineering research bridge. It must never be represented as a classical numeric rule.
 
-Production Annual Axes remains V0.11. V0.13 does not modify the Palace Overview runtime, Annual Trigger, Major Fortune, resonance, domain projection, or production router.
+Production Annual Axes is V0.12. V0.13 does not modify the Palace Overview runtime, Annual Trigger, Major Fortune, resonance, domain projection, or production router.
