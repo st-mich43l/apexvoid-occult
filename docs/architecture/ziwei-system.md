@@ -14,7 +14,7 @@ flowchart TB
   AN[Analysis Layer]
   PO[Palace Overview<br/>V1.2 FROZEN]
   MF[Major Fortune]
-  AA[Annual Axes<br/>released V0.11]
+  AA[Annual Axes<br/>released V0.12]
   MO[Monthly Flow]
   CTR[contracts / getAnalysisStatus]
   FE[Frontend radars / detail]
@@ -113,7 +113,7 @@ Sibling products (independent numeric scopes):
 | Module | Production status |
 | --- | --- |
 | Palace Overview | **V1.2 FROZEN** |
-| Annual Axes (Nam Phái) | **V0.11 EXP** released experimental |
+| Annual Axes (Nam Phái) | **V0.12 EXP** released experimental |
 | Annual Axes (Trung Châu) | **V0.2** |
 | Major Fortune | ordinal runtime (see module README) |
 | Monthly Flow (Nam Phái) | **V0.3** released production |

@@ -43,7 +43,7 @@ export interface AnalyzeAnnualAxesV13Options {
 
 /**
  * Research-only Annual Axes V0.13 candidate.
- * Production router remains V0.11. V0.13 changes only the static natal-domain
+ * Production router stays on V0.12. V0.13 changes only the static natal-domain
  * evidence coverage by adding a verified-primary doctrine fallback.
  */
 export function analyzeAnnualAxesNamPhaiV13(

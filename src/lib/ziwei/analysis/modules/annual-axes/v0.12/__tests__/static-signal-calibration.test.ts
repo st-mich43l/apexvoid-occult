@@ -119,18 +119,18 @@ describe("V0.12 static signal formula", () => {
   });
 });
 
-describe("V0.12 research candidate vs V0.11 production", () => {
-  it("does not alter released V0.11 control route", () => {
+describe("V0.12 release vs V0.11 comparison", () => {
+  it("is the released route; V0.11 stays callable for comparison", () => {
     const chart = calculateNamPhai(CASE_AA10_M1998_DAN_2026);
     const released = analyzeAnnualAxes(chart, { school: "nam-phai" });
-    expect(released.versions.engineVersion).toBe("0.11.0");
+    expect(released.versions.engineVersion).toBe(V12_ENGINE_VERSION);
     const v11 = analyzeAnnualAxesNamPhaiV10(chart);
     expect(v11.versions.engineVersion).toBe("0.11.0");
     const v12 = analyzeAnnualAxesNamPhaiV12(chart);
     expect(v12.versions.engineVersion).toBe(V12_ENGINE_VERSION);
     expect(v12.candidateId).toBe(V12_CANDIDATE_ID);
-    for (const domain of Object.keys(v11.axes) as Array<keyof typeof v11.axes>) {
-      expect(released.axes[domain].score).toBe(v11.axes[domain].finalScore);
+    for (const domain of Object.keys(v12.axes) as Array<keyof typeof v12.axes>) {
+      expect(released.axes[domain].score).toBe(v12.axes[domain].finalScore);
     }
   });
 

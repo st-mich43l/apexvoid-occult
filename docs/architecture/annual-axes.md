@@ -4,22 +4,22 @@
 **Owner of “current Annual Axes version” claims.**
 Other docs should link here instead of restating long formulas.
 
-Verified against live code after PR #244 lineage cleanup.
+Nam Phái moved from V0.11 to V0.12 on 2026-12-23; see [Why V0.12 was released](#why-v012-was-released).
 
 ## A. Production status
 
 | School | Released engine | Entry |
 | --- | --- | --- |
-| Nam Phái | **`0.11.0`** experimental / uncalibrated | `modules/annual-axes/released-router.ts` → `v0.10-layered/release-adapter.ts` → `analyzeAnnualAxesNamPhaiV10` |
+| Nam Phái | **`0.12.0`** experimental / uncalibrated | `modules/annual-axes/released-router.ts` → `v0.10-layered/release-adapter.ts` → `analyzeAnnualAxesNamPhaiV12` |
 | Trung Châu | **`0.2.0`** | `modules/annual-axes/analyze.ts` (legacy path) |
 
-UI badge: **V0.11 EXP**.
-Contracts: `getAnalysisStatus("annual-axes", { school: "nam-phai" })` → `0.11.0`.
+Contracts: `getAnalysisStatus("annual-axes", { school: "nam-phai" })` → `0.12.0`.
 
-Candidate id: `CANDIDATE-AAV11-DOMAIN-ENGINE`.
-Module id string: `annual-axes-v0.11-domain-engine`.
+Candidate id: `CANDIDATE-AAV12-CALIBRATED-DOMAIN-SIGNALS` ("calibrated" is part of the
+historical id; the scores are **not** calibrated).
+Internal module id string is still `annual-axes-v0.11-domain-engine`.
 
-**Knowledge path quirk:** V0.11 constants live under `knowledge/annual-axes/v0.10/`
+**Knowledge path quirk:** the shared V0.11 constants (projection, resonance) live under `knowledge/annual-axes/v0.10/`
 (historical folder; version strings are `0.11.0`). See [Naming debt](#naming-debt).
 
 ## B. Version lineage table
@@ -28,24 +28,48 @@ Module id string: `annual-axes-v0.11-domain-engine`.
 | --- | --- | --- | --- | --- | --- |
 | V0.8 | Frozen kernel / annual-trigger mechanics | shared / frozen (`nam-phai-v08/`) | no | no | indirect (kernel) |
 | V0.10 | Historical layered lineage | **HISTORICAL_RUNTIME_DEPENDENCY** via `v0.10-layered/` | do not reopen research | romance-semantic research-only | no |
-| V0.11 | Released Annual Axes | **RELEASED** | release-frozen | no PO numeric input | **YES** |
-| V0.12 | Immutable research control | research control | **NO** (same identity) | **none** | no |
+| V0.11 | Previous release | comparison only; layers shared with V0.12 | **NO** | no PO numeric input | no |
+| V0.12 | Released Annual Axes and V0.13 control | **RELEASED** | **NO** (same identity) | **none** | **YES** |
 | V0.13 | Doctrine-augmented candidate | **ACTIVE_RESEARCH** | until decision freeze | versioned VERIFIED_PRIMARY bridge | no |
 
 ```mermaid
 flowchart TB
   CC[Calculation Core / ChartData]
-  R[Released Annual Axes V0.11]
-  C12[V0.12 immutable control<br/>registry only]
+  C11[V0.11 previous release<br/>comparison only]
+  R[Released Annual Axes V0.12<br/>registry only, immutable]
   C13[V0.13 active candidate<br/>doctrine augmented]
 
+  CC --> C11
   CC --> R
-  CC --> C12
   CC --> C13
-  C12 -. controlled A/B .-> C13
+  R -. controlled A/B .-> C13
 ```
 
-## C. Four-layer model (released V0.11)
+## Why V0.12 was released
+
+V0.11 computes the natal layer as `(support − pressure) / (support + pressure)`.
+The amount of evidence cancels out, so one 1-point minor star gives the layer a
+full ±1. V0.12 multiplies that direction by `min(1, mass / 4)`, the same damping
+the Major Fortune layer already had. Layer weights, star rules, projection,
+annual trigger, resonance and tanh mapping are unchanged.
+
+Measured on 400 random Nam Phái charts × 12 years (2020–2031) × 6 axes. The star
+removal row uses the first 60 of those charts, viewing 2026:
+
+| | V0.11 | V0.12 |
+| --- | --- | --- |
+| Share of score variance that comes from the year viewed | 7% | 52% |
+| Natal layer's share of weighted layer variance (nominal weight 0.30) | 90% | 24% |
+| Largest score change from removing one natal minor star | 34.7 | 8.2 |
+| Score range p5–p95 | 26.0–76.7 | 41.8–62.6 |
+
+What the release does **not** fix: `audit` still ends in
+`AAV12_STATIC_EVIDENCE_COVERAGE_INSUFFICIENT`, because the 70 star rules name
+only two of the fourteen main stars (Vũ Khúc and Thái Âm, wealth only). V0.11
+reads the same rules, so this is not a regression. All 70 rules are engineering
+hypotheses without a textual source.
+
+## C. Four-layer model (released V0.12)
 
 Layers (all **domain** signals — never Palace Overview scores):
 
@@ -62,7 +86,7 @@ These weights are **ENGINEERING_POLICY**, not classical doctrine.
 
 ```text
 ChartData
-   ├── Natal Foundation   (domain-engine + AnnualDomainProjection + V0.8 natal rules)
+   ├── Natal Foundation   (V0.12 registry + AnnualDomainProjection, damped by evidence mass)
    ├── Major Fortune      (adapt-major-fortune)
    ├── Annual Trigger     (adapt-annual-trigger / V0.8 score-domain)
    └── Resonance
@@ -85,7 +109,7 @@ life-domain analysis. Nature: `ENGINEERING_HYPOTHESIS`.
 
 Not: PalaceScoreProjection / contribution of Palace Overview scores.
 
-## E. V0.12 — immutable registry-only control
+## E. V0.12 — released, immutable, registry-only
 
 | Field | Value |
 | --- | --- |
@@ -165,7 +189,7 @@ Romance-semantic tooling under `v0.10-layered/romance-semantic/` is
 
 | From | Must not |
 | --- | --- |
-| Released AA | import V0.12/V0.13 analyzers; read `.research-artifacts` |
+| Released AA | import V0.13 analyzers; read `.research-artifacts` |
 | V0.12 | depend on V0.13; host doctrine fallback |
 | V0.13 runtime | import Palace Overview analyzers |
 | Any AA numeric | consume PO score / rawAxes / PalaceOverviewResult |
@@ -179,15 +203,15 @@ npm run research:annual-axes-v012:validate
 npm run research:annual-axes-v013:validate
 ```
 
-Artifacts under `.research-artifacts/` (gitignored). Decisions:
-`research/annual-axes/v0.12/decision.md`, `v0.13/decision.md`.
+Artifacts under `.research-artifacts/` (gitignored). The old `research/annual-axes/`
+decision notes were removed from the tree in `ef34c43` and remain in Git history.
 
 ## Naming debt
 
 | Path | Current role | Why not renamed in docs PR |
 | --- | --- | --- |
-| `modules/annual-axes/v0.10-layered/` | **HISTORICAL_RUNTIME_DEPENDENCY** — hosts released V0.11 layered compose + adapters | Wide import surface; rename needs dedicated refactor |
+| `modules/annual-axes/v0.10-layered/` | **HISTORICAL_RUNTIME_DEPENDENCY** — hosts the released adapter and the layered compose shared by V0.11 and V0.12 | Wide import surface; rename needs dedicated refactor |
 | `knowledge/annual-axes/v0.10/` | Stores **0.11.0** profile/projection constants | Same; version strings are authoritative |
-| Function `analyzeAnnualAxesNamPhaiV10` | Implements **V0.11** released engine | API rename = breaking churn |
+| Function `analyzeAnnualAxesNamPhaiV10` | Implements **V0.11** comparison engine | API rename = breaking churn |
 
 **Do not delete** `v0.10-layered/` because “V0.10 is old.”

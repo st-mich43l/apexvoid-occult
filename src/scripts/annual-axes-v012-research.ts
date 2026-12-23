@@ -50,8 +50,8 @@ function validate(): void {
   }
   const chart = calculateNamPhai(CASE_AA10_M1998_DAN_2026);
   const released = analyzeAnnualAxes(chart, { school: "nam-phai" });
-  if (released.versions.engineVersion !== "0.11.0") {
-    throw new Error("production must remain V0.11");
+  if (released.versions.engineVersion !== V12_ENGINE_VERSION) {
+    throw new Error("production must be V0.12");
   }
   const v12 = analyzeAnnualAxesNamPhaiV12(chart);
   if (v12.versions.engineVersion !== V12_ENGINE_VERSION) {
@@ -222,7 +222,7 @@ function auditAll(): void {
 - layer profile: **CONTROL-LAYERED-BALANCED** 0.30/0.25/0.35/0.10 (not retuned)
 - domain mappings: **legacy unchanged**
 - romance-expanded: **not promoted**
-- production default: **V0.11 unchanged**
+- production default: **V0.12**
 
 ## Clamp audit (V0.11)
 
@@ -258,7 +258,7 @@ ${JSON.stringify({ year: year.summary, corrWarnings: corr.warnings }, null, 2)}
 2. Preserves physical-palace dedup and role-weight semantics.
 3. Keeps Annual Axes / Palace Overview numeric boundary (ZERO dependency).
 4. Does not retune layer mix or domain projection before scale parity.
-5. Leaves V0.11 production route untouched.
+5. Keeps V0.11 callable for comparison.
 
 ## Unchanged
 

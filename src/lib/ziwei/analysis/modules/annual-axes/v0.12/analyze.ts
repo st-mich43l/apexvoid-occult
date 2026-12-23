@@ -48,8 +48,8 @@ export interface AnalyzeAnnualAxesV12Options {
 }
 
 /**
- * Research-only Annual Axes V0.12 candidate.
- * Production router remains V0.11 (`analyzeAnnualAxesNamPhaiCurrent`).
+ * Annual Axes V0.12, released for Nam Phái through
+ * `analyzeAnnualAxesNamPhaiCurrent`. Scoring semantics are immutable (ADR-0002).
  */
 export function analyzeAnnualAxesNamPhaiV12(
   chart: ChartData,

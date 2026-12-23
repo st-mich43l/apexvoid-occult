@@ -8,6 +8,7 @@ import {
 import { loadAnnualAxesKnowledgeV0 } from "../knowledge/annual-axes";
 import { loadAnnualAxesKnowledgeV08NamPhai } from "../knowledge/annual-axes/v0.8";
 import { loadAnnualAxesKnowledgeV10 } from "../knowledge/annual-axes/v0.10";
+import { loadAnnualAxesKnowledgeV12 } from "../knowledge/annual-axes/v0.12";
 import { loadPalaceOverviewKnowledgeV1 } from "../knowledge";
 import { loadMajorFortuneOrdinalKnowledge } from "../knowledge/major-fortune-scoring/v0.3-ordinal";
 import { loadMonthlyFlowScoringKnowledgeV0 } from "../knowledge/monthly-flow";
@@ -58,9 +59,10 @@ function annualAxesStatusForTrungChau(): ZiweiAnalysisStatus {
   return { status: "available", module: "annual-axes", version: "0.2.0" };
 }
 
-function annualAxesStatusForNamPhaiV11(): ZiweiAnalysisStatus {
+function annualAxesStatusForNamPhaiV12(): ZiweiAnalysisStatus {
   const knowledge10 = loadAnnualAxesKnowledgeV10();
-  // V0.11 annual-trigger kernel still requires frozen V0.8 knowledge.
+  const knowledge12 = loadAnnualAxesKnowledgeV12();
+  // V0.12 annual-trigger kernel still requires frozen V0.8 knowledge.
   const knowledge08 = loadAnnualAxesKnowledgeV08NamPhai();
   if (!knowledge08.ok) {
     if (import.meta.env?.DEV) {
@@ -69,7 +71,8 @@ function annualAxesStatusForNamPhaiV11(): ZiweiAnalysisStatus {
     return { status: "unavailable", module: "annual-axes", reason: "invalid-knowledge" };
   }
   void knowledge10;
-  return { status: "available", module: "annual-axes", version: "0.11.0" };
+  void knowledge12;
+  return { status: "available", module: "annual-axes", version: "0.12.0" };
 }
 
 export function getAnalysisStatus(
@@ -98,7 +101,7 @@ export function getAnalysisStatus(
     if (school === "trung-chau") {
       return annualAxesStatusForTrungChau();
     }
-    return annualAxesStatusForNamPhaiV11();
+    return annualAxesStatusForNamPhaiV12();
   }
 
   if (module === "major-fortune") {

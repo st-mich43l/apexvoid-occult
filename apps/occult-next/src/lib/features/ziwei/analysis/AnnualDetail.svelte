@@ -13,7 +13,7 @@
       <p>Cường độ: {axis.intensity} · Xung đột: {axis.conflict}{typeof axis.annualDelta === 'number' ? ` · Delta ${axis.annualDelta.toFixed(1)}` : ''}</p>
       <h5>Hỗ trợ nổi bật</h5><ul>{#each axis.topSupportDrivers as e}<li>{e.targetPalaceName} · {ANNUAL_EVIDENCE_CATEGORY_VI[e.category]} · {ANNUAL_EVIDENCE_ROLE_VI[e.frameRole]} · {ANNUAL_EVIDENCE_LAYER_VI[e.layer]}</li>{:else}<li>—</li>{/each}</ul>
       <h5>Áp lực nổi bật</h5><ul>{#each axis.topPressureDrivers as e}<li>{e.targetPalaceName} · {ANNUAL_EVIDENCE_CATEGORY_VI[e.category]} · {ANNUAL_EVIDENCE_ROLE_VI[e.frameRole]} · {ANNUAL_EVIDENCE_LAYER_VI[e.layer]}</li>{:else}<li>—</li>{/each}</ul>
-    {:else if axis.engine === 'v0.11'}
+    {:else if axis.engine === 'v0.12'}
       <details><summary>Phạm vi dữ liệu các lớp</summary><ul><li>Bản mệnh: {availabilityLabels[axis.v10Trace.natal.availability]}</li><li>Đại Vận: {availabilityLabels[axis.v10Trace.decade.availability]}</li><li>Lưu Niên: {availabilityLabels[axis.v10Trace.annual.availability]}</li><li>Liên hệ: {availabilityLabels[axis.v10Trace.resonance.availability]}</li></ul></details>
     {/if}
   {/if}

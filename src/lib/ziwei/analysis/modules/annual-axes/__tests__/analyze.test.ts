@@ -123,13 +123,13 @@ describe("analyzeAnnualAxes — domain resolution (Trung Châu chart, real annua
   });
 });
 
-describe("analyzeAnnualAxes — Nam Phái V0.10 current runtime", () => {
+describe("analyzeAnnualAxes — Nam Phái V0.12 current runtime", () => {
   beforeEach(() => {
     window.sessionStorage.clear();
     window.history.replaceState({}, "", "/");
   });
 
-  it("defaults to V0.10 layered fortune with layer traces", () => {
+  it("defaults to V0.12 layered fortune with layer traces", () => {
     const chart = calculateNamPhai(REGRESSION);
     expect(chart.palaces.every((p) => p.annualPalaceName === undefined)).toBe(true);
     expect(chart.annualHeadPalace).toBeTruthy();
@@ -137,9 +137,9 @@ describe("analyzeAnnualAxes — Nam Phái V0.10 current runtime", () => {
     const result = analyzeAnnualAxes(chart, { school: "nam-phai" });
 
     expect(result.status).not.toBe("unavailable");
-    expect(result.versions.engineVersion).toBe("0.11.0");
-    expect(result.versions.contractVersion).toBe("0.11.0");
-    expect(result.versions.knowledgeVersion).toBe("0.11.0");
+    expect(result.versions.engineVersion).toBe("0.12.0");
+    expect(result.versions.contractVersion).toBe("0.12.0");
+    expect(result.versions.knowledgeVersion).toBe("0.12.0");
     expect(result.releaseStage).toBe("experimental");
     expect(result.calibrated).toBe(false);
     expect(result.capabilities.domainAnchorCoordinate).toBe("natal-palace-name");
@@ -156,11 +156,11 @@ describe("analyzeAnnualAxes — Nam Phái V0.10 current runtime", () => {
 
     for (const domain of availableDomains) {
       const axis = result.axes[domain];
-      expect(axis.engine).toBe("v0.11");
-      if (axis.engine !== "v0.11" || axis.status === "unavailable") continue;
+      expect(axis.engine).toBe("v0.12");
+      if (axis.engine !== "v0.12" || axis.status === "unavailable") continue;
       expect(axis.score).toBeGreaterThanOrEqual(10);
       expect(axis.score).toBeLessThanOrEqual(90);
-      expect(axis.v10Trace.profileId).toBe("layered-balanced");
+      expect(axis.v10Trace.profileId).toBe("CONTROL-LAYERED-BALANCED");
       expect(axis.v10Trace.projectionVariant).toBe("legacy");
     }
   });
@@ -169,7 +169,7 @@ describe("analyzeAnnualAxes — Nam Phái V0.10 current runtime", () => {
     window.history.replaceState({}, "", "/?ziweiAnnualAxesV08=0");
     const chart = calculateNamPhai(REGRESSION);
     const result = analyzeAnnualAxes(chart, { school: "nam-phai" });
-    expect(result.versions.engineVersion).toBe("0.11.0");
+    expect(result.versions.engineVersion).toBe("0.12.0");
   });
 });
 

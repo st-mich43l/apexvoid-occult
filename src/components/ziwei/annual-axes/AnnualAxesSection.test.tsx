@@ -103,7 +103,7 @@ describe("AnnualAxesSection — Trung Châu available result", () => {
   });
 });
 
-describe("AnnualAxesSection — Nam Phái V0.10 current runtime", () => {
+describe("AnnualAxesSection — Nam Phái V0.12 current runtime", () => {
   it("renders the six-axis radar without chart version metadata", () => {
     const chart = calculateNamPhai(REGRESSION);
     const result = analyzeAnnualAxes(chart, { school: "nam-phai" });
@@ -114,14 +114,14 @@ describe("AnnualAxesSection — Nam Phái V0.10 current runtime", () => {
     expect(result.annualFocus).not.toBeNull();
     expect(result.capabilities.supportsAnnualFocus).toBe(true);
     expect(container.textContent ?? "").toContain(String(result.annualYear));
-    expect(result.versions.engineVersion).toBe("0.11.0");
+    expect(result.versions.engineVersion).toBe("0.12.0");
     expect(container.querySelector('[data-engine-badge="annual-axes"]')).toBeNull();
     expect(container.querySelector('[data-engine-version]')).toBeNull();
-    expect(container.textContent ?? "").not.toContain("V0.11 EXP");
+    expect(container.textContent ?? "").not.toContain("V0.12 EXP");
     expect(container.textContent ?? "").not.toMatch(/\bV\d+\.\d+/);
   });
 
-  it("renders the exact V0.10 core score without React-side rescaling", () => {
+  it("renders the exact V0.12 core score without React-side rescaling", () => {
     const chart = calculateNamPhai(REGRESSION);
     const result = analyzeAnnualAxes(chart, { school: "nam-phai" });
     const { container } = render(
@@ -133,7 +133,7 @@ describe("AnnualAxesSection — Nam Phái V0.10 current runtime", () => {
     const wealth = result.axes.wealth;
     expect(["available", "partial-data"]).toContain(wealth.status);
     if (wealth.status === "unavailable") return;
-    expect(wealth.engine).toBe("v0.11");
+    expect(wealth.engine).toBe("v0.12");
     expect(container.textContent ?? "").toContain(`Điểm ${wealth.score.toFixed(1)}`);
     expect(container.querySelector('[data-axis-engine]')).toBeNull();
     expect(container.textContent ?? "").not.toContain("Domain engine");
@@ -142,18 +142,18 @@ describe("AnnualAxesSection — Nam Phái V0.10 current runtime", () => {
     expect(container.textContent ?? "").not.toContain("projection");
     expect(container.textContent ?? "").not.toContain("Thông tin mô hình");
     expect(container.textContent ?? "").not.toContain("Phiên bản");
-    expect(container.textContent ?? "").not.toContain("v0.11-domain-engine-compose");
+    expect(container.textContent ?? "").not.toContain("v0.12-static-direction-activation-role-compose");
   });
 
-  it("ignores obsolete V0.8 URL toggles because V0.10 is the current runtime", () => {
+  it("ignores obsolete V0.8 URL toggles because V0.12 is the current runtime", () => {
     window.history.replaceState({}, "", "/?ziweiAnnualAxesV08=0");
     const chart = calculateNamPhai(REGRESSION);
     const result = analyzeAnnualAxes(chart, { school: "nam-phai" });
     const { container } = render(
       <AnnualAxesSection chart={chart} school="nam-phai" result={result} />,
     );
-    expect(result.versions.engineVersion).toBe("0.11.0");
-    expect(container.textContent ?? "").not.toContain("V0.11 EXP");
+    expect(result.versions.engineVersion).toBe("0.12.0");
+    expect(container.textContent ?? "").not.toContain("V0.12 EXP");
     expect(container.textContent ?? "").not.toContain("Nam Phái V0.8");
   });
 });
