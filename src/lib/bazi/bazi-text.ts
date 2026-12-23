@@ -1,13 +1,11 @@
 import type { BaziFullChart } from "./bazi-engine";
-import { calculateElementStrength } from "./element-strength";
-import { determineYongShen } from "./yong-shen";
+import { analyzeYongShen } from "./yong-shen";
 
 /**
  * Xuất toàn bộ lá số Bát Tự ra text tiếng Việt để copy (telegram, notes,...)
  */
 export function buildBaziText(chart: BaziFullChart): string {
-  const strength = calculateElementStrength(chart);
-  const yongShen = determineYongShen(strength, chart.month.branch);
+  const { strength, yongShen } = analyzeYongShen(chart);
 
   const out: string[] = [];
   
@@ -29,6 +27,13 @@ export function buildBaziText(chart: BaziFullChart): string {
   out.push(`- Kỵ Thần: ${yongShen.kyThan.join(", ") || "-"}`);
   if (yongShen.pipelineNotes.length > 0) {
     out.push(`- Pipeline: ${yongShen.pipelineNotes.join(" · ")}`);
+  }
+  out.push(`- Mức độ: ${yongShen.confidence} (độ ổn định khi đổi trọng số, không phải khả năng đúng)`);
+  if (yongShen.confidence === "chưa kết luận") {
+    out.push(`* CHƯA KẾT LUẬN — Dụng Thần trên chỉ để tham khảo.`);
+    if (yongShen.stability?.alternatives.length) {
+      out.push(`  Phương án khác: ${yongShen.stability.alternatives.map(a => a.join(", ")).join(" hoặc ")}`);
+    }
   }
   if (yongShen.confidence === "cần cân nhắc") {
     out.push(`* Lưu ý: Độ tin cậy «cần cân nhắc» — đối chiếu thêm theo pháp đã ghi.`);

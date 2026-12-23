@@ -2,8 +2,7 @@ import { useState, useMemo, type ReactNode } from "react";
 import { BaziFullChart, BaziPillarDetail, DerivedPillarDetail } from "@/lib/bazi/bazi-engine";
 import { LuckPillar } from "@/lib/bazi/luck-pillars";
 import { SymbolicStar } from "@/lib/bazi/symbolic-stars";
-import { calculateElementStrength } from "@/lib/bazi/element-strength";
-import { determineYongShen } from "@/lib/bazi/yong-shen";
+import { analyzeYongShen } from "@/lib/bazi/yong-shen";
 import { getElement } from "@/lib/bazi/elements";
 import { tenGodAbbr } from "@/lib/bazi/ten-gods";
 import { pad2, polarityElementLabel } from "@/lib/bazi/civil-display";
@@ -307,8 +306,7 @@ export function BaziChart({ chart }: { chart: BaziFullChart }) {
   const [showLuck, setShowLuck] = useState(true);
   const [showYongShenCalc, setShowYongShenCalc] = useState(false);
 
-  const strength = useMemo(() => calculateElementStrength(chart), [chart]);
-  const yongShen = useMemo(() => determineYongShen(strength, chart.month.branch), [strength, chart.month.branch]);
+  const { strength, yongShen } = useMemo(() => analyzeYongShen(chart), [chart]);
   
   const dragScroll = useDragScroll();
 
@@ -344,6 +342,14 @@ export function BaziChart({ chart }: { chart: BaziFullChart }) {
               Kỵ Thần: <strong className="text-cinnabar">{yongShen.kyThan.join(", ") || "-"}</strong>
             </div>
 
+            {yongShen.confidence === "chưa kết luận" && (
+              <div className="text-sm text-cinnabar bg-cinnabar/10 p-2 rounded border border-cinnabar/20">
+                ⚠ Chưa kết luận — Dụng Thần trên chỉ để tham khảo.
+                {yongShen.stability?.alternatives.length
+                  ? ` Phương án khác: ${yongShen.stability.alternatives.map((a) => a.join(", ")).join(" hoặc ")}.`
+                  : " Xem lý do trong phần cách tính."}
+              </div>
+            )}
             {yongShen.confidence === "cần cân nhắc" && (
               <div className="text-sm text-gold/80 bg-gold/10 p-2 rounded border border-gold/20">
                 {yongShen.method === "thong-quan"

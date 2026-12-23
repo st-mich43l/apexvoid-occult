@@ -63,7 +63,7 @@ export interface BaziConventions {
 
   /**
    * Phương pháp luận Dụng / Hỷ / Kỵ Thần (nhãn phái ưu tiên khi ghi metadata).
-   * Pipeline thực tế: Chuyên Vượng → Thông Quan → Phù Ức (/ Điều Hậu).
+   * Pipeline thực tế: Chuyên Vượng → Phù Ức → (trung hòa) Thông Quan → Điều Hậu.
    * - "phu-uc": Phù Ức (Cân bằng Nhật Chủ)
    * - "dieu-hau": Điều Hậu (Hàn Noãn)
    * - "thong-quan": Thông Quan
@@ -104,6 +104,22 @@ export interface BaziConventions {
    * Default: "nominal"
    */
   annualAgeMethod: "nominal" | "chronological";
+
+  /**
+   * Dải «trung hòa» của Nhật Chủ, theo % trợ lực (Tỷ Kiếp + Ấn).
+   * Tâm 45 là trung vị của 6.000 lá ngẫu nhiên (1940–2010); trợ lực chỉ gồm 2/5 hành
+   * cộng chính Can ngày, nên 50 không phải điểm giữa. Độ rộng ±5 là heuristic, cần thầy duyệt.
+   */
+  strengthBand: { weakBelow: number; strongAbove: number };
+
+  /**
+   * Dấu hiệu Tòng: trợ lực thấp hơn ngưỡng này và Nhật Chủ không thông căn.
+   * Engine chỉ báo «chưa kết luận», không tự lập cục Tòng.
+   */
+  followMaxPct: number;
+
+  /** Độ lệch thử trên từng trọng số khi kiểm tra độ ổn định của Dụng Thần (0.2 = ±20%). */
+  stabilityDelta: number;
 
   /**
    * Trọng số tính điểm Ngũ Hành.
@@ -148,6 +164,9 @@ export const DEFAULT_CONVENTIONS: BaziConventions = {
   },
   lifePalaceMonth: "zhongQi",
   annualAgeMethod: "nominal",
+  strengthBand: { weakBelow: 40, strongAbove: 50 },
+  followMaxPct: 25,
+  stabilityDelta: 0.2,
   elementWeights: {
     heavenlyStem: 1.0,
     hiddenStems: {
