@@ -27,6 +27,8 @@
 
 ### Sửa Lỗi (Fixed)
 
+- **Tử Vi**: Lá số Nam Phái an Hỏa Tinh, Linh Tinh đúng chiều cho Âm Nam và Dương Nữ, và an Giải Thần đồng cung Phượng Các theo tuổi. Điểm và luận giải của những lá số này có thể thay đổi.
+
 - **Tử Vi**: Lá số Nam Phái an vòng Bác Sĩ theo chiều nghịch cho Âm Nam và Dương Nữ. Các sao Lực Sĩ, Thanh Long, Tiểu Hao, Đại Hao, Phục Binh... của những lá số này đổi cung.
 
 - **Tử Vi**, **Bát Tự (Tứ Trụ)**: Sửa ngày âm lịch bị lệch ở khoảng 1,8% ngày sinh từ 1950 đến 2026, ví dụ Tết Đinh Hợi 2007 nay đúng ngày 17/2. Lá số Tử Vi của các ngày sinh này sẽ thay đổi.

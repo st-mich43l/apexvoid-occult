@@ -104,7 +104,7 @@ const STAR_ELEMENTS: Record<string, string> = {
 const YANG_STEMS = ["Giáp","Bính","Mậu","Canh","Nhâm"];
 const MONTH_STARS: Array<[string, string, number, string]> = [
   ["Thiên Hình","Dậu",1,"harm"], ["Thiên Riêu","Sửu",1,"romance"], ["Thiên Y","Sửu",1,"helper"],
-  ["Thiên Giải","Thân",1,"helper"], ["Địa Giải","Mùi",1,"helper"], ["Giải Thần","Sửu",1,"helper"]
+  ["Thiên Giải","Thân",1,"helper"], ["Địa Giải","Mùi",1,"helper"]
 ];
 const HOUR_STARS: Array<[string, string, number, string]> = [
   ["Địa Không","Hợi",-1,"harm"], ["Địa Kiếp","Hợi",1,"harm"], ["Thai Phụ","Ngọ",1,"helper"],
@@ -196,8 +196,10 @@ function addYearBranchStars(palaces: Palace[], yearBranch: string, source = "nat
   addStar(palaces, getPhaToaiIndex(yearBranch), "Phá Toái", "harm");
 }
 
-// An Hỏa Tinh / Linh Tinh theo năm sinh và giờ sinh (Nam Phái)
-function addHoaLinhStars(palaces: Palace[], yearBranch: string, hourIndex: number): void {
+// An Hỏa Tinh / Linh Tinh theo năm sinh và giờ sinh (Nam Phái).
+// Dương Nam Âm Nữ: Hỏa thuận, Linh nghịch. Âm Nam Dương Nữ: Hỏa nghịch, Linh thuận.
+// Nguồn: Vân Đằng Thái Thứ Lang, Tử Vi Đẩu Số Tân Biên, mục 8.6.3, tr. 10–11 (bản chép điện tử).
+function addHoaLinhStars(palaces: Palace[], yearBranch: string, hourIndex: number, directionSign: 1 | -1): void {
   const hoaStart = (["Dần","Ngọ","Tuất"].includes(yearBranch)) ? BRANCHES.indexOf("Sửu")
                  : (["Thân","Tý","Thìn"].includes(yearBranch)) ? BRANCHES.indexOf("Dần")
                  : (["Tỵ","Dậu","Sửu"].includes(yearBranch)) ? BRANCHES.indexOf("Mão")
@@ -205,16 +207,18 @@ function addHoaLinhStars(palaces: Palace[], yearBranch: string, hourIndex: numbe
   // Linh Tinh: Dần-Ngọ-Tuất khởi Mão; ba nhóm còn lại đều khởi Tuất
   const linhStart = (["Dần","Ngọ","Tuất"].includes(yearBranch)) ? BRANCHES.indexOf("Mão")
                   : BRANCHES.indexOf("Tuất");
-  addStar(palaces, hoaStart + hourIndex, "Hỏa Tinh", "harm");
-  addStar(palaces, linhStart - hourIndex, "Linh Tinh", "harm"); // Linh đi nghịch giờ
+  addStar(palaces, hoaStart + hourIndex * directionSign, "Hỏa Tinh", "harm");
+  addStar(palaces, linhStart - hourIndex * directionSign, "Linh Tinh", "harm");
 }
 
-function addMonthDayHourStars(palaces: Palace[], month: number, day: number, hourIndex: number): void {
+function addMonthDayHourStars(palaces: Palace[], yearBranch: string, month: number, day: number, hourIndex: number): void {
   addStar(palaces, BRANCHES.indexOf("Thìn") + month - 1, "Tả Phụ", "helper");
   addStar(palaces, BRANCHES.indexOf("Tuất") - (month - 1), "Hữu Bật", "helper");
   addStar(palaces, BRANCHES.indexOf("Tuất") - hourIndex, "Văn Xương", "helper");
   addStar(palaces, BRANCHES.indexOf("Thìn") + hourIndex, "Văn Khúc", "helper");
   MONTH_STARS.forEach(([name, start, direction, layer]) => addStar(palaces, BRANCHES.indexOf(start ?? "") + (month - 1) * (direction ?? 1), name ?? "", layer ?? ""));
+  // Giải Thần an theo chi năm, đồng cung Phượng Các: Tử Vi Đẩu Số Tân Biên, mục 8.18, tr. 13.
+  addStar(palaces, getPhuongCacIndex(yearBranch), "Giải Thần", "helper");
   HOUR_STARS.forEach(([name, start, direction, layer]) => addStar(palaces, BRANCHES.indexOf(start ?? "") + hourIndex * (direction ?? 1), name ?? "", layer ?? ""));
   addStar(palaces, BRANCHES.indexOf("Thìn") + month - 1 + day - 1, "Tam Thai", "helper");
   addStar(palaces, BRANCHES.indexOf("Tuất") - (month - 1) - (day - 1), "Bát Tọa", "helper");
@@ -373,8 +377,8 @@ function buildChartData(input: ZiweiCalculationInput): ChartData {
   const annualFlow = assignAnnualFlow(palaces, annual.branch, month, day, lunar.leap, hourIndex, monthStartIndex, annual.stem);
   if(smallLimit.palace) smallLimit.palace.isAnnualPalace = true;
 
-  addMonthDayHourStars(palaces, month, day, hourIndex);
-  addHoaLinhStars(palaces, yearBranch, hourIndex);
+  addMonthDayHourStars(palaces, yearBranch, month, day, hourIndex);
+  addHoaLinhStars(palaces, yearBranch, hourIndex, directionSign);
   addStemStars(palaces, yearStem);
   addLuGroup(palaces, yearStem, "natal", directionSign);
   addYearBranchStars(palaces, yearBranch);

@@ -91,9 +91,10 @@ describe("school boundaries — Canh Khôi / Việt (SCHOOL_POLICY)", () => {
 });
 
 describe("school boundaries — Linh Tinh direction (SCHOOL_ALGORITHM)", () => {
-  it("same input yields Nam Sửu vs TC Mùi for Linh Tinh", () => {
-    const nam = getEngine("nam-phai")!.calculate(FIXTURE_2013_DAU);
-    const tc = getEngine("trung-chau")!.calculate(FIXTURE_2013_DAU);
+  it("Âm Nữ: Nam Phái goes backward to Sửu, Trung Châu forward to Mùi", () => {
+    const amNu: BirthInput = { ...FIXTURE_2013_DAU, gender: "female" };
+    const nam = getEngine("nam-phai")!.calculate(amNu);
+    const tc = getEngine("trung-chau")!.calculate(amNu);
     expect(natalStarBranch(nam, "Linh Tinh")).toBe("Sửu");
     expect(natalStarBranch(tc, "Linh Tinh")).toBe("Mùi");
   });
@@ -110,6 +111,37 @@ describe("Bác Sĩ direction — same rule in both schools", () => {
     expect(natalStarBranch(tc, "Bác Sĩ")).toBe("Tý");
     expect(natalStarBranch(tc, "Lực Sĩ")).toBe("Hợi");
   });
+});
+
+describe("Hỏa Tinh / Linh Tinh — Nam Phái, all four polarity/gender cases", () => {
+  // Bính Dần (1986): Hỏa khởi Sửu, Linh khởi Mão. Ất Hợi (1995): Hỏa khởi Dậu, Linh khởi Tuất.
+  // Giờ Thìn = đếm 4 cung. Vị trí suy tay từ quy tắc, không lấy từ engine.
+  it.each([
+    ["Dương Nam", "15/06/1986", "male", "Tỵ", "Hợi"],
+    ["Dương Nữ", "15/06/1986", "female", "Dậu", "Mùi"],
+    ["Âm Nam", "15/06/1995", "male", "Tỵ", "Dần"],
+    ["Âm Nữ", "15/06/1995", "female", "Sửu", "Ngọ"],
+  ] as const)("%s", (_label, solarDate, gender, hoa, linh) => {
+    const chart = getEngine("nam-phai")!.calculate({
+      solarDate, gender, birthHour: "Thìn", timezone: "7", annualYear: "2026", flowBase: "luu-nien",
+    });
+    expect(natalStarBranch(chart, "Hỏa Tinh")).toBe(hoa);
+    expect(natalStarBranch(chart, "Linh Tinh")).toBe(linh);
+  });
+});
+
+describe("Giải Thần — Nam Phái, theo chi năm, đồng cung Phượng Các", () => {
+  it.each([["Tý", 1984, "Tuất"], ["Sửu", 1985, "Dậu"], ["Dần", 1986, "Thân"], ["Hợi", 1995, "Hợi"]] as const)(
+    "tuổi %s", (_branch, year, expected) => {
+      for (const month of [3, 6, 9]) { // đổi tháng không làm đổi cung
+        const chart = getEngine("nam-phai")!.calculate({
+          solarDate: `15/${month}/${year}`, gender: "male", birthHour: "Ngọ", timezone: "7", annualYear: "2026", flowBase: "luu-nien",
+        });
+        expect(natalStarBranch(chart, "Giải Thần")).toBe(expected);
+        expect(natalStarBranch(chart, "Phượng Các")).toBe(expected);
+      }
+    },
+  );
 });
 
 describe("Bác Sĩ ring — Nam Phái, all four polarity/gender cases", () => {

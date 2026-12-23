@@ -30,6 +30,43 @@ function maskBacSiRing(value: unknown): unknown {
   );
 }
 
+/**
+ * Bỏ các sao được phép đổi cung. Dời sao làm lệch chỉ số trong đường dẫn $ref tới sao khác,
+ * nên $ref tới một sao được thay bằng cung chứa nó và tên sao.
+ */
+const withoutStars = (names: string[]) => (output: unknown): unknown => {
+  const starRef = /^(.*\.stars)\[(\d+)\]$/;
+  const lookup = (path: string): unknown =>
+    [...path.matchAll(/\.([A-Za-z]+)|\[(\d+)\]/g)].reduce<unknown>(
+      (node, [, key, index]) => (node as Record<string, unknown>)[key ?? index!],
+      output,
+    );
+  const visit = (value: unknown): unknown => {
+    if (Array.isArray(value)) {
+      return value.filter((item) => !names.includes((item as { name?: string } | null)?.name ?? "")).map(visit);
+    }
+    if (value === null || typeof value !== "object") return value;
+    const ref = (value as { $ref?: string }).$ref;
+    const match = ref ? starRef.exec(ref) : null;
+    if (match) return { $ref: match[1], star: (lookup(ref!) as { name: string }).name };
+    return Object.fromEntries(Object.entries(value).map(([key, v]) => [key, visit(v)]));
+  };
+  return visit(output);
+};
+
+/** Có sao nào trong danh sách đổi cung không. */
+const starsMoved = (names: string[]) => (before: unknown, after: unknown): boolean => {
+  const placed = (output: unknown) =>
+    JSON.stringify(
+      (output as { palaces: Array<{ stars: Array<{ name: string }> }> }).palaces.map((palace) =>
+        names.filter((name) => palace.stars.some((star) => star.name === name)),
+      ),
+    );
+  return placed(before) !== placed(after);
+};
+
+const NAM_PHAI_STARS = ["Hỏa Tinh", "Linh Tinh", "Giải Thần"];
+
 const APPROVED: ApprovedChange[] = [
   {
     // Nguồn: Hồ Ngọc Đức, "Thuật toán tính âm lịch" + scripts/core-reference/lunar-months.json.
@@ -37,6 +74,13 @@ const APPROVED: ApprovedChange[] = [
     schools: ["nam-phai", "trung-chau"],
     applies: (before, after) => lunarOf(before) !== lunarOf(after),
     strip: () => null, // ngày âm đổi thì cả lá số an lại
+  },
+  {
+    // Nguồn: Tử Vi Đẩu Số Tân Biên, mục 8.6.3 (tr. 10–11) và 8.18 (tr. 13).
+    reason: "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
+    schools: ["nam-phai"],
+    applies: starsMoved(NAM_PHAI_STARS),
+    strip: withoutStars(NAM_PHAI_STARS),
   },
   {
     // Nguồn: Tử Vi Đẩu Số Tân Biên, mục 8.4, tr. 9–10.

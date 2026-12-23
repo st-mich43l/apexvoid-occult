@@ -556,10 +556,10 @@
       "breakdown": {
         "annualBaseline": 56.1,
         "palace": {
-          "raw": -25,
-          "capped": -25,
+          "raw": -15,
+          "capped": -15,
           "dauQuanMultiplier": 1,
-          "amplified": -25
+          "amplified": -15
         },
         "transformations": {
           "contributions": [
@@ -591,13 +591,13 @@
           "collisionPolicyApplied": false,
           "finalDelta": -15.125
         },
-        "localActivation": -40.125,
+        "localActivation": -30.125,
         "annualEnvelope": {
           "radius": 30,
           "floor": 26.1,
           "ceiling": 86.1
         },
-        "rawMonthlyScore": 15.975000000000001,
+        "rawMonthlyScore": 25.975,
         "finalMonthlyScore": 26.1,
         "clippedByAnnualFloor": true,
         "clippedByAnnualCeiling": false
@@ -679,10 +679,10 @@
       "breakdown": {
         "annualBaseline": 56.1,
         "palace": {
-          "raw": 25,
-          "capped": 25,
+          "raw": 15,
+          "capped": 15,
           "dauQuanMultiplier": 1,
-          "amplified": 25
+          "amplified": 15
         },
         "transformations": {
           "contributions": [
@@ -723,13 +723,13 @@
           "collisionPolicyApplied": false,
           "finalDelta": 34.75
         },
-        "localActivation": 59.75,
+        "localActivation": 49.75,
         "annualEnvelope": {
           "radius": 30,
           "floor": 26.1,
           "ceiling": 86.1
         },
-        "rawMonthlyScore": 115.85,
+        "rawMonthlyScore": 105.85,
         "finalMonthlyScore": 86.1,
         "clippedByAnnualFloor": false,
         "clippedByAnnualCeiling": true
