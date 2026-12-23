@@ -66,6 +66,7 @@ const starsMoved = (names: string[]) => (before: unknown, after: unknown): boole
 };
 
 const NAM_PHAI_STARS = ["Hỏa Tinh", "Linh Tinh", "Giải Thần"];
+const TRUNG_CHAU_STARS = ["Thiên Quý", "Thiên Sứ", "Thiên Thương"];
 
 const APPROVED: ApprovedChange[] = [
   {
@@ -81,6 +82,13 @@ const APPROVED: ApprovedChange[] = [
     schools: ["nam-phai"],
     applies: starsMoved(NAM_PHAI_STARS),
     strip: withoutStars(NAM_PHAI_STARS),
+  },
+  {
+    // Nguồn: Vương Đình Chi, Trung Châu phái sơ cấp giảng nghĩa, An tinh khẩu quyết, mục 33 và 35.
+    reason: "Trung Châu: Thiên Quý đếm thuận; Thiên Sứ, Thiên Thương hoán vị với Âm Nam, Dương Nữ.",
+    schools: ["trung-chau"],
+    applies: starsMoved(TRUNG_CHAU_STARS),
+    strip: withoutStars(TRUNG_CHAU_STARS),
   },
   {
     // Nguồn: Tử Vi Đẩu Số Tân Biên, mục 8.4, tr. 9–10.

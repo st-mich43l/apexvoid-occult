@@ -144,6 +144,37 @@ describe("Giải Thần — Nam Phái, theo chi năm, đồng cung Phượng Cá
   );
 });
 
+describe("Trung Châu — Thiên Quý, Thiên Thương, Thiên Sứ", () => {
+  const calc = (school: "nam-phai" | "trung-chau", solarDate: string, gender: "male" | "female") =>
+    getEngine(school)!.calculate({
+      solarDate, gender, birthHour: "Thìn", timezone: "7", annualYear: "2026", flowBase: "luu-nien",
+    });
+
+  it("Thiên Quý counts forward from Văn Khúc, then one palace back", () => {
+    // 15/06/1986 = 9/5 Bính Dần. Giờ Thìn: Văn Khúc tại Thân; thuận 8 cung tới Thìn, lùi một tới Mão.
+    const chart = calc("trung-chau", "15/06/1986", "male");
+    expect(chart.lunar.day).toBe(9);
+    expect(natalStarBranch(chart, "Văn Khúc")).toBe("Thân");
+    expect(natalStarBranch(chart, "Thiên Quý")).toBe("Mão");
+    // Nam Phái đếm nghịch: Thân lùi 8 tới Tý, lùi thêm một cung ngược chiều đếm tới Sửu.
+    expect(natalStarBranch(calc("nam-phai", "15/06/1986", "male"), "Thiên Quý")).toBe("Sửu");
+  });
+
+  it.each([
+    ["Dương Nam", "15/06/1986", "male", "Nô Bộc", "Tật Ách"],
+    ["Dương Nữ", "15/06/1986", "female", "Tật Ách", "Nô Bộc"],
+    ["Âm Nam", "15/06/1995", "male", "Tật Ách", "Nô Bộc"],
+    ["Âm Nữ", "15/06/1995", "female", "Nô Bộc", "Tật Ách"],
+  ] as const)("%s: Thiên Thương and Thiên Sứ", (_label, solarDate, gender, thuong, su) => {
+    const palaceOf = (school: "nam-phai" | "trung-chau", star: string) =>
+      calc(school, solarDate, gender).palaces.find((palace) => palace.stars?.some(({ name }) => name === star))?.name;
+    expect(palaceOf("trung-chau", "Thiên Thương")).toBe(thuong);
+    expect(palaceOf("trung-chau", "Thiên Sứ")).toBe(su);
+    expect(palaceOf("nam-phai", "Thiên Thương")).toBe("Nô Bộc");
+    expect(palaceOf("nam-phai", "Thiên Sứ")).toBe("Tật Ách");
+  });
+});
+
 describe("Bác Sĩ ring — Nam Phái, all four polarity/gender cases", () => {
   // Giáp (1984) Lộc Tồn tại Dần, Ất (1985) tại Mão. Vị trí suy tay từ quy tắc, không lấy từ engine.
   it.each([

@@ -153,5 +153,5 @@ export const VARIANT_STARS: Record<School, string[]> = {
 /** Phát hiện còn mở: mỗi lần sửa một quy tắc thì xóa khỏi đây, không thêm vào để cho xanh. */
 export const OPEN_STARS: Record<School, string[]> = {
   "nam-phai": [],
-  "trung-chau": ["Thiên Quý", "Thiên Sứ", "Thiên Thương"],
+  "trung-chau": [],
 };
