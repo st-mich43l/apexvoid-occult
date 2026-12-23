@@ -3,7 +3,7 @@ import { DEFAULT_CONVENTIONS } from "./conventions";
 import { generateBaziChart } from "./bazi-engine";
 import { calculateElementStrength, ElementStrength } from "./element-strength";
 import { Element } from "./elements";
-import { determineYongShen } from "./yong-shen";
+import { analyzeYongShen, determineYongShen } from "./yong-shen";
 
 test("YongShen PhuUc logic", () => {
   const chart = generateBaziChart(new Date("1990-01-01T12:00:00Z"), 105.8, 420, "M");
@@ -104,7 +104,7 @@ test("Chuyên Vượng: hành Nhật Chủ áp đảo, hành khắc yếu → th
 
   expect(result.method).toBe("chuyen-vuong");
   expect(result.methodLabel).toBe("Pháp Chuyên Vượng");
-  expect(result.dungThan).toEqual(["Mộc", "Thủy"]);
+  expect(result.dungThan).toEqual(["Hỏa", "Mộc"]);
   expect(result.kyThan).toContain("Kim");
   expect(result.pipelineNotes.some((n) => n.includes("Chuyên Vượng: khớp"))).toBe(true);
 });
@@ -141,4 +141,46 @@ test("Tắt cửa Chuyên Vượng / Thông Quan qua conventions → về Phù �
   };
   const result = determineYongShen(strength, "Dần", cfg);
   expect(result.method).toBe("phu-uc");
+});
+
+test("Nhật Chủ đã lệch rõ thì không để Thông Quan chen trước Phù Ức", () => {
+  const result = determineYongShen(
+    mockStrength("nhược", 27, { Mộc: 28, Hỏa: 12, Thổ: 30, Kim: 15, Thủy: 15 }, "Hỏa"),
+    "Thìn",
+  );
+  expect(result.method).toBe("phu-uc");
+  expect(result.dungThan).toEqual(["Mộc"]);
+});
+
+test("Vượng do Ấn nhiều thì xét Tài trước, do Tỷ Kiếp thì xét Thực Thương trước", () => {
+  const seal = determineYongShen(mockStrength("vượng", 60, { Mộc: 20, Thủy: 40, Hỏa: 15, Thổ: 15, Kim: 10 }), "Tý");
+  expect(seal.dungThan).toEqual(["Thổ", "Hỏa"]);
+  const peer = determineYongShen(mockStrength("vượng", 60, { Mộc: 40, Thủy: 20, Hỏa: 13, Thổ: 12, Kim: 15 }), "Dần");
+  expect(peer.dungThan).toEqual(["Hỏa", "Thổ"]);
+});
+
+test("Trung hòa có Can ngày thì tra bảng Can × tháng; ô hai nguồn bất đồng thì chưa kết luận", () => {
+  const even = { Mộc: 20, Hỏa: 20, Thổ: 20, Kim: 20, Thủy: 20 };
+  const agreed = determineYongShen({ ...mockStrength("trung hòa", 45, even), dayMasterStem: "Giáp" }, "Dần");
+  expect(agreed.dungThan).toEqual(["Hỏa"]);
+  expect(agreed.hyThan).toEqual(["Thủy"]);
+  const disputed = determineYongShen({ ...mockStrength("trung hòa", 45, even), dayMasterStem: "Giáp" }, "Thân");
+  expect(disputed.dungThan).toEqual(["Kim", "Hỏa"]);
+  expect(disputed.confidence).toBe("chưa kết luận");
+});
+
+test("analyzeYongShen: đổi trọng số làm đổi Dụng Thần thì phải báo chưa kết luận", () => {
+  let unstable = 0;
+  for (let i = 0; i < 60; i++) {
+    const chart = generateBaziChart(new Date(Date.UTC(1980, 0, 1 + i * 37, (i * 5) % 24)), 105.8, 420, "M");
+    const { yongShen } = analyzeYongShen(chart);
+    const { agree, total, alternatives } = yongShen.stability!;
+    expect(total).toBe(8);
+    expect(alternatives.length > 0).toBe(agree < total);
+    if (agree < total) {
+      unstable++;
+      expect(yongShen.confidence).toBe("chưa kết luận");
+    }
+  }
+  expect(unstable).toBeGreaterThan(0);
 });

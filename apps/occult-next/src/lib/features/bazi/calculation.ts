@@ -3,8 +3,8 @@ import { getLuckPillars } from '@/lib/bazi/luck-pillars';
 import { splitBirthInterval } from '@/lib/bazi/birth-time';
 import { gregorianLuckIntervals, type LuckInterval } from '@/lib/bazi/luck-intervals';
 import { generateBaziChart, type BaziFullChart } from '@/lib/bazi/bazi-engine';
-import { calculateElementStrength, type ElementStrength } from '@/lib/bazi/element-strength';
-import { determineYongShen, type YongShenResult } from '@/lib/bazi/yong-shen';
+import type { ElementStrength } from '@/lib/bazi/element-strength';
+import { analyzeYongShen, type YongShenResult } from '@/lib/bazi/yong-shen';
 import { DEFAULT_CONVENTIONS } from '@/lib/bazi/conventions';
 import { DEFAULT_MANUAL_LONGITUDE } from '@/lib/bazi/provinces';
 import { daysInUtcMonth } from '@/lib/bazi/form-datetime';
@@ -42,8 +42,7 @@ export function calculateProfile(profile: BaziProfile): BaziSnapshot {
   const offset = offsetMinutes(validated);
   const longitude = validated.longitude ?? DEFAULT_MANUAL_LONGITUDE;
   const chart = generateBaziChart(instant, longitude, offset, validated.gender, DEFAULT_CONVENTIONS);
-  const strength = calculateElementStrength(chart, DEFAULT_CONVENTIONS);
-  const yongShen = determineYongShen(strength, chart.month.branch, DEFAULT_CONVENTIONS);
+  const { strength, yongShen } = analyzeYongShen(chart, DEFAULT_CONVENTIONS);
   const approximate = validated.exactTime === undefined;
   const birthRange: [Date, Date] | null = approximate
     ? [new Date(+instant - 3_600_000), new Date(+instant + 3_600_000)]

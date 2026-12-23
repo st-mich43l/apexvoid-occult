@@ -9,11 +9,24 @@ interface ElementStrengthBreakdownItem {
   reason: string; // Diễn giải: "1.0 (Bản khí) * 2.0 (Nguyệt Lệnh) * 1.2 (Trụ Tháng)"
 }
 
+interface DayMasterSupport {
+  /** Đắc lệnh: bản khí chi tháng cùng hành hoặc sinh Nhật Chủ. */
+  season: boolean;
+  /** Đắc địa: các trụ có Tàng Can cùng hành Nhật Chủ (thông căn). */
+  roots: string[];
+  /** Đắc thế: số Can năm, tháng, giờ cùng hành hoặc sinh Nhật Chủ (0–3). */
+  stems: number;
+}
+
 export interface ElementStrength {
   method: string;
   scores: Record<Element, number>;
   normalized: Record<Element, number>; // Phần trăm
   dayMasterElement: Element;
+  /** Can ngày — cần cho bảng Điều Hậu theo Can × tháng. */
+  dayMasterStem?: string;
+  /** Ba căn cứ cổ điển của vượng nhược, tách riêng để đối chiếu với điểm số. */
+  support?: DayMasterSupport;
   dayMasterStrength: { 
     score: number; 
     verdict: "vượng" | "trung hòa" | "nhược"; 
@@ -122,22 +135,31 @@ export function calculateElementStrength(
   const dmPercentage = totalScore > 0 ? (dmScore / totalScore) * 100 : 0;
   let verdict: "vượng" | "trung hòa" | "nhược" = "trung hòa";
   
-  if (dmPercentage < 40) {
+  if (dmPercentage < conventions.strengthBand.weakBelow) {
     verdict = "nhược";
-  } else if (dmPercentage > 60) {
+  } else if (dmPercentage > conventions.strengthBand.strongAbove) {
     verdict = "vượng";
   }
 
+  const helps = (stem: string) => [dayMasterElement, sealElement].includes(getElement(stem));
+  const support: DayMasterSupport = {
+    season: chart.details.month.hiddenStems.some(h => h.type === "Bản khí" && helps(h.stem)),
+    roots: pillars.filter(p => p.detail.hiddenStems.some(h => getElement(h.stem) === dayMasterElement)).map(p => p.name),
+    stems: pillars.filter(p => p.key !== "day" && helps(p.detail.pillar.stem)).length,
+  };
+
   return {
-    method: "weighted-hidden-stems-v1",
+    method: "weighted-hidden-stems-v2",
     scores,
     normalized,
     dayMasterElement,
+    dayMasterStem: chart.day.stem,
+    support,
     dayMasterStrength: {
       score: parseFloat(dmScore.toFixed(2)),
       scorePercentage: parseFloat(dmPercentage.toFixed(1)),
       verdict,
-      threshold: 50 // Threshold tham chiếu
+      threshold: (conventions.strengthBand.weakBelow + conventions.strengthBand.strongAbove) / 2
     },
     breakdown
   };

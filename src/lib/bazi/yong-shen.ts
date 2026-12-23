@@ -1,9 +1,12 @@
 import { type BaziConventions, DEFAULT_CONVENTIONS } from "./conventions";
-import type { ElementStrength } from "./element-strength";
+import type { BaziFullChart } from "./bazi-engine";
+import { calculateElementStrength, type ElementStrength } from "./element-strength";
+import { getMonthClimate } from "./month-climate";
 import { normalizeEarthlyBranch } from "../calendar/domain-tokens";
 import {
   type Element,
   ELEMENTS,
+  getElement,
   getGeneratedByElement,
   getGeneratingElement,
   getOvercomeByElement,
@@ -30,7 +33,10 @@ export interface YongShenResult {
   hyThan: Element[];
   kyThan: Element[];
   reasoning: string[];
-  confidence: "rõ ràng" | "cần cân nhắc";
+  /** "chưa kết luận": đổi trọng số trong biên cho phép là Dụng Thần đổi, có dấu hiệu Tòng, hoặc nguồn bất đồng. */
+  confidence: "rõ ràng" | "cần cân nhắc" | "chưa kết luận";
+  /** Kết quả thử lệch trọng số (chỉ có khi gọi qua `analyzeYongShen`). */
+  stability?: { agree: number; total: number; alternatives: Element[][] };
   /** Các cửa đã xét trong pipeline (để minh bạch UI). */
   pipelineNotes: string[];
 }
@@ -57,21 +63,25 @@ export function determineYongShen(
     pipelineNotes.push("Cửa Chuyên Vượng: không khớp.");
   }
 
-  if (cfg.thongQuanEnabled) {
+  const verdict = strength.dayMasterStrength.verdict;
+  if (cfg.thongQuanEnabled && verdict === "trung hòa") {
     const thong = tryThongQuan(strength, cfg);
     if (thong) {
       return {
         ...thong,
         pipelineNotes: [
           ...pipelineNotes,
+          "Cửa Phù Ức: Nhật Chủ trung hòa, không kết luận.",
           "Cửa Thông Quan: khớp — dừng pipeline (cầu nối hai hành đối địch).",
         ],
       };
     }
     pipelineNotes.push("Cửa Thông Quan: không khớp.");
+  } else if (cfg.thongQuanEnabled) {
+    pipelineNotes.push("Cửa Thông Quan: không xét vì Nhật Chủ đã lệch rõ về vượng hoặc nhược.");
   }
 
-  const base = determineYongShenPhuUc(strength, monthBranch);
+  const base = determineYongShenPhuUc(strength, monthBranch, conventions);
   return {
     ...base,
     pipelineNotes: [
@@ -81,23 +91,89 @@ export function determineYongShen(
   };
 }
 
+/** Các bộ trọng số lệch ±delta, mỗi lần chỉ đổi một trọng số. */
+function weightVariants(conventions: BaziConventions): BaziConventions[] {
+  const w = conventions.elementWeights;
+  return [1 - conventions.stabilityDelta, 1 + conventions.stabilityDelta].flatMap((k) => [
+    { ...w, heavenlyStem: w.heavenlyStem * k },
+    { ...w, monthBranchMultiplier: w.monthBranchMultiplier * k },
+    { ...w, hiddenStems: { ...w.hiddenStems, "Trung khí": w.hiddenStems["Trung khí"] * k } },
+    { ...w, hiddenStems: { ...w.hiddenStems, "Dư khí": w.hiddenStems["Dư khí"] * k } },
+  ]).map((elementWeights) => ({ ...conventions, elementWeights }));
+}
+
+const keyOf = (elements: Element[]) => [...elements].sort().join("+");
+
+/**
+ * Điểm vào chính: tính vượng nhược, lấy Dụng Thần, rồi thử lại với từng trọng số
+ * lệch ±20%. Trọng số là heuristic, nên kết quả đổi theo chúng thì chưa phải kết luận.
+ */
+export function analyzeYongShen(
+  chart: BaziFullChart,
+  conventions: BaziConventions = DEFAULT_CONVENTIONS,
+): { strength: ElementStrength; yongShen: YongShenResult } {
+  const strength = calculateElementStrength(chart, conventions);
+  const base = determineYongShen(strength, chart.month.branch, conventions);
+  const results = weightVariants(conventions).map((variant) =>
+    determineYongShen(calculateElementStrength(chart, variant), chart.month.branch, variant),
+  );
+  const changed = results.filter((r) => keyOf(r.dungThan) !== keyOf(base.dungThan));
+  const alternatives = [...new Map(changed.map((r) => [keyOf(r.dungThan), r.dungThan])).values()];
+  const stability = { agree: results.length - changed.length, total: results.length, alternatives };
+  if (changed.length === 0) return { strength, yongShen: { ...base, stability } };
+
+  const pct = Math.round(conventions.stabilityDelta * 100);
+  return {
+    strength,
+    yongShen: {
+      ...base,
+      stability,
+      confidence: "chưa kết luận",
+      reasoning: [
+        ...base.reasoning,
+        `Chưa kết luận: khi đổi từng trọng số ±${pct}%, ${changed.length}/${results.length} lần thử cho Dụng Thần khác (${alternatives.map((a) => a.join(", ")).join(" hoặc ")}).`,
+      ],
+    },
+  };
+}
+
 /** Canonical Bát Tự branches (Tị, not Zi Wei Tỵ). */
 const WINTER_BRANCHES = new Set(["Hợi", "Tý", "Sửu"]);
 const SUMMER_BRANCHES = new Set(["Tị", "Ngọ", "Mùi"]);
 
 /**
  * Điều Hậu (Hàn Noãn) — tham chiếu khi Phù Ức không kết luận (trung hòa).
- * Đông → Hỏa, Hạ → Thủy. Xuân/Thu: chưa có bảng Can×tháng đáng tin → liệt kê cả hai.
+ * Ưu tiên bảng Can × tháng của *Cùng Thông Bảo Giám*. Khi thiếu Can ngày thì chỉ
+ * theo mùa: Đông → Hỏa, Hạ → Thủy, Xuân/Thu để trống vì không đủ dữ kiện.
  */
 function determineDieuHauFallback(
   monthBranch: string,
-): { dungThan: Element[]; reasoning: string[] } {
+  dayStem: string | undefined,
+): { dungThan: Element[]; hyThan: Element[]; reasoning: string[]; disputed: boolean } {
   // Normalize Zi Wei alias "Tỵ" → canonical "Tị" before season tables.
   const branch = normalizeEarthlyBranch(monthBranch) ?? monthBranch;
+  const cell = dayStem ? getMonthClimate(dayStem, branch) : null;
+  if (cell) {
+    const first = getElement(cell.stems[0]!);
+    const other = cell.disputedFirst ? getElement(cell.disputedFirst) : null;
+    const dungThan = other ? [first, other] : [first];
+    const hyThan = [...new Set(cell.stems.slice(1).map(getElement))].filter((e) => !dungThan.includes(e));
+    return {
+      dungThan,
+      hyThan,
+      disputed: other !== null,
+      reasoning: [
+        `Điều Hậu (Cùng Thông Bảo Giám): ${dayStem} sinh tháng ${branch}, thứ tự Can cần dùng là ${cell.stems.join(", ")} — thiên về ${first}.`,
+        ...(other ? [`Hai bản đối chiếu không thống nhất ở ô này: toàn văn nêu ${cell.disputedFirst} (${other}) trước. Cần thầy xác nhận.`] : []),
+      ],
+    };
+  }
 
   if (WINTER_BRANCHES.has(branch)) {
     return {
       dungThan: ["Hỏa"],
+      hyThan: [],
+      disputed: false,
       reasoning: [
         `Điều Hậu: tháng sinh (chi ${branch}) thuộc mùa Đông, khí hậu hàn lạnh — tham chiếu thiên về Hỏa để sưởi ấm cục diện.`,
       ],
@@ -106,22 +182,24 @@ function determineDieuHauFallback(
   if (SUMMER_BRANCHES.has(branch)) {
     return {
       dungThan: ["Thủy"],
+      hyThan: [],
+      disputed: false,
       reasoning: [
         `Điều Hậu: tháng sinh (chi ${branch}) thuộc mùa Hạ, khí hậu viêm nhiệt — tham chiếu thiên về Thủy để giải nhiệt cục diện.`,
       ],
     };
   }
   return {
-    dungThan: ["Thủy", "Hỏa"],
-    reasoning: [
-      `Điều Hậu: tháng sinh (chi ${branch}) thuộc mùa Xuân/Thu. Quy tắc đầy đủ ở hai mùa này phụ thuộc chi tiết vào Can Nhật Chủ (khô/ẩm), hệ thống chưa có bảng đối chiếu đáng tin nên tạm liệt kê cả Thủy và Hỏa, cần thầy xác nhận quy tắc cụ thể.`,
-    ],
+    dungThan: [],
+    hyThan: [],
+    disputed: true,
+    reasoning: [`Điều Hậu: tháng ${branch} thuộc mùa Xuân/Thu, cần Can ngày mới tra được bảng; chưa kết luận.`],
   };
 }
 
 /**
  * Chuyên Vượng (專旺): một hành (đúng Nhật Chủ) áp đảo, hành khắc NC yếu —
- * thuận thế, không lấy hành khắc nghịch cục làm Dụng.
+ * thuận thế và tiết khí, không lấy hành khắc nghịch cục làm Dụng.
  * Heuristic đóng: % hành NC ≥ ngưỡng và % hành khắc NC ≤ trần.
  */
 function tryChuyenVuong(
@@ -138,13 +216,12 @@ function tryChuyenVuong(
 
   const generating = getGeneratedByElement(dm); // Ấn
   const generated = getGeneratingElement(dm); // Thực/Thương
-  const overcoming = getOvercomingElement(dm); // Tài
 
   const reasoning: string[] = [
     `Nhật Chủ là ${dm}; hành ${dm} chiếm ${dmPct}% lực ngũ hành, hành khắc Nhật Chủ (${counter}) chỉ ${counterPct}%.`,
-    "Theo pháp Chuyên Vượng: khí thế thiên về một phương — lấy thuận thế (đồng đảng / sinh trợ), không nghịch khắc cục.",
-    `Dụng Thần thiên về ${dm} (Tỷ/Kiếp) và ${generating} (Ấn).`,
-    `Hỷ Thần thiên về ${generated} (Thực/Thương — tiết khí thuận) và ${overcoming} (Tài —泄财 thuận thế; quy tắc Tài-as-Hỷ là heuristic kỹ thuật — cần thầy xác nhận).`,
+    "Theo pháp Chuyên Vượng: thế quá vượng nên tiết chứ không nên khắc (Trích Thiên Tủy Xiển Vi: «旺之極者，宜洩而不宜剋»).",
+    `Dụng Thần thiên về ${generated} (Thực/Thương — tiết khí thuận) và ${dm} (Tỷ/Kiếp — thuận thế).`,
+    `Hỷ Thần thiên về ${generating} (Ấn).`,
     `Kỵ Thần thiên về ${counter} (Quan/Sát — nghịch thế).`,
   ];
 
@@ -152,8 +229,8 @@ function tryChuyenVuong(
     method: "chuyen-vuong",
     methodLabel: "Pháp Chuyên Vượng",
     dayMasterVerdict: strength.dayMasterStrength.verdict,
-    dungThan: [dm, generating],
-    hyThan: [generated, overcoming],
+    dungThan: [generated, dm],
+    hyThan: [generating],
     kyThan: [counter],
     reasoning,
     confidence:
@@ -231,6 +308,7 @@ function tryThongQuan(
 function determineYongShenPhuUc(
   strength: ElementStrength,
   monthBranch: string,
+  conventions: BaziConventions,
 ): YongShenResult {
   const dm = strength.dayMasterElement;
   const verdict = strength.dayMasterStrength.verdict;
@@ -244,11 +322,17 @@ function determineYongShenPhuUc(
   reasoning.push(
     `Nhật Chủ là ${dm}, điểm số sinh trợ (Tỷ Kiếp + Ấn) đạt ${strength.dayMasterStrength.scorePercentage}%.`,
   );
+  const support = strength.support;
+  if (support) {
+    reasoning.push(
+      `Căn cứ: ${support.season ? "đắc lệnh" : "không đắc lệnh"}; ${support.roots.length ? `thông căn ở trụ ${support.roots.join(", ")}` : "không thông căn"}; ${support.stems}/3 Can còn lại sinh trợ.`,
+    );
+  }
 
   let dungThan: Element[] = [];
   let hyThan: Element[] = [];
   let kyThan: Element[] = [];
-  let confidence: "rõ ràng" | "cần cân nhắc" = "rõ ràng";
+  let confidence: YongShenResult["confidence"] = "rõ ràng";
 
   if (verdict === "nhược") {
     reasoning.push("Cục diện Nhật Chủ Nhược, cần sinh trợ (Phù) để cân bằng.");
@@ -262,7 +346,9 @@ function determineYongShenPhuUc(
     );
   } else if (verdict === "vượng") {
     reasoning.push("Cục diện Nhật Chủ Vượng, cần tiết chế (Ức) để cân bằng.");
-    dungThan = [generated, overcoming];
+    // Vượng do Ấn nhiều thì xét Tài trước (印多用財); do Tỷ Kiếp thì xét Thực Thương trước.
+    const sealHeavy = (strength.normalized[generating] ?? 0) > (strength.normalized[dm] ?? 0);
+    dungThan = sealHeavy ? [overcoming, generated] : [generated, overcoming];
     hyThan = [overcomeBy];
     kyThan = [generating, dm];
     reasoning.push(
@@ -279,16 +365,23 @@ function determineYongShenPhuUc(
     );
     confidence = "cần cân nhắc";
 
-    const dieuHau = determineDieuHauFallback(monthBranch);
+    const dieuHau = determineDieuHauFallback(monthBranch, strength.dayMasterStem);
     dungThan = dieuHau.dungThan;
+    hyThan = dieuHau.hyThan;
+    if (dieuHau.disputed) confidence = "chưa kết luận";
     reasoning.push(...dieuHau.reasoning);
   }
 
   const p = strength.dayMasterStrength.scorePercentage;
-  if ((p >= 35 && p < 45) || (p > 55 && p <= 65)) {
+  const { weakBelow, strongAbove } = conventions.strengthBand;
+  if (verdict !== "trung hòa" && Math.min(Math.abs(p - weakBelow), Math.abs(p - strongAbove)) < 5) {
     confidence = "cần cân nhắc";
+    reasoning.push(`Lưu ý: tỷ lệ ${p}% gần dải trung hòa (${weakBelow}–${strongAbove}%), cần cân nhắc kỹ lưỡng.`);
+  }
+  if (support && support.roots.length === 0 && p <= conventions.followMaxPct) {
+    confidence = "chưa kết luận";
     reasoning.push(
-      `Lưu ý: Tỷ lệ ${p}% khá gần ngưỡng trung hòa (40-60%), cần cân nhắc kỹ lưỡng.`,
+      `Có dấu hiệu Tòng: Nhật Chủ không thông căn và trợ lực chỉ ${p}%. Nếu thầy xác nhận thành cục Tòng thì Dụng Thần đảo ngược, không theo Phù Ức.`,
     );
   }
 
