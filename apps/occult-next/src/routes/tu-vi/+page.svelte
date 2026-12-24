@@ -26,6 +26,7 @@
  import Assistant from '../../lib/features/ziwei/assistant/Assistant.svelte';
  import Radar from '../../lib/features/ziwei/visualization/Radar.svelte';
  import AnnualDetail from '../../lib/features/ziwei/analysis/AnnualDetail.svelte';
+ import AnnualScores from '../../lib/features/ziwei/analysis/AnnualScores.svelte';
  import { AnalysisCache } from '../../lib/features/ziwei/analysis/analysis-cache';
  import { renderExplanationKey } from '@/lib/ziwei/presentation/explanation-renderer';
  import type { AnnualAxesResult } from '@/lib/ziwei/analysis/modules/annual-axes';
@@ -319,6 +320,11 @@
    await tick();
    profileToggle?.focus();
  }
+ async function openScoreDetail(module: AnalysisModule, domain: AnnualAxisDomain | null = null) {
+   selectedAxis = domain;
+   openAnalysis(module);
+   await openAnalysisDrawer();
+ }
  async function closeDrawer(drawer: 'analysis' | 'assistant') {
    if (drawer === 'analysis') analysisOpen = false;
    else assistantOpen = false;
@@ -417,7 +423,7 @@
    {/if}
   {/snippet}
  </PageHeader>
- {#if chart}
+ {#if chart && generatedInput}
  {#if dateNotes.length}<div class="birth-date-notes" role="note" aria-label="Lưu ý về ngày sinh">{#each dateNotes as note}<p>{note}</p>{/each}</div>{/if}
  <section class="chart-panel" aria-label="Lá số">
  {#if mode === 'overview'}
@@ -430,6 +436,7 @@
   <div class="chart-toolbar"><div class="mode-control" role="group" aria-label="Cách xem"><button type="button" aria-pressed={mode === 'overview'} class:active={mode === 'overview'} onclick={() => mode = 'overview'}>Tổng quan</button><button type="button" aria-pressed={mode === 'reading'} class:active={mode === 'reading'} onclick={() => mode = 'reading'}>Đọc từng cung</button></div><div class="toolbar-actions">{#if !roomy}<button type="button" onclick={openInspector}>Chi tiết cung</button>{/if}<label><span class="sr-only">Giao diện ảnh xuất</span><select bind:value={exportTheme}><option value="dark">Ảnh tối</option><option value="light">Ảnh sáng</option></select></label><button type="button" onclick={() => viewMode = viewMode === 'fit' ? 'actual' : 'fit'} aria-pressed={viewMode === 'actual'}>{viewMode === 'fit' ? 'Kích thước tự nhiên' : 'Vừa màn hình'}</button><label class="zoom-control"><span>Thu phóng</span><input aria-label="Thu phóng lá số" type="range" min="75" max="250" step="25" bind:value={zoomPercent}/><output>{zoomPercent}%</output></label></div></div>
  </div>
  </section>
+ <AnnualScores input={generatedInput} school={resultSchool} year={chart.annualYear} available={availability.find(item => item.module === 'annual-axes')?.status === 'available'} checking={availabilityLoading} onyear={(value) => setYear(String(value))} onaxis={(domain) => openScoreDetail('annual-axes', domain)} onmodule={(module) => openScoreDetail(module)}/>
  {/if}
  </div>
  {#if chart && generatedInput}

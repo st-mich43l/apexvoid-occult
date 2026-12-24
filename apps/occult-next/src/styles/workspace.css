@@ -620,3 +620,50 @@
 .birth-date-notes { margin: 0 0 12px; padding: 10px 14px; border-left: 3px solid var(--muted); color: var(--text); }
 .birth-date-notes p { margin: 0; font-size: 14px; line-height: 1.5; }
 .birth-date-notes p + p { margin-top: 6px; }
+/* Khí vận năm: mọi điểm đọc theo độ lệch khỏi mốc cân bằng 50. */
+.annual-scores { margin-top: 32px; padding: 36px 40px 28px; background: var(--surface); color: var(--text); }
+.annual-scores h2 { margin: 0; font-family: var(--font-display); font-size: clamp(28px, 3.2vw, 40px); font-weight: 500; line-height: 1.15; }
+.annual-scores h3 { margin: 0 0 20px; font-family: var(--font-ui); font-size: 16px; font-weight: 700; }
+.year-reading { max-width: 78ch; margin: 12px 0 0; font-size: 18px; line-height: 1.55; }
+.annual-body { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; margin-top: 32px; }
+.axis-scale, .axis-row { display: grid; grid-template-columns: 96px minmax(0, 1fr) 64px; column-gap: 20px; align-items: center; }
+.axis-scale { position: relative; height: 24px; color: var(--muted); font-size: 13px; }
+.axis-scale span { grid-area: 1 / 2; }
+.axis-scale span:nth-child(2) { justify-self: center; }
+.axis-scale span:nth-child(3) { justify-self: end; }
+.axis-row { width: 100%; min-height: 60px; padding: 8px 12px; margin: 0 -12px; box-sizing: content-box; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.axis-scale { padding: 0 12px; margin: 0 -12px; }
+.axis-row:hover { background: color-mix(in srgb, var(--elevated) 55%, transparent); }
+.axis-row[aria-pressed='true'] { background: var(--elevated); }
+.axis-name { font-size: 16px; font-weight: 600; }
+.axis-score { justify-self: end; font-family: var(--font-display); font-size: 26px; line-height: 1; font-variant-numeric: tabular-nums lining-nums; }
+.axis-band { grid-column: 2 / -1; color: var(--muted); font-size: 13px; }
+.axis-balance { position: relative; height: 10px; background: linear-gradient(var(--border), var(--border)) center / 100% 1px no-repeat; }
+.axis-balance::after { content: ''; position: absolute; left: 50%; top: -5px; width: 1px; height: 20px; background: var(--text); }
+.axis-balance i { position: absolute; left: 50%; top: 0; width: max(2px, var(--lean)); height: 100%; background: var(--accent); transition: width var(--motion-emphasized) var(--ease-standard); }
+.axis-balance i.under { left: auto; right: 50%; background: var(--gold); }
+.axis-cycle { min-width: 0; }
+.cycle-years { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.cycle-year { display: grid; justify-items: center; gap: 2px; min-width: 0; padding: 0 0 6px; border: 0; border-radius: 0; background: none; color: var(--muted); font: inherit; cursor: pointer; }
+.cycle-year:disabled { cursor: default; }
+.cycle-year:not(:disabled):hover { background: color-mix(in srgb, var(--elevated) 55%, transparent); color: var(--text); }
+.cycle-year[aria-current] { background: var(--elevated); color: var(--text); font-weight: 700; }
+.cycle-plot { position: relative; width: 100%; height: 232px; margin-bottom: 8px; background: linear-gradient(var(--text), var(--text)) center / 100% 1px no-repeat; }
+.cycle-plot i { position: absolute; left: 24%; right: 24%; bottom: 50%; height: max(2px, var(--lean)); background: var(--accent); opacity: .5; transition: height var(--motion-emphasized) var(--ease-standard); }
+.cycle-plot i.under { bottom: auto; top: 50%; background: var(--gold); }
+.cycle-year[aria-current] .cycle-plot i, .cycle-year:not(:disabled):hover .cycle-plot i { opacity: 1; }
+.cycle-branch { font-size: 13px; }
+.cycle-label { font-size: 13px; font-variant-numeric: tabular-nums; }
+.axis-cycle > p { margin: 14px 0 4px; color: var(--muted); font-size: 14px; }
+.annual-scores footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--border); }
+.annual-scores footer p { margin: 0; color: var(--muted); font-size: 14px; }
+.annual-scores footer div { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 960px) { .annual-body { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
+@media (max-width: 600px) {
+  .annual-scores { margin-top: 24px; padding: 28px 18px 24px; }
+  .axis-scale, .axis-row { grid-template-columns: 80px minmax(0, 1fr) 52px; column-gap: 14px; }
+  .year-reading { font-size: 17px; }
+  .cycle-plot { height: 176px; }
+  .cycle-branch { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .axis-balance i, .cycle-plot i { transition: none; } }
