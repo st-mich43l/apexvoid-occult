@@ -5,7 +5,6 @@ import {
   isMutagenMarkerName,
   isVoidStarName,
 } from "./canonical-star-name";
-import { correctedBrightness } from "../knowledge/corrected-brightness";
 import type {
   NatalZiweiFact,
   NormalizeNatalFactsOptions,
@@ -96,11 +95,7 @@ export function normalizeNatalFacts(
         canonicalStarName: name,
         starClass: starClassFor(star),
         brightness: (() => {
-          const mode = options.brightnessMode ?? "corrected";
-          const raw =
-            mode === "engine"
-              ? star.brightness
-              : correctedBrightness(name, palace.branch, star.brightness);
+          const raw = star.brightness;
           return raw === "Miếu" ||
             raw === "Vượng" ||
             raw === "Đắc" ||

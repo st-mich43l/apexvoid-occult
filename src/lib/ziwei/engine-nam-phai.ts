@@ -25,6 +25,7 @@ import {
   addCycle,
   addStar,
   addStarAtBranch,
+  applyBrightness,
   cycleBranchToIndex,
   fix,
   getLuIndex,
@@ -69,7 +70,7 @@ import {
   resolvePhiFlows,
 } from "./calculation/shared-mutagens";
 import { NAM_PHAI_BRIGHTNESS, NAM_PHAI_TU_HOA as TU_HOA, NAM_PHAI_KHOI_VIET as STEM_KHOI_VIET } from "./schools/nam-phai-policy";
-import { khoiVietPair, type BrightnessTable } from "./schools/policy-types";
+import { khoiVietPair } from "./schools/policy-types";
 import {
   solarToLunar,
 } from "../calendar/lunar-vn";
@@ -308,18 +309,6 @@ function addMutagenStars(_palaces: Palace[], records: MutagenRecord[], source: s
   });
 }
 
-/** Miếu hãm theo sách của phái, thay cho bảng dùng chung trong shared-primitives. */
-function applyBrightness(palaces: Palace[]): void {
-  const table: BrightnessTable = NAM_PHAI_BRIGHTNESS;
-  for (const palace of palaces) {
-    for (const star of palace.stars) {
-      const levels = Object.entries(table[star.name] ?? {});
-      const level = levels.find(([, branches]) => (branches as readonly string[]).includes(palace.branch));
-      if (level) star.brightness = level[0];
-    }
-  }
-}
-
 function buildChartData(input: ZiweiCalculationInput): ChartData {
   const solar = input.solar;
   const timeZone = input.timezone;
@@ -399,7 +388,7 @@ function buildChartData(input: ZiweiCalculationInput): ChartData {
   const voidMarkers = getVoidMarkers(yearStem, yearBranch);
   addVoidStars(palaces, voidMarkers);
   addFixedPalaceStars(palaces);
-  applyBrightness(palaces);
+  applyBrightness(palaces, NAM_PHAI_BRIGHTNESS);
 
   addStemStars(palaces, annual.stem, "annual");
   addLuGroup(palaces, annual.stem, "annual", directionSign);

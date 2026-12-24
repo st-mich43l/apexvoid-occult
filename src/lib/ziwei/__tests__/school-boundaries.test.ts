@@ -287,7 +287,7 @@ describe("school boundaries — Trung Châu trùng bài / signature / majorMutag
   });
 });
 
-describe("Miếu hãm — Nam Phái theo Tân Biên phần 3", () => {
+describe("Miếu hãm theo sách của từng phái", () => {
   const brightnessBySeat = (school: "nam-phai" | "trung-chau") => {
     const seen = new Map<string, string>();
     for (let day = 1; day <= 30; day++) {
@@ -311,17 +311,26 @@ describe("Miếu hãm — Nam Phái theo Tân Biên phần 3", () => {
     ["Thiên Đồng@Dậu", "Hãm"], ["Thiên Cơ@Sửu", "Đắc"], ["Thiên Cơ@Dần", "Hãm"], ["Liêm Trinh@Dần", "Vượng"],
     ["Thiên Phủ@Tỵ", "Đắc"], ["Phá Quân@Dần", "Hãm"], ["Phá Quân@Thìn", "Đắc"],
     ["Văn Khúc@Thìn", "Đắc"], ["Văn Xương@Dậu", "Hãm"],
-  ] as const)("%s là %s", (seat, expected) => {
+  ] as const)("Nam Phái: %s là %s", (seat, expected) => {
     expect(brightnessBySeat("nam-phai").get(seat)).toBe(expected);
   });
 
-  it("mỗi chính tinh có độ sáng ở mọi cung nó đóng; Trung Châu giữ bảng cũ", () => {
+  // Đọc tay từ bản quét, trừ ba ô cuối theo bài quyết sơ cấp giảng nghĩa.
+  it.each([
+    ["Tử Vi@Thìn", "Hãm"], ["Thái Dương@Mão", "Miếu"], ["Thái Âm@Dần", "Bình"], ["Thái Âm@Mùi", "Bình"],
+    ["Vũ Khúc@Mão", "Hãm"], ["Thiên Đồng@Hợi", "Miếu"], ["Thiên Lương@Thân", "Hãm"], ["Phá Quân@Dần", "Hãm"],
+    ["Văn Khúc@Ngọ", "Hãm"], ["Linh Tinh@Tý", "Hãm"],
+    ["Cự Môn@Tuất", "Hãm"], ["Phá Quân@Mão", "Hãm"], ["Thiên Phủ@Dậu", "Bình"],
+  ] as const)("Trung Châu: %s là %s", (seat, expected) => {
+    expect(brightnessBySeat("trung-chau").get(seat)).toBe(expected);
+  });
+
+  it.each(["nam-phai", "trung-chau"] as const)("%s: mỗi chính tinh có độ sáng ở cả 12 cung", (school) => {
     const main = ["Tử Vi", "Thiên Cơ", "Thái Dương", "Vũ Khúc", "Thiên Đồng", "Liêm Trinh", "Thiên Phủ",
       "Thái Âm", "Tham Lang", "Cự Môn", "Thiên Tướng", "Thiên Lương", "Thất Sát", "Phá Quân"];
-    const nam = brightnessBySeat("nam-phai");
+    const seats = [...brightnessBySeat(school).keys()];
     for (const star of main) {
-      expect([...nam.keys()].filter((key) => key.startsWith(`${star}@`))).toHaveLength(12);
+      expect(seats.filter((key) => key.startsWith(`${star}@`))).toHaveLength(12);
     }
-    expect(brightnessBySeat("trung-chau").get("Phá Quân@Dần")).toBe("Đắc");
   });
 });

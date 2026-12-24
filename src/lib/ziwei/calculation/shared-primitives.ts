@@ -6,6 +6,7 @@
  */
 import { jdFromDate } from "../../calendar/julian";
 import type { ChartPalace, ChartStar } from "@/types/chart";
+import type { BrightnessTable } from "../schools/policy-types";
 
 /** Internal mutable palace used during placement (stars always present). */
 export type ZiweiWorkingPalace = ChartPalace & { stars: ChartStar[] };
@@ -31,29 +32,6 @@ export const CUC: Record<string, { number: number; name: string }> = {
   "Kim":{number:4,name:"Kim Tứ Cục"},
   "Thổ":{number:5,name:"Thổ Ngũ Cục"},
   "Hỏa":{number:6,name:"Hỏa Lục Cục"}
-};
-// index: Dần(0) Mão(1) Thìn(2) Tỵ(3) Ngọ(4) Mùi(5) Thân(6) Dậu(7) Tuất(8) Hợi(9) Tý(10) Sửu(11)
-// Chính tinh brightness source table uses: M = Miếu, V = Vượng, Đ = Đắc, H = Hãm, B = Bình.
-const BRIGHTNESS: Record<string, string[]> = {
-  "Tử Vi":     ["Miếu","Bình","Vượng","Vượng","Miếu","Miếu","Vượng","Bình","Vượng","Bình","Bình","Miếu"],
-  "Thiên Cơ":  ["Đắc","Miếu","Miếu","Vượng","Đắc","Hãm","Vượng","Miếu","Miếu","Hãm","Đắc","Đắc"],
-  "Thái Dương":["Vượng","Vượng","Vượng","Miếu","Miếu","Đắc","Hãm","Hãm","Hãm","Hãm","Hãm","Đắc"],
-  "Vũ Khúc":   ["Vượng","Hãm","Miếu","Bình","Vượng","Miếu","Vượng","Hãm","Miếu","Bình","Vượng","Miếu"],
-  "Thiên Đồng":["Miếu","Hãm","Hãm","Đắc","Hãm","Hãm","Miếu","Đắc","Hãm","Đắc","Vượng","Hãm"],
-  "Liêm Trinh":["Miếu","Hãm","Miếu","Hãm","Vượng","Bình","Miếu","Hãm","Miếu","Hãm","Vượng","Bình"],
-  "Thiên Phủ": ["Miếu","Bình","Vượng","Bình","Miếu","Bình","Miếu","Bình","Vượng","Bình","Miếu","Bình"],
-  "Thái Âm":   ["Hãm","Hãm","Hãm","Hãm","Hãm","Đắc","Vượng","Miếu","Miếu","Miếu","Vượng","Đắc"],
-  "Tham Lang": ["Đắc","Hãm","Vượng","Hãm","Hãm","Miếu","Đắc","Hãm","Vượng","Hãm","Hãm","Miếu"],
-  "Cự Môn":    ["Vượng","Miếu","Hãm","Hãm","Vượng","Hãm","Đắc","Miếu","Hãm","Đắc","Vượng","Hãm"],
-  "Thiên Tướng":["Miếu","Hãm","Vượng","Đắc","Vượng","Đắc","Miếu","Hãm","Vượng","Đắc","Vượng","Đắc"],
-  "Thiên Lương":["Vượng","Vượng","Miếu","Hãm","Miếu","Đắc","Vượng","Hãm","Miếu","Hãm","Vượng","Đắc"],
-  "Thất Sát":  ["Miếu","Hãm","Hãm","Vượng","Miếu","Đắc","Miếu","Hãm","Hãm","Vượng","Miếu","Đắc"],
-  "Phá Quân":  ["Đắc","Hãm","Vượng","Hãm","Miếu","Vượng","Đắc","Hãm","Vượng","Hãm","Miếu","Vượng"],
-  "Văn Xương": ["Hãm","Đắc","Đắc","Miếu","Hãm","Đắc","Đắc","Miếu","Hãm","Đắc","Đắc","Miếu"],
-  "Văn Khúc":  ["","Vượng","Đắc","Miếu","Hãm","Vượng","Đắc","Miếu","Hãm","Vượng","Đắc","Miếu"],
-  // Miếu: Dần/Ngọ/Tuất  |  Hãm: Thìn/Thân/Tý  |  Đắc: các vị trí còn lại
-  "Hỏa Tinh":  ["Miếu","Đắc","Hãm","Đắc","Miếu","Đắc","Hãm","Đắc","Miếu","Đắc","Hãm","Đắc"],
-  "Linh Tinh": ["Miếu","Đắc","Hãm","Đắc","Miếu","Đắc","Hãm","Đắc","Miếu","Đắc","Hãm","Hãm"]
 };
 export const MAIN_OFFSETS: Array<[string, number]> = [
   ["Tử Vi",0], ["Thiên Cơ",-1], ["Thái Dương",-3], ["Vũ Khúc",-4], ["Thiên Đồng",-5], ["Liêm Trinh",-8]
@@ -154,12 +132,21 @@ export function locTonIndex(stem: string): number {
 
 export function addStar(palaces: ZiweiWorkingPalace[], index: number, name: string, layer: string, source = "natal"): void {
   const branchIndex = fix(index);
-  const table = BRIGHTNESS[name];
-  const brightness = table ? (table[branchIndex] ?? "") : "";
   const palace = palaces[branchIndex];
   if (!palace) return;
   const exists = palace.stars.some(star => star.name === name && star.source === source);
-  if(!exists) palace.stars.push({name, layer, brightness, source});
+  if(!exists) palace.stars.push({name, layer, brightness: "", source});
+}
+
+/** Ghi miếu hãm cho sao đã an, theo bảng của từng phái. */
+export function applyBrightness(palaces: ZiweiWorkingPalace[], table: BrightnessTable): void {
+  for (const palace of palaces) {
+    for (const star of palace.stars) {
+      const levels = Object.entries(table[star.name] ?? {});
+      const level = levels.find(([, branches]) => (branches as readonly string[]).includes(palace.branch));
+      if (level) star.brightness = level[0];
+    }
+  }
 }
 
 export function addStarAtBranch(palaces: ZiweiWorkingPalace[], branch: string, name: string, layer: string, source = "natal"): void {

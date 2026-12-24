@@ -23,20 +23,19 @@ describe('appearance', () => {
 });
 
 describe('presentation semantics', () => {
-  it('uses existing element mapping, presentation tiers and corrected brightness for each school', async () => {
+  it('uses existing element mapping, presentation tiers and chart brightness for each school', async () => {
     const { starView } = await import('../src/lib/adapters/chart');
     const { starTier, isAnnualStar, isBeneficStar } = await import('@/lib/ziwei/star-classification');
-    const { correctedBrightness } = await import('@/lib/ziwei/analysis/knowledge/corrected-brightness');
     for (const school of ['nam-phai', 'trung-chau'] as School[]) {
       const chart = makeChart(input, school);
       for (const palace of chart.palaces) for (const star of palace.stars ?? []) {
-        const presentation = starView(star, palace.branch, school);
+        const presentation = starView(star, school);
         expect(presentation.fact).toBe(star);
         expect(presentation.element).toBe(getEngine(school)!.elementForStar(star.name));
         expect(presentation.tier).toBe(starTier(star));
         expect(presentation.annual).toBe(isAnnualStar(star));
         expect(presentation.benefic).toBe(isBeneficStar(star));
-        expect(presentation.brightness).toBe(correctedBrightness(star.name, palace.branch, star.brightness));
+        expect(presentation.brightness).toBe(star.brightness);
       }
     }
   });

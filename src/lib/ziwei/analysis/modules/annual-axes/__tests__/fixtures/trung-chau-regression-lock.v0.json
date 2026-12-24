@@ -4,21 +4,21 @@
   "school": "trung-chau",
   "domains": {
     "health": {
-      "score": 56.1,
+      "score": 56.4,
       "band": "balanced",
       "intensity": 44,
       "conflict": 14,
       "rawAxes": {
-        "support": 2.1473651699377014,
-        "pressure": 1.1405218789913585,
-        "stability": 0.6516529092685054,
-        "activation": 1.7373768539281904
+        "support": 2.179974433457814,
+        "pressure": 1.129400376772722,
+        "stability": 0.6794256000333183,
+        "activation": 1.7470220161752004
       },
       "normalizedAxes": {
-        "support": 0.5111934103716531,
-        "pressure": 0.3162575447415721,
-        "stability": 0.21386454360121274,
-        "activation": 0.4396118542717987
+        "support": 0.5164778457144756,
+        "pressure": 0.31371809281882157,
+        "stability": 0.22268097714117305,
+        "activation": 0.4414106393223661
       },
       "topSupportDriverIds": [
         "ann-axis:health:annual:star:star:7:Thiên Việt:trine",
@@ -32,21 +32,21 @@
       ]
     },
     "family": {
-      "score": 57.7,
-      "band": "balanced",
-      "intensity": 65,
-      "conflict": 32,
+      "score": 60.6,
+      "band": "supportive",
+      "intensity": 64,
+      "conflict": 29,
       "rawAxes": {
-        "support": 3.0513282886512236,
-        "pressure": 2.0639801290175304,
-        "stability": 1.2698487998208539,
-        "activation": 3.1658181223521384
+        "support": 3.4080504382146692,
+        "pressure": 1.8127203395612745,
+        "stability": 1.5593831962407438,
+        "activation": 3.092152533916769
       },
       "normalizedAxes": {
-        "support": 0.6383612268389935,
-        "pressure": 0.4974164460425997,
-        "stability": 0.3996925175858964,
-        "activation": 0.6519025144167646
+        "support": 0.6789045386687573,
+        "pressure": 0.4535104609053551,
+        "stability": 0.4775413129820587,
+        "activation": 0.6432491040856072
       },
       "topSupportDriverIds": [
         "ann-axis:family:major-fortune:star:star:1:Tử Vi:opposite",
@@ -60,26 +60,26 @@
       ]
     },
     "wealth": {
-      "score": 55,
+      "score": 56.6,
       "band": "balanced",
       "intensity": 66,
-      "conflict": 29,
+      "conflict": 28,
       "rawAxes": {
-        "support": 2.489793665606745,
-        "pressure": 1.7368534729468892,
-        "stability": 0.4533025123940191,
-        "activation": 3.2586165446494983
+        "support": 2.661592887215948,
+        "pressure": 1.6264252516791735,
+        "stability": 0.5863457707954918,
+        "activation": 3.2300066422971803
       },
       "normalizedAxes": {
-        "support": 0.5639207219921161,
-        "pressure": 0.4395140802439954,
-        "stability": 0.14996129226392674,
-        "activation": 0.6625053143052544
+        "support": 0.5881918234995063,
+        "pressure": 0.4184985134144621,
+        "stability": 0.19299731714961926,
+        "activation": 0.6592713549375597
       },
       "topSupportDriverIds": [
         "ann-axis:wealth:annual:star:star:6:Văn Xương:opposite",
-        "ann-axis:wealth:annual:mutagen:mutagen:8:Lộc:Thiên Đồng:trine",
-        "ann-axis:wealth:annual:star:star:4:Văn Khúc:trine"
+        "ann-axis:wealth:major-fortune:star:star:1:Tử Vi:opposite",
+        "ann-axis:wealth:annual:mutagen:mutagen:8:Lộc:Thiên Đồng:trine"
       ],
       "topPressureDriverIds": [
         "ann-axis:wealth:annual:star:star:4:Kình Dương:trine",
@@ -88,26 +88,26 @@
       ]
     },
     "career": {
-      "score": 50.8,
+      "score": 52.4,
       "band": "balanced",
       "intensity": 61,
-      "conflict": 30,
+      "conflict": 29,
       "rawAxes": {
-        "support": 2.152686649524523,
-        "pressure": 2.0744803355405894,
-        "stability": 0.13211860240285353,
-        "activation": 2.8325567854519207
+        "support": 2.3167602629464272,
+        "pressure": 1.9602071189416106,
+        "stability": 0.26297085324692077,
+        "activation": 2.798605904998639
       },
       "normalizedAxes": {
-        "support": 0.5120596999170228,
-        "pressure": 0.4991724482229013,
-        "stability": 0.04401108493121035,
-        "activation": 0.6110037576389743
+        "support": 0.538029120365983,
+        "pressure": 0.4797273994704445,
+        "stability": 0.0874331278718601,
+        "activation": 0.6065764983579657
       },
       "topSupportDriverIds": [
         "ann-axis:career:annual:mutagen:mutagen:8:Lộc:Thiên Đồng:focus",
         "ann-axis:career:annual:star:star:4:Văn Khúc:trine",
-        "ann-axis:career:major-fortune:mutagen:mutagen:2:Lộc:Cự Môn:opposite"
+        "ann-axis:career:major-fortune:star:star:1:Tử Vi:trine"
       ],
       "topPressureDriverIds": [
         "ann-axis:career:annual:star:star:2:Đà La:opposite",
@@ -116,26 +116,26 @@
       ]
     },
     "social": {
-      "score": 58,
-      "band": "balanced",
-      "intensity": 72,
-      "conflict": 43,
+      "score": 61.4,
+      "band": "supportive",
+      "intensity": 71,
+      "conflict": 39,
       "rawAxes": {
-        "support": 3.6937331698235667,
-        "pressure": 2.7269560986780026,
-        "stability": 1.5243576053211436,
-        "activation": 3.7825781043764777
+        "support": 4.161241718909576,
+        "pressure": 2.3794763287193543,
+        "stability": 1.9091376776070919,
+        "activation": 3.679464788883097
       },
       "normalizedAxes": {
-        "support": 0.7080709220480809,
-        "pressure": 0.5970671540280528,
-        "stability": 0.4684784774903264,
-        "activation": 0.7165896320180938
+        "support": 0.7501964757166031,
+        "pressure": 0.5475865370541074,
+        "stability": 0.5624291673307997,
+        "activation": 0.7066791632168286
       },
       "topSupportDriverIds": [
         "ann-axis:social:major-fortune:star:star:1:Tử Vi:trine",
-        "ann-axis:social:annual:star:star:9:Thiên Khôi:focus",
-        "ann-axis:social:major-fortune:star:star:1:Tham Lang:trine"
+        "ann-axis:social:major-fortune:star:star:1:Tham Lang:trine",
+        "ann-axis:social:annual:star:star:9:Thiên Khôi:focus"
       ],
       "topPressureDriverIds": [
         "ann-axis:social:major-fortune:star:star:1:Tham Lang:trine",
@@ -144,21 +144,21 @@
       ]
     },
     "romance": {
-      "score": 48.9,
+      "score": 49.5,
       "band": "guarded",
-      "intensity": 50,
+      "intensity": 49,
       "conflict": 19,
       "rawAxes": {
-        "support": 1.462231593760323,
-        "pressure": 1.504173896755636,
-        "stability": -0.31031590413259935,
-        "activation": 2.0642751057428614
+        "support": 1.5053648716491284,
+        "pressure": 1.4583428645793133,
+        "stability": -0.27267981224804205,
+        "activation": 2.048685647736225
       },
       "normalizedAxes": {
-        "support": 0.3857851732038069,
-        "pressure": 0.39431261897589687,
-        "stability": -0.10307129114097448,
-        "activation": 0.4974658604301948
+        "support": 0.3945530240747016,
+        "pressure": 0.3849884852579586,
+        "stability": -0.09064378762291654,
+        "activation": 0.4948476519581715
       },
       "topSupportDriverIds": [
         "ann-axis:romance:annual:mutagen:mutagen:8:Lộc:Thiên Đồng:opposite",
@@ -167,8 +167,8 @@
       ],
       "topPressureDriverIds": [
         "ann-axis:romance:annual:star:star:2:Đà La:focus",
-        "ann-axis:romance:natal-activated:star:star:2:Cự Môn:focus",
-        "ann-axis:romance:annual:star:star:4:Kình Dương:focus"
+        "ann-axis:romance:annual:star:star:4:Kình Dương:focus",
+        "ann-axis:romance:natal-activated:star:star:2:Cự Môn:focus"
       ]
     }
   }
