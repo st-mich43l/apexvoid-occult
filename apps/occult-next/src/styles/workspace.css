@@ -667,3 +667,16 @@
   .cycle-branch { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .axis-balance i, .cycle-plot i { transition: none; } }
+.score-reasons { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--border); }
+.score-reasons h3 { margin: 0; font-family: var(--font-display); font-size: 26px; font-weight: 500; line-height: 1.2; }
+.score-reasons p { max-width: 70ch; margin: 8px 0 0; }
+.reason-sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 56px; margin-top: 24px; }
+.score-reasons h4 { margin: 0 0 4px; font-size: 14px; font-weight: 700; }
+.score-reasons ul { margin: 0; padding: 0; list-style: none; }
+.score-reasons li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; padding: 10px 0; }
+.reason-name { font-weight: 600; }
+.reason-points { font-family: var(--font-display); font-size: 20px; line-height: 1.2; font-variant-numeric: tabular-nums lining-nums; }
+.reason-where { grid-column: 1 / -1; color: var(--muted); font-size: 14px; }
+.score-reasons li i { grid-column: 1 / -1; height: 3px; margin-top: 8px; background: var(--accent); }
+.score-reasons li i.pressure { background: var(--gold); }
+@media (max-width: 600px) { .reason-sides { grid-template-columns: minmax(0, 1fr); } }

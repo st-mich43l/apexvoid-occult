@@ -4,6 +4,8 @@
 
 ### Thêm Mới (Added)
 
+- **Tử Vi**: Mỗi trục khí vận năm nêu rõ sao nào nâng, sao nào hạ điểm. Nam Phái ghi số điểm của từng sao và cộng đúng bằng điểm hiển thị; Trung Châu xếp theo mức ảnh hưởng.
+
 - **Tử Vi**: Khí vận năm hiện ngay dưới lá số: sáu trục so với mốc cân bằng 50, câu tóm tắt trục cao nhất, thấp nhất và thay đổi so với năm trước. Chọn một trục để xem cả giáp 12 năm, chọn một năm để chuyển lá số sang năm đó.
 
 - **Bát Tự (Tứ Trụ)**: Nhập giờ và phút sinh, độ lệch UTC lịch sử và kinh độ. Khi chỉ biết khoảng giờ, lá số ghi rõ giờ đại diện và hiển thị các phương án qua ranh tiết khí hoặc ngày.

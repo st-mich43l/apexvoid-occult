@@ -2,6 +2,7 @@ import { calculateForAnnualYear } from '@/lib/ziwei/chart';
 import { analyzeAnnualAxes } from '@/lib/ziwei/analysis/modules/annual-axes';
 import { ANNUAL_AXIS_DOMAINS, type AnnualAxisDomain } from '@/lib/ziwei/analysis/contracts/annual-axes';
 import { ANNUAL_AXIS_BAND_LABEL_VI } from '@/lib/ziwei/presentation/annual-axes-labels';
+export { explainAnnualAxis } from '@/lib/ziwei/analysis/modules/annual-axes/explain';
 import type { BirthInput, School } from '@/types/chart';
 
 export interface AxisPoint { score: number; band: string; partial: boolean }
