@@ -286,3 +286,42 @@ describe("school boundaries — Trung Châu trùng bài / signature / majorMutag
     expect(hasStarNamed(nam, "ĐV Hóa Lộc")).toBe(false);
   });
 });
+
+describe("Miếu hãm — Nam Phái theo Tân Biên phần 3", () => {
+  const brightnessBySeat = (school: "nam-phai" | "trung-chau") => {
+    const seen = new Map<string, string>();
+    for (let day = 1; day <= 30; day++) {
+      for (const birthHour of ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"]) {
+        const chart = getEngine(school)!.calculate({
+          solarDate: `${day}/6/1990`, gender: "male", birthHour, timezone: "7", annualYear: "2026", flowBase: "luu-nien",
+        });
+        for (const palace of chart.palaces) {
+          for (const star of palace.stars ?? []) {
+            if (star.brightness) seen.set(`${star.name}@${palace.branch}`, star.brightness);
+          }
+        }
+      }
+    }
+    return seen;
+  };
+
+  // Chép tay từ sách, không lấy từ bảng trong code.
+  it.each([
+    ["Tử Vi@Thân", "Miếu"], ["Tử Vi@Mùi", "Đắc"], ["Vũ Khúc@Mão", "Đắc"], ["Vũ Khúc@Hợi", "Hãm"],
+    ["Thiên Đồng@Dậu", "Hãm"], ["Thiên Cơ@Sửu", "Đắc"], ["Thiên Cơ@Dần", "Hãm"], ["Liêm Trinh@Dần", "Vượng"],
+    ["Thiên Phủ@Tỵ", "Đắc"], ["Phá Quân@Dần", "Hãm"], ["Phá Quân@Thìn", "Đắc"],
+    ["Văn Khúc@Thìn", "Đắc"], ["Văn Xương@Dậu", "Hãm"],
+  ] as const)("%s là %s", (seat, expected) => {
+    expect(brightnessBySeat("nam-phai").get(seat)).toBe(expected);
+  });
+
+  it("mỗi chính tinh có độ sáng ở mọi cung nó đóng; Trung Châu giữ bảng cũ", () => {
+    const main = ["Tử Vi", "Thiên Cơ", "Thái Dương", "Vũ Khúc", "Thiên Đồng", "Liêm Trinh", "Thiên Phủ",
+      "Thái Âm", "Tham Lang", "Cự Môn", "Thiên Tướng", "Thiên Lương", "Thất Sát", "Phá Quân"];
+    const nam = brightnessBySeat("nam-phai");
+    for (const star of main) {
+      expect([...nam.keys()].filter((key) => key.startsWith(`${star}@`))).toHaveLength(12);
+    }
+    expect(brightnessBySeat("trung-chau").get("Phá Quân@Dần")).toBe("Đắc");
+  });
+});

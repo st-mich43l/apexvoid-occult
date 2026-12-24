@@ -113,7 +113,7 @@
       "focusPalaceIndex": 7,
       "calendarStem": "Nhâm",
       "calendarBranch": "Thìn",
-      "score": 32.4,
+      "score": 42.4,
       "band": "obstructed",
       "reasonCodes": [
         "palace-element-policy-partial"
@@ -122,10 +122,10 @@
       "breakdown": {
         "annualBaseline": 55,
         "palace": {
-          "raw": -10,
-          "capped": -10,
+          "raw": 0,
+          "capped": 0,
           "dauQuanMultiplier": 1,
-          "amplified": -10
+          "amplified": 0
         },
         "transformations": {
           "contributions": [
@@ -166,14 +166,14 @@
           "collisionPolicyApplied": false,
           "finalDelta": -12.625
         },
-        "localActivation": -22.625,
+        "localActivation": -12.625,
         "annualEnvelope": {
           "radius": 30,
           "floor": 25,
           "ceiling": 85
         },
-        "rawMonthlyScore": 32.375,
-        "finalMonthlyScore": 32.4,
+        "rawMonthlyScore": 42.375,
+        "finalMonthlyScore": 42.4,
         "clippedByAnnualFloor": false,
         "clippedByAnnualCeiling": false
       }

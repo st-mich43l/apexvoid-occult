@@ -3,7 +3,8 @@
     {
       "id": "year-branch-2013",
       "reasons": [
-        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ."
+        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -68,7 +69,7 @@
               {
                 "name": "Thiên Cơ",
                 "layer": "major",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -307,7 +308,7 @@
               {
                 "name": "Linh Tinh",
                 "layer": "harm",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -663,7 +664,7 @@
               {
                 "name": "Liêm Trinh",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -864,7 +865,7 @@
               {
                 "name": "Hỏa Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -958,7 +959,7 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -1053,7 +1054,7 @@
               {
                 "name": "Vũ Khúc",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -2271,7 +2272,8 @@
       "id": "year-branch-2014",
       "reasons": [
         "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
-        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ."
+        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -2336,7 +2338,7 @@
               {
                 "name": "Liêm Trinh",
                 "layer": "major",
-                "brightness": "Miếu",
+                "brightness": "Vượng",
                 "source": "natal"
               },
               {
@@ -2532,7 +2534,7 @@
               {
                 "name": "Phá Quân",
                 "layer": "major",
-                "brightness": "Vượng",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -2909,7 +2911,7 @@
               {
                 "name": "Hỏa Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -3152,7 +3154,7 @@
               {
                 "name": "Linh Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -3271,7 +3273,7 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -4539,7 +4541,8 @@
       "id": "year-branch-2015",
       "reasons": [
         "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
-        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ."
+        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -4847,7 +4850,7 @@
               {
                 "name": "Linh Tinh",
                 "layer": "harm",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -5287,7 +5290,7 @@
               {
                 "name": "Phá Quân",
                 "layer": "major",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -5505,7 +5508,7 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -6807,7 +6810,8 @@
       "id": "year-branch-2016",
       "reasons": [
         "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
-        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ."
+        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -6966,7 +6970,7 @@
               {
                 "name": "Thiên Đồng",
                 "layer": "major",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -7081,7 +7085,7 @@
               {
                 "name": "Linh Tinh",
                 "layer": "harm",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -7431,7 +7435,7 @@
               {
                 "name": "Thiên Cơ",
                 "layer": "major",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -7533,7 +7537,7 @@
               {
                 "name": "Tử Vi",
                 "layer": "major",
-                "brightness": "Vượng",
+                "brightness": "Miếu",
                 "source": "natal"
               },
               {
@@ -7769,7 +7773,7 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -9075,7 +9079,8 @@
       "id": "year-branch-2017",
       "reasons": [
         "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
-        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ."
+        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -9241,7 +9246,7 @@
               {
                 "name": "Thiên Đồng",
                 "layer": "major",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -9379,7 +9384,7 @@
               {
                 "name": "Linh Tinh",
                 "layer": "harm",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -9704,7 +9709,7 @@
               {
                 "name": "Thiên Cơ",
                 "layer": "major",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -9800,7 +9805,7 @@
               {
                 "name": "Tử Vi",
                 "layer": "major",
-                "brightness": "Vượng",
+                "brightness": "Miếu",
                 "source": "natal"
               },
               {
@@ -9918,7 +9923,7 @@
               {
                 "name": "Hỏa Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -10031,7 +10036,7 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -11343,7 +11348,8 @@
       "id": "year-branch-2018",
       "reasons": [
         "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
-        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ."
+        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -11980,7 +11986,7 @@
               {
                 "name": "Hỏa Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -12068,7 +12074,7 @@
               {
                 "name": "Liêm Trinh",
                 "layer": "major",
-                "brightness": "Miếu",
+                "brightness": "Vượng",
                 "source": "natal"
               },
               {
@@ -12193,7 +12199,7 @@
               {
                 "name": "Linh Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -12269,13 +12275,13 @@
               {
                 "name": "Phá Quân",
                 "layer": "major",
-                "brightness": "Vượng",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -13611,7 +13617,8 @@
       "id": "year-branch-2019",
       "reasons": [
         "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
-        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ."
+        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -13784,7 +13791,7 @@
               {
                 "name": "Vũ Khúc",
                 "layer": "major",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -13916,7 +13923,7 @@
               {
                 "name": "Linh Tinh",
                 "layer": "harm",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -14248,7 +14255,7 @@
               {
                 "name": "Tử Vi",
                 "layer": "major",
-                "brightness": "Miếu",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -14572,7 +14579,7 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -15880,7 +15887,8 @@
       "reasons": [
         "Sửa dấu số hạng 0,0161 và 0,0004 trong công thức Sóc: ngày âm của ca này trước đây sai.",
         "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
-        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ."
+        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -16188,7 +16196,7 @@
               {
                 "name": "Linh Tinh",
                 "layer": "harm",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -16314,7 +16322,7 @@
               {
                 "name": "Tử Vi",
                 "layer": "major",
-                "brightness": "Vượng",
+                "brightness": "Miếu",
                 "source": "natal"
               },
               {
@@ -16846,7 +16854,7 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -16940,7 +16948,7 @@
               {
                 "name": "Thiên Phủ",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -18148,7 +18156,8 @@
       "id": "year-branch-2021",
       "reasons": [
         "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
-        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ."
+        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -18332,7 +18341,7 @@
               {
                 "name": "Vũ Khúc",
                 "layer": "major",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -18450,7 +18459,7 @@
               {
                 "name": "Linh Tinh",
                 "layer": "harm",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -18815,7 +18824,7 @@
               {
                 "name": "Tử Vi",
                 "layer": "major",
-                "brightness": "Miếu",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -19021,7 +19030,7 @@
               {
                 "name": "Hỏa Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -19121,7 +19130,7 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -20416,7 +20425,8 @@
       "id": "year-branch-2022",
       "reasons": [
         "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
-        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ."
+        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -21070,7 +21080,7 @@
               {
                 "name": "Hỏa Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -21159,7 +21169,7 @@
               {
                 "name": "Phá Quân",
                 "layer": "major",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -21290,7 +21300,7 @@
               {
                 "name": "Linh Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -21390,7 +21400,7 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -22684,7 +22694,8 @@
       "id": "year-branch-2023",
       "reasons": [
         "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
-        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ."
+        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -22749,7 +22760,7 @@
               {
                 "name": "Thiên Cơ",
                 "layer": "major",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -23006,7 +23017,7 @@
               {
                 "name": "Linh Tinh",
                 "layer": "harm",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -23351,7 +23362,7 @@
               {
                 "name": "Liêm Trinh",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -23658,7 +23669,7 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -23747,7 +23758,7 @@
               {
                 "name": "Vũ Khúc",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -24952,7 +24963,8 @@
       "id": "year-branch-2024",
       "reasons": [
         "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
-        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ."
+        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -25255,7 +25267,7 @@
               {
                 "name": "Linh Tinh",
                 "layer": "harm",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -25688,7 +25700,7 @@
               {
                 "name": "Phá Quân",
                 "layer": "major",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -25931,7 +25943,7 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -27220,7 +27232,8 @@
       "id": "hour-branch-Tý",
       "reasons": [
         "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
-        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ."
+        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -27285,7 +27298,7 @@
               {
                 "name": "Thiên Cơ",
                 "layer": "major",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -27857,7 +27870,7 @@
               {
                 "name": "Liêm Trinh",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -28094,7 +28107,7 @@
               {
                 "name": "Hỏa Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -28188,7 +28201,7 @@
               {
                 "name": "Văn Xương",
                 "layer": "helper",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -28200,7 +28213,7 @@
               {
                 "name": "Linh Tinh",
                 "layer": "harm",
-                "brightness": "Miếu",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -28314,7 +28327,7 @@
               {
                 "name": "Vũ Khúc",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -29487,7 +29500,8 @@
     {
       "id": "hour-branch-Sửu",
       "reasons": [
-        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các."
+        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -29552,7 +29566,7 @@
               {
                 "name": "Thiên Cơ",
                 "layer": "major",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -29917,7 +29931,7 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Miếu",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -30112,7 +30126,7 @@
               {
                 "name": "Liêm Trinh",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -30343,7 +30357,7 @@
               {
                 "name": "Văn Xương",
                 "layer": "helper",
-                "brightness": "Miếu",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -30361,7 +30375,7 @@
               {
                 "name": "Linh Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -30480,7 +30494,7 @@
               {
                 "name": "Hỏa Tinh",
                 "layer": "harm",
-                "brightness": "Miếu",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -30575,7 +30589,7 @@
               {
                 "name": "Vũ Khúc",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -31755,7 +31769,8 @@
       "id": "hour-branch-Dần",
       "reasons": [
         "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
-        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ."
+        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -32172,7 +32187,7 @@
               {
                 "name": "Tử Vi",
                 "layer": "major",
-                "brightness": "Vượng",
+                "brightness": "Miếu",
                 "source": "natal"
               },
               {
@@ -32379,7 +32394,7 @@
               {
                 "name": "Hỏa Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -32461,7 +32476,7 @@
               {
                 "name": "Văn Xương",
                 "layer": "helper",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -32817,7 +32832,7 @@
               {
                 "name": "Thiên Phủ",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -34022,7 +34037,8 @@
     {
       "id": "hour-branch-Mão",
       "reasons": [
-        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các."
+        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -34432,7 +34448,7 @@
               {
                 "name": "Tử Vi",
                 "layer": "major",
-                "brightness": "Vượng",
+                "brightness": "Miếu",
                 "source": "natal"
               },
               {
@@ -34645,13 +34661,13 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Vượng",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
                 "name": "Linh Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -35083,7 +35099,7 @@
               {
                 "name": "Thiên Phủ",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -36290,7 +36306,8 @@
       "id": "hour-branch-Thìn",
       "reasons": [
         "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
-        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ."
+        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -36355,7 +36372,7 @@
               {
                 "name": "Thiên Cơ",
                 "layer": "major",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -36391,7 +36408,7 @@
               {
                 "name": "Linh Tinh",
                 "layer": "harm",
-                "brightness": "Miếu",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -36951,7 +36968,7 @@
               {
                 "name": "Liêm Trinh",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -37052,7 +37069,7 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -37389,7 +37406,7 @@
               {
                 "name": "Vũ Khúc",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -38557,7 +38574,8 @@
     {
       "id": "hour-branch-Tỵ",
       "reasons": [
-        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các."
+        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -38622,7 +38640,7 @@
               {
                 "name": "Thiên Cơ",
                 "layer": "major",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -38652,7 +38670,7 @@
               {
                 "name": "Hỏa Tinh",
                 "layer": "harm",
-                "brightness": "Miếu",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -38998,7 +39016,7 @@
               {
                 "name": "Văn Xương",
                 "layer": "helper",
-                "brightness": "Miếu",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -39206,7 +39224,7 @@
               {
                 "name": "Liêm Trinh",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -39437,7 +39455,7 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Miếu",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -39645,7 +39663,7 @@
               {
                 "name": "Vũ Khúc",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -40825,7 +40843,8 @@
       "id": "hour-branch-Ngọ",
       "reasons": [
         "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
-        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ."
+        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -41139,7 +41158,7 @@
               {
                 "name": "Linh Tinh",
                 "layer": "harm",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -41550,7 +41569,7 @@
               {
                 "name": "Phá Quân",
                 "layer": "major",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -41798,7 +41817,7 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -43092,7 +43111,8 @@
     {
       "id": "hour-branch-Mùi",
       "reasons": [
-        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các."
+        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -43275,7 +43295,7 @@
               {
                 "name": "Văn Xương",
                 "layer": "helper",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -43419,7 +43439,7 @@
               {
                 "name": "Hỏa Tinh",
                 "layer": "harm",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -43816,7 +43836,7 @@
               {
                 "name": "Phá Quân",
                 "layer": "major",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -44159,7 +44179,7 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Vượng",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -45360,7 +45380,8 @@
       "id": "hour-branch-Thân",
       "reasons": [
         "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
-        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ."
+        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -45570,7 +45591,7 @@
               {
                 "name": "Vũ Khúc",
                 "layer": "major",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -45877,7 +45898,7 @@
               {
                 "name": "Linh Tinh",
                 "layer": "harm",
-                "brightness": "Miếu",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -45997,7 +46018,7 @@
               {
                 "name": "Tử Vi",
                 "layer": "major",
-                "brightness": "Miếu",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -46554,7 +46575,7 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -46678,7 +46699,7 @@
               {
                 "name": "Hỏa Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -47627,7 +47648,8 @@
     {
       "id": "hour-branch-Dậu",
       "reasons": [
-        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các."
+        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -47824,7 +47846,7 @@
               {
                 "name": "Vũ Khúc",
                 "layer": "major",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -48136,7 +48158,7 @@
               {
                 "name": "Hỏa Tinh",
                 "layer": "harm",
-                "brightness": "Miếu",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -48244,7 +48266,7 @@
               {
                 "name": "Tử Vi",
                 "layer": "major",
-                "brightness": "Miếu",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -48920,13 +48942,13 @@
               {
                 "name": "Văn Xương",
                 "layer": "helper",
-                "brightness": "Miếu",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Miếu",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -49895,7 +49917,8 @@
       "id": "hour-branch-Tuất",
       "reasons": [
         "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
-        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ."
+        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -49972,7 +49995,7 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -50589,7 +50612,7 @@
               {
                 "name": "Phá Quân",
                 "layer": "major",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -50956,7 +50979,7 @@
               {
                 "name": "Hỏa Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -51063,7 +51086,7 @@
               {
                 "name": "Văn Xương",
                 "layer": "helper",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -52162,7 +52185,8 @@
     {
       "id": "hour-branch-Hợi",
       "reasons": [
-        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các."
+        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -52345,7 +52369,7 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Vượng",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -52862,7 +52886,7 @@
               {
                 "name": "Phá Quân",
                 "layer": "major",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -53229,7 +53253,7 @@
               {
                 "name": "Linh Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -54431,7 +54455,8 @@
       "reasons": [
         "Sửa dấu số hạng 0,0161 và 0,0004 trong công thức Sóc: ngày âm của ca này trước đây sai.",
         "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
-        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ."
+        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -55145,7 +55170,7 @@
               {
                 "name": "Phá Quân",
                 "layer": "major",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -55276,7 +55301,7 @@
               {
                 "name": "Hỏa Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -55370,7 +55395,7 @@
               {
                 "name": "Văn Xương",
                 "layer": "helper",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -55382,7 +55407,7 @@
               {
                 "name": "Linh Tinh",
                 "layer": "harm",
-                "brightness": "Miếu",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -56700,7 +56725,8 @@
       "reasons": [
         "Sửa dấu số hạng 0,0161 và 0,0004 trong công thức Sóc: ngày âm của ca này trước đây sai.",
         "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
-        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ."
+        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -56783,7 +56809,7 @@
               {
                 "name": "Hỏa Tinh",
                 "layer": "harm",
-                "brightness": "Miếu",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -56891,7 +56917,7 @@
               {
                 "name": "Vũ Khúc",
                 "layer": "major",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -57372,7 +57398,7 @@
               {
                 "name": "Tử Vi",
                 "layer": "major",
-                "brightness": "Miếu",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -57666,7 +57692,7 @@
               {
                 "name": "Văn Xương",
                 "layer": "helper",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -57690,7 +57716,7 @@
               {
                 "name": "Linh Tinh",
                 "layer": "harm",
-                "brightness": "Miếu",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -58968,7 +58994,8 @@
       "id": "leap-2017-t6",
       "reasons": [
         "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
-        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ."
+        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -59151,7 +59178,7 @@
               {
                 "name": "Thiên Đồng",
                 "layer": "major",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -59613,7 +59640,7 @@
               {
                 "name": "Thiên Cơ",
                 "layer": "major",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -59703,7 +59730,7 @@
               {
                 "name": "Tử Vi",
                 "layer": "major",
-                "brightness": "Vượng",
+                "brightness": "Miếu",
                 "source": "natal"
               },
               {
@@ -59905,7 +59932,7 @@
               {
                 "name": "Văn Xương",
                 "layer": "helper",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -59923,7 +59950,7 @@
               {
                 "name": "Linh Tinh",
                 "layer": "harm",
-                "brightness": "Miếu",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -61236,7 +61263,8 @@
       "id": "leap-2014-t9",
       "reasons": [
         "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
-        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ."
+        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -61664,7 +61692,7 @@
               {
                 "name": "Thiên Phủ",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -62221,7 +62249,7 @@
               {
                 "name": "Văn Xương",
                 "layer": "helper",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -62542,7 +62570,7 @@
               {
                 "name": "Hỏa Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -63503,7 +63531,8 @@
     {
       "id": "leap-2012-t4",
       "reasons": [
-        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các."
+        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -63568,7 +63597,7 @@
               {
                 "name": "Thiên Cơ",
                 "layer": "major",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -63586,7 +63615,7 @@
               {
                 "name": "Hỏa Tinh",
                 "layer": "harm",
-                "brightness": "Miếu",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -64138,7 +64167,7 @@
               {
                 "name": "Liêm Trinh",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -64446,7 +64475,7 @@
               {
                 "name": "Văn Xương",
                 "layer": "helper",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -64458,7 +64487,7 @@
               {
                 "name": "Linh Tinh",
                 "layer": "harm",
-                "brightness": "Miếu",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -64566,7 +64595,7 @@
               {
                 "name": "Vũ Khúc",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -65771,7 +65800,8 @@
       "id": "tet-2024-before",
       "reasons": [
         "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
-        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ."
+        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -66418,7 +66448,7 @@
               {
                 "name": "Hỏa Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -66500,13 +66530,13 @@
               {
                 "name": "Liêm Trinh",
                 "layer": "major",
-                "brightness": "Miếu",
+                "brightness": "Vượng",
                 "source": "natal"
               },
               {
                 "name": "Văn Xương",
                 "layer": "helper",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -66726,7 +66756,7 @@
               {
                 "name": "Phá Quân",
                 "layer": "major",
-                "brightness": "Vượng",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -68039,7 +68069,8 @@
       "id": "tet-2024-day",
       "reasons": [
         "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
-        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ."
+        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -68755,7 +68786,7 @@
               {
                 "name": "Văn Xương",
                 "layer": "helper",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -68881,7 +68912,7 @@
               {
                 "name": "Vũ Khúc",
                 "layer": "major",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -69296,7 +69327,7 @@
               {
                 "name": "Tử Vi",
                 "layer": "major",
-                "brightness": "Miếu",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -70306,7 +70337,8 @@
     {
       "id": "tet-2024-after",
       "reasons": [
-        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các."
+        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -70589,7 +70621,7 @@
               {
                 "name": "Hỏa Tinh",
                 "layer": "harm",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -71028,7 +71060,7 @@
               {
                 "name": "Văn Xương",
                 "layer": "helper",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -71159,7 +71191,7 @@
               {
                 "name": "Thiên Đồng",
                 "layer": "major",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -72573,7 +72605,8 @@
     {
       "id": "tet-2020-before",
       "reasons": [
-        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các."
+        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -73285,13 +73318,13 @@
               {
                 "name": "Phá Quân",
                 "layer": "major",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
                 "name": "Văn Xương",
                 "layer": "helper",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -73653,7 +73686,7 @@
               {
                 "name": "Hỏa Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -74840,7 +74873,8 @@
     {
       "id": "tet-2020-day",
       "reasons": [
-        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các."
+        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -75111,7 +75145,7 @@
               {
                 "name": "Hỏa Tinh",
                 "layer": "harm",
-                "brightness": "Hãm",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -75237,7 +75271,7 @@
               {
                 "name": "Vũ Khúc",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -75476,7 +75510,7 @@
               {
                 "name": "Thiên Phủ",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -75594,7 +75628,7 @@
               {
                 "name": "Văn Xương",
                 "layer": "helper",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -76115,7 +76149,7 @@
               {
                 "name": "Liêm Trinh",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -77108,7 +77142,8 @@
       "id": "tet-2020-after",
       "reasons": [
         "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
-        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ."
+        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -77837,7 +77872,7 @@
               {
                 "name": "Phá Quân",
                 "layer": "major",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -77849,7 +77884,7 @@
               {
                 "name": "Văn Xương",
                 "layer": "helper",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -79375,7 +79410,8 @@
     {
       "id": "gregorian-boundary-jan1",
       "reasons": [
-        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các."
+        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -79440,7 +79476,7 @@
               {
                 "name": "Phá Quân",
                 "layer": "major",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -80015,7 +80051,7 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Vượng",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -80027,7 +80063,7 @@
               {
                 "name": "Linh Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -81642,7 +81678,8 @@
     {
       "id": "gregorian-boundary-dec31",
       "reasons": [
-        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các."
+        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -81707,7 +81744,7 @@
               {
                 "name": "Thiên Cơ",
                 "layer": "major",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -82181,7 +82218,7 @@
               {
                 "name": "Hỏa Tinh",
                 "layer": "harm",
-                "brightness": "Miếu",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -82287,7 +82324,7 @@
               {
                 "name": "Liêm Trinh",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -82305,7 +82342,7 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Vượng",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -82317,7 +82354,7 @@
               {
                 "name": "Linh Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -82734,7 +82771,7 @@
               {
                 "name": "Vũ Khúc",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -83909,7 +83946,8 @@
     {
       "id": "annual-year-1950",
       "reasons": [
-        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các."
+        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -83974,7 +84012,7 @@
               {
                 "name": "Thiên Cơ",
                 "layer": "major",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -84544,7 +84582,7 @@
               {
                 "name": "Liêm Trinh",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -84574,13 +84612,13 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Vượng",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
                 "name": "Linh Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -84977,7 +85015,7 @@
               {
                 "name": "Vũ Khúc",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -86175,7 +86213,8 @@
       "id": "annual-year-2026",
       "reasons": [
         "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
-        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ."
+        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -86240,7 +86279,7 @@
               {
                 "name": "Thiên Cơ",
                 "layer": "major",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -86816,7 +86855,7 @@
               {
                 "name": "Liêm Trinh",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -86846,7 +86885,7 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Vượng",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -87232,7 +87271,7 @@
               {
                 "name": "Vũ Khúc",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -87256,7 +87295,7 @@
               {
                 "name": "Hỏa Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -88442,7 +88481,8 @@
     {
       "id": "annual-year-2080",
       "reasons": [
-        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các."
+        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -88507,7 +88547,7 @@
               {
                 "name": "Thiên Cơ",
                 "layer": "major",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -89090,7 +89130,7 @@
               {
                 "name": "Liêm Trinh",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -89120,13 +89160,13 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Vượng",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
                 "name": "Linh Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -89522,7 +89562,7 @@
               {
                 "name": "Vũ Khúc",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -90709,7 +90749,8 @@
     {
       "id": "annual-stem-2014",
       "reasons": [
-        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các."
+        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -90774,7 +90815,7 @@
               {
                 "name": "Thiên Cơ",
                 "layer": "major",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -91343,7 +91384,7 @@
               {
                 "name": "Liêm Trinh",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -91373,13 +91414,13 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Vượng",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
                 "name": "Linh Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -91757,7 +91798,7 @@
               {
                 "name": "Vũ Khúc",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -92977,7 +93018,8 @@
       "id": "annual-stem-2015",
       "reasons": [
         "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
-        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ."
+        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -93042,7 +93084,7 @@
               {
                 "name": "Thiên Cơ",
                 "layer": "major",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -93634,7 +93676,7 @@
               {
                 "name": "Liêm Trinh",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -93670,7 +93712,7 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Vượng",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -94047,7 +94089,7 @@
               {
                 "name": "Vũ Khúc",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -94071,7 +94113,7 @@
               {
                 "name": "Hỏa Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -95244,7 +95286,8 @@
     {
       "id": "annual-stem-2016",
       "reasons": [
-        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các."
+        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -95309,7 +95352,7 @@
               {
                 "name": "Thiên Cơ",
                 "layer": "major",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -95892,7 +95935,7 @@
               {
                 "name": "Liêm Trinh",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -95922,13 +95965,13 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Vượng",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
                 "name": "Linh Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -96332,7 +96375,7 @@
               {
                 "name": "Vũ Khúc",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -97512,7 +97555,8 @@
       "id": "annual-stem-2017",
       "reasons": [
         "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
-        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ."
+        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -97577,7 +97621,7 @@
               {
                 "name": "Thiên Cơ",
                 "layer": "major",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -98173,7 +98217,7 @@
               {
                 "name": "Liêm Trinh",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -98203,7 +98247,7 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Vượng",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -98581,7 +98625,7 @@
               {
                 "name": "Vũ Khúc",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -98605,7 +98649,7 @@
               {
                 "name": "Hỏa Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -99779,7 +99823,8 @@
     {
       "id": "annual-stem-2018",
       "reasons": [
-        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các."
+        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -99844,7 +99889,7 @@
               {
                 "name": "Thiên Cơ",
                 "layer": "major",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -100435,7 +100480,7 @@
               {
                 "name": "Liêm Trinh",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -100465,13 +100510,13 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Vượng",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
                 "name": "Linh Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -100861,7 +100906,7 @@
               {
                 "name": "Vũ Khúc",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -102047,7 +102092,8 @@
       "id": "annual-stem-2019",
       "reasons": [
         "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
-        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ."
+        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -102112,7 +102158,7 @@
               {
                 "name": "Thiên Cơ",
                 "layer": "major",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -102677,7 +102723,7 @@
               {
                 "name": "Liêm Trinh",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -102707,7 +102753,7 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Vượng",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -103103,7 +103149,7 @@
               {
                 "name": "Vũ Khúc",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -103133,7 +103179,7 @@
               {
                 "name": "Hỏa Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -104314,7 +104360,8 @@
     {
       "id": "annual-stem-2020",
       "reasons": [
-        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các."
+        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -104379,7 +104426,7 @@
               {
                 "name": "Thiên Cơ",
                 "layer": "major",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -104961,7 +105008,7 @@
               {
                 "name": "Liêm Trinh",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -104991,13 +105038,13 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Vượng",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
                 "name": "Linh Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -105393,7 +105440,7 @@
               {
                 "name": "Vũ Khúc",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -106582,7 +106629,8 @@
       "id": "annual-stem-2021",
       "reasons": [
         "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
-        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ."
+        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -106647,7 +106695,7 @@
               {
                 "name": "Thiên Cơ",
                 "layer": "major",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -107218,7 +107266,7 @@
               {
                 "name": "Liêm Trinh",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -107248,7 +107296,7 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Vượng",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -107651,7 +107699,7 @@
               {
                 "name": "Vũ Khúc",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -107675,7 +107723,7 @@
               {
                 "name": "Hỏa Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -108849,7 +108897,8 @@
     {
       "id": "annual-stem-2022",
       "reasons": [
-        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các."
+        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -108914,7 +108963,7 @@
               {
                 "name": "Thiên Cơ",
                 "layer": "major",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -109491,7 +109540,7 @@
               {
                 "name": "Liêm Trinh",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -109521,13 +109570,13 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Vượng",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
                 "name": "Linh Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -109911,7 +109960,7 @@
               {
                 "name": "Vũ Khúc",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -111117,7 +111166,8 @@
       "id": "annual-stem-2023",
       "reasons": [
         "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
-        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ."
+        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -111182,7 +111232,7 @@
               {
                 "name": "Thiên Cơ",
                 "layer": "major",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -111767,7 +111817,7 @@
               {
                 "name": "Liêm Trinh",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -111797,7 +111847,7 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Vượng",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -112156,7 +112206,7 @@
               {
                 "name": "Vũ Khúc",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -112180,7 +112230,7 @@
               {
                 "name": "Hỏa Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -113384,7 +113434,8 @@
     {
       "id": "flow-base-luu-nien",
       "reasons": [
-        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các."
+        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -113786,7 +113837,7 @@
               {
                 "name": "Vũ Khúc",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -113981,7 +114032,7 @@
               {
                 "name": "Thiên Phủ",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -114432,7 +114483,7 @@
               {
                 "name": "Hỏa Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -114652,7 +114703,7 @@
               {
                 "name": "Liêm Trinh",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -114664,13 +114715,13 @@
               {
                 "name": "Văn Xương",
                 "layer": "helper",
-                "brightness": "Miếu",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Miếu",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -115652,7 +115703,8 @@
       "id": "flow-base-tieu-han",
       "reasons": [
         "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
-        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ."
+        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -116055,7 +116107,7 @@
               {
                 "name": "Vũ Khúc",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -116256,13 +116308,13 @@
               {
                 "name": "Thiên Phủ",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
                 "name": "Linh Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -116926,7 +116978,7 @@
               {
                 "name": "Liêm Trinh",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -116938,13 +116990,13 @@
               {
                 "name": "Văn Xương",
                 "layer": "helper",
-                "brightness": "Miếu",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Miếu",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -117919,7 +117971,8 @@
     {
       "id": "flow-base-dai-van",
       "reasons": [
-        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các."
+        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -118321,7 +118374,7 @@
               {
                 "name": "Vũ Khúc",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -118516,7 +118569,7 @@
               {
                 "name": "Thiên Phủ",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -118967,7 +119020,7 @@
               {
                 "name": "Hỏa Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -119187,7 +119240,7 @@
               {
                 "name": "Liêm Trinh",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -119199,13 +119252,13 @@
               {
                 "name": "Văn Xương",
                 "layer": "helper",
-                "brightness": "Miếu",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Miếu",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -120186,7 +120239,8 @@
     {
       "id": "timezone-7",
       "reasons": [
-        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các."
+        "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -120251,7 +120305,7 @@
               {
                 "name": "Thiên Cơ",
                 "layer": "major",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -120595,7 +120649,7 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Miếu",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -120789,7 +120843,7 @@
               {
                 "name": "Liêm Trinh",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -121008,7 +121062,7 @@
               {
                 "name": "Văn Xương",
                 "layer": "helper",
-                "brightness": "Miếu",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -121020,7 +121074,7 @@
               {
                 "name": "Linh Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -121241,7 +121295,7 @@
               {
                 "name": "Vũ Khúc",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -122454,7 +122508,8 @@
       "id": "timezone-8",
       "reasons": [
         "Nam Phái: Hỏa, Linh đổi chiều với Âm Nam, Dương Nữ; Giải Thần đồng cung Phượng Các.",
-        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ."
+        "Vòng Bác Sĩ Nam Phái đi nghịch với Âm Nam, Dương Nữ.",
+        "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung."
       ],
       "output": {
         "solar": {
@@ -122519,7 +122574,7 @@
               {
                 "name": "Thiên Cơ",
                 "layer": "major",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -122858,7 +122913,7 @@
               {
                 "name": "Văn Khúc",
                 "layer": "helper",
-                "brightness": "Miếu",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -123052,7 +123107,7 @@
               {
                 "name": "Liêm Trinh",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Đắc",
                 "source": "natal"
               },
               {
@@ -123271,7 +123326,7 @@
               {
                 "name": "Văn Xương",
                 "layer": "helper",
-                "brightness": "Miếu",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -123498,7 +123553,7 @@
               {
                 "name": "Vũ Khúc",
                 "layer": "major",
-                "brightness": "Bình",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -123510,7 +123565,7 @@
               {
                 "name": "Linh Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
@@ -123748,7 +123803,7 @@
               {
                 "name": "Hỏa Tinh",
                 "layer": "harm",
-                "brightness": "Đắc",
+                "brightness": "Hãm",
                 "source": "natal"
               },
               {
