@@ -56,7 +56,8 @@
     "research:annual-axes-v012:audit": "tsx --tsconfig tsconfig.app.json src/scripts/annual-axes-v012-research.ts audit",
     "research:annual-axes-v013:validate": "tsx --tsconfig tsconfig.app.json src/scripts/annual-axes-v013-research.ts validate",
     "research:annual-axes-v013:case": "tsx --tsconfig tsconfig.app.json src/scripts/annual-axes-v013-research.ts case",
-    "research:annual-axes-v013:audit": "tsx --tsconfig tsconfig.app.json src/scripts/annual-axes-v013-research.ts audit"
+    "research:annual-axes-v013:audit": "tsx --tsconfig tsconfig.app.json src/scripts/annual-axes-v013-research.ts audit",
+    "research:annual-axes-v014": "tsx --tsconfig tsconfig.app.json src/scripts/annual-axes-v014-research.ts"
   },
   "dependencies": {
     "html-to-image": "1.11.13",
