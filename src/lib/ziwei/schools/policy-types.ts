@@ -32,6 +32,13 @@ export type KhoiVietTable = Readonly<
   Record<HeavenlyStem, readonly [ZiweiBranch, ZiweiBranch]>
 >;
 
+type ZiweiBrightnessLabel = "Miếu" | "Vượng" | "Đắc" | "Bình" | "Hãm";
+
+/** Star → brightness → branches. Every listed star covers all twelve branches once. */
+export type BrightnessTable = Readonly<
+  Record<string, Readonly<Partial<Record<ZiweiBrightnessLabel, readonly ZiweiBranch[]>>>>
+>;
+
 export interface ZiweiStaticSchoolPolicy {
   readonly tuHoa: TuHoaTable;
   readonly khoiViet: KhoiVietTable;

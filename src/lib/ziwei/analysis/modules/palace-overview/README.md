@@ -61,7 +61,8 @@ Compatibility:
 
   `normalizePalaceOverviewFrozenFacts` applies
   `frozen-brightness-compat.0ac04ad.json` so PO facts match historical Core
-  brightness where later Core diverged (currently Thiên Cơ@Sửu). Chart UI /
+  brightness where later Core diverged (currently Thiên Cơ@Sửu). Trung Châu only:
+  Nam Phái follows the *Tân Biên* table in `schools/nam-phai-policy.ts`. Chart UI /
   Major Fortune / Annual Axes fact paths are unaffected.
 
 Future numeric modification requires:

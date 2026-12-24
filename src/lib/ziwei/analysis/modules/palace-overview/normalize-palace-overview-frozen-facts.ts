@@ -1,7 +1,7 @@
 /**
  * Palace Overview–only natal fact normalization for the frozen V1.2 numeric
- * contract. Uses Calculation Core chart output, then applies the narrow
- * 0ac04ad brightness compatibility overlay. Does not mutate ChartData and
+ * contract. Uses Calculation Core chart output, then (Trung Châu only) applies
+ * the narrow 0ac04ad brightness compatibility overlay. Does not mutate ChartData and
  * must not be used by Major Fortune / Annual Axes / UI chart rendering.
  */
 import type { ChartData } from "@/types/chart";
@@ -69,5 +69,6 @@ export function normalizePalaceOverviewFrozenFacts(
     // historical PO contract.
     brightnessMode: "engine",
   });
-  return applyFrozenBrightnessCompat(base);
+  // Nam Phái dùng bảng miếu hãm theo Tân Biên; Thiên Cơ tại Sửu là Đắc (mục 3.6).
+  return options.school === "nam-phai" ? base : applyFrozenBrightnessCompat(base);
 }

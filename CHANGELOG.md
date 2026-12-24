@@ -34,6 +34,7 @@
 
 - **Bát Tự (Tứ Trụ)**: Vượng nhược và Dụng Thần được tính lại. Nhật Chủ được xét trước Thông Quan, lá trung hòa tra bảng Điều Hậu theo Can ngày và tháng sinh, lá quá vượng thiên về tiết khí. Khi kết quả đổi theo trọng số hoặc nguồn chưa thống nhất, lá số ghi "chưa kết luận" kèm phương án khác. Dụng Thần của nhiều lá số sẽ thay đổi.
 
+- **Tử Vi**: Độ sáng (miếu, vượng, đắc, hãm) của 14 chính tinh, Văn Xương, Văn Khúc, Hỏa Tinh, Linh Tinh trên lá số Nam Phái theo *Tử Vi Đẩu Số Tân Biên*. Điểm các cung của lá số Nam Phái có thể thay đổi.
 - **Tử Vi**: Điểm sáu lĩnh vực theo năm của lá số Nam Phái không còn bị một phụ tinh trong lá số gốc chi phối. Điểm nay phản ánh năm đang xem rõ hơn và bớt cực đoan; mức nền của Lưu Nguyệt đổi theo.
 
 - **Bát Tự (Tứ Trụ)**: Mệnh Cung trước đây luôn lệch sang cung đối diện, nay an đúng và có xét Trung Khí của tháng sinh.

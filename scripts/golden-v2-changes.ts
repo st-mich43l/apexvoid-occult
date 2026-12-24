@@ -65,6 +65,21 @@ const starsMoved = (names: string[]) => (before: unknown, after: unknown): boole
   return placed(before) !== placed(after);
 };
 
+/** Độ sáng (miếu hãm) của từng sao, hoặc bỏ hẳn trường này. */
+const brightnessOf = (output: unknown) =>
+  JSON.stringify(
+    (output as { palaces: Array<{ stars: Array<{ name: string; brightness?: string }> }> }).palaces.flatMap((palace) =>
+      palace.stars.filter((star) => star.brightness).map((star) => [star.name, star.brightness]),
+    ).sort(),
+  );
+function withoutBrightness(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(withoutBrightness);
+  if (value === null || typeof value !== "object") return value;
+  return Object.fromEntries(
+    Object.entries(value).filter(([key]) => key !== "brightness").map(([key, v]) => [key, withoutBrightness(v)]),
+  );
+}
+
 const NAM_PHAI_STARS = ["Hỏa Tinh", "Linh Tinh", "Giải Thần"];
 const TRUNG_CHAU_STARS = ["Thiên Quý", "Thiên Sứ", "Thiên Thương"];
 
@@ -114,6 +129,13 @@ const APPROVED: ApprovedChange[] = [
     schools: ["nam-phai"],
     applies: (_before, after) => (after as { directionSign: number }).directionSign === -1,
     strip: maskBacSiRing,
+  },
+  {
+    // Nguồn: Tử Vi Đẩu Số Tân Biên, mục 3.1–3.14, 3.16, 3.17 (tr. 33–39).
+    reason: "Nam Phái: bảng miếu hãm theo Tân Biên; chỉ đổi độ sáng, không đổi cung.",
+    schools: ["nam-phai"],
+    applies: (before, after) => brightnessOf(before) !== brightnessOf(after),
+    strip: withoutBrightness,
   },
 ];
 
