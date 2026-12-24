@@ -31,6 +31,7 @@ Internal module id string is still `annual-axes-v0.11-domain-engine`.
 | V0.11 | Previous release | comparison only; layers shared with V0.12 | **NO** | no PO numeric input | no |
 | V0.12 | Released Annual Axes and V0.13 control | **RELEASED** | **NO** (same identity) | **none** | **YES** |
 | V0.13 | Doctrine-augmented candidate | **ACTIVE_RESEARCH** | until decision freeze | versioned VERIFIED_PRIMARY bridge | no |
+| V0.14 | V0.12 plus *Tân Biên* main-star readings | **RESEARCH_CANDIDATE** | until decision | sourced per palace | no |
 
 ```mermaid
 flowchart TB
@@ -174,6 +175,24 @@ Invariants:
 
 V0.13 **does not** numerically consume `PalaceOverviewResult`, PO score, or
 `rawAxes`.
+
+## F2. V0.14 — main-star readings
+
+`knowledge/annual-axes/v0.14/` grades what *Tân Biên* says about each main star
+(alone or paired) in eight palaces: Phụ Mẫu, Phúc Đức, Điền Trạch, Quan Lộc,
+Thiên Di, Tài Bạch, Tử Tức, Phu Thê. Each entry has a page number.
+
+- The verdict (good, mixed, bad) is ours, from two separate readings of the same
+  digital copy. 845 of 960 star positions agree. The 111 that do not are listed
+  under `disputed` and score nothing; the book is silent on 4.
+- Points are ±2 per palace, the value V0.8 already gave Vũ Khúc and Thái Âm.
+  Those two V0.8 rules are removed here so no star counts twice.
+- Excluded: Tật Ách (the book reads illness), Nô Bộc (read only as a pair with
+  Mệnh) and Mệnh. The health axis therefore equals V0.12.
+
+`npm run research:annual-axes-v014` (300 charts × 12 years): a main-star reading
+reaches 78% of axes; the year viewed explains 24–35% of the variance on the five
+axes that change, against 46–60% in V0.12. Release needs a separate PR.
 
 ## G. Palace Overview boundary
 
