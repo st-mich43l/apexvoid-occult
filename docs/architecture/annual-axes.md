@@ -32,6 +32,7 @@ Internal module id string is still `annual-axes-v0.11-domain-engine`.
 | V0.12 | Released Annual Axes and V0.13 control | **RELEASED** | **NO** (same identity) | **none** | **YES** |
 | V0.13 | Doctrine-augmented candidate | **ACTIVE_RESEARCH** | until decision freeze | versioned VERIFIED_PRIMARY bridge | no |
 | V0.14 | V0.12 plus *Tân Biên* main-star readings | **RESEARCH_CANDIDATE** | until decision | sourced per palace | no |
+| V0.15 | One palace reader for both schools, three layers at 2 : 3 : 5 | **RESEARCH_CANDIDATE** | until decision | `policy.v0.15.json` `sources` | no |
 
 ```mermaid
 flowchart TB
@@ -193,6 +194,26 @@ Thiên Di, Tài Bạch, Tử Tức, Phu Thê. Each entry has a page number.
 `npm run research:annual-axes-v014` (300 charts × 12 years): a main-star reading
 reaches 78% of axes; the year viewed explains 24–35% of the variance on the five
 axes that change, against 46–60% in V0.12. Release needs a separate PR.
+
+## F3. V0.15 — one palace reader, three layers
+
+Replaces the scoring model instead of adding to V0.12. Shared by both schools.
+
+- `read-palace.ts` reads a palace from its main stars (brightness; borrowed from
+  the opposite palace when empty), then helper stars, harmful stars and Tứ Hóa,
+  then the opposite and trine palaces.
+- It is read for three layers: birth chart, decade, year. Nam Phái uses the
+  decade palace as the base for all six domains, with Tiểu Hạn acting in the year
+  layer. Trung Châu uses each domain's own palace inside the decade and the year.
+- Each layer is compared with `reference.v0.15.json` (1,000 seeded invented
+  births), so 50 is an ordinary year. After any policy change, regenerate it with
+  `npm run -s research:annual-axes-v015 -- reference`; a test re-measures it.
+- The 2 : 3 : 5 weights are fixed by an eight-row outcome table, tested row by row.
+- Magnitudes marked `ENGINEERING_POLICY` in the policy file are not from a book.
+
+Still missing: element relations and the moving decade (Nam Phái), and Hóa that
+count only when struck, double Lộc and double Kỵ (Trung Châu). Release needs a
+blind expert review and a separate PR.
 
 ## G. Palace Overview boundary
 
