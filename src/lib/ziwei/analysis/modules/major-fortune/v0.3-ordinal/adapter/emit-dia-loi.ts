@@ -5,7 +5,6 @@ import adapterPolicy from "./policy/adapter-policy.v0.3.json";
 import { natalPrincipalsInPalace } from "./resolve-context";
 import { natalStarsOf } from "./natal-star";
 import { oppositePalaceIndex, trinePalaceIndices, type MajorFortuneFrameRole } from "./frame-tp4c";
-import { correctedBrightness } from "../../../../knowledge/corrected-brightness";
 
 const SRC = ["SRC-MF-V03-ADAPTER-DIGNITY"];
 const CLM = ["CLM-MF-V03-ADAPTER-DIGNITY"];
@@ -55,12 +54,7 @@ export function emitDiaLoi(
     role: MajorFortuneFrameRole,
     borrowed: boolean,
   ) => {
-    const host = byIndex(palaceIndex);
-    const brightness = correctedBrightness(
-      star.name,
-      host?.branch ?? "",
-      star.brightness,
-    );
+    const { brightness } = star;
     if (!brightness) {
       if (role === "focus" || borrowed) missingBrightness = true;
       return;

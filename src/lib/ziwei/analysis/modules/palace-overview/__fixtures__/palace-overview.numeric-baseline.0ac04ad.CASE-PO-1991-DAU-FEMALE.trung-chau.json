@@ -3,249 +3,250 @@
   "baselineCommit": "0ac04ad0875dd3de5b03036d8a673fa6b00b8a08",
   "caseId": "CASE-PO-1991-DAU-FEMALE",
   "school": "trung-chau",
+  "physicalFactMigrationPr": 262,
+  "classification": "PHYSICAL_FACT_CORRECTION_PROPAGATION",
+  "notes": "Trung Châu Mậu/Nhâm Khoa correction (APPROVE_MAU_AND_NHAM). Palace Overview formulas/weights unchanged.",
+  "trungChauBrightnessCorrection": "Miếu hãm theo Vương Đình Chi, thâm tạo giảng nghĩa. Giá trị khớp mã chấm điểm 0ac04ad chạy trên lá số đã sửa; công thức và trọng số giữ nguyên.",
   "palaces": [
     {
       "palaceName": "Phúc Đức",
       "palaceIndex": 0,
       "palaceBranch": "Dần",
-      "score": 65,
-      "band": "supportive",
-      "intensity": 94.1,
+      "score": 83.6,
+      "band": "strong",
+      "intensity": 94.5,
       "rawAxes": {
-        "support": 22.961000000000002,
-        "pressure": 17.99945,
-        "stability": 13.891999999999994,
-        "activation": 21.17275
+        "support": 27.846500000000002,
+        "pressure": 14.831700000000001,
+        "stability": 17.342,
+        "activation": 20.9965
       },
       "axes": {
-        "support": 80.6,
-        "pressure": 72.4,
-        "activation": 82.9,
-        "stability": 85
+        "support": 86.3,
+        "pressure": 65.3,
+        "activation": 82.6,
+        "stability": 89.7
       }
     },
     {
       "palaceName": "Điền Trạch",
       "palaceIndex": 1,
       "palaceBranch": "Mão",
-      "score": 42.3,
-      "band": "guarded",
-      "intensity": 96.9,
+      "score": 69,
+      "band": "supportive",
+      "intensity": 96.7,
       "rawAxes": {
-        "support": 21.51620000000001,
-        "pressure": 23.984450000000002,
-        "stability": 12.157999999999996,
-        "activation": 30.811925000000002
+        "support": 25.39570000000001,
+        "pressure": 18.9814,
+        "stability": 16.737999999999996,
+        "activation": 30.451124999999998
       },
       "axes": {
-        "support": 78.5,
-        "pressure": 82,
-        "activation": 92.3,
-        "stability": 82.1
+        "support": 83.7,
+        "pressure": 74.2,
+        "activation": 92.1,
+        "stability": 89
       }
     },
     {
       "palaceName": "Quan Lộc",
       "palaceIndex": 2,
       "palaceBranch": "Thìn",
-      "score": 37.6,
-      "band": "guarded",
-      "intensity": 85.7,
+      "score": 51.3,
+      "band": "balanced",
+      "intensity": 85.3,
       "rawAxes": {
-        "support": 11.91225,
-        "pressure": 15.95775,
-        "stability": 4.697500000000001,
-        "activation": 14.931375000000001
+        "support": 14.1435,
+        "pressure": 13.7265,
+        "stability": 6.947500000000002,
+        "activation": 14.237625000000001
       },
       "axes": {
-        "support": 57.3,
-        "pressure": 68,
-        "activation": 71.2,
-        "stability": 64.3
+        "support": 63.6,
+        "pressure": 62.5,
+        "activation": 69.5,
+        "stability": 70.4
       }
     },
     {
       "palaceName": "Nô Bộc",
       "palaceIndex": 3,
       "palaceBranch": "Tỵ",
-      "score": 64.4,
+      "score": 69.7,
       "band": "supportive",
-      "intensity": 88.7,
+      "intensity": 88.5,
       "rawAxes": {
-        "support": 18.28475,
-        "pressure": 13.5335,
-        "stability": 12.521499999999996,
-        "activation": 16.1232
+        "support": 19.160999999999998,
+        "pressure": 12.508500000000002,
+        "stability": 13.221499999999995,
+        "activation": 15.9207
       },
       "axes": {
-        "support": 72.9,
-        "pressure": 62,
-        "activation": 73.9,
-        "stability": 82.7
+        "support": 74.6,
+        "pressure": 59.1,
+        "activation": 73.5,
+        "stability": 83.9
       }
     },
     {
       "palaceName": "Thiên Di",
       "palaceIndex": 4,
       "palaceBranch": "Ngọ",
-      "score": 74.3,
-      "band": "supportive",
-      "intensity": 93.3,
+      "score": 84.2,
+      "band": "strong",
+      "intensity": 93.4,
       "rawAxes": {
-        "support": 23.830999999999996,
-        "pressure": 15.333350000000001,
-        "stability": 16.292499999999997,
-        "activation": 20.150875000000006
+        "support": 26.546499999999998,
+        "pressure": 13.145600000000002,
+        "stability": 18.342499999999994,
+        "activation": 20.02712500000001
       },
       "axes": {
-        "support": 81.8,
-        "pressure": 66.6,
-        "activation": 81.3,
-        "stability": 88.5
+        "support": 85,
+        "pressure": 60.9,
+        "activation": 81.2,
+        "stability": 90.8
       }
     },
     {
       "palaceName": "Tật Ách",
       "palaceIndex": 5,
       "palaceBranch": "Mùi",
-      "score": 39.7,
-      "band": "guarded",
+      "score": 65.5,
+      "band": "supportive",
       "intensity": 98.4,
       "rawAxes": {
-        "support": 25.895100000000006,
-        "pressure": 29.255600000000005,
-        "stability": 15.946000000000009,
-        "activation": 35.41912499999999
+        "support": 29.742099999999997,
+        "pressure": 24.619850000000003,
+        "stability": 20.99600000000001,
+        "activation": 36.430625
       },
       "axes": {
-        "support": 84.3,
-        "pressure": 87.6,
-        "activation": 94.8,
-        "stability": 88
+        "support": 88,
+        "pressure": 82.8,
+        "activation": 95.2,
+        "stability": 93.2
       }
     },
     {
       "palaceName": "Tài Bạch",
       "palaceIndex": 6,
       "palaceBranch": "Thân",
-      "score": 41.8,
-      "band": "guarded",
-      "intensity": 91.1,
+      "score": 53.8,
+      "band": "balanced",
+      "intensity": 91.4,
       "rawAxes": {
-        "support": 15.407325,
-        "pressure": 18.050099999999997,
-        "stability": 5.5975,
-        "activation": 19.864875
+        "support": 17.823949999999996,
+        "pressure": 16.6046,
+        "stability": 7.3474999999999975,
+        "activation": 19.658625
       },
       "axes": {
-        "support": 66.7,
-        "pressure": 72.5,
-        "activation": 80.9,
-        "stability": 66.8
+        "support": 72,
+        "pressure": 69.5,
+        "activation": 80.6,
+        "stability": 71.5
       }
     },
     {
       "palaceName": "Tử Tức",
       "palaceIndex": 7,
       "palaceBranch": "Dậu",
-      "score": 64.8,
+      "score": 74.9,
       "band": "supportive",
-      "intensity": 88.6,
+      "intensity": 89.1,
       "rawAxes": {
-        "support": 17.714025,
-        "pressure": 12.823675000000001,
-        "stability": 9.556,
-        "activation": 17.193575000000003
+        "support": 20.200899999999997,
+        "pressure": 11.465550000000002,
+        "stability": 11.481,
+        "activation": 17.003575
       },
       "axes": {
-        "support": 71.8,
-        "pressure": 60,
-        "activation": 76.1,
-        "stability": 76.8
+        "support": 76.4,
+        "pressure": 55.9,
+        "activation": 75.8,
+        "stability": 80.8
       }
     },
     {
       "palaceName": "Phu Thê",
       "palaceIndex": 8,
       "palaceBranch": "Tuất",
-      "score": 50,
-      "band": "balanced",
-      "intensity": 90.1,
+      "score": 74,
+      "band": "supportive",
+      "intensity": 90.2,
       "rawAxes": {
-        "support": 17.118125,
-        "pressure": 17.10315,
-        "stability": 10.494999999999997,
-        "activation": 16.595650000000003
+        "support": 21.752499999999998,
+        "pressure": 13.39815,
+        "stability": 14.344999999999997,
+        "activation": 15.973150000000002
       },
       "axes": {
-        "support": 70.6,
-        "pressure": 70.5,
-        "activation": 74.9,
-        "stability": 78.8
+        "support": 78.9,
+        "pressure": 61.6,
+        "activation": 73.6,
+        "stability": 85.7
       }
     },
     {
       "palaceName": "Huynh Đệ",
       "palaceIndex": 9,
       "palaceBranch": "Hợi",
-      "score": 39.4,
-      "band": "guarded",
-      "intensity": 97.2,
+      "score": 62.2,
+      "band": "supportive",
+      "intensity": 96.8,
       "rawAxes": {
-        "support": 22.27412499999999,
-        "pressure": 25.72612499999999,
-        "stability": 14.519999999999992,
-        "activation": 30.62805000000001
+        "support": 24.692249999999987,
+        "pressure": 20.71844999999999,
+        "stability": 18.15,
+        "activation": 30.144750000000002
       },
       "axes": {
-        "support": 79.6,
-        "pressure": 84.1,
-        "activation": 92.2,
-        "stability": 86
+        "support": 82.9,
+        "pressure": 77.2,
+        "activation": 91.9,
+        "stability": 90.6
       }
     },
     {
       "palaceName": "Mệnh",
       "palaceIndex": 10,
       "palaceBranch": "Tý",
-      "score": 59.2,
-      "band": "balanced",
-      "intensity": 90.8,
+      "score": 62,
+      "band": "supportive",
+      "intensity": 90.7,
       "rawAxes": {
-        "support": 17.845575000000004,
-        "pressure": 14.873600000000005,
-        "stability": 9.6705,
-        "activation": 19.71325
+        "support": 18.247200000000003,
+        "pressure": 14.338100000000004,
+        "stability": 10.1205,
+        "activation": 19.55575
       },
       "axes": {
-        "support": 72,
-        "pressure": 65.4,
-        "activation": 80.7,
-        "stability": 77
+        "support": 72.8,
+        "pressure": 64.1,
+        "activation": 80.4,
+        "stability": 78
       }
     },
     {
       "palaceName": "Phụ Mẫu",
       "palaceIndex": 11,
       "palaceBranch": "Sửu",
-      "score": 71.3,
-      "band": "supportive",
-      "intensity": 94.2,
+      "score": 79.5,
+      "band": "strong",
+      "intensity": 94.9,
       "rawAxes": {
-        "support": 24.456224999999996,
-        "pressure": 17.190825,
-        "stability": 15.159000000000002,
-        "activation": 21.01825
+        "support": 27.148099999999996,
+        "pressure": 16.2922,
+        "stability": 17.558999999999994,
+        "activation": 22.03775
       },
       "axes": {
-        "support": 82.6,
-        "pressure": 70.7,
-        "activation": 82.6,
-        "stability": 86.9
+        "support": 85.6,
+        "pressure": 68.8,
+        "activation": 84.1,
+        "stability": 90
       }
     }
-  ],
-  "physicalFactMigrationPr": 262,
-  "classification": "PHYSICAL_FACT_CORRECTION_PROPAGATION",
-  "notes": "Trung Châu Mậu/Nhâm Khoa correction (APPROVE_MAU_AND_NHAM). Palace Overview formulas/weights unchanged."
+  ]
 }

@@ -26,6 +26,7 @@ import {
   addCycle,
   addStar,
   addStarAtBranch,
+  applyBrightness,
   cycleBranchToIndex,
   fix,
   getLuIndex,
@@ -69,7 +70,7 @@ import {
   resolveMutagenRecords,
   resolvePhiFlows,
 } from "./calculation/shared-mutagens";
-import { TRUNG_CHAU_TU_HOA as TU_HOA, TRUNG_CHAU_KHOI_VIET as STEM_KHOI_VIET } from "./schools/trung-chau-policy";
+import { TRUNG_CHAU_BRIGHTNESS, TRUNG_CHAU_TU_HOA as TU_HOA, TRUNG_CHAU_KHOI_VIET as STEM_KHOI_VIET } from "./schools/trung-chau-policy";
 import { khoiVietPair } from "./schools/policy-types";
 import {
   solarToLunar,
@@ -368,6 +369,7 @@ function buildChartData(input: ZiweiCalculationInput): ChartData {
   addVoidStars(palaces, voidMarkers); // Tuần, Triệt
   // Thiên La, Địa Võng, Thiên Sứ, Thiên Thương. Âm Nam Dương Nữ thì Thương, Sứ hoán vị (cùng nguồn, mục 33).
   addFixedPalaceStars(palaces, directionSign === -1);
+  applyBrightness(palaces, TRUNG_CHAU_BRIGHTNESS);
   addStar(palaces, BRANCHES.indexOf(yearBranch) - (natalMonth - 1) + hourIndex, "Đẩu Quân", "harm");
   addStarAtBranch(palaces, LUU_HA_BY_STEM[yearStem] ?? "", "Lưu Hà", "harm");
   addStar(palaces, getThienKhongIndex(yearBranch), "Thiên Không", "void");

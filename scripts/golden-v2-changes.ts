@@ -137,6 +137,13 @@ const APPROVED: ApprovedChange[] = [
     applies: (before, after) => brightnessOf(before) !== brightnessOf(after),
     strip: withoutBrightness,
   },
+  {
+    // Nguồn: Vương Đình Chi, Trung Châu phái thâm tạo giảng nghĩa, chương Tinh diệu miếu hãm.
+    reason: "Trung Châu: bảng miếu hãm theo thâm tạo giảng nghĩa; chỉ đổi độ sáng, không đổi cung.",
+    schools: ["trung-chau"],
+    applies: (before, after) => brightnessOf(before) !== brightnessOf(after),
+    strip: withoutBrightness,
+  },
 ];
 
 export function reasonsForChange(school: School, id: string, before: unknown, after: unknown): string[] {

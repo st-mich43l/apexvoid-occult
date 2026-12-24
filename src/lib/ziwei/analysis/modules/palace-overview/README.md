@@ -49,7 +49,7 @@ Not frozen:
 - research semantic catalogs (loaded under research-v2 identity `2.0.0-experimental`)
 - research-only doctrine candidates (`palace-overview-research-v2`)
 - non-numeric explainability
-- Calculation Core chart generation (narrow PO brightness compat overlay only)
+- Calculation Core chart generation
 
 Historical fixtures:
 
@@ -57,13 +57,12 @@ Historical fixtures:
   (`generatedByCommit` must equal that SHA). Current branch code must not
   participate in expected-value generation.
 
-Compatibility:
+Brightness:
 
-  `normalizePalaceOverviewFrozenFacts` applies
-  `frozen-brightness-compat.0ac04ad.json` so PO facts match historical Core
-  brightness where later Core diverged (currently Thiên Cơ@Sửu). Trung Châu only:
-  Nam Phái follows the *Tân Biên* table in `schools/nam-phai-policy.ts`. Chart UI /
-  Major Fortune / Annual Axes fact paths are unaffected.
+  Read as-is from the chart. Each school has one table, in
+  `src/lib/ziwei/schools/{nam-phai,trung-chau}-policy.ts`. The former overlays
+  (`brightness-corrections.v1.json`, `frozen-brightness-compat.0ac04ad.json`)
+  were removed: scores can no longer disagree with the brightness shown.
 
 Future numeric modification requires:
 

@@ -8,7 +8,6 @@ import {
   canonicalStarName,
   normalizeNatalFacts,
 } from "@/lib/ziwei/analysis/facts";
-import { correctedBrightness } from "@/lib/ziwei/analysis/knowledge/corrected-brightness";
 
 const REGRESSION = {
   solarDate: "1991-09-21",
@@ -64,15 +63,10 @@ describe("normalizeNatalFacts", () => {
     const dongDau = facts.find(
       (f) => f.canonicalStarName === "Thiên Đồng" && f.palaceBranch === "Dậu",
     );
-    if (!dongDau) {
-      expect(correctedBrightness("Thiên Đồng", "Dậu", "Đắc")).toBe("Hãm");
-      return;
-    }
-    expect(dongDau.brightness).toBe("Hãm");
+    if (dongDau) expect(dongDau.brightness).toBe("Hãm");
   });
 
   it("maps Thiên Cơ at Sửu to Đắc (đắc địa), not engine Hãm", () => {
-    expect(correctedBrightness("Thiên Cơ", "Sửu", "Hãm")).toBe("Đắc");
     const chart = calculateNamPhai(REGRESSION);
     const { facts } = normalizeNatalFacts(chart, { school: "nam-phai" });
     const coSuu = facts.find(
