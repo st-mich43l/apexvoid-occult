@@ -1,3 +1,4 @@
+import { natalLunarMonth } from "./schools/leap-month-policy";
 import {
   getSmallLimitBranchRing,
 } from "./annual-flow";
@@ -267,9 +268,11 @@ function buildChartData(input: ZiweiCalculationInput): ChartData {
   const annualYear = input.annualYear;
   const annual = stemBranchForYear(annualYear);
   const month = lunar.month;
+  // Tháng an sao bản mệnh; `month` vẫn là tháng lịch (hiển thị, lưu niên tự điều chỉnh).
+  const natalMonth = natalLunarMonth("trung-chau", lunar);
   const day = lunar.day;
 
-  const {menhIndex, thanIndex, hourIndex} = getSoulBody(month, birthHourBranch);
+  const {menhIndex, thanIndex, hourIndex} = getSoulBody(natalMonth, birthHourBranch);
   const menhBranch = BRANCHES[menhIndex] ?? "";
   const cuc = getCuc(yearStem, menhBranch);
   const menhElement = getNapAmElement(yearStem, yearBranch);
@@ -350,10 +353,10 @@ function buildChartData(input: ZiweiCalculationInput): ChartData {
   });
 
   // ===== Bộ sao tinh giản Trung Châu =====
-  addTCLucCatSat(palaces, yearStem, yearBranch, month, hourIndex, directionSign);
-  addTCKhoaDanh(palaces, yearStem, month, day, hourIndex);
-  addTCMiscStars(palaces, yearBranch, month);
-  addTCSignatureStars(palaces, month);
+  addTCLucCatSat(palaces, yearStem, yearBranch, natalMonth, hourIndex, directionSign);
+  addTCKhoaDanh(palaces, yearStem, natalMonth, day, hourIndex);
+  addTCMiscStars(palaces, yearBranch, natalMonth);
+  addTCSignatureStars(palaces, natalMonth);
   addTCLifeStars(palaces, menhIndex, thanIndex, yearBranch);
   addChangSheng(palaces, cuc, directionSign);
   addTCAnnualStars(palaces, annual.stem, annual.branch);
@@ -365,7 +368,7 @@ function buildChartData(input: ZiweiCalculationInput): ChartData {
   addVoidStars(palaces, voidMarkers); // Tuần, Triệt
   // Thiên La, Địa Võng, Thiên Sứ, Thiên Thương. Âm Nam Dương Nữ thì Thương, Sứ hoán vị (cùng nguồn, mục 33).
   addFixedPalaceStars(palaces, directionSign === -1);
-  addStar(palaces, BRANCHES.indexOf(yearBranch) - (month - 1) + hourIndex, "Đẩu Quân", "harm");
+  addStar(palaces, BRANCHES.indexOf(yearBranch) - (natalMonth - 1) + hourIndex, "Đẩu Quân", "harm");
   addStarAtBranch(palaces, LUU_HA_BY_STEM[yearStem] ?? "", "Lưu Hà", "harm");
   addStar(palaces, getThienKhongIndex(yearBranch), "Thiên Không", "void");
   addStar(palaces, getKiepSatIndex(yearBranch), "Kiếp Sát", "harm");

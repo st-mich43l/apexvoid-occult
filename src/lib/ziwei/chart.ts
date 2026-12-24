@@ -80,6 +80,7 @@ export function buildChartText(
   data: ChartData | null,
   school: School,
   gender: "male" | "female",
+  notes: readonly string[] = [],
 ): string {
   if (!data) return "";
   const lines: string[] = [];
@@ -95,6 +96,7 @@ export function buildChartText(
   lines.push(
     `Âm lịch: ${pad2(data.lunar.day)}/${pad2(data.lunar.month)}${data.lunar.leap ? " (nhuận)" : ""}/${data.lunar.year} · năm ${data.yearStem} ${data.yearBranch}`,
   );
+  for (const note of notes) lines.push(`Lưu ý: ${note}`);
   lines.push(
     `Can Chi sinh: năm ${data.yearStem} ${data.yearBranch} · tháng ${data.birthMonthStem} ${data.birthMonthBranch} · ngày ${data.birthDayStem} ${data.birthDayBranch} · giờ ${data.birthHourStem} ${data.birthHourBranch}`,
   );

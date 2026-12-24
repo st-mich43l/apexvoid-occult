@@ -25,7 +25,12 @@
 - **Tử Vi**: Bản phân tích đầy đủ hiện tại vẫn dùng được tại `/legacy/tu-vi` qua nút "Mở bản phân tích đầy đủ" (cần nhập lại thông tin sinh).
 - **Tử Vi**: Lá số đã lập được giữ lại khi chuyển trang trong giao diện mới.
 
+- **Tử Vi**: Người sinh giờ Tý chọn được giữ ngày đã nhập hay tính sang ngày sau. Lá số ghi chú khi âm lịch trước 1976 khác nhau giữa UTC+7 và UTC+8, hoặc khi sinh sau ngày 15 của tháng nhuận.
+- **Bát Tự (Tứ Trụ)**: Thông tin lịch ghi rõ khi âm lịch trước 1976 khác nhau theo múi giờ và khi trụ ngày tính sang ngày hôm sau.
+
 ### Sửa Lỗi (Fixed)
+
+- **Tử Vi**: Lá số Trung Châu của người sinh sau ngày 15 tháng nhuận an Mệnh, Thân và các sao theo tháng kế tiếp. Lá số của những người này thay đổi.
 
 - **Bát Tự (Tứ Trụ)**: Vượng nhược và Dụng Thần được tính lại. Nhật Chủ được xét trước Thông Quan, lá trung hòa tra bảng Điều Hậu theo Can ngày và tháng sinh, lá quá vượng thiên về tiết khí. Khi kết quả đổi theo trọng số hoặc nguồn chưa thống nhất, lá số ghi "chưa kết luận" kèm phương án khác. Dụng Thần của nhiều lá số sẽ thay đổi.
 

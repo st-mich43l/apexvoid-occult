@@ -14221,7 +14221,8 @@
       "id": "year-branch-2020",
       "reasons": [
         "Sửa dấu số hạng 0,0161 và 0,0004 trong công thức Sóc: ngày âm của ca này trước đây sai.",
-        "Trung Châu: Thiên Quý đếm thuận; Thiên Sứ, Thiên Thương hoán vị với Âm Nam, Dương Nữ."
+        "Trung Châu: Thiên Quý đếm thuận; Thiên Sứ, Thiên Thương hoán vị với Âm Nam, Dương Nữ.",
+        "Trung Châu: sinh sau ngày 15 tháng nhuận thì an sao bản mệnh theo tháng sau."
       ],
       "output": {
         "solar": {
@@ -14250,25 +14251,25 @@
         "nominalAge": 7,
         "month": 4,
         "day": 24,
-        "menhIndex": 9,
-        "thanIndex": 9,
-        "menhBranch": "Hợi",
+        "menhIndex": 10,
+        "thanIndex": 10,
+        "menhBranch": "Tý",
         "menhElement": "Thổ",
         "cucMenhRelation": {
-          "label": "Mệnh Cục bình hòa",
-          "detail": "Mệnh Thổ đồng hành Cục Thổ"
+          "label": "Cục sinh Mệnh",
+          "detail": "Cục Hỏa sinh Mệnh Thổ"
         },
         "cuc": {
-          "number": 5,
-          "name": "Thổ Ngũ Cục",
-          "element": "Thổ",
-          "stem": "Đinh"
+          "number": 6,
+          "name": "Hỏa Lục Cục",
+          "element": "Hỏa",
+          "stem": "Mậu"
         },
         "starts": {
           "ziweiIndex": 3,
           "tianfuIndex": 9,
-          "borrowed": 1,
-          "quotient": 5
+          "borrowed": 0,
+          "quotient": 4
         },
         "direction": "nghịch",
         "directionSign": -1,
@@ -14277,8 +14278,8 @@
           {
             "index": 0,
             "branch": "Dần",
-            "name": "Điền Trạch",
-            "han": "田宅",
+            "name": "Phúc Đức",
+            "han": "福德",
             "stem": "Mậu",
             "smallLimitBranch": "Thân",
             "isMenh": false,
@@ -14327,12 +14328,6 @@
                 "source": "natal"
               },
               {
-                "name": "Thiên Nguyệt",
-                "layer": "harm",
-                "brightness": "",
-                "source": "natal"
-              },
-              {
                 "name": "Tang Môn",
                 "layer": "cycle",
                 "brightness": "",
@@ -14345,6 +14340,12 @@
                 "source": "natal"
               },
               {
+                "name": "Đẩu Quân",
+                "layer": "harm",
+                "brightness": "",
+                "source": "natal"
+              },
+              {
                 "name": "Hóa Lộc",
                 "layer": "mutagen",
                 "source": "natal-mutagen",
@@ -14352,17 +14353,17 @@
                 "targetStar": "Thái Dương"
               },
               {
-                "name": "ĐV Hóa Kỵ",
-                "layer": "harm",
+                "name": "ĐV Hóa Khoa",
+                "layer": "mutagen",
                 "source": "major-mutagen",
-                "mutagen": "Kỵ",
-                "targetStar": "Cự Môn"
+                "mutagen": "Khoa",
+                "targetStar": "Thái Dương"
               }
             ],
             "majorFortune": {
-              "order": 9,
-              "start": 95,
-              "end": 104,
+              "order": 10,
+              "start": 106,
+              "end": 115,
               "active": false
             },
             "isAnnualPalace": false,
@@ -14379,15 +14380,15 @@
                 "branch": "Thân"
               }
             ],
-            "majorPalaceName": "Điền Trạch",
+            "majorPalaceName": "Phúc Đức",
             "annualPalaceName": "Tài Bạch",
-            "changSheng": "Bệnh"
+            "changSheng": "Tràng Sinh"
           },
           {
             "index": 1,
             "branch": "Mão",
-            "name": "Quan Lộc",
-            "han": "官祿",
+            "name": "Điền Trạch",
+            "han": "田宅",
             "stem": "Kỷ",
             "smallLimitBranch": "Mùi",
             "isMenh": false,
@@ -14422,18 +14423,12 @@
                 "layer": "cycle",
                 "brightness": "",
                 "source": "natal"
-              },
-              {
-                "name": "Đẩu Quân",
-                "layer": "harm",
-                "brightness": "",
-                "source": "natal"
               }
             ],
             "majorFortune": {
-              "order": 8,
-              "start": 85,
-              "end": 94,
+              "order": 9,
+              "start": 96,
+              "end": 105,
               "active": false
             },
             "isAnnualPalace": false,
@@ -14450,15 +14445,15 @@
                 "branch": "Mùi"
               }
             ],
-            "majorPalaceName": "Quan Lộc",
+            "majorPalaceName": "Điền Trạch",
             "annualPalaceName": "Tử Tức",
-            "changSheng": "Suy"
+            "changSheng": "Dưỡng"
           },
           {
             "index": 2,
             "branch": "Thìn",
-            "name": "Nô Bộc",
-            "han": "奴僕",
+            "name": "Quan Lộc",
+            "han": "官祿",
             "stem": "Canh",
             "smallLimitBranch": "Ngọ",
             "isMenh": false,
@@ -14507,12 +14502,6 @@
                 "source": "natal"
               },
               {
-                "name": "Thiên Riêu",
-                "layer": "romance",
-                "brightness": "",
-                "source": "natal"
-              },
-              {
                 "name": "Lưu Đà La",
                 "layer": "annual",
                 "brightness": "",
@@ -14537,22 +14526,16 @@
                 "source": "natal"
               },
               {
-                "name": "Thiên Sứ",
-                "layer": "harm",
-                "brightness": "",
-                "source": "natal"
-              },
-              {
                 "name": "Lưu Hà",
                 "layer": "harm",
                 "brightness": "",
                 "source": "natal"
               },
               {
-                "name": "ĐV Hóa Khoa",
-                "layer": "mutagen",
+                "name": "ĐV Hóa Kỵ",
+                "layer": "harm",
                 "source": "major-mutagen",
-                "mutagen": "Khoa",
+                "mutagen": "Kỵ",
                 "targetStar": "Thiên Cơ"
               },
               {
@@ -14571,9 +14554,9 @@
               }
             ],
             "majorFortune": {
-              "order": 7,
-              "start": 75,
-              "end": 84,
+              "order": 8,
+              "start": 86,
+              "end": 95,
               "active": false
             },
             "isAnnualPalace": false,
@@ -14590,15 +14573,15 @@
                 "branch": "Ngọ"
               }
             ],
-            "majorPalaceName": "Nô Bộc",
+            "majorPalaceName": "Quan Lộc",
             "annualPalaceName": "Phu Thê",
-            "changSheng": "Đế Vượng"
+            "changSheng": "Thai"
           },
           {
             "index": 3,
             "branch": "Tỵ",
-            "name": "Thiên Di",
-            "han": "遷移",
+            "name": "Nô Bộc",
+            "han": "奴僕",
             "stem": "Tân",
             "smallLimitBranch": "Tỵ",
             "isMenh": false,
@@ -14647,6 +14630,18 @@
                 "source": "natal"
               },
               {
+                "name": "Thiên Riêu",
+                "layer": "romance",
+                "brightness": "",
+                "source": "natal"
+              },
+              {
+                "name": "Thiên Vu",
+                "layer": "helper",
+                "brightness": "",
+                "source": "natal"
+              },
+              {
                 "name": "Lưu Lộc Tồn",
                 "layer": "annual",
                 "brightness": "",
@@ -14669,12 +14664,18 @@
                 "layer": "void",
                 "brightness": "",
                 "source": "natal"
+              },
+              {
+                "name": "Thiên Sứ",
+                "layer": "harm",
+                "brightness": "",
+                "source": "natal"
               }
             ],
             "majorFortune": {
-              "order": 6,
-              "start": 65,
-              "end": 74,
+              "order": 7,
+              "start": 76,
+              "end": 85,
               "active": false
             },
             "isAnnualPalace": false,
@@ -14691,29 +14692,29 @@
                 "branch": "Tỵ"
               }
             ],
-            "majorPalaceName": "Thiên Di",
+            "majorPalaceName": "Nô Bộc",
             "annualPalaceName": "Huynh Đệ",
-            "changSheng": "Lâm Quan"
+            "changSheng": "Tuyệt"
           },
           {
             "index": 4,
             "branch": "Ngọ",
-            "name": "Tật Ách",
-            "han": "疾厄",
+            "name": "Thiên Di",
+            "han": "遷移",
             "stem": "Nhâm",
             "smallLimitBranch": "Thìn",
             "isMenh": false,
             "isThan": false,
             "stars": [
               {
-                "name": "Thanh Long",
-                "layer": "cycle",
+                "name": "Hữu Bật",
+                "layer": "helper",
                 "brightness": "",
                 "source": "natal"
               },
               {
-                "name": "Tam Thai",
-                "layer": "helper",
+                "name": "Thanh Long",
+                "layer": "cycle",
                 "brightness": "",
                 "source": "natal"
               },
@@ -14731,6 +14732,12 @@
               },
               {
                 "name": "Thiên Hư",
+                "layer": "harm",
+                "brightness": "",
+                "source": "natal"
+              },
+              {
+                "name": "Âm Sát",
                 "layer": "harm",
                 "brightness": "",
                 "source": "natal"
@@ -14764,18 +14771,12 @@
                 "layer": "void",
                 "brightness": "",
                 "source": "natal"
-              },
-              {
-                "name": "Thiên Thương",
-                "layer": "harm",
-                "brightness": "",
-                "source": "natal"
               }
             ],
             "majorFortune": {
-              "order": 5,
-              "start": 55,
-              "end": 64,
+              "order": 6,
+              "start": 66,
+              "end": 75,
               "active": false
             },
             "isLuuNienDaiVan": true,
@@ -14793,32 +14794,20 @@
                 "branch": "Thìn"
               }
             ],
-            "majorPalaceName": "Tật Ách",
+            "majorPalaceName": "Thiên Di",
             "annualPalaceName": "Mệnh",
-            "changSheng": "Quan Đới"
+            "changSheng": "Mộ"
           },
           {
             "index": 5,
             "branch": "Mùi",
-            "name": "Tài Bạch",
-            "han": "財帛",
+            "name": "Tật Ách",
+            "han": "疾厄",
             "stem": "Quý",
             "smallLimitBranch": "Mão",
             "isMenh": false,
             "isThan": false,
             "stars": [
-              {
-                "name": "Tả Phụ",
-                "layer": "helper",
-                "brightness": "",
-                "source": "natal"
-              },
-              {
-                "name": "Hữu Bật",
-                "layer": "helper",
-                "brightness": "",
-                "source": "natal"
-              },
               {
                 "name": "Thiên Việt",
                 "layer": "helper",
@@ -14834,6 +14823,24 @@
               {
                 "name": "Lực Sĩ",
                 "layer": "cycle",
+                "brightness": "",
+                "source": "natal"
+              },
+              {
+                "name": "Tam Thai",
+                "layer": "helper",
+                "brightness": "",
+                "source": "natal"
+              },
+              {
+                "name": "Bát Tọa",
+                "layer": "helper",
+                "brightness": "",
+                "source": "natal"
+              },
+              {
+                "name": "Thiên Nguyệt",
+                "layer": "harm",
                 "brightness": "",
                 "source": "natal"
               },
@@ -14854,12 +14861,18 @@
                 "layer": "void",
                 "brightness": "",
                 "source": "natal"
+              },
+              {
+                "name": "Thiên Thương",
+                "layer": "harm",
+                "brightness": "",
+                "source": "natal"
               }
             ],
             "majorFortune": {
-              "order": 4,
-              "start": 45,
-              "end": 54,
+              "order": 5,
+              "start": 56,
+              "end": 65,
               "active": false
             },
             "isAnnualPalace": false,
@@ -14876,15 +14889,15 @@
                 "branch": "Mão"
               }
             ],
-            "majorPalaceName": "Tài Bạch",
+            "majorPalaceName": "Tật Ách",
             "annualPalaceName": "Phụ Mẫu",
-            "changSheng": "Mộc Dục"
+            "changSheng": "Tử"
           },
           {
             "index": 6,
             "branch": "Thân",
-            "name": "Tử Tức",
-            "han": "子女",
+            "name": "Tài Bạch",
+            "han": "財帛",
             "stem": "Giáp",
             "smallLimitBranch": "Dần",
             "isMenh": false,
@@ -14895,6 +14908,12 @@
                 "layer": "annual",
                 "brightness": "",
                 "source": "annual"
+              },
+              {
+                "name": "Tả Phụ",
+                "layer": "helper",
+                "brightness": "",
+                "source": "natal"
               },
               {
                 "name": "Lộc Tồn",
@@ -14915,12 +14934,6 @@
                 "source": "natal"
               },
               {
-                "name": "Bát Tọa",
-                "layer": "helper",
-                "brightness": "",
-                "source": "natal"
-              },
-              {
                 "name": "Thiên Quý",
                 "layer": "helper",
                 "brightness": "",
@@ -14929,12 +14942,6 @@
               {
                 "name": "Phong Cáo",
                 "layer": "helper",
-                "brightness": "",
-                "source": "natal"
-              },
-              {
-                "name": "Âm Sát",
-                "layer": "harm",
                 "brightness": "",
                 "source": "natal"
               },
@@ -14964,9 +14971,9 @@
               }
             ],
             "majorFortune": {
-              "order": 3,
-              "start": 35,
-              "end": 44,
+              "order": 4,
+              "start": 46,
+              "end": 55,
               "active": false
             },
             "isAnnualPalace": false,
@@ -14983,15 +14990,15 @@
                 "branch": "Dần"
               }
             ],
-            "majorPalaceName": "Tử Tức",
+            "majorPalaceName": "Tài Bạch",
             "annualPalaceName": "Phúc Đức",
-            "changSheng": "Tràng Sinh"
+            "changSheng": "Bệnh"
           },
           {
             "index": 7,
             "branch": "Dậu",
-            "name": "Phu Thê",
-            "han": "夫妻",
+            "name": "Tử Tức",
+            "han": "子女",
             "stem": "Ất",
             "smallLimitBranch": "Sửu",
             "isMenh": false,
@@ -15066,9 +15073,9 @@
               }
             ],
             "majorFortune": {
-              "order": 2,
-              "start": 25,
-              "end": 34,
+              "order": 3,
+              "start": 36,
+              "end": 45,
               "active": false
             },
             "isAnnualPalace": false,
@@ -15085,15 +15092,15 @@
                 "branch": "Sửu"
               }
             ],
-            "majorPalaceName": "Phu Thê",
+            "majorPalaceName": "Tử Tức",
             "annualPalaceName": "Điền Trạch",
-            "changSheng": "Dưỡng"
+            "changSheng": "Suy"
           },
           {
             "index": 8,
             "branch": "Tuất",
-            "name": "Huynh Đệ",
-            "han": "兄弟",
+            "name": "Phu Thê",
+            "han": "夫妻",
             "stem": "Bính",
             "smallLimitBranch": "Tý",
             "isMenh": false,
@@ -15124,12 +15131,6 @@
                 "source": "natal"
               },
               {
-                "name": "Nguyệt Giải",
-                "layer": "helper",
-                "brightness": "",
-                "source": "natal"
-              },
-              {
                 "name": "Điếu Khách",
                 "layer": "cycle",
                 "brightness": "",
@@ -15149,9 +15150,9 @@
               }
             ],
             "majorFortune": {
-              "order": 1,
-              "start": 15,
-              "end": 24,
+              "order": 2,
+              "start": 26,
+              "end": 35,
               "active": false
             },
             "isAnnualPalace": false,
@@ -15168,19 +15169,19 @@
                 "branch": "Tý"
               }
             ],
-            "majorPalaceName": "Huynh Đệ",
+            "majorPalaceName": "Phu Thê",
             "annualPalaceName": "Quan Lộc",
-            "changSheng": "Thai"
+            "changSheng": "Đế Vượng"
           },
           {
             "index": 9,
             "branch": "Hợi",
-            "name": "Mệnh",
-            "han": "命",
+            "name": "Huynh Đệ",
+            "han": "兄弟",
             "stem": "Đinh",
             "smallLimitBranch": "Hợi",
-            "isMenh": true,
-            "isThan": true,
+            "isMenh": false,
+            "isThan": false,
             "stars": [
               {
                 "name": "Thiên Phủ",
@@ -15197,24 +15198,6 @@
               {
                 "name": "Thiên Quan",
                 "layer": "helper",
-                "brightness": "",
-                "source": "natal"
-              },
-              {
-                "name": "Thiên Vu",
-                "layer": "helper",
-                "brightness": "",
-                "source": "natal"
-              },
-              {
-                "name": "Thiên Tài",
-                "layer": "cycle",
-                "brightness": "",
-                "source": "natal"
-              },
-              {
-                "name": "Thiên Thọ",
-                "layer": "cycle",
                 "brightness": "",
                 "source": "natal"
               },
@@ -15245,10 +15228,10 @@
               }
             ],
             "majorFortune": {
-              "order": 0,
-              "start": 5,
-              "end": 14,
-              "active": true
+              "order": 1,
+              "start": 16,
+              "end": 25,
+              "active": false
             },
             "isAnnualPalace": false,
             "isTaiTuePalace": false,
@@ -15264,19 +15247,19 @@
                 "branch": "Hợi"
               }
             ],
-            "majorPalaceName": "Mệnh",
+            "majorPalaceName": "Huynh Đệ",
             "annualPalaceName": "Nô Bộc",
-            "changSheng": "Tuyệt"
+            "changSheng": "Lâm Quan"
           },
           {
             "index": 10,
             "branch": "Tý",
-            "name": "Phụ Mẫu",
-            "han": "父母",
+            "name": "Mệnh",
+            "han": "命",
             "stem": "Mậu",
             "smallLimitBranch": "Tuất",
-            "isMenh": false,
-            "isThan": false,
+            "isMenh": true,
+            "isThan": true,
             "stars": [
               {
                 "name": "Thiên Đồng",
@@ -15303,8 +15286,20 @@
                 "source": "natal"
               },
               {
-                "name": "Thiên Hình",
-                "layer": "harm",
+                "name": "Nguyệt Giải",
+                "layer": "helper",
+                "brightness": "",
+                "source": "natal"
+              },
+              {
+                "name": "Thiên Tài",
+                "layer": "cycle",
+                "brightness": "",
+                "source": "natal"
+              },
+              {
+                "name": "Thiên Thọ",
+                "layer": "cycle",
                 "brightness": "",
                 "source": "natal"
               },
@@ -15328,18 +15323,11 @@
                 "targetStar": "Thiên Đồng"
               },
               {
-                "name": "ĐV Hóa Lộc",
-                "layer": "mutagen",
-                "source": "major-mutagen",
-                "mutagen": "Lộc",
-                "targetStar": "Thái Âm"
-              },
-              {
                 "name": "ĐV Hóa Quyền",
                 "layer": "mutagen",
                 "source": "major-mutagen",
                 "mutagen": "Quyền",
-                "targetStar": "Thiên Đồng"
+                "targetStar": "Thái Âm"
               },
               {
                 "name": "Lưu Hóa Lộc",
@@ -15350,10 +15338,10 @@
               }
             ],
             "majorFortune": {
-              "order": 11,
-              "start": 115,
-              "end": 124,
-              "active": false
+              "order": 0,
+              "start": 6,
+              "end": 15,
+              "active": true
             },
             "isAnnualPalace": false,
             "isTaiTuePalace": false,
@@ -15369,15 +15357,15 @@
                 "branch": "Tuất"
               }
             ],
-            "majorPalaceName": "Phụ Mẫu",
+            "majorPalaceName": "Mệnh",
             "annualPalaceName": "Thiên Di",
-            "changSheng": "Mộ"
+            "changSheng": "Quan Đới"
           },
           {
             "index": 11,
             "branch": "Sửu",
-            "name": "Phúc Đức",
-            "han": "福德",
+            "name": "Phụ Mẫu",
+            "han": "父母",
             "stem": "Kỷ",
             "smallLimitBranch": "Dậu",
             "isMenh": false,
@@ -15408,6 +15396,12 @@
                 "source": "natal"
               },
               {
+                "name": "Thiên Hình",
+                "layer": "harm",
+                "brightness": "",
+                "source": "natal"
+              },
+              {
                 "name": "Thiếu Dương",
                 "layer": "cycle",
                 "brightness": "",
@@ -15431,12 +15425,19 @@
                 "source": "natal-mutagen",
                 "mutagen": "Quyền",
                 "targetStar": "Vũ Khúc"
+              },
+              {
+                "name": "ĐV Hóa Lộc",
+                "layer": "mutagen",
+                "source": "major-mutagen",
+                "mutagen": "Lộc",
+                "targetStar": "Tham Lang"
               }
             ],
             "majorFortune": {
-              "order": 10,
-              "start": 105,
-              "end": 114,
+              "order": 11,
+              "start": 116,
+              "end": 125,
               "active": false
             },
             "isAnnualPalace": false,
@@ -15453,13 +15454,13 @@
                 "branch": "Dậu"
               }
             ],
-            "majorPalaceName": "Phúc Đức",
+            "majorPalaceName": "Phụ Mẫu",
             "annualPalaceName": "Tật Ách",
-            "changSheng": "Tử"
+            "changSheng": "Mộc Dục"
           }
         ],
         "majorFortunePalace": {
-          "$ref": "$.palaces[9]"
+          "$ref": "$.palaces[10]"
         },
         "annualPalace": {
           "$ref": "$.palaces[4]"
@@ -15553,6 +15554,14 @@
           {
             "source": "major-mutagen",
             "mutagen": "Lộc",
+            "starName": "Tham Lang",
+            "palace": {
+              "$ref": "$.palaces[11]"
+            }
+          },
+          {
+            "source": "major-mutagen",
+            "mutagen": "Quyền",
             "starName": "Thái Âm",
             "palace": {
               "$ref": "$.palaces[10]"
@@ -15560,26 +15569,18 @@
           },
           {
             "source": "major-mutagen",
-            "mutagen": "Quyền",
-            "starName": "Thiên Đồng",
-            "palace": {
-              "$ref": "$.palaces[10]"
-            }
-          },
-          {
-            "source": "major-mutagen",
             "mutagen": "Khoa",
-            "starName": "Thiên Cơ",
+            "starName": "Thái Dương",
             "palace": {
-              "$ref": "$.palaces[2]"
+              "$ref": "$.palaces[0]"
             }
           },
           {
             "source": "major-mutagen",
             "mutagen": "Kỵ",
-            "starName": "Cự Môn",
+            "starName": "Thiên Cơ",
             "palace": {
-              "$ref": "$.palaces[0]"
+              "$ref": "$.palaces[2]"
             }
           }
         ],

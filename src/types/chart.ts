@@ -152,6 +152,11 @@ export interface BirthInput {
   timezone: string;
   annualYear: string;
   flowBase: string;
+  /**
+   * Chỉ xét khi giờ sinh là Tý. "next": sinh 23:00–23:59 và tính sang ngày hôm sau.
+   * Bỏ trống hoặc "entered": giữ đúng ngày đã nhập.
+   */
+  ziDay?: "entered" | "next";
 }
 
 export interface ChartEngine {
