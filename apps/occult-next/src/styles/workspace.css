@@ -617,3 +617,6 @@
   .chart-control-groups { padding-inline: 12px; }
   .chart-metadata { gap: 10px; padding: 12px; }
 }
+.birth-date-notes { margin: 0 0 12px; padding: 10px 14px; border-left: 3px solid var(--muted); color: var(--text); }
+.birth-date-notes p { margin: 0; font-size: 14px; line-height: 1.5; }
+.birth-date-notes p + p { margin-top: 6px; }

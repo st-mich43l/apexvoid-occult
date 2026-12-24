@@ -18,6 +18,7 @@
  import { hasUnappliedChanges, normalizeDraft, recallWorkspace, rememberWorkspace } from '../../lib/chart/workspace-memory';
  import { buildChartText, calculateForAnnualYear } from '@/lib/ziwei/chart';
  import { parseAnnualYear } from '@/lib/ziwei/calculation-input';
+ import { birthDateNotes } from '@/lib/ziwei/birth-date-notes';
  import { buildStaticFrame } from '@/lib/ziwei/analysis/frame';
  import ChartMetadata from '../../lib/components/ChartMetadata.svelte';
  import MajorFortune from '../../lib/features/ziwei/analysis/MajorFortune.svelte';
@@ -154,6 +155,7 @@
  let exportElement: HTMLDivElement = $state()!;
  let views = $derived(chart ? chartView(chart, resultSchool) : []);
  let displayViews = $derived(views.map(view => ({ ...view, stars: view.stars.filter(star => (showTransformations || !(star.fact.source ?? '').endsWith('-mutagen')) && (showAnnualStars || !star.annual)) })));
+ let dateNotes = $derived(generatedInput ? birthDateNotes(generatedInput, resultSchool) : []);
  let dirty = $derived(hasUnappliedChanges(input, school, generatedInput ? { input: generatedInput, school: resultSchool, context: generatedProfile } : null, profileContext));
  let current = $derived(displayViews.find(v => v.palace.index === selected) ?? displayViews[0]);
  let temporalPalaces = $derived.by(() => {
@@ -260,12 +262,12 @@
  function changeYear(delta: number) { if (chart) setYear(String(chart.annualYear + delta)); }
  async function copyText() {
    if (!chart || !generatedInput) return;
-   try { await navigator.clipboard.writeText(buildChartText(chart, resultSchool, generatedInput.gender)); feedback = 'Đã sao chép lá số.'; }
+   try { await navigator.clipboard.writeText(buildChartText(chart, resultSchool, generatedInput.gender, dateNotes)); feedback = 'Đã sao chép lá số.'; }
    catch { feedback = 'Không thể sao chép. Vui lòng thử trên trình duyệt hỗ trợ.'; }
  }
  function downloadText() {
    if (!chart || !generatedInput) return;
-   const url = URL.createObjectURL(new Blob([buildChartText(chart, resultSchool, generatedInput.gender)], { type: 'text/plain;charset=utf-8' }));
+   const url = URL.createObjectURL(new Blob([buildChartText(chart, resultSchool, generatedInput.gender, dateNotes)], { type: 'text/plain;charset=utf-8' }));
    const link = document.createElement('a'); link.href = url; link.download = 'la-so-tu-vi.txt'; link.click();
    setTimeout(() => URL.revokeObjectURL(url), 1000);
    feedback = 'Đã xuất nội dung lá số.';
@@ -416,6 +418,7 @@
   {/snippet}
  </PageHeader>
  {#if chart}
+ {#if dateNotes.length}<div class="birth-date-notes" role="note" aria-label="Lưu ý về ngày sinh">{#each dateNotes as note}<p>{note}</p>{/each}</div>{/if}
  <section class="chart-panel" aria-label="Lá số">
  {#if mode === 'overview'}
   <PalaceMap {views} {selected} onselect={choose} title={[`${chart.solar.day}/${chart.solar.month}/${chart.solar.year}, giờ ${chart.birthHourBranch}`, `${chart.menhElement}, ${chart.cuc.name}`, `${chart.annualYear}, ${chart.nominalAge} tuổi`]} />

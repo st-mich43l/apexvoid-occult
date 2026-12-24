@@ -68,6 +68,13 @@ const starsMoved = (names: string[]) => (before: unknown, after: unknown): boole
 const NAM_PHAI_STARS = ["Hỏa Tinh", "Linh Tinh", "Giải Thần"];
 const TRUNG_CHAU_STARS = ["Thiên Quý", "Thiên Sứ", "Thiên Thương"];
 
+/** Dữ kiện lịch không được đổi khi chỉ đổi tháng an sao. */
+const CALENDAR_FACTS = [
+  "solar", "lunar", "timeZone", "birthHourBranch", "yearStem", "yearBranch", "birthMonthStem", "birthMonthBranch",
+  "birthDayStem", "birthDayBranch", "birthHourStem", "annualYear", "annualStem", "annualBranch", "nominalAge",
+  "month", "day", "direction", "directionSign", "yearPolarity", "annualMonthSeed",
+];
+
 const APPROVED: ApprovedChange[] = [
   {
     // Nguồn: Hồ Ngọc Đức, "Thuật toán tính âm lịch" + scripts/core-reference/lunar-months.json.
@@ -89,6 +96,17 @@ const APPROVED: ApprovedChange[] = [
     schools: ["trung-chau"],
     applies: starsMoved(TRUNG_CHAU_STARS),
     strip: withoutStars(TRUNG_CHAU_STARS),
+  },
+  {
+    // Nguồn: Vương Đình Chi, Trung Châu phái sơ cấp giảng nghĩa, "Nhuận nguyệt thôi toán pháp".
+    reason: "Trung Châu: sinh sau ngày 15 tháng nhuận thì an sao bản mệnh theo tháng sau.",
+    schools: ["trung-chau"],
+    applies: (_before, after) => {
+      const { leap, day } = (after as { lunar: { leap: number; day: number } }).lunar;
+      return leap === 1 && day > 15;
+    },
+    strip: (output) =>
+      output && Object.fromEntries(CALENDAR_FACTS.map((key) => [key, (output as Record<string, unknown>)[key]])),
   },
   {
     // Nguồn: Tử Vi Đẩu Số Tân Biên, mục 8.4, tr. 9–10.

@@ -35,6 +35,8 @@ export interface RawZiweiFormInput {
   timezone: string;
   annualYear: string;
   flowBase: string;
+  /** Chỉ xét với giờ Tý: "next" = sinh 23:00–23:59, tính sang ngày hôm sau. */
+  ziDay?: "entered" | "next";
 }
 
 export interface ZiweiCalculationInput {
@@ -161,12 +163,24 @@ function parseGender(value: string): "male" | "female" {
   );
 }
 
+/** Ngày dương lịch dùng để lập lá số, sau khi áp phép đổi ngày của giờ Tý. */
+function effectiveSolarDate(raw: RawZiweiFormInput, hour: ZiweiHourBranch): ZiweiCalculationInput["solar"] {
+  const solar = parseSolarDate(raw.solarDate);
+  if (raw.ziDay !== undefined && raw.ziDay !== "entered" && raw.ziDay !== "next") {
+    throw new ZiweiCalculationInputError("INVALID_ZI_DAY", `ziDay must be entered|next, got ${JSON.stringify(raw.ziDay)}`);
+  }
+  if (hour !== "Tý" || raw.ziDay !== "next") return solar;
+  const next = new Date(Date.UTC(solar.year, solar.month - 1, solar.day + 1));
+  return { year: next.getUTCFullYear(), month: next.getUTCMonth() + 1, day: next.getUTCDate() };
+}
+
 export function parseZiweiCalculationInput(
   raw: RawZiweiFormInput,
 ): ZiweiCalculationInput {
+  const birthHourBranch = parseBirthHourBranch(raw.birthHour);
   return {
-    solar: parseSolarDate(raw.solarDate),
-    birthHourBranch: parseBirthHourBranch(raw.birthHour),
+    solar: effectiveSolarDate(raw, birthHourBranch),
+    birthHourBranch,
     gender: parseGender(raw.gender),
     timezone: parseTimezoneOffset(raw.timezone),
     annualYear: parseAnnualYear(raw.annualYear),
