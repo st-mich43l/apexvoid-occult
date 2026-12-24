@@ -1,16 +1,17 @@
 <script lang="ts">
-  import type { BirthInput, School } from '@/types/chart';
+  import type { BirthInput, ChartData, School } from '@/types/chart';
   import type { AnnualAxisDomain } from '@/lib/ziwei/analysis/contracts/annual-axes';
   import { ANNUAL_AXIS_DOMAIN_ORDER, ANNUAL_AXIS_LABEL_VI } from '@/lib/ziwei/presentation/annual-axes-labels';
   import { BRANCHES } from '@/lib/calendar/sexagenary';
   import { SvelteMap } from 'svelte/reactivity';
+  import ScoreReasons from './ScoreReasons.svelte';
   import type { YearPoints } from './annual-cycle';
 
   type Module = 'palace-overview' | 'major-fortune' | 'monthly-flow';
-  let { input, school, year, available, checking, onyear, onaxis, onmodule }: {
+  let { chart, input, school, year, available, checking, onyear, onmodule }: {
+    chart: ChartData;
     input: BirthInput; school: School; year: number; available: boolean; checking: boolean;
     onyear: (year: number) => void;
-    onaxis: (domain: AnnualAxisDomain) => void;
     onmodule: (module: Module) => void;
   } = $props();
 
@@ -61,6 +62,7 @@
     return parts.length ? `So với ${year - 1}, ${parts.join(' và ')} điểm.` : '';
   });
   let selected = $derived<AnnualAxisDomain>(picked ?? reading?.lowest ?? ANNUAL_AXIS_DOMAIN_ORDER[0]!);
+  let explanation = $derived(cycle && current?.[selected] ? cycle.explainAnnualAxis(chart, school, selected) : null);
   const label = (domain: AnnualAxisDomain) => ANNUAL_AXIS_LABEL_VI[domain];
   const lower = (domain: AnnualAxisDomain) => label(domain).toLocaleLowerCase('vi');
   const num = (value: number) => value.toLocaleString('vi-VN', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -108,9 +110,9 @@
           {/each}
         </div>
         <p>Chọn một năm để chuyển lá số sang năm đó.</p>
-        <button type="button" class="text-link" onclick={() => onaxis(selected)}>Xem căn cứ của {lower(selected)}</button>
       </div>
     </div>
+    {#if explanation}<ScoreReasons {explanation} name={lower(selected)}/>{/if}
   {/if}
 
   <footer>
