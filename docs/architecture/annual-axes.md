@@ -222,6 +222,8 @@ Replaces the scoring model instead of adding to V0.12. Shared by both schools.
   births), so 50 is an ordinary year. After any policy change, regenerate it with
   `npm run -s research:annual-axes-v015 -- reference`; a test re-measures it.
 - The 2 : 3 : 5 weights are fixed by an eight-row outcome table, tested row by row.
+- Owner preview: `/tu-vi?khi-van=moi` shows V0.15 with a three-layer explanation
+  (`explain.ts`) in the live score section. Nothing links to it.
 - Magnitudes marked `ENGINEERING_POLICY` in the policy file are not from a book.
 
 Still missing: star meanings by domain, star groups and Nam/Bắc Đẩu timing (Nam

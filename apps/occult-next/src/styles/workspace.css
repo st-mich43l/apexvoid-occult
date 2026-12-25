@@ -680,3 +680,15 @@
 .score-reasons li i { grid-column: 1 / -1; height: 3px; margin-top: 8px; background: var(--accent); }
 .score-reasons li i.pressure { background: var(--gold); }
 @media (max-width: 600px) { .reason-sides { grid-template-columns: minmax(0, 1fr); } }
+.annual-scores .preview-note { margin: 12px 0 0; font-weight: 600; }
+.score-reasons .layer-reasons { margin: 20px 0 0; padding: 0; list-style: none; }
+.score-reasons .layer-reasons li { grid-template-columns: 112px 88px minmax(0, 1fr); align-items: baseline; padding: 18px 0; }
+.score-reasons .layer-reasons li + li { border-top: 1px solid var(--border); }
+.score-reasons .layer-reasons h4 { margin: 0; font-size: 16px; }
+.score-reasons .layer-reasons .reason-points { font-size: 26px; }
+.score-reasons .layer-reasons p { margin: 0; }
+.score-reasons .layer-reasons .layer-factors { margin-top: 6px; color: var(--muted); font-size: 14px; }
+@media (max-width: 600px) {
+  .score-reasons .layer-reasons li { grid-template-columns: minmax(0, 1fr) auto; row-gap: 8px; }
+  .score-reasons .layer-reasons li > div { grid-column: 1 / -1; }
+}
