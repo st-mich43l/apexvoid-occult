@@ -3,10 +3,11 @@ import { getEngine } from "@/lib/ziwei/chart";
 import type { BirthInput, School } from "@/types/chart";
 import { analyzeAnnualAxes } from "../..";
 import { ANNUAL_AXIS_DOMAINS } from "../../../../contracts/annual-axes";
-import { POLICY_V15, REFERENCE_V15 } from "../../../../knowledge/annual-axes/v0.15";
+import { POLICY_V15, REFERENCE_V15, STAR_MEANINGS_V15 } from "../../../../knowledge/annual-axes/v0.15";
 import { analyzeAnnualAxesV15, bandOf, combineLayers } from "../analyze";
 import { readElements, relationTo } from "../element-relations";
 import { readPalace } from "../read-palace";
+import { readStarMeaning } from "../star-meanings";
 import { transformationsFor } from "../transformations";
 import { measureReference, randomBirths } from "../reference";
 
@@ -73,7 +74,7 @@ describe("đọc một cung", () => {
 describe.each(SCHOOLS)("V0.15 %s", (school) => {
   const charts = randomBirths(60, 9).map((birth) => getEngine(school)!.calculate(birth));
 
-  it("mọi lớp của mọi trục đều có chính tinh, điểm lớp bằng tổng các sao và ngũ hành", () => {
+  it("mọi lớp của mọi trục đều có chính tinh, điểm lớp bằng tổng các sao, ngũ hành và lời luận cặp sao", () => {
     for (const chart of charts) {
       for (const { score, layers } of Object.values(analyzeAnnualAxesV15(chart, school).axes)) {
         if (score === null) continue;
@@ -81,8 +82,8 @@ describe.each(SCHOOLS)("V0.15 %s", (school) => {
         expect(score).toBeLessThanOrEqual(100);
         for (const { value, parts } of Object.values(layers!)) {
           expect(parts.reduce((sum, { share }) => sum + share, 0)).toBeCloseTo(1);
-          const total = parts.flatMap(({ share, reading, elements }) =>
-            [...reading.facts, ...(elements ? [elements] : [])].map(({ points }) => share * points));
+          const total = parts.flatMap(({ share, reading, elements, meaning }) =>
+            [...reading.facts, ...(elements ? [elements] : []), ...(meaning ? [meaning] : [])].map(({ points }) => share * points));
           expect(total.reduce((a, b) => a + b, 0)).toBeCloseTo(value, 10);
           for (const { reading } of parts) {
             expect(reading.palaceIndex).toBeGreaterThanOrEqual(0);
@@ -237,6 +238,54 @@ describe("Tứ Hóa theo Vương Đình Chi (Trung Châu)", () => {
     });
 });
 
+describe("chính tinh hợp với lĩnh vực (Trung Châu)", () => {
+  const charts = randomBirths(300, 21).map((birth) => getEngine("trung-chau")!.calculate(birth));
+  const find = (domain: (typeof ANNUAL_AXIS_DOMAINS)[number], stars: string[], branch?: string) => {
+    for (const chart of charts) for (const { index } of chart.palaces) {
+      const meaning = readStarMeaning(chart, index, domain);
+      if (meaning.stars.join() === [...stars].sort().join() && (!branch || meaning.seatedBranch === branch)) return meaning;
+    }
+    throw new Error(`không gặp ${stars.join("+")} ${branch ?? ""}`);
+  };
+
+  it.each([
+    ["romance", ["Thiên Đồng", "Thiên Lương"], undefined, 0.75, "classic"],
+    ["romance", ["Vũ Khúc", "Thất Sát"], undefined, -1, "classic"],
+    ["romance", ["Thái Dương", "Thiên Lương"], "Mão", -0.5, "vuong-dinh-chi"],
+    ["romance", ["Thái Dương", "Thiên Lương"], "Dậu", -1, "vuong-dinh-chi"],
+    ["romance", ["Thiên Đồng", "Cự Môn"], undefined, -0.5, "vuong-dinh-chi"],
+    ["family", ["Thiên Cơ", "Cự Môn"], "Dậu", -0.5, "classic"],
+    ["health", ["Tham Lang", "Vũ Khúc"], undefined, 1, "classic"],
+  ] as const)("%s, %j %s", (domain, stars, branch, points, source) => {
+    expect(find(domain, [...stars], branch)).toMatchObject({ points, source });
+  });
+
+  it("mọi cặp trong bảng là cặp có thật, đọc được trên lá số", () => {
+    const real = new Set(charts.flatMap((chart) =>
+      chart.palaces.map(({ index }) => readStarMeaning(chart, index, "career").stars.join("+"))));
+    for (const { pairs = {}, pairsByBranch = {} } of [
+      ...Object.values(STAR_MEANINGS_V15.domains), STAR_MEANINGS_V15.overrides.romance!,
+    ]) {
+      for (const key of [...Object.keys(pairs), ...Object.keys(pairsByBranch)]) expect(real, key).toContain(key);
+    }
+  });
+
+  it("tình cảm: Tả Phụ, Hữu Bật tính là sao hạ; lĩnh vực khác vẫn là sao nâng", () => {
+    const signs = (domain: "romance" | "career") => new Set(charts.flatMap((chart) => {
+      const { layers } = analyzeAnnualAxesV15(chart, "trung-chau").axes[domain];
+      return Object.values(layers ?? {}).flatMap(({ parts }) => parts.flatMap(({ reading }) => reading.facts
+        .filter(({ star }) => star === "Tả Phụ" || star === "Hữu Bật").map(({ points }) => Math.sign(points))));
+    }));
+    expect([...signs("romance")]).toEqual([-1]);
+    expect([...signs("career")]).toEqual([1]);
+  });
+
+  it("Nam Phái chưa dùng bảng này", () => {
+    const { axes } = analyzeAnnualAxesV15(chartOf("nam-phai"), "nam-phai");
+    expect(axes.career.layers!.natal.parts[0]!.meaning).toBeUndefined();
+  });
+});
+
 /**
  * Lá số Vương Đình Chi luận trong "Vương Đình Chi đàm tinh", dựng lại từ vị trí
  * sao ông nêu; ngày sinh là một trong vài ngày cho ra cùng lá số.
@@ -254,8 +303,8 @@ describe("đối chiếu ví dụ của Vương Đình Chi (Trung Châu)", () =>
     expect(yearOf(date, hour, year).health.score).toBeLessThan(40);
   });
 
-  // Chưa bắt được: Phu Thê năm mượn Thái Dương, Thiên Lương vào Dậu. Ông xếp cặp này
-  // vào loại hôn nhân trắc trở, còn V0.15 chưa đọc tính chất của cặp sao.
+  // Vẫn chưa bắt được, khoảng 60 điểm. Lời luận cặp sao và quy tắc Tả, Hữu đã kéo điểm
+  // từ 77 xuống; không thêm quy tắc chỉ để khớp ca này.
   it.fails("1983, hôn nhân tan vỡ: tình cảm dưới mức trung bình", () => {
     expect(yearOf("26/3/1961", "Thân", 1983).romance.score).toBeLessThan(50);
   });

@@ -1,0 +1,285 @@
+{
+  "schemaVersion": "0.15.0",
+  "scale": "++ 1, + 0.5, 0, - -0.5, -- -1; null khi sách không nói. Hai mục của cùng một cặp mà khác nhau thì lấy trung bình.",
+  "sources": {
+    "SRC-V15-TOAN-THU": "Tử Vi Đẩu Số Toàn Thư, quyển 2, mục mười hai cung (https://iztro.com/zh_TW/learn/ancientBook-2). Mã hóa từ nguyên văn, chờ thầy đối chiếu bản in.",
+    "SRC-V15-VDC-PHU-THE": "Vương Đình Chi, Thâm tạo giảng nghĩa, mục cung Phu Thê (https://www.dushu.com/guoxue/105513/1146506.html, đọc qua trích đoạn) và Đàm tinh (https://www.360doc.cn/article/62117264_846792407.html). Được ưu tiên khi khác Toàn Thư."
+  },
+  "domains": {
+    "romance": {
+      "stars": {
+        "Tử Vi": { "base": 0, "bright": null, "fallen": null },
+        "Thiên Cơ": { "base": 0, "bright": null, "fallen": null },
+        "Thái Dương": { "base": null, "bright": 0.5, "fallen": null },
+        "Vũ Khúc": { "base": -0.5, "bright": null, "fallen": null },
+        "Thiên Đồng": { "base": 0.5, "bright": null, "fallen": null },
+        "Liêm Trinh": { "base": -1, "bright": null, "fallen": null },
+        "Thiên Phủ": { "base": 0.5, "bright": null, "fallen": null },
+        "Thái Âm": { "base": null, "bright": 1, "fallen": null },
+        "Tham Lang": { "base": -0.5, "bright": 0, "fallen": null },
+        "Cự Môn": { "base": -0.5, "bright": null, "fallen": null },
+        "Thiên Tướng": { "base": 0.5, "bright": null, "fallen": null },
+        "Thiên Lương": { "base": 0.5, "bright": null, "fallen": null },
+        "Thất Sát": { "base": -1, "bright": null, "fallen": null },
+        "Phá Quân": { "base": -1, "bright": null, "fallen": null }
+      },
+      "pairs": {
+        "Thiên Phủ+Tử Vi": 0.5,
+        "Thiên Tướng+Tử Vi": 0.25,
+        "Phá Quân+Tử Vi": -0.5,
+        "Tham Lang+Tử Vi": 0.0,
+        "Thiên Cơ+Thiên Lương": 0.0,
+        "Thiên Cơ+Thái Âm": 0.5,
+        "Cự Môn+Thiên Cơ": 0.5,
+        "Thiên Lương+Thái Dương": 0.5,
+        "Thái Dương+Thái Âm": 0.5,
+        "Cự Môn+Thái Dương": 0.5,
+        "Tham Lang+Vũ Khúc": 0.0,
+        "Thất Sát+Vũ Khúc": -1.0,
+        "Thiên Tướng+Vũ Khúc": -0.5,
+        "Phá Quân+Vũ Khúc": -1.0,
+        "Cự Môn+Thiên Đồng": 0.25,
+        "Thiên Đồng+Thái Âm": 0.5,
+        "Thiên Lương+Thiên Đồng": 0.75,
+        "Liêm Trinh+Tham Lang": -1.0,
+        "Liêm Trinh+Thất Sát": -1.0,
+        "Liêm Trinh+Thiên Phủ": 0.5,
+        "Liêm Trinh+Thiên Tướng": 0.5
+      },
+      "pairsByBranch": {}
+    },
+    "wealth": {
+      "stars": {
+        "Tử Vi": { "base": 0.5, "bright": null, "fallen": null },
+        "Thiên Cơ": { "base": 0, "bright": null, "fallen": null },
+        "Thái Dương": { "base": 0.5, "bright": 0.5, "fallen": -0.5 },
+        "Vũ Khúc": { "base": 0.5, "bright": null, "fallen": null },
+        "Thiên Đồng": { "base": 0, "bright": null, "fallen": null },
+        "Liêm Trinh": { "base": 0.5, "bright": null, "fallen": 0 },
+        "Thiên Phủ": { "base": 0.5, "bright": null, "fallen": null },
+        "Thái Âm": { "base": null, "bright": 0.5, "fallen": 0 },
+        "Tham Lang": { "base": null, "bright": 0.5, "fallen": -0.5 },
+        "Cự Môn": { "base": 0.5, "bright": null, "fallen": null },
+        "Thiên Tướng": { "base": 0.5, "bright": null, "fallen": null },
+        "Thiên Lương": { "base": 0.5, "bright": 1, "fallen": 0 },
+        "Thất Sát": { "base": 0.5, "bright": null, "fallen": null },
+        "Phá Quân": { "base": null, "bright": 0.5, "fallen": -0.5 }
+      },
+      "pairs": {
+        "Phá Quân+Tử Vi": 0.0,
+        "Thiên Tướng+Tử Vi": 0.5,
+        "Thiên Phủ+Tử Vi": 0.5,
+        "Tham Lang+Tử Vi": 0.5,
+        "Cự Môn+Thiên Cơ": 0.0,
+        "Thiên Cơ+Thiên Lương": 0.5,
+        "Thiên Cơ+Thái Âm": 0.25,
+        "Thái Dương+Thái Âm": 0.25,
+        "Cự Môn+Thái Dương": 0.0,
+        "Phá Quân+Vũ Khúc": 0.0,
+        "Thiên Tướng+Vũ Khúc": 0.25,
+        "Thiên Phủ+Vũ Khúc": 0.5,
+        "Cự Môn+Thiên Đồng": 0.0,
+        "Thiên Lương+Thiên Đồng": 0.5,
+        "Thiên Đồng+Thái Âm": 0.5,
+        "Liêm Trinh+Tham Lang": 0.0,
+        "Liêm Trinh+Thiên Phủ": 0.5,
+        "Liêm Trinh+Thiên Tướng": 0.5,
+        "Thất Sát+Tử Vi": 0.5
+      },
+      "pairsByBranch": {}
+    },
+    "health": {
+      "stars": {
+        "Tử Vi": { "base": 0.5, "bright": null, "fallen": null },
+        "Thiên Cơ": { "base": -0.5, "bright": null, "fallen": -0.5 },
+        "Thái Dương": { "base": -0.5, "bright": null, "fallen": -0.5 },
+        "Vũ Khúc": { "base": -0.5, "bright": null, "fallen": -1 },
+        "Thiên Đồng": { "base": null, "bright": 0.5, "fallen": null },
+        "Liêm Trinh": { "base": -0.5, "bright": 0, "fallen": -1 },
+        "Thiên Phủ": { "base": 0.5, "bright": null, "fallen": null },
+        "Thái Âm": { "base": null, "bright": 1, "fallen": -1 },
+        "Tham Lang": { "base": null, "bright": null, "fallen": null },
+        "Cự Môn": { "base": -0.5, "bright": null, "fallen": null },
+        "Thiên Tướng": { "base": 0.5, "bright": null, "fallen": null },
+        "Thiên Lương": { "base": null, "bright": null, "fallen": null },
+        "Thất Sát": { "base": -0.5, "bright": null, "fallen": null },
+        "Phá Quân": { "base": -0.5, "bright": null, "fallen": null }
+      },
+      "pairs": {
+        "Thiên Phủ+Tử Vi": 0.5,
+        "Thiên Tướng+Tử Vi": 0.0,
+        "Phá Quân+Tử Vi": 0.0,
+        "Cự Môn+Thiên Cơ": -0.5,
+        "Thiên Cơ+Thiên Lương": -0.5,
+        "Thiên Cơ+Thái Âm": -0.5,
+        "Cự Môn+Thái Dương": -0.5,
+        "Thiên Tướng+Vũ Khúc": -0.5,
+        "Thất Sát+Vũ Khúc": -0.5,
+        "Tham Lang+Vũ Khúc": 1.0,
+        "Phá Quân+Vũ Khúc": -0.5,
+        "Cự Môn+Thiên Đồng": -0.5,
+        "Liêm Trinh+Thất Sát": 0.0,
+        "Liêm Trinh+Phá Quân": 0.5,
+        "Liêm Trinh+Thiên Phủ": 0.5
+      },
+      "pairsByBranch": {}
+    },
+    "social": {
+      "stars": {
+        "Tử Vi": { "base": 0.5, "bright": 1, "fallen": null },
+        "Thiên Cơ": { "base": null, "bright": 0.5, "fallen": -1 },
+        "Thái Dương": { "base": null, "bright": 1, "fallen": -1 },
+        "Vũ Khúc": { "base": null, "bright": 1, "fallen": null },
+        "Thiên Đồng": { "base": 0.5, "bright": null, "fallen": null },
+        "Liêm Trinh": { "base": null, "bright": 1, "fallen": -1 },
+        "Thiên Phủ": { "base": 1, "bright": null, "fallen": null },
+        "Thái Âm": { "base": 0.5, "bright": 1, "fallen": -1 },
+        "Tham Lang": { "base": -0.5, "bright": null, "fallen": -1 },
+        "Cự Môn": { "base": null, "bright": -0.5, "fallen": null },
+        "Thiên Tướng": { "base": 0, "bright": null, "fallen": null },
+        "Thiên Lương": { "base": 0.5, "bright": null, "fallen": null },
+        "Thất Sát": { "base": -1, "bright": null, "fallen": null },
+        "Phá Quân": { "base": null, "bright": 0.5, "fallen": -1 }
+      },
+      "pairs": {
+        "Phá Quân+Tử Vi": 0.25,
+        "Thiên Tướng+Tử Vi": 0.5,
+        "Thiên Phủ+Tử Vi": 0.5,
+        "Tham Lang+Tử Vi": 0.0,
+        "Thiên Cơ+Thiên Lương": -0.25,
+        "Thiên Cơ+Thái Âm": -0.5,
+        "Cự Môn+Thiên Cơ": 0.5,
+        "Thái Dương+Thái Âm": 0.5,
+        "Cự Môn+Thái Dương": 0.25,
+        "Thiên Phủ+Vũ Khúc": 0.25,
+        "Phá Quân+Vũ Khúc": -0.75,
+        "Thiên Tướng+Vũ Khúc": -0.25,
+        "Thất Sát+Vũ Khúc": -1.0,
+        "Tham Lang+Vũ Khúc": -0.5,
+        "Cự Môn+Thiên Đồng": 0.0,
+        "Thiên Đồng+Thái Âm": 0.5,
+        "Thiên Lương+Thiên Đồng": 0.5,
+        "Liêm Trinh+Tham Lang": -0.5,
+        "Liêm Trinh+Thất Sát": -0.75,
+        "Liêm Trinh+Thiên Tướng": 0.0,
+        "Liêm Trinh+Phá Quân": -0.5
+      },
+      "pairsByBranch": {}
+    },
+    "career": {
+      "stars": {
+        "Tử Vi": { "base": null, "bright": 1, "fallen": null },
+        "Thiên Cơ": { "base": null, "bright": 1, "fallen": -0.5 },
+        "Thái Dương": { "base": null, "bright": 0.5, "fallen": null },
+        "Vũ Khúc": { "base": null, "bright": 0.5, "fallen": -1 },
+        "Thiên Đồng": { "base": null, "bright": 0.5, "fallen": -0.5 },
+        "Liêm Trinh": { "base": null, "bright": 0, "fallen": null },
+        "Thiên Phủ": { "base": null, "bright": 0.5, "fallen": null },
+        "Thái Âm": { "base": null, "bright": 0.5, "fallen": -1 },
+        "Tham Lang": { "base": null, "bright": 0.5, "fallen": -0.5 },
+        "Cự Môn": { "base": null, "bright": 0.5, "fallen": -0.5 },
+        "Thiên Tướng": { "base": null, "bright": 1, "fallen": 0 },
+        "Thiên Lương": { "base": null, "bright": 0.5, "fallen": null },
+        "Thất Sát": { "base": null, "bright": 0.5, "fallen": null },
+        "Phá Quân": { "base": null, "bright": 0.5, "fallen": null }
+      },
+      "pairs": {
+        "Thiên Phủ+Tử Vi": 0.75,
+        "Thiên Tướng+Tử Vi": 0.5,
+        "Phá Quân+Tử Vi": 0.25,
+        "Tham Lang+Tử Vi": 0.5,
+        "Thiên Cơ+Thiên Lương": 0.5,
+        "Thiên Cơ+Thái Âm": 0.25,
+        "Thái Dương+Thái Âm": 0.5,
+        "Cự Môn+Thái Dương": 0.0,
+        "Tham Lang+Vũ Khúc": -0.5,
+        "Phá Quân+Vũ Khúc": 0.25,
+        "Thất Sát+Vũ Khúc": 0.5,
+        "Thiên Phủ+Vũ Khúc": 0.5,
+        "Thiên Tướng+Vũ Khúc": 0.0,
+        "Cự Môn+Thiên Đồng": 0.0,
+        "Thiên Đồng+Thái Âm": 0.5,
+        "Thiên Lương+Thiên Đồng": 0.5,
+        "Liêm Trinh+Tham Lang": 0.5,
+        "Liêm Trinh+Thất Sát": 0.25,
+        "Liêm Trinh+Thiên Tướng": 0.75,
+        "Liêm Trinh+Thiên Phủ": 0.75,
+        "Liêm Trinh+Phá Quân": 0.0
+      },
+      "pairsByBranch": {
+        "Cự Môn+Thiên Cơ": {
+          "Mão": 0.5,
+          "Dậu": 0
+        }
+      }
+    },
+    "family": {
+      "stars": {
+        "Tử Vi": { "base": 1, "bright": null, "fallen": null },
+        "Thiên Cơ": { "base": 0, "bright": null, "fallen": null },
+        "Thái Dương": { "base": 0, "bright": 0.5, "fallen": -1 },
+        "Vũ Khúc": { "base": 1, "bright": null, "fallen": 0 },
+        "Thiên Đồng": { "base": 0.5, "bright": null, "fallen": null },
+        "Liêm Trinh": { "base": -0.5, "bright": null, "fallen": null },
+        "Thiên Phủ": { "base": 1, "bright": null, "fallen": null },
+        "Thái Âm": { "base": null, "bright": 0.5, "fallen": -1 },
+        "Tham Lang": { "base": null, "bright": 0.5, "fallen": -0.5 },
+        "Cự Môn": { "base": null, "bright": 0.5, "fallen": -1 },
+        "Thiên Tướng": { "base": null, "bright": 0.5, "fallen": null },
+        "Thiên Lương": { "base": null, "bright": 0.5, "fallen": null },
+        "Thất Sát": { "base": null, "bright": null, "fallen": null },
+        "Phá Quân": { "base": 0, "bright": 0.5, "fallen": null }
+      },
+      "pairs": {
+        "Phá Quân+Tử Vi": 0.0,
+        "Thiên Tướng+Tử Vi": 0.5,
+        "Thiên Phủ+Tử Vi": 1.0,
+        "Tham Lang+Tử Vi": 0.5,
+        "Thiên Cơ+Thiên Lương": 0.5,
+        "Thiên Cơ+Thái Âm": 0.5,
+        "Thái Dương+Thái Âm": 0.5,
+        "Phá Quân+Vũ Khúc": -1.0,
+        "Thiên Phủ+Vũ Khúc": 0.5,
+        "Tham Lang+Vũ Khúc": 0.0,
+        "Thiên Tướng+Vũ Khúc": -1.0,
+        "Cự Môn+Thiên Đồng": -0.5,
+        "Thiên Đồng+Thái Âm": 0.75,
+        "Thiên Lương+Thiên Đồng": 0.25,
+        "Liêm Trinh+Tham Lang": -0.5,
+        "Liêm Trinh+Thất Sát": 0.5,
+        "Liêm Trinh+Thiên Phủ": 0.5,
+        "Liêm Trinh+Thiên Tướng": 0.5,
+        "Liêm Trinh+Phá Quân": 0.0
+      },
+      "pairsByBranch": {
+        "Cự Môn+Thiên Cơ": {
+          "Mão": 0.5,
+          "Dậu": -0.5
+        },
+        "Cự Môn+Thái Dương": {
+          "Dần": 0.5,
+          "Thân": -0.5
+        }
+      }
+    }
+  },
+  "overrides": {
+    "basis": "SRC-V15-VDC-PHU-THE",
+    "romance": {
+      "stars": {
+        "Thiên Cơ": -0.5
+      },
+      "pairs": {
+        "Cự Môn+Thiên Đồng": -0.5,
+        "Cự Môn+Thiên Cơ": -0.5,
+        "Thiên Cơ+Thiên Lương": -0.5
+      },
+      "pairsByBranch": {
+        "Thiên Lương+Thái Dương": {
+          "Mão": -0.5,
+          "Dậu": -1
+        }
+      }
+    }
+  }
+}

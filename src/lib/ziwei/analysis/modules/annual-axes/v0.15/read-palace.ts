@@ -62,9 +62,14 @@ function starDirection(name: string): -1 | 0 | 1 {
 export function readPalace(
   chart: ChartData,
   palaceIndex: number,
-  options: { flowStrength?: number; transformations?: readonly TransformationHit[] } = {},
+  options: {
+    flowStrength?: number;
+    transformations?: readonly TransformationHit[];
+    /** Trợ tinh mà lĩnh vực này không thích gặp: tính là sao hạ. */
+    unwelcome?: readonly string[];
+  } = {},
 ): PalaceReading {
-  const { flowStrength = 0, transformations } = options;
+  const { flowStrength = 0, transformations, unwelcome = [] } = options;
   const facts: PalaceFact[] = [];
 
   for (const [offset, role] of FRAME) {
@@ -87,7 +92,8 @@ export function readPalace(
       if (transformations && star.name.includes("Hóa ")) continue;
       const flowing = star.name.startsWith(FLOW_PREFIX);
       const direction = starDirection(flowing ? star.name.slice(FLOW_PREFIX.length) : star.name);
-      const points = weight * direction * (flowing ? flowStrength : 1);
+      const sign = unwelcome.includes(star.name) ? -1 : 1;
+      const points = sign * weight * direction * (flowing ? flowStrength : 1);
       if (points !== 0) facts.push({ star: star.name, palace: palace.name, role, points, main: false });
     }
 
