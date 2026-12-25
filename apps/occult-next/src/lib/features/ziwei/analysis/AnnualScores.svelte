@@ -4,13 +4,16 @@
   import { ANNUAL_AXIS_DOMAIN_ORDER, ANNUAL_AXIS_LABEL_VI } from '@/lib/ziwei/presentation/annual-axes-labels';
   import { BRANCHES } from '@/lib/calendar/sexagenary';
   import { SvelteMap } from 'svelte/reactivity';
+  import LayerReasons from './LayerReasons.svelte';
   import ScoreReasons from './ScoreReasons.svelte';
   import type { YearPoints } from './annual-cycle';
 
   type Module = 'palace-overview' | 'major-fortune' | 'monthly-flow';
-  let { chart, input, school, year, available, checking, onyear, onmodule }: {
+  let { chart, input, school, year, available, checking, preview = false, onyear, onmodule }: {
     chart: ChartData;
     input: BirthInput; school: School; year: number; available: boolean; checking: boolean;
+    /** Xem trước cách tính V0.15 chưa phát hành (`/tu-vi?khi-van=moi`). */
+    preview?: boolean;
     onyear: (year: number) => void;
     onmodule: (module: Module) => void;
   } = $props();
@@ -22,7 +25,7 @@
   let picked = $state<AnnualAxisDomain | null>(null);
   const points = new SvelteMap<number, YearPoints | null>();
   // Cùng người, cùng phái thì giữ điểm đã tính khi đổi năm xem.
-  let person = $derived(JSON.stringify({ ...input, annualYear: '', school }));
+  let person = $derived(JSON.stringify({ ...input, annualYear: '', school, preview }));
   // Giáp 12 năm bắt đầu từ năm Tý.
   let start = $derived(year - (((year - 4) % 12) + 12) % 12);
   let years = $derived(Array.from({ length: 12 }, (_, i) => start + i));
@@ -30,7 +33,7 @@
   $effect(() => {
     if (!available) return;
     void person;
-    const from = start; const snapshot = { ...input }; const key = school;
+    const from = start; const snapshot = { ...input }; const key = school; const version = preview;
     let cancelled = false;
     void (async () => {
       try {
@@ -43,7 +46,7 @@
         for (const y of order) {
           if (cancelled) return;
           if (points.has(y)) continue;
-          points.set(y, module.pointsForYear(snapshot, key, y));
+          points.set(y, (version ? module.previewForYear : module.pointsForYear)(snapshot, key, y));
           await new Promise(resolve => setTimeout(resolve, 0));
         }
       } catch { if (!cancelled) failed = true; }
@@ -62,17 +65,20 @@
     return parts.length ? `So với ${year - 1}, ${parts.join(' và ')} điểm.` : '';
   });
   let selected = $derived<AnnualAxisDomain>(picked ?? reading?.lowest ?? ANNUAL_AXIS_DOMAIN_ORDER[0]!);
-  let explanation = $derived(cycle && current?.[selected] ? cycle.explainAnnualAxis(chart, school, selected) : null);
+  let explanation = $derived(!preview && cycle && current?.[selected] ? cycle.explainAnnualAxis(chart, school, selected) : null);
+  let layered = $derived(preview && cycle && current?.[selected] ? cycle.explainAnnualAxisV15(chart, school, selected) : null);
   const label = (domain: AnnualAxisDomain) => ANNUAL_AXIS_LABEL_VI[domain];
   const lower = (domain: AnnualAxisDomain) => label(domain).toLocaleLowerCase('vi');
   const num = (value: number) => value.toLocaleString('vi-VN', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-  // Trục hiển thị 25–75, tâm 50; phần lệch tính theo % nửa trục.
-  const lean = (score: number) => Math.max(-100, Math.min(100, ((score - 50) / 25) * 100));
+  // Trục hiển thị 25–75 (bản xem trước 0–100), tâm 50; phần lệch tính theo % nửa trục.
+  let reach = $derived(preview ? 50 : 25);
+  const lean = (score: number) => Math.max(-100, Math.min(100, ((score - 50) / reach) * 100));
 </script>
 
 <section class="annual-scores" aria-label="Điểm khí vận năm">
   <header>
     <h2>Khí vận năm {year}</h2>
+    {#if preview}<p class="preview-note">Bản xem trước của cách tính mới, chưa phát hành. Điểm khác với trang chính.</p>{/if}
     {#if reading && current}
       <p class="year-reading">Cao nhất là {lower(reading.highest)}, thấp nhất là {lower(reading.lowest)}.
         {change}</p>
@@ -113,6 +119,7 @@
       </div>
     </div>
     {#if explanation}<ScoreReasons {explanation} name={lower(selected)}/>{/if}
+    {#if layered}<LayerReasons explanation={layered} name={lower(selected)}/>{/if}
   {/if}
 
   <footer>

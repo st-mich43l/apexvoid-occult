@@ -90,7 +90,10 @@
  let analysisCloseButton: HTMLButtonElement = $state()!;
  let assistantCloseButton: HTMLButtonElement = $state()!;
  let profileToggle: HTMLButtonElement = $state()!;
+ // Đường dẫn xem trước V0.15, không có liên kết công khai.
+ let scorePreview = $state(false);
  onMount(() => {
+  scorePreview = new URLSearchParams(location.search).get('khi-van') === 'moi';
    ready = true;
    const media = window.matchMedia('(max-width: 600px), (max-height: 500px)');
    const updateMobile = () => { mobileAssistant = media.matches; assistantOpen = false; };
@@ -435,7 +438,7 @@
   <div class="chart-toolbar"><div class="mode-control" role="group" aria-label="Cách xem"><button type="button" aria-pressed={mode === 'overview'} class:active={mode === 'overview'} onclick={() => mode = 'overview'}>Tổng quan</button><button type="button" aria-pressed={mode === 'reading'} class:active={mode === 'reading'} onclick={() => mode = 'reading'}>Đọc từng cung</button></div><div class="toolbar-actions">{#if !roomy}<button type="button" onclick={openInspector}>Chi tiết cung</button>{/if}<label><span class="sr-only">Giao diện ảnh xuất</span><select bind:value={exportTheme}><option value="dark">Ảnh tối</option><option value="light">Ảnh sáng</option></select></label><button type="button" onclick={() => viewMode = viewMode === 'fit' ? 'actual' : 'fit'} aria-pressed={viewMode === 'actual'}>{viewMode === 'fit' ? 'Kích thước tự nhiên' : 'Vừa màn hình'}</button><label class="zoom-control"><span>Thu phóng</span><input aria-label="Thu phóng lá số" type="range" min="75" max="250" step="25" bind:value={zoomPercent}/><output>{zoomPercent}%</output></label></div></div>
  </div>
  </section>
- <AnnualScores {chart} input={generatedInput} school={resultSchool} year={chart.annualYear} available={availability.find(item => item.module === 'annual-axes')?.status === 'available'} checking={availabilityLoading} onyear={(value) => setYear(String(value))} onmodule={(module) => openScoreDetail(module)}/>
+ <AnnualScores {chart} input={generatedInput} school={resultSchool} year={chart.annualYear} available={availability.find(item => item.module === 'annual-axes')?.status === 'available'} checking={availabilityLoading} preview={scorePreview} onyear={(value) => setYear(String(value))} onmodule={(module) => openScoreDetail(module)}/>
  {/if}
  </div>
  {#if chart && generatedInput}

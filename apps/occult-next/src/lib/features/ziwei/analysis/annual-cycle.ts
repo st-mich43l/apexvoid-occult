@@ -1,8 +1,10 @@
 import { calculateForAnnualYear } from '@/lib/ziwei/chart';
 import { analyzeAnnualAxes } from '@/lib/ziwei/analysis/modules/annual-axes';
 import { ANNUAL_AXIS_DOMAINS, type AnnualAxisDomain } from '@/lib/ziwei/analysis/contracts/annual-axes';
+import { analyzeAnnualAxesV15 } from '@/lib/ziwei/analysis/modules/annual-axes/v0.15/analyze';
 import { ANNUAL_AXIS_BAND_LABEL_VI } from '@/lib/ziwei/presentation/annual-axes-labels';
 export { explainAnnualAxis } from '@/lib/ziwei/analysis/modules/annual-axes/explain';
+export { explainAnnualAxisV15 } from '@/lib/ziwei/analysis/modules/annual-axes/v0.15/explain';
 import type { BirthInput, School } from '@/types/chart';
 
 export interface AxisPoint { score: number; band: string; partial: boolean }
@@ -17,6 +19,25 @@ export function pointsForYear(input: BirthInput, school: School, year: number): 
     return [domain, axis.status === 'unavailable' ? null : {
       score: axis.score, band: ANNUAL_AXIS_BAND_LABEL_VI[axis.band], partial: axis.status === 'partial-data',
     }];
+  })) as YearPoints;
+}
+
+/** Năm mức của V0.15, cùng tên với phiếu thẩm định. */
+const PREVIEW_BAND_LABEL_VI: Record<string, string> = {
+  'very-favourable': 'Rất thuận',
+  favourable: 'Thuận',
+  average: 'Bình thường',
+  careful: 'Cẩn trọng',
+  difficult: 'Khó khăn',
+};
+
+/** Điểm một năm theo V0.15, bản nghiên cứu; chỉ dùng cho chế độ xem trước. */
+export function previewForYear(input: BirthInput, school: School, year: number): YearPoints | null {
+  if (year < Number(input.solarDate.slice(0, 4))) return null;
+  const { axes } = analyzeAnnualAxesV15(calculateForAnnualYear(school, input, year), school);
+  return Object.fromEntries(ANNUAL_AXIS_DOMAINS.map(domain => {
+    const { score, band } = axes[domain];
+    return [domain, score === null || band === null ? null : { score, band: PREVIEW_BAND_LABEL_VI[band]!, partial: false }];
   })) as YearPoints;
 }
 

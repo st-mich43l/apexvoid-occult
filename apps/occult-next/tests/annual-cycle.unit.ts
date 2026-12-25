@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { getEngine } from '@/lib/ziwei/chart';
 import { analyzeAnnualAxes } from '@/lib/ziwei/analysis/modules/annual-axes';
 import type { BirthInput, School } from '@/types/chart';
-import { pointsForYear, readYear, type YearPoints } from '../src/lib/features/ziwei/analysis/annual-cycle';
+import { analyzeAnnualAxesV15 } from '@/lib/ziwei/analysis/modules/annual-axes/v0.15/analyze';
+import { pointsForYear, previewForYear, readYear, type YearPoints } from '../src/lib/features/ziwei/analysis/annual-cycle';
 
 const input: BirthInput = { solarDate: '1991-09-21', birthHour: 'Dậu', gender: 'female', timezone: '7', annualYear: '2026', flowBase: 'dai-van' };
 
@@ -16,7 +17,14 @@ describe('khí vận năm', () => {
       }
     }
   });
+  it('bản xem trước lấy đúng điểm V0.15 và nhãn năm mức', () => {
+    const { axes } = analyzeAnnualAxesV15(getEngine('trung-chau')!.calculate({ ...input, annualYear: '2026' }), 'trung-chau');
+    const points = previewForYear(input, 'trung-chau', 2026)!;
+    for (const [domain, axis] of Object.entries(axes)) expect(points[domain as keyof YearPoints]?.score).toBe(axis.score);
+    expect(['Rất thuận', 'Thuận', 'Bình thường', 'Cẩn trọng', 'Khó khăn']).toContain(points.health!.band);
+  });
   it('không chấm điểm năm trước khi sinh', () => {
+    expect(previewForYear(input, 'nam-phai', 1990)).toBeNull();
     expect(pointsForYear(input, 'nam-phai', 1990)).toBeNull();
   });
   it('tóm tắt nêu đúng trục và bỏ thay đổi dưới 1 điểm', () => {

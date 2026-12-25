@@ -13,7 +13,7 @@ import { readPalace, type PalaceReading } from "./read-palace";
 import { readStarMeaning, type StarMeaning } from "./star-meanings";
 import { transformationsFor } from "./transformations";
 
-const DOMAIN_PALACES: Record<AnnualAxisDomain, string> = {
+export const DOMAIN_PALACES: Record<AnnualAxisDomain, string> = {
   health: "Tật Ách",
   family: "Điền Trạch",
   wealth: "Tài Bạch",
@@ -23,7 +23,7 @@ const DOMAIN_PALACES: Record<AnnualAxisDomain, string> = {
 };
 const LAYERS: readonly V15Layer[] = ["natal", "decade", "year"];
 
-interface LayerPart {
+export interface LayerPart {
   source: "domain-palace" | "decade-palace" | "small-limit" | "moving-decade" | "annual-palace";
   share: number;
   reading: PalaceReading;
