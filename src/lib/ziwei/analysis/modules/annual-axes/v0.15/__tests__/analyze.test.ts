@@ -7,6 +7,7 @@ import { POLICY_V15, REFERENCE_V15 } from "../../../../knowledge/annual-axes/v0.
 import { analyzeAnnualAxesV15, bandOf, combineLayers } from "../analyze";
 import { readElements, relationTo } from "../element-relations";
 import { readPalace } from "../read-palace";
+import { transformationsFor } from "../transformations";
 import { measureReference, randomBirths } from "../reference";
 
 const SCHOOLS = ["nam-phai", "trung-chau"] as const;
@@ -84,6 +85,8 @@ describe.each(SCHOOLS)("V0.15 %s", (school) => {
             [...reading.facts, ...(elements ? [elements] : [])].map(({ points }) => share * points));
           expect(total.reduce((a, b) => a + b, 0)).toBeCloseTo(value, 10);
           for (const { reading } of parts) {
+            expect(reading.palaceIndex).toBeGreaterThanOrEqual(0);
+            expect(reading.palaceIndex).toBeLessThan(12);
             expect(reading.facts.some(({ main, role }) => main && role === "self")).toBe(true);
           }
         }
@@ -145,9 +148,13 @@ describe("ngũ hành cung nhập hạn (Nam Phái)", () => {
     expect(points.iGenerate).toBe(points.controlsMe);
   });
 
-  it("dùng hành của chính tinh theo Tân Biên", () => {
-    expect(POLICY_V15.mainStarElements["Tham Lang"]).toBe("Thủy");
-    expect(POLICY_V15.mainStarElements["Thiên Lương"]).toBe("Mộc");
+  it("hành của chính tinh theo Tân Biên, khớp với lá số Nam Phái đang hiển thị", () => {
+    const { elementForStar } = getEngine("nam-phai")!;
+    expect(POLICY_V15.mainStarElements).toMatchObject({ "Tham Lang": "Thủy", "Thiên Lương": "Mộc" });
+    for (const [star, element] of Object.entries(POLICY_V15.mainStarElements)) {
+      expect(elementForStar(star), star).toBe(element);
+    }
+    expect(getEngine("trung-chau")!.elementForStar("Tham Lang")).toBe("Mộc");
   });
 
   // Tính tay: Canh Ngọ Mệnh Thổ. Dần (Mộc) khắc Mệnh −1; Mộc với Thất Sát (Kim): Sát khắc cung −½;
@@ -180,6 +187,77 @@ describe("lưu đại hạn", () => {
       return chart.palaces.find(({ index }) => index === palaceIndex)!.branch;
     });
     expect(seen).toEqual(branches);
+  });
+});
+
+describe("Tứ Hóa theo Vương Đình Chi (Trung Châu)", () => {
+  type Placed = [mutagen: string, star: string, palace: number];
+  const chartWith = (natal: Placed[], decade: Placed[] = [], year: Placed[] = []) => {
+    const chart = chartOf("trung-chau");
+    const place = (rows: Placed[]) => rows.map(([mutagen, starName, index]) => ({
+      mutagen, starName, palace: chart.palaces.find((palace) => palace.index === index)!,
+    }));
+    return { ...chart, natalMutagens: place(natal), majorMutagens: place(decade), annualMutagens: place(year) };
+  };
+  const hits = (chart: ReturnType<typeof chartWith>, layer: "natal" | "decade" | "year") =>
+    transformationsFor(chart, layer).map(({ name, points, state }) => [name, points, state]);
+
+  it("xét năm: Hóa của năm là chính, của Đại Vận là phụ, của lá số gốc bỏ qua", () => {
+    const chart = chartWith([["Kỵ", "Cự Môn", 0]], [["Quyền", "Thiên Cơ", 1]], [["Khoa", "Văn Xương", 2]]);
+    expect(hits(chart, "year")).toEqual([["ĐV Hóa Quyền", 0.5, "secondary"], ["Lưu Hóa Khoa", 1, "own"]]);
+    expect(hits(chart, "decade")).toEqual([["Hóa Kỵ", -0.5, "secondary"], ["ĐV Hóa Quyền", 1, "own"]]);
+    expect(hits(chart, "natal")).toEqual([["Hóa Kỵ", -1, "own"]]);
+  });
+
+  it.each([
+    ["cùng cung", "Quyền", 3],
+    ["xung chiếu", "Quyền", 9],
+    ["cùng loại trong tam hợp (song Kỵ)", "Kỵ", 7],
+  ] as const)("Hóa Kỵ gốc bị chạm thì tính đủ: %s", (_, mutagen, palace) => {
+    const chart = chartWith([["Kỵ", "Cự Môn", 3]], [], [[mutagen, "Thái Dương", palace]]);
+    expect(hits(chart, "year")).toContainEqual(["Hóa Kỵ", -1, "met"]);
+  });
+
+  it("khác loại ở cung tam hợp thì không chạm", () => {
+    const chart = chartWith([["Kỵ", "Cự Môn", 3]], [], [["Quyền", "Thái Dương", 7]]);
+    expect(hits(chart, "year").map(([name]) => name)).toEqual(["Lưu Hóa Quyền"]);
+  });
+
+  it.each([
+    ["Lộc Đại Vận, Kỵ năm đối cung", [], [["Lộc", "Liêm Trinh", 0]], [["Kỵ", "Vũ Khúc", 6]], "ĐV Hóa Lộc", "broken"],
+    ["Lộc Đại Vận lại hóa Kỵ trong năm", [], [["Lộc", "Vũ Khúc", 0]], [["Kỵ", "Vũ Khúc", 0]], "ĐV Hóa Lộc", "broken"],
+    ["Lộc năm, Kỵ Đại Vận đối cung", [], [["Kỵ", "Vũ Khúc", 6]], [["Lộc", "Liêm Trinh", 0]], "Lưu Hóa Lộc", "broken"],
+    ["Lộc năm không sợ Kỵ gốc", [["Kỵ", "Vũ Khúc", 6]], [], [["Lộc", "Liêm Trinh", 0]], "Lưu Hóa Lộc", "own"],
+    ["Lộc gốc không sợ Kỵ năm", [["Lộc", "Liêm Trinh", 0]], [], [["Kỵ", "Vũ Khúc", 6]], "Hóa Lộc", "met"],
+  ] as Array<[string, Placed[], Placed[], Placed[], string, string]>)(
+    "Hóa Lộc bị phá: %s", (_, natal, decade, year, name, state) => {
+      const hit = transformationsFor(chartWith(natal, decade, year), "year").find((h) => h.name === name)!;
+      expect(hit.state).toBe(state);
+      expect(hit.points).toBe(state === "broken" ? 0 : 1);
+    });
+});
+
+/**
+ * Lá số Vương Đình Chi luận trong "Vương Đình Chi đàm tinh", dựng lại từ vị trí
+ * sao ông nêu; ngày sinh là một trong vài ngày cho ra cùng lá số.
+ */
+describe("đối chiếu ví dụ của Vương Đình Chi (Trung Châu)", () => {
+  const yearOf = (solarDate: string, birthHour: string, annualYear: number) => analyzeAnnualAxesV15(
+    chartOf("trung-chau", { solarDate, birthHour, gender: "female", annualYear: String(annualYear) }), "trung-chau",
+  ).axes;
+
+  it.each([
+    ["1984, năm nguy hiểm", "26/3/1961", "Thân", 1984],
+    ["1984, năm nguy hiểm", "22/7/1961", "Tý", 1984],
+    ["1975, tai nạn xe", "15/9/1947", "Mão", 1975],
+  ] as const)("%s (%s giờ %s): sức khỏe dưới mức trung bình", (_, date, hour, year) => {
+    expect(yearOf(date, hour, year).health.score).toBeLessThan(40);
+  });
+
+  // Chưa bắt được: Phu Thê năm mượn Thái Dương, Thiên Lương vào Dậu. Ông xếp cặp này
+  // vào loại hôn nhân trắc trở, còn V0.15 chưa đọc tính chất của cặp sao.
+  it.fails("1983, hôn nhân tan vỡ: tình cảm dưới mức trung bình", () => {
+    expect(yearOf("26/3/1961", "Thân", 1983).romance.score).toBeLessThan(50);
   });
 });
 

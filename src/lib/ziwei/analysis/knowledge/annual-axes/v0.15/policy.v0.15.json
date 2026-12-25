@@ -6,6 +6,8 @@
     "SRC-V15-OWNER": "Quyết định của chủ dự án ngày 2026-12-24: cung Đại Vận là nền, cung Tiểu Hạn tác động lên nền đó; xung chiếu và tam hợp cũng có tác động tốt, xấu.",
     "SRC-V15-TAN-BIEN": "Vân Đằng Thái Thứ Lang, Tử Vi Đẩu Số Tân Biên (1956): hành của chính diệu ở chương 3 (https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf); luận vận hạn theo ba cặp cung và Mệnh, cung và chính diệu, chính diệu và Mệnh (https://tuvi.cohoc.net/luan-doan-van-han-trong-la-so-tu-vi-nid-1248.html).",
     "SRC-V15-DAI-TIEU-HAN": "Bài 'Giải đoán đại tiểu hạn' (https://khoahoc.tuvichanco.net/giai-doan-ve-dai-tieu-han.html): sinh nhập tốt nhất, bình hòa tốt, sinh xuất và khắc nhập xấu, khắc xuất vất vả. Bài này đổi sang Cục sau 30 tuổi; chủ dự án quyết định luôn dùng Mệnh.",
+    "SRC-V15-VDC-TU-HOA": "Vương Đình Chi, Tứ Hóa thông luận (https://m.shenpowang.com/ziwei/wangtingzhi/d244946.html): xét năm thì Tứ Hóa của năm là chính, của Đại Vận có ảnh hưởng, của lá số gốc bỏ qua trừ khi bị Hóa của năm hoặc Đại Vận xung, hội; xét Đại Vận thì của lá số gốc là phụ.",
+    "SRC-V15-VDC-THAI-VI-PHU": "Vương Đình Chi chú Thái Vi phú (https://ks3-cn-beijing.ksyun.com/attachment/e360854f46c996ce1401961f9a140b23): Hóa Lộc bị phá khi cung đối diện có Hóa Kỵ, hoặc chính sao ấy lại hóa Kỵ; chỉ hai tầng thời gian liền nhau mới phá nhau. Lộc Tồn hầu như không bị ảnh hưởng.",
     "ENGINEERING_POLICY": "Lựa chọn kỹ thuật, không phải số của sách; chờ thầy duyệt."
   },
   "layerWeights": { "natal": 0.2, "decade": 0.3, "year": 0.5, "basis": "SRC-V15-OUTCOME-TABLE" },
@@ -24,7 +26,15 @@
   "pressureStars": ["Kình Dương", "Đà La", "Hỏa Tinh", "Linh Tinh", "Địa Không", "Địa Kiếp", "Hóa Kỵ"],
   "frameWeights": { "self": 1, "opposite": 0.5, "trine": 0.25, "basis": "SRC-V15-OWNER cho việc có tính; ENGINEERING_POLICY cho độ lớn" },
   "flowStarStrength": { "nam-phai": 0.5, "trung-chau": 1, "basis": "ENGINEERING_POLICY" },
-  "namPhaiYearShares": { "smallLimit": 1, "movingDecade": 1, "annualPalace": 1, "basis": "ENGINEERING_POLICY: chia đều, chờ thầy duyệt" },
+  "namPhaiYearShares": { "smallLimit": 1, "movingDecade": 1, "annualPalace": 2, "basis": "ENGINEERING_POLICY: cung lưu niên của lĩnh vực chiếm một nửa để sáu trục phân biệt được, chờ thầy duyệt" },
+  "trungChauTransformations": {
+    "own": 1,
+    "previousLayer": 0.5,
+    "olderLayer": 0,
+    "whenMet": 1,
+    "brokenLoc": 0,
+    "basis": "SRC-V15-VDC-TU-HOA cho thứ tự và điều kiện; SRC-V15-VDC-THAI-VI-PHU cho Hóa Lộc bị phá; ENGINEERING_POLICY cho mức 0.5"
+  },
   "elementRelations": {
     "points": { "generatesMe": 1, "same": 0.5, "iControl": -0.5, "iGenerate": -1, "controlsMe": -1 },
     "strength": 1,
