@@ -73,24 +73,23 @@ function resonanceLabel(codes: readonly string[]): string {
   return "Các lớp cùng chiều";
 }
 
-/** Chia phần `net` của một lớp cho các dữ kiện; phần không quy được trả về ở `rest`. */
-function spread(items: Share[], net: number): Share[] {
-  const sum = items.reduce((total, item) => total + item.net, 0);
-  // Engine có thể nhân hệ số nổi bật hoặc chặn biên cả cung, nên giữ tỷ lệ giữa các sao.
-  const factor = Math.abs(sum) > 1e-9 && sum * net > 0 ? net / sum : 1;
-  return items.map((item) => ({ ...item, net: item.net * factor }));
-}
+/** Đổi đóng góp từ đơn vị thô của lớp sang đơn vị net bằng mẫu số mà engine đã dùng. */
+const toNet = (items: Share[], divisor: number): Share[] =>
+  items.map((item) => ({ ...item, net: divisor > 0 ? item.net / divisor : 0 }));
+
+/** Lớp gốc và Đại Vận: net = (nâng − hạ) / tổng × activation, nên mẫu số là tổng / activation. */
+const activationDivisor = (mass: number, activation: number) => (activation > 0 ? mass / activation : 0);
 
 const signed = (direction: string, magnitude: number) =>
   direction === "support" ? magnitude : direction === "pressure" ? -magnitude : 0;
 
-function layerShares(layer: AnnualLayerSignal, name: ReasonLayer, palaceOf: (name?: string) => string | null): Share[] {
-  return spread(
+function layerShares(layer: AnnualLayerSignal, name: ReasonLayer, palaceOf: (name?: string) => string | null, divisor: number): Share[] {
+  return toNet(
     layer.contributors.map((c) => ({
       layer: name, label: factLabel(c.physicalFactIds[0]?.includes(":") ? c.physicalFactIds[0] : `star:${c.physicalFactIds[0] ?? ""}`),
       palace: palaceOf(c.palaceName), net: signed(c.direction, c.magnitude),
     })),
-    layer.signedNet,
+    divisor,
   );
 }
 
@@ -116,22 +115,22 @@ function explainNamPhai(chart: ChartData, domain: AnnualAxisDomain): ScoreExplan
     chart, knowledge: loadAnnualAxesKnowledgeV10(), domains: [domain], projectionVariant: axis.projectionVariant,
   }).byDomain[domain].aggregate;
   const natalShares = (natal?.palaceContexts ?? []).flatMap((ctx) =>
-    spread(
+    toNet(
       ctx.evidence.filter((e) => e.adjudication === "admitted").map((e) => ({
         layer: "natal" as const, label: e.starName, palace: ctx.palaceName, net: signed(e.polarity, e.magnitudeOrdinal),
       })),
-      ctx.palaceSignedNet,
+      activationDivisor(ctx.evidenceMass, ctx.activation),
     ).map((share) => ({ ...share, net: share.net * ctx.roleWeight })),
   );
 
   const w = axis.profileWeights;
+  const { axisRawClamp, score: map } = knowledge08.knowledge.pointClasses;
   const layers: [Share[], number, number][] = [
     [natalShares, w.natalFoundation, axis.natal.signedNet],
-    [layerShares(axis.decade, "decade", (p) => p ?? null), w.majorFortune, axis.decade.signedNet],
-    [layerShares(axis.annual, "annual", (p) => (p ? `lưu niên ${p}` : null)), w.annualTrigger, axis.annual.signedNet],
+    [layerShares(axis.decade, "decade", (p) => p ?? null, activationDivisor(axis.decade.supportMass + axis.decade.pressureMass, axis.decade.activation)), w.majorFortune, axis.decade.signedNet],
+    [layerShares(axis.annual, "annual", (p) => (p ? `lưu niên ${p}` : null), axisRawClamp.maximum), w.annualTrigger, axis.annual.signedNet],
     [[{ layer: "resonance", label: resonanceLabel(axis.resonance.reasonCodes), palace: null, net: axis.resonance.signedNet }], w.resonance, axis.resonance.signedNet],
   ];
-  const { axisRawClamp, score: map } = knowledge08.knowledge.pointClasses;
   const total = axis.finalScore - 50;
   // tanh gần tuyến tính quanh 0; khi tổng gần 0 dùng độ dốc tại gốc.
   const slope = (50 * axisRawClamp.maximum) / map.tanhScale;
