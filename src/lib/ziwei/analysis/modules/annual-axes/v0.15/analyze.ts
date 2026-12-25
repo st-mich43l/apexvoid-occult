@@ -10,6 +10,7 @@ import {
 import { resolveAnnualPalace, resolveSmallLimitPalace } from "../nam-phai-v08/resolve-annual-palace";
 import { readElements, type ElementReading } from "./element-relations";
 import { readPalace, type PalaceReading } from "./read-palace";
+import { readStarMeaning, type StarMeaning } from "./star-meanings";
 import { transformationsFor } from "./transformations";
 
 const DOMAIN_PALACES: Record<AnnualAxisDomain, string> = {
@@ -28,6 +29,8 @@ interface LayerPart {
   reading: PalaceReading;
   /** Chỉ có ở cung nhập hạn của Nam Phái. */
   elements?: ElementReading;
+  /** Chỉ có ở Trung Châu: chính tinh hợp với lĩnh vực hay không. */
+  meaning?: StarMeaning;
 }
 interface LayerRaw {
   value: number;
@@ -63,7 +66,8 @@ function layerOf(parts: LayerPart[]): LayerRaw {
   const total = parts.reduce((sum, { share }) => sum + share, 0);
   const shared = parts.map((part) => ({ ...part, share: part.share / total }));
   const value = shared.reduce(
-    (sum, { share, reading, elements }) => sum + share * (reading.value + (elements?.points ?? 0)),
+    (sum, { share, reading, elements, meaning }) =>
+      sum + share * (reading.value + (elements?.points ?? 0) + (meaning?.points ?? 0)),
     0,
   );
   return { value, parts: shared };
@@ -95,7 +99,9 @@ export function readLayers(
         reading: readPalace(chart, palaceIndex, {
           flowStrength: flow,
           transformations: transformationsFor(chart, layer),
+          unwelcome: domain === "romance" ? POLICY_V15.trungChauUnwelcomeStars.romance : [],
         }),
+        meaning: readStarMeaning(chart, palaceIndex, domain),
       }]);
     return {
       ok: true,

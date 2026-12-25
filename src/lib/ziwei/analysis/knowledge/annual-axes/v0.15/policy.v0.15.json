@@ -8,6 +8,7 @@
     "SRC-V15-DAI-TIEU-HAN": "Bài 'Giải đoán đại tiểu hạn' (https://khoahoc.tuvichanco.net/giai-doan-ve-dai-tieu-han.html): sinh nhập tốt nhất, bình hòa tốt, sinh xuất và khắc nhập xấu, khắc xuất vất vả. Bài này đổi sang Cục sau 30 tuổi; chủ dự án quyết định luôn dùng Mệnh.",
     "SRC-V15-VDC-TU-HOA": "Vương Đình Chi, Tứ Hóa thông luận (https://m.shenpowang.com/ziwei/wangtingzhi/d244946.html): xét năm thì Tứ Hóa của năm là chính, của Đại Vận có ảnh hưởng, của lá số gốc bỏ qua trừ khi bị Hóa của năm hoặc Đại Vận xung, hội; xét Đại Vận thì của lá số gốc là phụ.",
     "SRC-V15-VDC-THAI-VI-PHU": "Vương Đình Chi chú Thái Vi phú (https://ks3-cn-beijing.ksyun.com/attachment/e360854f46c996ce1401961f9a140b23): Hóa Lộc bị phá khi cung đối diện có Hóa Kỵ, hoặc chính sao ấy lại hóa Kỵ; chỉ hai tầng thời gian liền nhau mới phá nhau. Lộc Tồn hầu như không bị ảnh hưởng.",
+    "SRC-V15-VDC-DAM-TINH": "Vương Đình Chi đàm tinh, phần suy đoán (https://www.360doc.cn/article/62117264_846792407.html, đọc qua trích đoạn): cung Phu Thê không thích gặp Tả Phụ, Hữu Bật.",
     "ENGINEERING_POLICY": "Lựa chọn kỹ thuật, không phải số của sách; chờ thầy duyệt."
   },
   "layerWeights": { "natal": 0.2, "decade": 0.3, "year": 0.5, "basis": "SRC-V15-OUTCOME-TABLE" },
@@ -49,6 +50,8 @@
     "Tý": "Thủy", "Hợi": "Thủy", "Dần": "Mộc", "Mão": "Mộc", "Tỵ": "Hỏa", "Ngọ": "Hỏa",
     "Thân": "Kim", "Dậu": "Kim", "Thìn": "Thổ", "Tuất": "Thổ", "Sửu": "Thổ", "Mùi": "Thổ"
   },
+  "trungChauUnwelcomeStars": { "romance": ["Tả Phụ", "Hữu Bật"], "basis": "SRC-V15-VDC-DAM-TINH cho chiều; ENGINEERING_POLICY cho độ lớn (đổi dấu)" },
+  "starMeaningStrength": { "value": 1, "basis": "ENGINEERING_POLICY: nặng nhất bằng một sao miếu" },
   "layerSpread": 1.5,
   "bands": [
     { "id": "very-favourable", "min": 75 },

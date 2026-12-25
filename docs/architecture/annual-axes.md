@@ -212,15 +212,20 @@ Replaces the scoring model instead of adding to V0.12. Shared by both schools.
   them. A Hóa Lộc is broken (0) by a Hóa Kỵ of the adjacent layer in the opposite
   palace or on the same star.
 - Three crisis years he describes in *Đàm tinh* are tested on rebuilt charts. One
-  (1983, marriage) is a known miss, kept as `it.fails`: it needs star-pair meanings.
+  (1983, marriage) is a known miss, kept as `it.fails`. The two rules below moved it
+  from 77 to about 60; no further rule was added to fit it.
+- Trung Châu palaces also read whether their main stars suit the domain
+  (`star-meanings.trung-chau.v0.15.json`): *Tử Vi Đẩu Số Toàn Thư* volume 2, with
+  Vương Đình Chi overriding it for the spouse palace. Tả Phụ and Hữu Bật count
+  against romance.
 - Each layer is compared with `reference.v0.15.json` (1,000 seeded invented
   births), so 50 is an ordinary year. After any policy change, regenerate it with
   `npm run -s research:annual-axes-v015 -- reference`; a test re-measures it.
 - The 2 : 3 : 5 weights are fixed by an eight-row outcome table, tested row by row.
 - Magnitudes marked `ENGINEERING_POLICY` in the policy file are not from a book.
 
-Still missing: star-pair meanings by domain (Trung Châu); star groups and Nam/Bắc
-Đẩu timing (Nam Phái). Release needs a
+Still missing: star meanings by domain, star groups and Nam/Bắc Đẩu timing (Nam
+Phái). Release needs a
 blind expert review and a separate PR.
 
 ## G. Palace Overview boundary
