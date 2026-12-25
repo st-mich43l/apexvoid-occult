@@ -1,0 +1,174 @@
+{
+  "nam-phai": {
+    "health": {
+      "natal": {
+        "mean": 1.028,
+        "sd": 1.929
+      },
+      "decade": {
+        "mean": 1.097,
+        "sd": 1.919
+      },
+      "year": {
+        "mean": 1.424,
+        "sd": 1.559
+      }
+    },
+    "family": {
+      "natal": {
+        "mean": 0.992,
+        "sd": 1.898
+      },
+      "decade": {
+        "mean": 1.097,
+        "sd": 1.919
+      },
+      "year": {
+        "mean": 1.427,
+        "sd": 1.538
+      }
+    },
+    "wealth": {
+      "natal": {
+        "mean": 1.074,
+        "sd": 1.91
+      },
+      "decade": {
+        "mean": 1.097,
+        "sd": 1.919
+      },
+      "year": {
+        "mean": 1.415,
+        "sd": 1.448
+      }
+    },
+    "career": {
+      "natal": {
+        "mean": 1.021,
+        "sd": 1.87
+      },
+      "decade": {
+        "mean": 1.097,
+        "sd": 1.919
+      },
+      "year": {
+        "mean": 1.385,
+        "sd": 1.48
+      }
+    },
+    "social": {
+      "natal": {
+        "mean": 0.993,
+        "sd": 1.859
+      },
+      "decade": {
+        "mean": 1.097,
+        "sd": 1.919
+      },
+      "year": {
+        "mean": 1.453,
+        "sd": 1.506
+      }
+    },
+    "romance": {
+      "natal": {
+        "mean": 1.007,
+        "sd": 1.86
+      },
+      "decade": {
+        "mean": 1.097,
+        "sd": 1.919
+      },
+      "year": {
+        "mean": 1.418,
+        "sd": 1.501
+      }
+    }
+  },
+  "trung-chau": {
+    "health": {
+      "natal": {
+        "mean": 1.299,
+        "sd": 1.649
+      },
+      "decade": {
+        "mean": 1.579,
+        "sd": 1.816
+      },
+      "year": {
+        "mean": 2.241,
+        "sd": 1.907
+      }
+    },
+    "family": {
+      "natal": {
+        "mean": 1.248,
+        "sd": 1.642
+      },
+      "decade": {
+        "mean": 1.577,
+        "sd": 1.737
+      },
+      "year": {
+        "mean": 2.463,
+        "sd": 1.894
+      }
+    },
+    "wealth": {
+      "natal": {
+        "mean": 1.333,
+        "sd": 1.716
+      },
+      "decade": {
+        "mean": 1.656,
+        "sd": 1.767
+      },
+      "year": {
+        "mean": 1.963,
+        "sd": 1.868
+      }
+    },
+    "career": {
+      "natal": {
+        "mean": 1.304,
+        "sd": 1.647
+      },
+      "decade": {
+        "mean": 1.667,
+        "sd": 1.786
+      },
+      "year": {
+        "mean": 1.838,
+        "sd": 1.815
+      }
+    },
+    "social": {
+      "natal": {
+        "mean": 1.207,
+        "sd": 1.605
+      },
+      "decade": {
+        "mean": 1.683,
+        "sd": 1.805
+      },
+      "year": {
+        "mean": 2.307,
+        "sd": 1.987
+      }
+    },
+    "romance": {
+      "natal": {
+        "mean": 1.297,
+        "sd": 1.617
+      },
+      "decade": {
+        "mean": 1.605,
+        "sd": 1.834
+      },
+      "year": {
+        "mean": 1.847,
+        "sd": 1.958
+      }
+    }
+  }
+}

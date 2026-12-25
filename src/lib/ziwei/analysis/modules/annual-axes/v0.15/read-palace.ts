@@ -1,0 +1,108 @@
+import type { ChartData, ChartPalace, ChartStar } from "@/types/chart";
+import { POLICY_V15 } from "../../../knowledge/annual-axes/v0.15";
+
+type FrameRole = "self" | "opposite" | "trine";
+
+interface PalaceFact {
+  star: string;
+  palace: string;
+  role: FrameRole;
+  /** Điểm đã nhân trọng số của cung trong tam phương tứ chính. */
+  points: number;
+  main: boolean;
+  /** Chính tinh mượn từ cung đối diện khi cung vô chính diệu. */
+  borrowed?: true;
+}
+
+export interface PalaceReading {
+  palaceIndex: number;
+  value: number;
+  facts: PalaceFact[];
+}
+
+export interface TransformationHit {
+  mutagen: string;
+  palaceIndex: number;
+}
+
+const FRAME: ReadonlyArray<readonly [offset: number, role: FrameRole]> = [
+  [0, "self"],
+  [6, "opposite"],
+  [4, "trine"],
+  [8, "trine"],
+];
+const SUPPORT = new Set(POLICY_V15.supportStars);
+const PRESSURE = new Set(POLICY_V15.pressureStars);
+const BRIGHTNESS: Readonly<Record<string, number | string>> = POLICY_V15.brightnessPoints;
+const FLOW_PREFIX = "Lưu ";
+
+function at(chart: ChartData, index: number): ChartPalace {
+  const palace = chart.palaces.find((p) => p.index === ((index % 12) + 12) % 12);
+  if (!palace) throw new Error(`missing palace ${index}`);
+  return palace;
+}
+
+const mainStars = (palace: ChartPalace): ChartStar[] =>
+  (palace.stars ?? []).filter(({ layer }) => layer === "major");
+
+function brightnessPoints(star: ChartStar): number {
+  const points = BRIGHTNESS[star.brightness ?? ""];
+  return typeof points === "number" ? points : 0;
+}
+
+/** +1 sao nâng, −1 sao hạ, 0 sao không xét. */
+function starDirection(name: string): -1 | 0 | 1 {
+  if (SUPPORT.has(name)) return 1;
+  return PRESSURE.has(name) ? -1 : 0;
+}
+
+/**
+ * Đọc một cung theo tam phương tứ chính: chính tinh theo miếu hãm trước, rồi
+ * trợ tinh, sát tinh và Tứ Hóa. `flowStrength` 0 nghĩa là bỏ sao lưu.
+ */
+export function readPalace(
+  chart: ChartData,
+  palaceIndex: number,
+  options: { flowStrength?: number; transformations?: readonly TransformationHit[] } = {},
+): PalaceReading {
+  const { flowStrength = 0, transformations = [] } = options;
+  const facts: PalaceFact[] = [];
+
+  for (const [offset, role] of FRAME) {
+    const palace = at(chart, palaceIndex + offset);
+    const weight = POLICY_V15.frameWeights[role];
+    const own = mainStars(palace);
+    const seated = own.length > 0 ? own : mainStars(at(chart, palace.index + 6));
+    for (const star of seated) {
+      facts.push({
+        star: star.name,
+        palace: palace.name,
+        role,
+        points: (weight * brightnessPoints(star)) / seated.length,
+        main: true,
+        ...(own.length === 0 ? { borrowed: true as const } : {}),
+      });
+    }
+
+    for (const star of palace.stars ?? []) {
+      const flowing = star.name.startsWith(FLOW_PREFIX);
+      const direction = starDirection(flowing ? star.name.slice(FLOW_PREFIX.length) : star.name);
+      const points = weight * direction * (flowing ? flowStrength : 1);
+      if (points !== 0) facts.push({ star: star.name, palace: palace.name, role, points, main: false });
+    }
+
+    for (const hit of transformations) {
+      if (hit.palaceIndex !== palace.index) continue;
+      const star = `Hóa ${hit.mutagen}`;
+      facts.push({
+        star: `ĐV ${star}`,
+        palace: palace.name,
+        role,
+        points: weight * starDirection(star),
+        main: false,
+      });
+    }
+  }
+
+  return { palaceIndex, value: facts.reduce((sum, { points }) => sum + points, 0), facts };
+}

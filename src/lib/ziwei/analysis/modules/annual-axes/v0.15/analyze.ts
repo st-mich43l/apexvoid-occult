@@ -1,0 +1,147 @@
+import type { ChartData } from "@/types/chart";
+import { ANNUAL_AXIS_DOMAINS, type AnnualAxisDomain } from "../../../contracts/annual-axes";
+import type { ZiweiSchool } from "../../../facts";
+import {
+  POLICY_V15,
+  REFERENCE_V15,
+  V15_ENGINE_VERSION,
+  type V15Layer,
+} from "../../../knowledge/annual-axes/v0.15";
+import { resolveAnnualPalace, resolveSmallLimitPalace } from "../nam-phai-v08/resolve-annual-palace";
+import { readPalace, type PalaceReading, type TransformationHit } from "./read-palace";
+
+const DOMAIN_PALACES: Record<AnnualAxisDomain, string> = {
+  health: "Tật Ách",
+  family: "Điền Trạch",
+  wealth: "Tài Bạch",
+  career: "Quan Lộc",
+  social: "Nô Bộc",
+  romance: "Phu Thê",
+};
+const LAYERS: readonly V15Layer[] = ["natal", "decade", "year"];
+
+interface LayerPart {
+  source: "domain-palace" | "decade-palace" | "small-limit" | "annual-palace";
+  share: number;
+  reading: PalaceReading;
+}
+interface LayerRaw {
+  value: number;
+  parts: LayerPart[];
+}
+interface LayerResult extends LayerRaw {
+  /** −1 rất xấu … +1 rất tốt, so với mức thường gặp. */
+  signal: number;
+}
+interface AnnualAxisV15 {
+  score: number | null;
+  band: string | null;
+  layers: Record<V15Layer, LayerResult> | null;
+  reasonCodes: string[];
+}
+interface AnnualAxesV15Result {
+  engineVersion: typeof V15_ENGINE_VERSION;
+  school: ZiweiSchool;
+  axes: Record<AnnualAxisDomain, AnnualAxisV15>;
+}
+
+/** Ba lớp trong [−1, 1] thành điểm 0–100. Giữ đúng tám dòng của bảng cát hung. */
+export function combineLayers(signals: Record<V15Layer, number>): number {
+  const net = LAYERS.reduce((sum, layer) => sum + POLICY_V15.layerWeights[layer] * signals[layer], 0);
+  return Math.round((50 + 50 * net) * 10) / 10;
+}
+
+export function bandOf(score: number): string {
+  return POLICY_V15.bands.find(({ min }) => score >= min)?.id ?? "difficult";
+}
+
+function layerOf(parts: LayerPart[]): LayerRaw {
+  return { value: parts.reduce((sum, { share, reading }) => sum + share * reading.value, 0), parts };
+}
+
+function decadeTransformations(chart: ChartData): TransformationHit[] {
+  return (chart.majorMutagens ?? []).flatMap(({ mutagen, palace }) =>
+    palace ? [{ mutagen, palaceIndex: palace.index }] : [],
+  );
+}
+
+/** Ba lớp chưa so với mức thường gặp; `reason` khi lá số thiếu dữ kiện. */
+export function readLayers(
+  chart: ChartData,
+  school: ZiweiSchool,
+  domain: AnnualAxisDomain,
+): { ok: true; layers: Record<V15Layer, LayerRaw> } | { ok: false; reason: string } {
+  const name = DOMAIN_PALACES[domain];
+  const natal = chart.palaces.find((palace) => palace.name === name);
+  if (!natal) return { ok: false, reason: `missing-natal-palace:${name}` };
+  if (!chart.majorFortunePalace) return { ok: false, reason: "missing-major-fortune" };
+  const annual = resolveAnnualPalace(chart, name);
+  if (!annual.ok) return { ok: false, reason: annual.reason };
+
+  const decadeIndex = chart.majorFortunePalace.index;
+  const flowStrength = POLICY_V15.flowStarStrength[school];
+  const annualReading = readPalace(chart, annual.palace.palaceIndex, { flowStrength });
+  const natalLayer = layerOf([{ source: "domain-palace", share: 1, reading: readPalace(chart, natal.index) }]);
+
+  if (school === "trung-chau") {
+    // Cung của lĩnh vực tính từ Mệnh Đại Vận.
+    const index = decadeIndex + natal.index - chart.menhIndex;
+    const reading = readPalace(chart, index, { transformations: decadeTransformations(chart) });
+    return {
+      ok: true,
+      layers: {
+        natal: natalLayer,
+        decade: layerOf([{ source: "decade-palace", share: 1, reading }]),
+        year: layerOf([{ source: "annual-palace", share: 1, reading: annualReading }]),
+      },
+    };
+  }
+
+  const smallLimit = resolveSmallLimitPalace(chart);
+  if (!smallLimit.ok) return { ok: false, reason: smallLimit.reason };
+  const shares = POLICY_V15.namPhaiYearShares;
+  return {
+    ok: true,
+    layers: {
+      natal: natalLayer,
+      // Cung Đại Vận là nền chung của cả sáu lĩnh vực; Tiểu Hạn tác động lên nền đó.
+      decade: layerOf([{ source: "decade-palace", share: 1, reading: readPalace(chart, decadeIndex) }]),
+      year: layerOf([
+        {
+          source: "small-limit",
+          share: shares.smallLimit,
+          reading: readPalace(chart, smallLimit.palace.palaceIndex, { flowStrength }),
+        },
+        { source: "annual-palace", share: shares.annualPalace, reading: annualReading },
+      ]),
+    },
+  };
+}
+
+/**
+ * Nghiên cứu, CHƯA phát hành: một cách đọc cung dùng chung cho hai trường phái,
+ * đọc ba lần (lá số gốc, Đại Vận, năm) rồi cộng theo tỷ lệ 2 : 3 : 5.
+ */
+export function analyzeAnnualAxesV15(chart: ChartData, school: ZiweiSchool): AnnualAxesV15Result {
+  const axes = {} as Record<AnnualAxisDomain, AnnualAxisV15>;
+  for (const domain of ANNUAL_AXIS_DOMAINS) {
+    const read = readLayers(chart, school, domain);
+    if (!read.ok) {
+      axes[domain] = { score: null, band: null, layers: null, reasonCodes: [read.reason] };
+      continue;
+    }
+    const layers = {} as Record<V15Layer, LayerResult>;
+    for (const layer of LAYERS) {
+      const { mean, sd } = REFERENCE_V15[school][domain][layer];
+      const raw = read.layers[layer];
+      layers[layer] = { ...raw, signal: Math.tanh((raw.value - mean) / sd / POLICY_V15.layerSpread) };
+    }
+    const score = combineLayers({
+      natal: layers.natal.signal,
+      decade: layers.decade.signal,
+      year: layers.year.signal,
+    });
+    axes[domain] = { score, band: bandOf(score), layers, reasonCodes: [] };
+  }
+  return { engineVersion: V15_ENGINE_VERSION, school, axes };
+}
