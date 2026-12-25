@@ -203,16 +203,20 @@ Replaces the scoring model instead of adding to V0.12. Shared by both schools.
   the opposite palace when empty), then helper stars, harmful stars and Tứ Hóa,
   then the opposite and trine palaces.
 - It is read for three layers: birth chart, decade, year. Nam Phái uses the
-  decade palace as the base for all six domains, with Tiểu Hạn acting in the year
-  layer. Trung Châu uses each domain's own palace inside the decade and the year.
+  decade palace as the base for all six domains; Tiểu Hạn, the moving decade (lưu
+  đại hạn) and the domain's annual palace share the year layer equally. Trung Châu uses each domain's own palace inside the decade and the year.
+- Nam Phái palaces entered by a limit also read element relations (palace–Mệnh,
+  palace–main star, star–Mệnh), always against Mệnh, with *Tân Biên* star elements.
+  The chart engine shows Tham Lang as Mộc and Thiên Lương as Thổ; *Tân Biên* has
+  Thủy and Mộc.
 - Each layer is compared with `reference.v0.15.json` (1,000 seeded invented
   births), so 50 is an ordinary year. After any policy change, regenerate it with
   `npm run -s research:annual-axes-v015 -- reference`; a test re-measures it.
 - The 2 : 3 : 5 weights are fixed by an eight-row outcome table, tested row by row.
 - Magnitudes marked `ENGINEERING_POLICY` in the policy file are not from a book.
 
-Still missing: element relations and the moving decade (Nam Phái), and Hóa that
-count only when struck, double Lộc and double Kỵ (Trung Châu). Release needs a
+Still missing: Hóa that count only when struck, double Lộc and double Kỵ (Trung
+Châu); star groups and Nam/Bắc Đẩu timing (Nam Phái). Release needs a
 blind expert review and a separate PR.
 
 ## G. Palace Overview boundary

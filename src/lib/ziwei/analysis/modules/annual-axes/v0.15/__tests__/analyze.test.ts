@@ -5,6 +5,7 @@ import { analyzeAnnualAxes } from "../..";
 import { ANNUAL_AXIS_DOMAINS } from "../../../../contracts/annual-axes";
 import { POLICY_V15, REFERENCE_V15 } from "../../../../knowledge/annual-axes/v0.15";
 import { analyzeAnnualAxesV15, bandOf, combineLayers } from "../analyze";
+import { readElements, relationTo } from "../element-relations";
 import { readPalace } from "../read-palace";
 import { measureReference, randomBirths } from "../reference";
 
@@ -71,7 +72,7 @@ describe("đọc một cung", () => {
 describe.each(SCHOOLS)("V0.15 %s", (school) => {
   const charts = randomBirths(60, 9).map((birth) => getEngine(school)!.calculate(birth));
 
-  it("mọi lớp của mọi trục đều có chính tinh, điểm lớp bằng tổng các sao", () => {
+  it("mọi lớp của mọi trục đều có chính tinh, điểm lớp bằng tổng các sao và ngũ hành", () => {
     for (const chart of charts) {
       for (const { score, layers } of Object.values(analyzeAnnualAxesV15(chart, school).axes)) {
         if (score === null) continue;
@@ -79,7 +80,8 @@ describe.each(SCHOOLS)("V0.15 %s", (school) => {
         expect(score).toBeLessThanOrEqual(100);
         for (const { value, parts } of Object.values(layers!)) {
           expect(parts.reduce((sum, { share }) => sum + share, 0)).toBeCloseTo(1);
-          const total = parts.flatMap(({ share, reading }) => reading.facts.map(({ points }) => share * points));
+          const total = parts.flatMap(({ share, reading, elements }) =>
+            [...reading.facts, ...(elements ? [elements] : [])].map(({ points }) => share * points));
           expect(total.reduce((a, b) => a + b, 0)).toBeCloseTo(value, 10);
           for (const { reading } of parts) {
             expect(reading.facts.some(({ main, role }) => main && role === "self")).toBe(true);
@@ -116,11 +118,78 @@ describe.each(SCHOOLS)("V0.15 %s", (school) => {
   });
 });
 
+describe("ngũ hành cung nhập hạn (Nam Phái)", () => {
+  const { points } = POLICY_V15.elementRelations;
+
+  // Năm ví dụ của Tân Biên, sách đều xếp vào loại xấu.
+  it.each([
+    ["Kim", "Tý", "iGenerate"],
+    ["Mộc", "Ngọ", "iGenerate"],
+    ["Thủy", "Dần", "iGenerate"],
+    ["Hỏa", "Dậu", "iControl"],
+    ["Thổ", "Mão", "controlsMe"],
+  ] as const)("Mệnh %s, hạn đến %s: %s, điểm âm", (menh, branch, relation) => {
+    expect(relationTo(menh, POLICY_V15.branchElements[branch])).toBe(relation);
+    expect(points[relation]).toBeLessThan(0);
+  });
+
+  it("thuận lý (cung sinh chính tinh, chính tinh sinh Mệnh) tốt, chiều ngược lại xấu", () => {
+    expect([relationTo("Mộc", "Thủy"), relationTo("Thủy", "Kim")]).toEqual(["generatesMe", "generatesMe"]);
+    expect([relationTo("Thủy", "Mộc"), relationTo("Kim", "Thủy")]).toEqual(["iGenerate", "iGenerate"]);
+  });
+
+  it("thứ tự: sinh nhập > bình hòa > khắc xuất > sinh xuất và khắc nhập", () => {
+    expect(points.generatesMe).toBeGreaterThan(points.same);
+    expect(points.same).toBeGreaterThan(points.iControl);
+    expect(points.iControl).toBeGreaterThan(points.iGenerate);
+    expect(points.iGenerate).toBe(points.controlsMe);
+  });
+
+  it("dùng hành của chính tinh theo Tân Biên", () => {
+    expect(POLICY_V15.mainStarElements["Tham Lang"]).toBe("Thủy");
+    expect(POLICY_V15.mainStarElements["Thiên Lương"]).toBe("Mộc");
+  });
+
+  // Tính tay: Canh Ngọ Mệnh Thổ. Dần (Mộc) khắc Mệnh −1; Mộc với Thất Sát (Kim): Sát khắc cung −½;
+  // Thất Sát với Mệnh: Mệnh sinh −1. Trung bình −2½ ÷ 3.
+  it("cung Dần có Thất Sát, Mệnh Thổ", () => {
+    const chart = chartOf("nam-phai");
+    const palace = chart.palaces.find(({ branch }) => branch === "Dần")!;
+    expect(readElements(chart, palace.index).points).toBeCloseTo(-2.5 / 3, 10);
+  });
+
+  it("không đổi sang Cục sau 30 tuổi", () => {
+    const at = (annualYear: string) => {
+      const chart = chartOf("nam-phai", { annualYear });
+      return chart.palaces.map(({ index }) => readElements(chart, index).points);
+    };
+    expect(at("2030")).toEqual(at("2010"));
+  });
+});
+
+describe("lưu đại hạn", () => {
+  // Tân Biên: năm đầu ở cung gốc, năm hai cung xung, năm ba lùi (hoặc tiến) một cung, năm tư trở lại cung xung.
+  it.each([
+    ["male", ["Thìn", "Tuất", "Dậu", "Tuất", "Hợi", "Tý", "Sửu", "Dần", "Mão", "Thìn"]],
+    ["female", ["Tý", "Ngọ", "Mùi", "Ngọ", "Tỵ", "Thìn", "Mão", "Dần", "Sửu", "Tý"]],
+  ] as const)("tuổi Canh Ngọ, %s, Đại Vận 25–34", (gender, branches) => {
+    const seen = branches.map((_, i) => {
+      const chart = chartOf("nam-phai", { gender, annualYear: String(2014 + i) });
+      const { layers } = analyzeAnnualAxesV15(chart, "nam-phai").axes.career;
+      const { palaceIndex } = layers!.year.parts.find(({ source }) => source === "moving-decade")!.reading;
+      return chart.palaces.find(({ index }) => index === palaceIndex)!.branch;
+    });
+    expect(seen).toEqual(branches);
+  });
+});
+
 describe("khác biệt trường phái", () => {
-  it("Nam Phái: cung Đại Vận là nền chung, Tiểu Hạn nằm trong lớp năm", () => {
+  it("Nam Phái: cung Đại Vận là nền chung; Tiểu Hạn và lưu đại hạn nằm trong lớp năm", () => {
     const { axes } = analyzeAnnualAxesV15(chartOf("nam-phai"), "nam-phai");
     expect(new Set(ANNUAL_AXIS_DOMAINS.map((d) => axes[d].layers!.decade.parts[0]!.reading.palaceIndex)).size).toBe(1);
-    expect(axes.career.layers!.year.parts.map(({ source }) => source)).toEqual(["small-limit", "annual-palace"]);
+    expect(axes.career.layers!.year.parts.map(({ source }) => source)).toEqual([
+      "small-limit", "moving-decade", "annual-palace",
+    ]);
   });
 
   it("Trung Châu: mỗi lĩnh vực có cung riêng trong Đại Vận, không dùng Tiểu Hạn", () => {

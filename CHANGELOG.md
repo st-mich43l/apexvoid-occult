@@ -34,6 +34,8 @@
 
 ### Sửa Lỗi (Fixed)
 
+- **Tử Vi**: Phần "Vì sao" của khí vận năm Nam Phái không còn ghi điểm từng sao gấp nhiều lần khi các sao nâng và hạ triệt tiêu nhau. Điểm sáu trục không đổi.
+
 - **Tử Vi**: Lá số Trung Châu của người sinh sau ngày 15 tháng nhuận an Mệnh, Thân và các sao theo tháng kế tiếp. Lá số của những người này thay đổi.
 
 - **Bát Tự (Tứ Trụ)**: Vượng nhược và Dụng Thần được tính lại. Nhật Chủ được xét trước Thông Quan, lá trung hòa tra bảng Điều Hậu theo Can ngày và tháng sinh, lá quá vượng thiên về tiết khí. Khi kết quả đổi theo trọng số hoặc nguồn chưa thống nhất, lá số ghi "chưa kết luận" kèm phương án khác. Dụng Thần của nhiều lá số sẽ thay đổi.

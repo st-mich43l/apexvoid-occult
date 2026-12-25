@@ -4,6 +4,7 @@ import { getEngine } from "../../../../chart";
 import { ANNUAL_AXIS_DOMAINS } from "../../../contracts/annual-axes";
 import { explainAnnualAxis, factLabel } from "../explain";
 import { analyzeAnnualAxes } from "../index";
+import { analyzeAnnualAxesNamPhaiV12 } from "../v0.12/analyze";
 
 const BASE: BirthInput = {
   solarDate: "1991-09-21", birthHour: "Dậu", gender: "female", timezone: "7", annualYear: "2026", flowBase: "dai-van",
@@ -33,6 +34,35 @@ describe("explainAnnualAxis", () => {
   it("lá mẫu: tình duyên 2026 hạ vì Lưu Hóa Kỵ và Lưu Kình Dương", () => {
     const result = explainAnnualAxis(getEngine("nam-phai")!.calculate(BASE), "nam-phai", "romance")!;
     expect(result.reasons.map(({ label, points }) => [label, points])).toEqual([["Lưu Hóa Kỵ", -7.8], ["Lưu Kình Dương", -3.4]]);
+  });
+
+  it("sao nâng và sao hạ triệt tiêu nhau: điểm từng sao vẫn đúng đơn vị", () => {
+    // Lớp lưu niên của lá này có tổng bằng 0. Bản trước ghi Giải Thần +20,7, gấp 8 lần.
+    const chart = getEngine("nam-phai")!.calculate({ ...BASE, solarDate: "1970-02-21", annualYear: "2027" });
+    const result = explainAnnualAxis(chart, "nam-phai", "health")!;
+    const annual = result.reasons.filter((reason) => reason.layer === "annual").map(({ label, points }) => [label, points]);
+    expect(annual).toEqual([["Giải Thần", 2.6], ["Lưu Đà La", -1.7], ["Lưu Kình Dương", -1.7], ["Phúc Đức", 0.9]]);
+  });
+
+  it("điểm từng sao lưu niên tỷ lệ đúng với đóng góp trong engine", () => {
+    for (const input of CASES) {
+      const chart = getEngine("nam-phai")!.calculate(input);
+      const { axes } = analyzeAnnualAxesNamPhaiV12(chart);
+      for (const domain of ANNUAL_AXIS_DOMAINS) {
+        const axis = axes[domain];
+        if (axis.finalScore === null || Math.abs(axis.compositeNet) < 0.01) continue;
+        // Bao nhiêu điểm cho một đơn vị đóng góp thô: 1/8 net, nhân trọng số lớp, nhân độ dốc của điểm.
+        const perUnit = ((axis.finalScore - 50) / axis.compositeNet) * axis.profileWeights.annualTrigger / 8;
+        const expected = new Map<string, number>();
+        for (const c of axis.annual.contributors) {
+          const key = `${c.physicalFactIds[0]}|lưu niên ${c.palaceName}`;
+          expected.set(key, (expected.get(key) ?? 0) + (c.direction === "support" ? 1 : -1) * c.magnitude * perUnit);
+        }
+        for (const reason of explainAnnualAxis(chart, "nam-phai", domain)!.reasons.filter((x) => x.layer === "annual")) {
+          expect(Math.abs(reason.points! - expected.get(`${reason.label}|${reason.palace}`)!), `${input.solarDate} ${domain} ${reason.label}`).toBeLessThan(0.16);
+        }
+      }
+    }
   });
 
   it("Trung Châu: chỉ xếp hạng, không gán điểm giả", () => {
