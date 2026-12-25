@@ -8,6 +8,7 @@ import {
   type V15Layer,
 } from "../../../knowledge/annual-axes/v0.15";
 import { resolveAnnualPalace, resolveSmallLimitPalace } from "../nam-phai-v08/resolve-annual-palace";
+import { readElements, type ElementReading } from "./element-relations";
 import { readPalace, type PalaceReading, type TransformationHit } from "./read-palace";
 
 const DOMAIN_PALACES: Record<AnnualAxisDomain, string> = {
@@ -21,9 +22,11 @@ const DOMAIN_PALACES: Record<AnnualAxisDomain, string> = {
 const LAYERS: readonly V15Layer[] = ["natal", "decade", "year"];
 
 interface LayerPart {
-  source: "domain-palace" | "decade-palace" | "small-limit" | "annual-palace";
+  source: "domain-palace" | "decade-palace" | "small-limit" | "moving-decade" | "annual-palace";
   share: number;
   reading: PalaceReading;
+  /** Chỉ có ở cung nhập hạn của Nam Phái. */
+  elements?: ElementReading;
 }
 interface LayerRaw {
   value: number;
@@ -56,7 +59,13 @@ export function bandOf(score: number): string {
 }
 
 function layerOf(parts: LayerPart[]): LayerRaw {
-  return { value: parts.reduce((sum, { share, reading }) => sum + share * reading.value, 0), parts };
+  const total = parts.reduce((sum, { share }) => sum + share, 0);
+  const shared = parts.map((part) => ({ ...part, share: part.share / total }));
+  const value = shared.reduce(
+    (sum, { share, reading, elements }) => sum + share * (reading.value + (elements?.points ?? 0)),
+    0,
+  );
+  return { value, parts: shared };
 }
 
 function decadeTransformations(chart: ChartData): TransformationHit[] {
@@ -99,19 +108,25 @@ export function readLayers(
 
   const smallLimit = resolveSmallLimitPalace(chart);
   if (!smallLimit.ok) return { ok: false, reason: smallLimit.reason };
+  const movingDecade = chart.annualHeadPalace;
+  if (!movingDecade) return { ok: false, reason: "missing-moving-decade" };
   const shares = POLICY_V15.namPhaiYearShares;
+  /** Cung nhập hạn: đọc sao rồi xét ngũ hành với Mệnh. */
+  const entered = (source: LayerPart["source"], share: number, index: number, flow = flowStrength): LayerPart => ({
+    source,
+    share,
+    reading: readPalace(chart, index, { flowStrength: flow }),
+    elements: readElements(chart, index),
+  });
   return {
     ok: true,
     layers: {
       natal: natalLayer,
       // Cung Đại Vận là nền chung của cả sáu lĩnh vực; Tiểu Hạn tác động lên nền đó.
-      decade: layerOf([{ source: "decade-palace", share: 1, reading: readPalace(chart, decadeIndex) }]),
+      decade: layerOf([entered("decade-palace", 1, decadeIndex, 0)]),
       year: layerOf([
-        {
-          source: "small-limit",
-          share: shares.smallLimit,
-          reading: readPalace(chart, smallLimit.palace.palaceIndex, { flowStrength }),
-        },
+        entered("small-limit", shares.smallLimit, smallLimit.palace.palaceIndex),
+        entered("moving-decade", shares.movingDecade, movingDecade.index),
         { source: "annual-palace", share: shares.annualPalace, reading: annualReading },
       ]),
     },

@@ -4,6 +4,8 @@
   "sources": {
     "SRC-V15-OUTCOME-TABLE": "Bảng 命局/大限/流年 → cát hung của năm, http://zzw.kvov.com/sswzx.php?id=5323333666655550505; không ghi tác giả, các trang khác chép cùng một văn bản. Chủ dự án xác nhận dùng ngày 2026-12-24.",
     "SRC-V15-OWNER": "Quyết định của chủ dự án ngày 2026-12-24: cung Đại Vận là nền, cung Tiểu Hạn tác động lên nền đó; xung chiếu và tam hợp cũng có tác động tốt, xấu.",
+    "SRC-V15-TAN-BIEN": "Vân Đằng Thái Thứ Lang, Tử Vi Đẩu Số Tân Biên (1956): hành của chính diệu ở chương 3 (https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf); luận vận hạn theo ba cặp cung và Mệnh, cung và chính diệu, chính diệu và Mệnh (https://tuvi.cohoc.net/luan-doan-van-han-trong-la-so-tu-vi-nid-1248.html).",
+    "SRC-V15-DAI-TIEU-HAN": "Bài 'Giải đoán đại tiểu hạn' (https://khoahoc.tuvichanco.net/giai-doan-ve-dai-tieu-han.html): sinh nhập tốt nhất, bình hòa tốt, sinh xuất và khắc nhập xấu, khắc xuất vất vả. Bài này đổi sang Cục sau 30 tuổi; chủ dự án quyết định luôn dùng Mệnh.",
     "ENGINEERING_POLICY": "Lựa chọn kỹ thuật, không phải số của sách; chờ thầy duyệt."
   },
   "layerWeights": { "natal": 0.2, "decade": 0.3, "year": 0.5, "basis": "SRC-V15-OUTCOME-TABLE" },
@@ -22,7 +24,21 @@
   "pressureStars": ["Kình Dương", "Đà La", "Hỏa Tinh", "Linh Tinh", "Địa Không", "Địa Kiếp", "Hóa Kỵ"],
   "frameWeights": { "self": 1, "opposite": 0.5, "trine": 0.25, "basis": "SRC-V15-OWNER cho việc có tính; ENGINEERING_POLICY cho độ lớn" },
   "flowStarStrength": { "nam-phai": 0.5, "trung-chau": 1, "basis": "ENGINEERING_POLICY" },
-  "namPhaiYearShares": { "smallLimit": 0.5, "annualPalace": 0.5, "basis": "ENGINEERING_POLICY" },
+  "namPhaiYearShares": { "smallLimit": 1, "movingDecade": 1, "annualPalace": 1, "basis": "ENGINEERING_POLICY: chia đều, chờ thầy duyệt" },
+  "elementRelations": {
+    "points": { "generatesMe": 1, "same": 0.5, "iControl": -0.5, "iGenerate": -1, "controlsMe": -1 },
+    "strength": 1,
+    "basis": "SRC-V15-DAI-TIEU-HAN cho thứ tự; SRC-V15-TAN-BIEN xếp khắc xuất (Mệnh Hỏa, hạn Dậu) vào loại xấu; ENGINEERING_POLICY cho độ lớn"
+  },
+  "mainStarElements": {
+    "Tử Vi": "Thổ", "Thiên Cơ": "Mộc", "Thái Dương": "Hỏa", "Vũ Khúc": "Kim", "Thiên Đồng": "Thủy",
+    "Liêm Trinh": "Hỏa", "Thiên Phủ": "Thổ", "Thái Âm": "Thủy", "Tham Lang": "Thủy", "Cự Môn": "Thủy",
+    "Thiên Tướng": "Thủy", "Thiên Lương": "Mộc", "Thất Sát": "Kim", "Phá Quân": "Thủy"
+  },
+  "branchElements": {
+    "Tý": "Thủy", "Hợi": "Thủy", "Dần": "Mộc", "Mão": "Mộc", "Tỵ": "Hỏa", "Ngọ": "Hỏa",
+    "Thân": "Kim", "Dậu": "Kim", "Thìn": "Thổ", "Tuất": "Thổ", "Sửu": "Thổ", "Mùi": "Thổ"
+  },
   "layerSpread": 1.5,
   "bands": [
     { "id": "very-favourable", "min": 75 },
