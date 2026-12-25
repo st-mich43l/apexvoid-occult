@@ -204,19 +204,23 @@ Replaces the scoring model instead of adding to V0.12. Shared by both schools.
   then the opposite and trine palaces.
 - It is read for three layers: birth chart, decade, year. Nam Phái uses the
   decade palace as the base for all six domains; Tiểu Hạn, the moving decade (lưu
-  đại hạn) and the domain's annual palace share the year layer equally. Trung Châu uses each domain's own palace inside the decade and the year.
+  đại hạn) and the domain's annual palace share the year layer 1 : 1 : 2. Trung Châu uses each domain's own palace inside the decade and the year.
 - Nam Phái palaces entered by a limit also read element relations (palace–Mệnh,
   palace–main star, star–Mệnh), always against Mệnh, with *Tân Biên* star elements.
-  The chart engine shows Tham Lang as Mộc and Thiên Lương as Thổ; *Tân Biên* has
-  Thủy and Mộc.
+- Trung Châu Tứ Hóa (`transformations.ts`) follow Vương Đình Chi: the layer's own
+  count fully, the previous layer's half, older ones only when a later Hóa meets
+  them. A Hóa Lộc is broken (0) by a Hóa Kỵ of the adjacent layer in the opposite
+  palace or on the same star.
+- Three crisis years he describes in *Đàm tinh* are tested on rebuilt charts. One
+  (1983, marriage) is a known miss, kept as `it.fails`: it needs star-pair meanings.
 - Each layer is compared with `reference.v0.15.json` (1,000 seeded invented
   births), so 50 is an ordinary year. After any policy change, regenerate it with
   `npm run -s research:annual-axes-v015 -- reference`; a test re-measures it.
 - The 2 : 3 : 5 weights are fixed by an eight-row outcome table, tested row by row.
 - Magnitudes marked `ENGINEERING_POLICY` in the policy file are not from a book.
 
-Still missing: Hóa that count only when struck, double Lộc and double Kỵ (Trung
-Châu); star groups and Nam/Bắc Đẩu timing (Nam Phái). Release needs a
+Still missing: star-pair meanings by domain (Trung Châu); star groups and Nam/Bắc
+Đẩu timing (Nam Phái). Release needs a
 blind expert review and a separate PR.
 
 ## G. Palace Overview boundary

@@ -9,7 +9,8 @@ import {
 } from "../../../knowledge/annual-axes/v0.15";
 import { resolveAnnualPalace, resolveSmallLimitPalace } from "../nam-phai-v08/resolve-annual-palace";
 import { readElements, type ElementReading } from "./element-relations";
-import { readPalace, type PalaceReading, type TransformationHit } from "./read-palace";
+import { readPalace, type PalaceReading } from "./read-palace";
+import { transformationsFor } from "./transformations";
 
 const DOMAIN_PALACES: Record<AnnualAxisDomain, string> = {
   health: "Tật Ách",
@@ -68,12 +69,6 @@ function layerOf(parts: LayerPart[]): LayerRaw {
   return { value, parts: shared };
 }
 
-function decadeTransformations(chart: ChartData): TransformationHit[] {
-  return (chart.majorMutagens ?? []).flatMap(({ mutagen, palace }) =>
-    palace ? [{ mutagen, palaceIndex: palace.index }] : [],
-  );
-}
-
 /** Ba lớp chưa so với mức thường gặp; `reason` khi lá số thiếu dữ kiện. */
 export function readLayers(
   chart: ChartData,
@@ -89,19 +84,25 @@ export function readLayers(
 
   const decadeIndex = chart.majorFortunePalace.index;
   const flowStrength = POLICY_V15.flowStarStrength[school];
-  const annualReading = readPalace(chart, annual.palace.palaceIndex, { flowStrength });
-  const natalLayer = layerOf([{ source: "domain-palace", share: 1, reading: readPalace(chart, natal.index) }]);
 
   if (school === "trung-chau") {
     // Cung của lĩnh vực tính từ Mệnh Đại Vận.
     const index = decadeIndex + natal.index - chart.menhIndex;
-    const reading = readPalace(chart, index, { transformations: decadeTransformations(chart) });
+    const single = (source: LayerPart["source"], layer: V15Layer, palaceIndex: number, flow = 0): LayerRaw =>
+      layerOf([{
+        source,
+        share: 1,
+        reading: readPalace(chart, palaceIndex, {
+          flowStrength: flow,
+          transformations: transformationsFor(chart, layer),
+        }),
+      }]);
     return {
       ok: true,
       layers: {
-        natal: natalLayer,
-        decade: layerOf([{ source: "decade-palace", share: 1, reading }]),
-        year: layerOf([{ source: "annual-palace", share: 1, reading: annualReading }]),
+        natal: single("domain-palace", "natal", natal.index),
+        decade: single("decade-palace", "decade", index),
+        year: single("annual-palace", "year", annual.palace.palaceIndex, flowStrength),
       },
     };
   }
@@ -121,13 +122,17 @@ export function readLayers(
   return {
     ok: true,
     layers: {
-      natal: natalLayer,
+      natal: layerOf([{ source: "domain-palace", share: 1, reading: readPalace(chart, natal.index) }]),
       // Cung Đại Vận là nền chung của cả sáu lĩnh vực; Tiểu Hạn tác động lên nền đó.
       decade: layerOf([entered("decade-palace", 1, decadeIndex, 0)]),
       year: layerOf([
         entered("small-limit", shares.smallLimit, smallLimit.palace.palaceIndex),
         entered("moving-decade", shares.movingDecade, movingDecade.index),
-        { source: "annual-palace", share: shares.annualPalace, reading: annualReading },
+        {
+          source: "annual-palace",
+          share: shares.annualPalace,
+          reading: readPalace(chart, annual.palace.palaceIndex, { flowStrength }),
+        },
       ]),
     },
   };

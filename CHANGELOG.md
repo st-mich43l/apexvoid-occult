@@ -34,6 +34,8 @@
 
 ### Sửa Lỗi (Fixed)
 
+- **Tử Vi**: Ngũ hành của Tham Lang và Thiên Lương trên lá số Nam Phái theo Tử Vi Đẩu Số Tân Biên: Tham Lang thuộc Thủy, Thiên Lương thuộc Mộc. Lá số Trung Châu giữ nguyên.
+
 - **Tử Vi**: Phần "Vì sao" của khí vận năm Nam Phái không còn ghi điểm từng sao gấp nhiều lần khi các sao nâng và hạ triệt tiêu nhau. Điểm sáu trục không đổi.
 
 - **Tử Vi**: Lá số Trung Châu của người sinh sau ngày 15 tháng nhuận an Mệnh, Thân và các sao theo tháng kế tiếp. Lá số của những người này thay đổi.

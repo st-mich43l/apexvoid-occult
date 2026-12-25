@@ -1,5 +1,6 @@
 import type { ChartData, ChartPalace, ChartStar } from "@/types/chart";
 import { POLICY_V15 } from "../../../knowledge/annual-axes/v0.15";
+import type { TransformationHit } from "./transformations";
 
 type FrameRole = "self" | "opposite" | "trine";
 
@@ -12,17 +13,14 @@ interface PalaceFact {
   main: boolean;
   /** Chính tinh mượn từ cung đối diện khi cung vô chính diệu. */
   borrowed?: true;
+  /** Trạng thái của Tứ Hóa trong Trung Châu, vd. Hóa Lộc bị phá thì 0 điểm. */
+  state?: TransformationHit["state"];
 }
 
 export interface PalaceReading {
   palaceIndex: number;
   value: number;
   facts: PalaceFact[];
-}
-
-export interface TransformationHit {
-  mutagen: string;
-  palaceIndex: number;
 }
 
 const FRAME: ReadonlyArray<readonly [offset: number, role: FrameRole]> = [
@@ -58,14 +56,15 @@ function starDirection(name: string): -1 | 0 | 1 {
 
 /**
  * Đọc một cung theo tam phương tứ chính: chính tinh theo miếu hãm trước, rồi
- * trợ tinh, sát tinh và Tứ Hóa. `flowStrength` 0 nghĩa là bỏ sao lưu.
+ * trợ tinh, sát tinh và Tứ Hóa. `flowStrength` 0 nghĩa là bỏ sao lưu. Có
+ * `transformations` thì Tứ Hóa chỉ lấy từ đó, không lấy từ sao trên lá số.
  */
 export function readPalace(
   chart: ChartData,
   palaceIndex: number,
   options: { flowStrength?: number; transformations?: readonly TransformationHit[] } = {},
 ): PalaceReading {
-  const { flowStrength = 0, transformations = [] } = options;
+  const { flowStrength = 0, transformations } = options;
   const facts: PalaceFact[] = [];
 
   for (const [offset, role] of FRAME) {
@@ -85,24 +84,25 @@ export function readPalace(
     }
 
     for (const star of palace.stars ?? []) {
+      if (transformations && star.name.includes("Hóa ")) continue;
       const flowing = star.name.startsWith(FLOW_PREFIX);
       const direction = starDirection(flowing ? star.name.slice(FLOW_PREFIX.length) : star.name);
       const points = weight * direction * (flowing ? flowStrength : 1);
       if (points !== 0) facts.push({ star: star.name, palace: palace.name, role, points, main: false });
     }
 
-    for (const hit of transformations) {
+    for (const hit of transformations ?? []) {
       if (hit.palaceIndex !== palace.index) continue;
-      const star = `Hóa ${hit.mutagen}`;
       facts.push({
-        star: `ĐV ${star}`,
+        star: hit.name,
         palace: palace.name,
         role,
-        points: weight * starDirection(star),
+        points: weight * hit.points,
         main: false,
+        state: hit.state,
       });
     }
   }
 
-  return { palaceIndex, value: facts.reduce((sum, { points }) => sum + points, 0), facts };
+  return { palaceIndex: at(chart, palaceIndex).index, value: facts.reduce((sum, { points }) => sum + points, 0), facts };
 }
