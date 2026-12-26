@@ -2,6 +2,7 @@
  import { onDestroy, tick } from 'svelte';
  import type { BirthInput, ChartData, School } from '@/types/chart';
  import type { ApiHistoryTurn } from '@/api/contracts';
+ import { QUESTION_MAX_LENGTH } from '@/api/request-limits';
  import type { ProfileContext } from '../../../chart/workspace-memory';
  import { captureContext } from './context';
  import { interpret, type RequestPhase } from './transport';
@@ -51,7 +52,7 @@
   {#if palace}<button type="button" class="current" aria-label={`Gợi ý: Cung ${palace}`} disabled={busy} onclick={() => question = `Hãy luận giải cung ${palace} của lá số này theo quan niệm truyền thống.`}>Cung {palace}</button>{/if}
   {#each suggestions as topic}<button type="button" aria-label={`Gợi ý: ${topic}`} disabled={busy} onclick={() => question = `Hãy luận giải ${topic.toLocaleLowerCase('vi')} của lá số này theo quan niệm truyền thống.`}>{topic}</button>{/each}
  </div>
- <form onsubmit={(event) => { event.preventDefault(); void submit(); }}><label for="assistant-question">Câu hỏi của bạn</label><textarea id="assistant-question" rows="3" bind:value={question} onkeydown={keydown} disabled={busy} placeholder="Viết câu hỏi về lá số"></textarea><div class="composer-actions"><small>Enter để gửi</small>{#if busy}<button type="button" class="outline-button" onclick={() => controller?.abort()}>Dừng luận giải</button>{:else}<button type="submit" class="button" disabled={!question.trim()}>Gửi câu hỏi</button>{/if}</div></form>
+ <form onsubmit={(event) => { event.preventDefault(); void submit(); }}><label for="assistant-question">Câu hỏi của bạn</label><textarea id="assistant-question" rows="3" maxlength={QUESTION_MAX_LENGTH} bind:value={question} onkeydown={keydown} disabled={busy} placeholder="Viết câu hỏi về lá số"></textarea><div class="composer-actions"><small>Enter để gửi</small>{#if busy}<button type="button" class="outline-button" onclick={() => controller?.abort()}>Dừng luận giải</button>{:else}<button type="submit" class="button" disabled={!question.trim()}>Gửi câu hỏi</button>{/if}</div></form>
  <div class="privacy"><p>Lá số và câu hỏi được gửi để Gemini luận giải. Thông tin hồ sơ chỉ gửi khi bạn chọn. Hệ thống có thể lưu quan sát từ lá số hoặc sự kiện bạn tự kể. <a href="/privacy">Cách xử lý dữ liệu</a></p><label><input type="checkbox" bind:checked={includeProfile} disabled={busy}/> Gửi thêm tên, nghề nghiệp và tình trạng quan hệ từ hồ sơ</label></div>
  {/if}
 </section>

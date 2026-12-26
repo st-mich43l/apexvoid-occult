@@ -19,7 +19,9 @@ import unicodedata
 import re
 from typing import Optional
 
-from .constants import (FIVE, SINH, KHAC, INTENTS, TIMING_KW, MONTHLY_KW, CACH_CUC, SAT, KEY_PHU, THAI_TUE_RING)
+from .constants import (FIVE, SINH, KHAC, CACH_CUC, SAT, KEY_PHU, KHONG_VONG, THAI_TUE_RING)
+from .question_intent import classify_intent
+from .temporal_request import strip_past_facts
 
 
 def norm(s) -> str:
@@ -34,20 +36,6 @@ def element_of(s) -> str:
     if norm(e) in n:
       return e
   return ""
-
-
-def classify_intent(question: str) -> dict:
-  n = " " + norm(question) + " "
-  found = None
-  for it in INTENTS:
-    if any(k in n for k in it["kw"]):
-      found = it
-      break
-  if not found:
-    found = next(i for i in INTENTS if i["key"] == "overview")
-  monthly = any(k in n for k in MONTHLY_KW)
-  timing = monthly or any(k in n for k in TIMING_KW)   # hỏi theo tháng là một dạng xem hạn
-  return {"intent": found, "timing": timing, "monthly": monthly}
 
 
 def _fix(n: int) -> int:
@@ -115,6 +103,47 @@ def detect_cach_cuc(subset: list[dict]) -> list[dict]:
   return [c for c in CACH_CUC if len([m for m in c["m"] if m in names]) >= c["min"]]
 
 
+def _meeting(pattern: dict, subset: list[dict]) -> str:
+  """Hai sao của một cặp gặp nhau thế nào. Cách đôi (Cự-Nhật, Vũ-Tham…) mạnh khi đồng cung,
+  nhẹ hơn khi chỉ hội chiếu, nên phải nói rõ để người luận không thổi phồng."""
+  if len(pattern["m"]) != 2:
+    return ""
+  at = {}
+  for x in subset:
+    for s in x["p"].get("stars", []):
+      if s.get("layer") == "major" and s["name"] in pattern["m"]:
+        at[s["name"]] = x["p"]
+  a, b = (at[name] for name in pattern["m"])
+  if a["index"] == b["index"]:
+    return f"đồng cung tại {a['name']}"
+  how = "xung chiếu" if _fix(a["index"] - b["index"]) == 6 else "hội chiếu"
+  return f"KHÔNG đồng cung, chỉ {how} {a['name']}–{b['name']}, lực nhẹ hơn"
+
+
+def _borrowed(palace: dict, chart: dict) -> str:
+  """Nhãn cho cung không có chính tinh: nêu sẵn chính tinh mượn ở cung xung chiếu."""
+  opposite = next((p for p in chart["palaces"] if p["index"] == _fix(palace["index"] + 6)), None)
+  major = group_stars(opposite)["major"] if opposite else []
+  if not major:
+    return "Vô chính diệu"
+  return f"Vô chính diệu, mượn {', '.join(_lbl(s) for s in major)} từ {opposite['name']}"
+
+
+def _palace_line(chart: dict, name: str) -> str:
+  """Tóm tắt một cung hạn: chính tinh (hoặc sao mượn), Không vong, phụ tinh chính, Tứ Hóa gốc."""
+  palace = next((p for p in chart["palaces"] if p["name"] == name), None)
+  if not palace:
+    return ""
+  g = group_stars(palace)
+  parts = [", ".join(_lbl(s) for s in g["major"]) or _borrowed(palace, chart)]
+  parts += [", ".join(names) for names in (
+    [s["name"] for s in g["phu"] if s["name"] in KHONG_VONG],
+    [_lbl(s) for s in g["phu"] if s["name"] in KEY_PHU],
+    [s["name"] for s in g["hoa"] if s.get("source") == "natal-mutagen"],
+  ) if names]
+  return " · ".join(parts)
+
+
 def _hua_into_set(set_names: set, recs, tag: str) -> list[str]:
   out = []
   for r in recs or []:
@@ -149,8 +178,8 @@ def _month_calendar(chart: dict) -> list[str]:
     if not p:
       continue
     g = group_stars(p)
-    seg = ", ".join(_lbl(s) for s in g["major"]) or "vô chính diệu"
-    kp = [s["name"] for s in g["phu"] if s["name"] in KEY_PHU]
+    seg = ", ".join(_lbl(s) for s in g["major"]) or _borrowed(p, chart)
+    kp = [s["name"] for s in g["phu"] if s["name"] in KEY_PHU or s["name"] in KHONG_VONG]
     if kp:
       seg += " · " + ", ".join(kp)
     if g["hoa"]:
@@ -176,7 +205,7 @@ def build_focus(chart: Optional[dict], question: str, ci: Optional[dict] = None)
   menh_el = element_of(chart.get("menhElement"))
   L = [f"[TRỌNG TÂM] Câu hỏi thuộc nhóm: {intent['label']}. Bắt buộc luận theo liên cung dưới đây (không đọc cung đơn lẻ):"]
   if timing:
-    L.append("[NHIỆM VỤ] Đây là câu hỏi diễn biến hạn (thời điểm). TRỤC CHÍNH là các cung/sao có đuôi 'lưu niên' hoặc 'Lưu Thái Tuế' của năm hiện tại; đại vận chỉ đóng vai trò nền.")
+    L.append("[NHIỆM VỤ] Đây là câu hỏi diễn biến hạn (thời điểm). Đọc theo thứ tự: cung Đại vận (nền) → cung Tiểu Hạn tác động lên nền → sao/tứ hóa 'lưu niên' và Lưu Thái Tuế của năm đang xem (việc xảy ra).")
   else:
     L.append("[NHIỆM VỤ] Đây là câu hỏi TỔNG QUAN / mệnh cách (không có yếu tố năm tháng). TẬP TRUNG CAO ĐỘ vào [CÁCH CỤC] tĩnh và các tín hiệu Năm sinh. Tuyệt đối KHÔNG nhắc đến các sao lưu hay tứ hóa lưu niên.")
   if chart.get("birthMonthStem") and chart.get("birthDayStem"):
@@ -192,6 +221,11 @@ def build_focus(chart: Optional[dict], question: str, ci: Optional[dict] = None)
     parts = []
     if g["major"]:
       parts.append("Chính tinh: " + ", ".join(_lbl(s) for s in g["major"]))
+    else:
+      parts.append(_borrowed(x["p"], chart))
+    khong_vong = [s["name"] for s in g["phu"] if s["name"] in KHONG_VONG]
+    if khong_vong:
+      parts.append("Án ngữ: " + ", ".join(khong_vong))
     kp = []
     for s in g["phu"]:
       if s["name"] in KEY_PHU:
@@ -206,12 +240,13 @@ def build_focus(chart: Optional[dict], question: str, ci: Optional[dict] = None)
       parts.append("Sao lưu: " + ", ".join(s["name"] for s in g["luu"]))
     if timing and x["p"].get("flowMonths"):
       parts.append(f"Lưu Nguyệt: Tháng {', '.join(str(m) for m in x['p']['flowMonths'])}")
-    empty = " — trống (không tạo thế giáp)" if x["role"] == "giáp" else " — vô chính diệu (mượn sao cung xung chiếu để luận)"
-    L.append(f"• [{x['role']}] {x['p']['name']} ({x['p']['branch']})" + (" — " + " | ".join(parts) if parts else empty))
+    L.append(f"• [{x['role']}] {x['p']['name']} ({x['p']['branch']}) — " + " | ".join(parts))
 
-  cc = detect_cach_cuc([x for x in sset if x["role"] != "giáp"])
+  seen = [x for x in sset if x["role"] != "giáp"]
+  cc = detect_cach_cuc(seen)
   if cc:
-    L.append("[CÁCH CỤC] " + "; ".join(f"{c['id']} ({c['note']})" for c in cc))
+    L.append("[CÁCH CỤC] " + "; ".join(
+      f"{c['id']} ({'; '.join(t for t in (c['note'], _meeting(c, seen)) if t)})" for c in cc))
 
   sk = []
   if menh_el:
@@ -246,21 +281,17 @@ def build_focus(chart: Optional[dict], question: str, ci: Optional[dict] = None)
   if timing:
     mf = chart.get("majorFortunePalace")
     if mf:
-      L.append(f"[ĐẠI VẬN hiện hành] {mf.get('start')}–{mf.get('end')} tuổi tại {mf.get('name')} ({mf.get('branch')}).")
+      L.append(f"[ĐẠI VẬN hiện hành] {mf.get('start')}–{mf.get('end')} tuổi tại {mf.get('name')} ({mf.get('branch')}): {_palace_line(chart, mf.get('name'))}.")
     tt = chart.get("taiTuePalace")
     L.append(f"[LƯU NIÊN] {chart.get('annualYear')} {chart.get('annualStem')} {chart.get('annualBranch')} ({chart.get('nominalAge')} tuổi)"
              + (f" · Thái Tuế tại {tt['name']} ({tt['branch']})" if tt else "") + ".")
-    L.append("[LƯU Ý TẦNG] Hỏi về năm thì LƯU NIÊN là trục chính (đại vận chỉ là nền). Tứ hóa nhãn 'Lưu niên' là của RIÊNG năm này, KHÔNG được gọi là tứ hóa đại vận dù trùng cung đại vận.")
+    head = chart.get("annualHeadPalace")
+    if head and head.get("name"):
+      L.append(f"[LƯU NIÊN ĐẠI VẬN] cung {head['name']} ({head.get('branch', '')}): {_palace_line(chart, head['name'])}.")
+    L.append("[LƯU Ý TẦNG] Đại vận là nền phải xét trước; Tiểu Hạn và lưu niên tác động lên nền đó. Tứ hóa nhãn 'Lưu niên' là của RIÊNG năm này, KHÔNG được gọi là tứ hóa đại vận dù trùng cung đại vận.")
     sl = chart.get("smallLimitPalace")
     if sl and sl.get("name"):
-      full = next((p for p in chart["palaces"] if p["name"] == sl["name"]), None)
-      seg = ""
-      if full:
-        g = group_stars(full)
-        seg = ", ".join(_lbl(s) for s in g["major"]) or "vô chính diệu"
-        kp = [s["name"] for s in g["phu"] if s["name"] in KEY_PHU]
-        if kp:
-          seg += " · " + ", ".join(kp)
+      seg = _palace_line(chart, sl["name"])
       ann = [f"Lưu Hóa {r['mutagen']}({r['starName']})"
              for r in (chart.get("annualMutagens") or []) if r.get("palaceName") == sl["name"]]
       line = f"[TIỂU HẠN năm nay] cung {sl['name']} ({sl.get('branch','')})" + (f" — {seg}" if seg else "")
@@ -274,7 +305,7 @@ def build_focus(chart: Optional[dict], question: str, ci: Optional[dict] = None)
              "(gộp các tháng cùng cung/cùng tính chất cho gọn), mỗi mốc nêu rõ tháng đó cát hay hung "
              "dựa trên cung lưu-mệnh + tứ hóa lưu niên rọi vào — KHÔNG được chỉ luận tổng quan cả năm.")
 
-  years_mentioned = set(re.findall(r'\b(19\d{2}|20\d{2})\b', question))
+  years_mentioned = set(re.findall(r'\b(19\d{2}|20\d{2})\b', strip_past_facts(question, chart.get("annualYear"))))
   foreign_years = sorted(y for y in years_mentioned if int(y) != chart.get("annualYear"))
   if foreign_years:
     # Option C (PR #247): backend must NOT synthesize partial annual charts.

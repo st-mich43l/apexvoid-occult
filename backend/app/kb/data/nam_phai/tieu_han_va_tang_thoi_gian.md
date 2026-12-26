@@ -5,8 +5,8 @@ Tử Vi xem xét thời gian qua nhiều lăng kính chồng lên nhau. Việc p
 ## 1. Định Nghĩa 5 Tầng Thời Gian Quyết Định
 - **Mệnh gốc**: Là sơ đồ nền tảng, cố định không đổi. Quyết định trần và sàn của cả cuộc đời, phẩm chất cá nhân và định hướng.
 - **Đại vận (10 năm)**: Là bối cảnh lớn, môi trường sống, quyết định biên độ thành bại trong một chặng đường dài. Có hệ thống Tứ Hóa đại vận riêng.
-- **Lưu niên (Thái Tuế / 1 năm)**: Trục chính khi hỏi "năm nay thế nào". Chịu sự chi phối của Lưu Thái Tuế và Tứ Hóa lưu niên (Lưu Lộc/Quyền/Khoa/Kỵ). Xác định tính cát/hung tổng quát của năm.
-- **Tiểu hạn (Cung năm nay)**: Đại diện cho sắc thái cụ thể, sự việc nổi bật hoặc tâm thế cá nhân của đương số trong năm đó. 
+- **Lưu niên (Thái Tuế / 1 năm)**: Việc xảy ra trong năm, xét trên nền đại vận. Chịu sự chi phối của Lưu Thái Tuế và Tứ Hóa lưu niên (Lưu Lộc/Quyền/Khoa/Kỵ). Cho biết năm đó động ở đâu.
+- **Tiểu hạn (Cung năm nay)**: Tác động trực tiếp lên nền đại vận trong năm đó, và cho biết sự việc nổi bật, tâm thế của đương số. 
 - **Lưu nguyệt (Từng tháng)**: Chi tiết nhịp điệu của năm, dùng để xác định mốc thời gian cụ thể của sự kiện.
 
 ## 2. Trọng Số Và Xử Lý Mâu Thuẫn Tầng Vận
@@ -20,4 +20,4 @@ Tử Vi xem xét thời gian qua nhiều lăng kính chồng lên nhau. Việc p
 - Tứ Hóa lưu niên (năm) **TUYỆT ĐỐI KHÔNG PHẢI** là Tứ Hóa đại vận (10 năm), ngay cả khi sao đó rơi trúng cung đại vận. Cấm gọi nhầm tên tầng thời gian. Lưu Lộc là lộc của năm, Đại Vận Lộc là lộc của 10 năm.
 
 **KẾT LUẬN CHO AI**:
-Khi người dùng hỏi "Năm nay thế nào", AI phải diễn đạt theo trình tự: **Lưu niên làm trục chính (đánh giá tốt/xấu chung), Đại vận làm nền móng (quyết định sức chịu đựng), và Tiểu hạn làm sắc thái (mô tả tâm thế/sự việc cụ thể)**. Không được luận rời rạc từng tầng thành các ý kiến độc lập. Nếu các tầng mâu thuẫn, áp dụng ngay quy tắc trọng số ở phần 2 để đưa ra kết luận thống nhất.
+Khi người dùng hỏi "Năm nay thế nào", AI phải diễn đạt theo trình tự: **Đại vận làm nền móng (xét trước, tốt hay xấu), Tiểu hạn tác động lên nền đó, rồi Lưu niên (Thái Tuế, Tứ Hóa năm) cho biết việc gì xảy ra**. Không được luận rời rạc từng tầng thành các ý kiến độc lập. Nếu các tầng mâu thuẫn, áp dụng ngay quy tắc trọng số ở phần 2 để đưa ra kết luận thống nhất.

@@ -52,6 +52,7 @@ _REL_SINGLE = [
   (re.compile(r"năm\s+sau\b"), 1),
   (re.compile(r"năm\s+tới\b"), 1),
   (re.compile(r"năm\s+kế\s+tiếp\b"), 1),
+  (re.compile(r"\bsang\s+năm\b"), 1),
   (re.compile(r"năm\s+trước\b"), -1),
   (re.compile(r"năm\s+ngoái\b"), -1),
 ]
@@ -83,6 +84,25 @@ _RANGE_WORDS = re.compile(
 _AGE = re.compile(r"\b\d{1,2}\s*tuổi\b", re.IGNORECASE)
 
 
+# Năm sinh là dữ kiện, không phải năm cần luận: "tôi sinh năm 1990, sự nghiệp thế nào".
+_BIRTH = re.compile(
+  r"\b(?:sinh(?:\s+(?:năm|ngày|vào|nam|ngay|vao))*|sn)\s*:?\s*"
+  r"(?:\d{1,2}\s*[/.-]\s*\d{1,2}\s*[/.-]\s*)?((?:1\d{3}|2\d{3}))\b(?!\s*(?:[-–—]|đến|tới)\s*\d{4})",
+  re.IGNORECASE,
+)
+
+
+# Năm sinh gần hoặc sau năm đang xem là chuyện sinh con ("nên sinh năm 2027 không").
+_RECENT_BIRTH = 2020
+
+
+def strip_past_facts(question: str, anchor_year: Optional[int] = None) -> str:
+  """Bỏ năm sinh khỏi câu hỏi; giữ năm đang được hỏi, kể cả "nên sinh năm 2027 không"."""
+  limit = anchor_year if anchor_year is not None else _RECENT_BIRTH
+  return _BIRTH.sub(
+    lambda m: " " if int(m.group(1)) < limit else m.group(0), str(question or ""))
+
+
 def resolve_requested_years(
   question: str,
   anchor_year: Optional[int],
@@ -94,7 +114,7 @@ def resolve_requested_years(
   if not question or not str(question).strip():
     return TemporalResolveResult("NO_TEMPORAL_TARGET", ())
 
-  q = str(question)
+  q = strip_past_facts(question, anchor_year)
   q_lower = q.lower()
 
   # Strip experience phrases so "5 năm kinh nghiệm" does not become multi-year.

@@ -135,6 +135,34 @@ class TestBuildFocus(unittest.TestCase):
     self.assertNotIn("Lưu Lộc Tồn", focus)
     self.assertNotIn("get_annual_stars", focus)
 
+  def test_tuan_triet_va_vo_chinh_dieu_den_duoc_ai(self):
+    chart = _mock_chart()
+    menh = next(p for p in chart["palaces"] if p["name"] == "Mệnh")
+    menh["stars"] = [_star("Triệt"), _star("Địa Không")]
+    opposite = next(p for p in chart["palaces"] if p["name"] == "Thiên Di")
+    opposite["stars"] = [_star("Tử Vi", major=True, b="Miếu")]
+    f = build_focus(chart, "Luận tổng quan mệnh cách của tôi")
+    line = next(x for x in f.splitlines() if x.startswith("• [chính] Mệnh"))
+    self.assertIn("Vô chính diệu, mượn Tử Vi(Miếu) từ Thiên Di", line)
+    self.assertIn("Án ngữ: Triệt", line)
+
+  def test_cach_doi_noi_ro_dong_cung_hay_hoi_chieu(self):
+    chart = _mock_chart()
+    f = build_focus(chart, "Sự nghiệp của tôi?")
+    self.assertIn("KHÔNG đồng cung, chỉ hội chiếu", f)
+    quan = next(p for p in chart["palaces"] if p["name"] == "Quan Lộc")
+    tai = next(p for p in chart["palaces"] if p["name"] == "Tài Bạch")
+    quan["stars"].append(tai["stars"].pop(0))
+    self.assertIn("đồng cung tại Quan Lộc", build_focus(chart, "Sự nghiệp của tôi?"))
+
+  def test_hoi_nam_thi_co_sao_cua_cung_dai_van_va_luu_nien_dai_van(self):
+    chart = _mock_chart()
+    chart["annualHeadPalace"] = {"name": "Mệnh", "branch": "Mùi"}
+    f = build_focus(chart, "Năm nay tình duyên thế nào?")
+    self.assertIn("26–35 tuổi tại Quan Lộc (Hợi): Thái Dương(Hãm)", f)
+    self.assertIn("[LƯU NIÊN ĐẠI VẬN] cung Mệnh (Mùi): Thiên Lương(Đắc)", f)
+    self.assertLess(f.index("[ĐẠI VẬN hiện hành]"), f.index("[LƯU NIÊN]"))
+
 
 if __name__ == "__main__":
   unittest.main(verbosity=2)
