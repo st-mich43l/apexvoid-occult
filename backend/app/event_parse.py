@@ -16,6 +16,8 @@ DOMAIN_TO_PALACE = {
   "health": "Tật Ách"
 }
 
+DOMAIN_LABEL = {"wealth": "tài chính", "career": "sự nghiệp", "love": "tình cảm"}
+
 NEGATIVE_WORDS = ["biến cố", "mất", "phá", "nợ", "thất bại", "chia tay", "ly hôn", "đuổi", "nghỉ", "khủng hoảng", "kém", "tệ", "cãi", "lỗ"]
 POSITIVE_WORDS = ["cưới", "thăng", "trúng", "được", "tăng", "tốt", "khởi sắc", "thành công"]
 
@@ -110,6 +112,5 @@ def parse_event(question: str, current_year: int) -> Optional[dict]:
     "year": year,
     "domain": matched_domain,
     "palace": palace,
-    "valence": valence,
-    "note": question
+    "valence": valence
   }

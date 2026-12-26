@@ -96,9 +96,10 @@ class TestInterpretTemporal(unittest.TestCase):
         yield chunk
 
     event = {"year": 2025, "palace": "Quan Lộc", "valence": "positive",
-             "domain": "career", "note": "synthetic"}
+             "domain": "career"}
     client = MagicMock(stream_async=empty_stream)
     with patch("app.main.parse_event", return_value=event), \
+         patch("app.main.store.recording_enabled", return_value=True), \
          patch("app.main.store.record_event", new_callable=AsyncMock), \
          patch("app.main.store.record_observation", new_callable=AsyncMock), \
          patch("app.main.get_client", return_value=client):

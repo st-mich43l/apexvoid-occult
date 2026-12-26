@@ -8,7 +8,7 @@
   <p>Máy chủ nhận dữ liệu và văn bản của lá số đã lập, câu hỏi cùng tối đa sáu lượt trao đổi gần nhất. Khi cần so sánh nhiều năm, máy chủ có thể nhận thêm dữ liệu lá số của các năm đó. Tên, tình trạng nghề nghiệp và quan hệ từ hồ sơ chỉ được gửi khi bạn bật tùy chọn chia sẻ.</p>
   <p>Máy chủ chuẩn bị nội dung gửi Gemini, gồm ngữ cảnh lá số, câu hỏi, các lượt trao đổi trước và thông tin hồ sơ bạn đã chọn chia sẻ.</p>
   <h2>Dữ liệu có thể được lưu</h2>
-  <p>Hệ thống có thể lưu quan sát từ lá số và sự kiện bạn tự kể. Bản ghi có thể gồm dấu nhận diện suy ra từ lá số, năm, cung và ghi chú sự kiện. Yêu cầu và lỗi có thể được ghi nhật ký vận hành. Thời hạn lưu và quy trình yêu cầu xóa dữ liệu chưa được công bố.</p>
+  <p>Hệ thống có thể lưu quan sát từ lá số và sự kiện bạn tự kể. Bản ghi gồm mã suy ra từ lá số bằng khóa của máy chủ, năm, cung, cách cục, lĩnh vực và sự kiện tốt hay xấu. Câu bạn viết không được lưu trong các bản ghi này. Yêu cầu và lỗi có thể được ghi nhật ký vận hành. Thời hạn lưu và quy trình yêu cầu xóa dữ liệu chưa được công bố.</p>
   <p>Nút Xóa hội thoại xóa cuộc trò chuyện trong giao diện. Các bản ghi đã gửi hoặc đã lưu có vòng đời riêng.</p>
   <p><a href="/tu-vi">Quay lại lá số Tử Vi</a></p>
 </main>
