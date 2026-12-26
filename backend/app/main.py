@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 
 from . import config
 from . import store
-from .event_parse import parse_event
+from .event_parse import DOMAIN_LABEL, parse_event
 from .schemas import InterpretRequest
 from .api_errors import (
   TemporalRangeTooLargeResponse,
@@ -270,7 +270,7 @@ async def interpret(req: InterpretRequest, request: Request):
     if event_info:
       asyncio.create_task(store.record_event(
         req.chart, event_info["year"], event_info["palace"],
-        event_info["valence"], event_info["domain"], event_info["note"]
+        event_info["valence"], event_info["domain"]
       ))
       for p in chart.get("palaces", []):
         if p["name"] == event_info["palace"]:
@@ -307,8 +307,8 @@ async def interpret(req: InterpretRequest, request: Request):
     return JSONResponse(status_code=400, content={"error": str(e)})
 
   async def gen():
-    if event_info:
-      confirm_msg = f"[Đã ghi nhận: biến cố {event_info['domain']} năm {event_info['year']}]\n\n"
+    if event_info and store.recording_enabled():
+      confirm_msg = f"[Đã ghi nhận: biến cố {DOMAIN_LABEL[event_info['domain']]} năm {event_info['year']}]\n\n"
       yield f"event: delta\ndata: {json.dumps(confirm_msg)}\n\n"
 
     try:
