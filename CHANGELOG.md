@@ -34,6 +34,9 @@
 
 ### Sửa Lỗi (Fixed)
 
+- **Tử Vi**: Luận giải AI nhận đúng câu hỏi hơn: "cuối năm nay sức khỏe" không còn bị đọc thành chuyện cưới hỏi, năm sinh trong câu hỏi không còn bị lấy làm năm cần luận, và năm bất kỳ như 2028 đều được xem là hỏi hạn.
+- **Tử Vi**: Luận giải AI thấy Tuần, Triệt, cung vô chính diệu cùng sao mượn, và cung đại vận đầy đủ sao; đại vận được xét trước, rồi tới Tiểu Hạn và lưu niên.
+- **Tử Vi**: Hỏi tiếp sau một câu trả lời rất dài không còn bị từ chối.
 - **Tử Vi**: Ngũ hành của Tham Lang và Thiên Lương trên lá số Nam Phái theo Tử Vi Đẩu Số Tân Biên: Tham Lang thuộc Thủy, Thiên Lương thuộc Mộc. Lá số Trung Châu giữ nguyên.
 
 - **Tử Vi**: Phần "Vì sao" của khí vận năm Nam Phái không còn ghi điểm từng sao gấp nhiều lần khi các sao nâng và hạ triệt tiêu nhau. Điểm sáu trục không đổi.

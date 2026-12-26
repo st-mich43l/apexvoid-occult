@@ -15,6 +15,7 @@ import {
   mapBackendErrorToUserMessage,
   parseTemporalSnapshotsRequired,
 } from "@/api/errors";
+import { historyForRequest } from "@/api/request-limits";
 import type { AiSubmissionContext } from "@/lib/ziwei/temporal-snapshots";
 
 interface Message {
@@ -141,7 +142,7 @@ export function AiChat({ getContext }: AiChatProps) {
       return;
     }
 
-    const requestHistory = history.slice(-6);
+    const requestHistory = historyForRequest(history);
     const aiMessageId = nextId.current++;
     setInput("");
     setBusy(true);

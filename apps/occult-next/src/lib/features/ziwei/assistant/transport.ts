@@ -1,5 +1,6 @@
 import type { ApiHistoryTurn, ApiInterpretRequest } from '@/api/contracts';
 import { mapBackendErrorToUserMessage, parseTemporalSnapshotsRequired } from '@/api/errors';
+import { historyForRequest } from '@/api/request-limits';
 import type { SubmissionContext } from './context';
 import { readInterpretation } from './stream';
 
@@ -20,7 +21,7 @@ export async function interpret(ctx: SubmissionContext, question: string, histor
 }
 
 async function requestInterpretation(ctx: SubmissionContext, question: string, history: ApiHistoryTurn[], signal: AbortSignal, phase: (state: RequestPhase) => void, delta: (text: string) => void): Promise<string> {
-  const body: ApiInterpretRequest = { question, chart: ctx.chart, chartText: ctx.chartText, profile: ctx.profile, history: history.slice(-6), temporalSnapshots: null };
+  const body: ApiInterpretRequest = { question, chart: ctx.chart, chartText: ctx.chartText, profile: ctx.profile, history: historyForRequest(history), temporalSnapshots: null };
   const send = (request: ApiInterpretRequest) => fetch('/api/interpret', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(request), signal });
   phase('requesting');
   let response = await send(body);

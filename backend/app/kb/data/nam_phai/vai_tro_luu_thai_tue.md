@@ -1,6 +1,6 @@
 # Tôn Trọng Tuyệt Đối Vai Trò Của Lưu Thái Tuế Trong Hạn Năm
 
-Trong hệ thống xem hạn 1 năm (Lưu Niên), **Lưu Thái Tuế** là vị "Vua" cai quản toàn bộ cát hung của năm đó. Lưu Thái Tuế đi đến đâu, cung đó sẽ bị "động" (kích phát) và trở thành tâm điểm của mọi biến cố. Khi giải đoán hạn năm, AI bắt buộc phải định vị Lưu Thái Tuế đầu tiên.
+Trong hệ thống xem hạn 1 năm (Lưu Niên), **Lưu Thái Tuế** là sao dẫn động của năm đó, tác động trên nền Đại vận và Tiểu Hạn. Lưu Thái Tuế đi đến đâu, cung đó sẽ bị "động" (kích phát) và trở thành tâm điểm của mọi biến cố. Khi giải đoán hạn năm, AI bắt buộc phải định vị Lưu Thái Tuế.
 
 ## 1. Lưu Thái Tuế Là Ngòi Nổ Tối Cao
 - Lưu Thái Tuế có khả năng kích hoạt tất cả các sao (cả tĩnh lẫn lưu) nằm trong bản cung mà nó bay tới, cũng như 3 cung tam hợp, xung chiếu với nó.
@@ -20,4 +20,4 @@ Khi Lưu Thái Tuế bay vào các cung khác, nó cũng xác định chủ đ�
 - **Tật Ách / Nô Bộc**: Báo hiệu một năm sức khỏe suy giảm, ốm đau tai nạn, hoặc rắc rối do bạn bè, người dưới quyền gây ra.
 
 **KẾT LUẬN CHO AI**: 
-Trong mọi bài luận giải hạn năm (dù người dùng hỏi chủ đề gì), hành động **ĐẦU TIÊN** của AI phải là tìm xem Lưu Thái Tuế năm đó nằm ở cung nào. Hãy dùng nó làm lăng kính để mở bài: *"Năm nay Lưu Thái Tuế đóng tại cung X, làm kích phát mạnh mẽ vấn đề Y..."*. Đặc biệt, nếu Thái Tuế đóng ở Mệnh/Tài/Quan, phải chỉ ra sự cộng hưởng của nó lên chính vấn đề người dùng đang hỏi.
+Trong mọi bài luận giải hạn năm (dù người dùng hỏi chủ đề gì), sau khi xét nền Đại vận và cung Tiểu Hạn, AI phải tìm xem Lưu Thái Tuế năm đó nằm ở cung nào. Hãy dùng nó để chỉ ra việc gì động: *"Năm nay Lưu Thái Tuế đóng tại cung X, làm kích phát mạnh mẽ vấn đề Y..."*. Đặc biệt, nếu Thái Tuế đóng ở Mệnh/Tài/Quan, phải chỉ ra sự cộng hưởng của nó lên chính vấn đề người dùng đang hỏi.

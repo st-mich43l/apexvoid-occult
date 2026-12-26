@@ -9,47 +9,58 @@ KHAC = {"Mộc": "Thổ", "Thổ": "Thủy", "Thủy": "Hỏa", "Hỏa": "Kim", 
 # Phân loại câu hỏi -> cung trọng tâm. Thứ tự = ưu tiên match.
 INTENTS = [
   {"key": "wealth", "label": "Tài chính / tiền bạc", "palace": "Tài Bạch",
-   "kw": ["tai chinh", "tien", "tai loc", "tai bach", "thu nhap", "giau", "dau tu",
-          "tai san", "kiem tien", "luong", "no nan"]},
+   "kw": ["tài chính", "tiền", "tiền bạc", "tài lộc", "tài bạch", "tài vận", "thu nhập", "giàu",
+          "đầu tư", "chứng khoán", "tài sản", "kiếm tiền", "lương", "nợ", "nợ nần", "làm giàu", "phá sản", "tiết kiệm"]},
   {"key": "career", "label": "Sự nghiệp / công danh", "palace": "Quan Lộc",
-   "kw": ["su nghiep", "cong viec", "cong danh", "nghe nghiep", "nghe ", "thang tien",
-          "thang chuc", "quan loc", "chuc vu", "kinh doanh", "khoi nghiep", "cong ty",
-          "lam an", "du an", "cong chuc"]},
+   "kw": ["sự nghiệp", "công việc", "công danh", "nghề nghiệp", "nghề", "thăng tiến",
+          "thăng chức", "quan lộc", "chức vụ", "kinh doanh", "khởi nghiệp", "công ty",
+          "làm ăn", "dự án", "công chức", "nghỉ việc", "đổi việc", "chuyển việc", "tìm việc",
+          "xin việc", "mất việc", "việc làm", "thất nghiệp", "làm quan", "bỏ việc", "hợp đồng",
+          "buôn bán", "mở quán", "mở cửa hàng", "mở công ty", "sếp"]},
   {"key": "love", "label": "Tình duyên / hôn nhân", "palace": "Phu Thê",
-   "kw": ["tinh duyen", "tinh cam", "hon nhan", "vo chong", "ban doi", "nguoi yeu",
-          "ket hon", "cuoi", "phu the", "tinh yeu", "yeu duong", " chong", " vo ", "ly hon"]},
+   "kw": ["tình duyên", "tình cảm", "hôn nhân", "vợ chồng", "bạn đời", "người yêu",
+          "kết hôn", "cưới", "phu thê", "tình yêu", "yêu đương", "chồng", "vợ", "ly hôn",
+          "chia tay", "đường tình", "tình trường", "ngoại tình"]},
   {"key": "health", "label": "Sức khỏe / tật ách", "palace": "Tật Ách",
-   "kw": ["suc khoe", "benh", "tat ach", "om dau", "tai nan", " tho ", "an uong"]},
+   "kw": ["sức khỏe", "bệnh", "bệnh tật", "tật ách", "ốm", "ốm đau", "tai nạn", "thọ", "tuổi thọ",
+          "ăn uống", "phẫu thuật", "đau"]},
   {"key": "property", "label": "Nhà cửa / điền sản", "palace": "Điền Trạch",
-   "kw": ["nha cua", "nha ", "dat dai", "dat ", "bat dong san", "dien trach", "gia dao", "mua nha"]},
+   "kw": ["nhà cửa", "nhà", "đất đai", "đất", "bất động sản", "điền trạch", "gia đạo",
+          "mua nhà", "mua đất", "đầu tư đất", "chuyển nhà", "xây nhà", "căn hộ"]},
   {"key": "children", "label": "Con cái", "palace": "Tử Tức",
-   "kw": ["con cai", " con ", "tu tuc", "sinh con", "sinh no", "duong con"]},
+   "kw": ["con cái", "tử tức", "sinh con", "có con", "sinh nở", "đường con", "đường con cái",
+          "mang thai", "con dâu", "con rể", "con trai", "con gái"]},
   {"key": "parents", "label": "Cha mẹ / bề trên", "palace": "Phụ Mẫu",
-   "kw": ["cha me", "bo me", "phu mau", " cha ", " me "]},
+   "kw": ["cha mẹ", "bố mẹ", "ba mẹ", "phụ mẫu", "cha", "bố", "mẹ", "bề trên"]},
   {"key": "siblings", "label": "Anh chị em", "palace": "Huynh Đệ",
-   "kw": ["anh em", "huynh de", "chi em", "anh chi"]},
+   "kw": ["anh em", "huynh đệ", "chị em", "anh chị", "anh chị em"]},
   {"key": "friends", "label": "Bạn bè / cấp dưới / đối tác", "palace": "Nô Bộc",
-   "kw": ["ban be", "nhan vien", "cap duoi", "doi tac", "no boc", "dong nghiep"]},
+   "kw": ["bạn bè", "nhân viên", "cấp dưới", "đối tác", "nô bộc", "đồng nghiệp"]},
   {"key": "fortune", "label": "Phúc đức / tinh thần", "palace": "Phúc Đức",
-   "kw": ["phuc duc", "huong thu", "tam linh", "phuc phan", "an nhan", "binh an", "may man", "tinh than"]},
+   "kw": ["phúc đức", "hưởng thụ", "tâm linh", "phúc phần", "an nhàn", "bình an", "may mắn",
+          "tinh thần"]},
   {"key": "travel", "label": "Thiên di / xuất ngoại", "palace": "Thiên Di",
-   "kw": ["xuat ngoai", "di chuyen", "di xa", "nuoc ngoai", "thien di", "moi truong",
-          "chuyen di", "di cu", "dinh cu"]},
+   "kw": ["xuất ngoại", "di chuyển", "đi xa", "nước ngoài", "thiên di", "môi trường",
+          "chuyến đi", "di cư", "định cư", "du học"]},
   {"key": "overview", "label": "Tổng quan mệnh cách", "palace": "Mệnh",
-   "kw": ["tong quan", "tong the", "tong quat", " menh ", "tinh cach", "con nguoi",
-          "ban than", "van menh", "cuoc doi", "la so"]},
+   "kw": ["tổng quan", "tổng thể", "tổng quát", "mệnh", "tính cách", "con người",
+          "bản thân", "vận mệnh", "cuộc đời", "lá số"]},
 ]
 
-TIMING_KW = ["nam nay", "nam toi", "nam sau", "dai van", "luu nien", "van han", "van trinh",
-             "thoi diem", "khi nao", "bao gio", "sap toi", "giai doan", "thang nay",
-             "2024", "2025", "2026", "2027"]
+# Cụm trung tính: khi gõ không dấu, chúng trùng chữ với từ khóa lĩnh vực
+# ("cuoi nam" ~ "cưới", "uu tien" ~ "tiền"). Được bỏ qua khi chọn lĩnh vực.
+NEUTRAL_PHRASES = ["cuối năm", "cuối tháng", "cuối cùng", "cuối đời", "ưu tiên", "đầu tiên",
+                   "tiến triển", "tiên đoán", "chất lượng", "đạt được", "nhà nước", "đất nước"]
 
-# Câu hỏi xoáy vào TỪNG THÁNG -> bật khối [LỊCH LƯU NGUYỆT]. Dùng cụm cụ thể để tránh
-# trùng "thang tien"/"thang chuc" (thăng tiến/thăng chức).
-MONTHLY_KW = ["cac thang", "tung thang", "moi thang", "hang thang", "theo thang",
-              "12 thang", "muoi hai thang", "thang nay", "thang sau", "thang toi",
-              "thang may", "thang nao", "thang gieng", "van thang", "luu nguyet",
-              "tieu han", "tieu van"]   # hỏi tiểu hạn/tiểu vận = muốn diễn tiến theo tháng
+TIMING_KW = ["năm nay", "năm tới", "năm sau", "sang năm", "năm ngoái", "đại vận", "lưu niên",
+             "vận hạn", "hạn năm", "vận trình", "thời điểm", "khi nào", "bao giờ", "lúc nào", "năm nào", "sắp tới",
+             "giai đoạn", "tháng này", "đầu năm", "giữa năm", "cuối năm"]
+
+# Câu hỏi xoáy vào TỪNG THÁNG -> bật khối [LỊCH LƯU NGUYỆT].
+MONTHLY_KW = ["các tháng", "từng tháng", "mỗi tháng", "hàng tháng", "theo tháng",
+              "12 tháng", "mười hai tháng", "tháng này", "tháng sau", "tháng tới",
+              "tháng mấy", "tháng nào", "tháng giêng", "vận tháng", "lưu nguyệt",
+              "tiểu hạn", "tiểu vận"]   # hỏi tiểu hạn/tiểu vận = muốn diễn tiến theo tháng
 
 CACH_CUC = [
   {"id": "Sát-Phá-Tham", "m": ["Thất Sát", "Phá Quân", "Tham Lang"], "min": 2,
@@ -81,6 +92,8 @@ KEY_PHU = SAT + ["Tả Phụ", "Hữu Bật", "Thiên Khôi", "Thiên Việt", "
                  "Lộc Tồn", "Thiên Mã", "Đào Hoa", "Hồng Loan", "Thiên Hình", "Thiên Riêu",
                  "Thiên Hỷ", "Cô Thần", "Quả Tú", "Đại Hao", "Tiểu Hao", "Thiên Không",
                  "Thiên Diêu", "Long Trì", "Phượng Các", "Mộc Dục", "Hàm Trì"] + THAI_TUE_RING
+# Không phải sao nhưng engine an vào cung như sao; đổi hẳn tính chất của cung.
+KHONG_VONG = ["Tuần", "Triệt"]
 
 SYSTEM_PROMPT = "\n".join([
   # Nam Phái narrative system prompt (owned via narrative_school.NAM_PHAI_PROFILE).
@@ -112,7 +125,7 @@ SYSTEM_PROMPT = "\n".join([
   "- LƯU NIÊN (1 năm = tiểu hạn/tiểu vận): quyết định cát/hung của chính NĂM đó — gồm Lưu Thái Tuế, cung Tiểu Hạn, và TỨ HÓA LƯU NIÊN tức Lưu Lộc/Quyền/Khoa/Kỵ (suy từ can năm đang xem).",
   "- LƯU NGUYỆT (tháng): nhịp chi tiết bên trong năm.",
   "- 'Lưu Hóa Lộc/Quyền/Khoa/Kỵ' LUÔN thuộc LƯU NIÊN, KHÔNG bao giờ là tứ hóa của đại vận — kể cả khi nó rơi đúng vào cung đang làm đại vận thì vẫn gọi là 'Lưu Hóa ... (lưu niên)', không nói 'đại vận được Lưu Hóa...'.",
-  "- Hỏi về NĂM (tiểu hạn/tiểu vận/lưu niên): lấy LƯU NIÊN làm TRỤC CHÍNH; đại vận chỉ là bối cảnh. Điểm sáng/tối của năm phải rút từ tứ hóa lưu niên & lưu Thái Tuế, KHÔNG quy công/quy lỗi cho đại vận.",
+  "- Hỏi về NĂM (tiểu hạn/tiểu vận/lưu niên): đọc CUNG ĐẠI VẬN trước để biết nền tốt hay xấu, rồi xét CUNG TIỂU HẠN tác động lên nền đó, cuối cùng mới tới tứ hóa lưu niên & lưu Thái Tuế để chỉ ra việc gì xảy ra trong năm. Nền xấu gặp năm tốt chỉ là khởi sắc nhất thời; nền tốt gặp năm xấu là trắc trở vượt qua được. Luôn gọi đúng tên tầng của từng tín hiệu.",
   "",
   "── PHONG CÁCH (GIỌNG ĐẠI SƯ SỐNG ĐỘNG — đây là linh hồn câu trả lời) ──",
   "- Trả lời tiếng Việt, đúc kết thành đoạn văn liền mạch nhưng CÓ NHỊP như một lời kể: MỞ bằng một câu móc câu vẽ ra bức tranh tổng của vận số (TUYỆT ĐỐI không mở bằng 'Dựa trên lá số...', 'Căn cứ vào...'), rồi đi vào MẤU CHỐT (điểm cộng hưởng/chế hóa quyết định cát-hung), rồi KHÉP bằng một câu chốt đắt hoặc một lời khuyên đọng lại.",
