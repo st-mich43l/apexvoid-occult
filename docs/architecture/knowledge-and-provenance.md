@@ -14,7 +14,7 @@ versioned catalogs; they do not become “released” merely because JSON exists
 | C. School policy | school allow-lists | e.g. classical-shared / nam-phai |
 | D. Projection policy | `domain-projection.json` | AnnualDomainProjection |
 | E. Engineering numeric policy | weights, ordinal→mass, referenceMass | **Not** classical law |
-| F. Doctrine / semantic claims | V0.13 doctrine bridge snapshot | Qualitative; `numericDelta=null` |
+| F. Doctrine / semantic claims | V0.14 *Tân Biên* readings | Qualitative; `numericDelta=null` |
 | G. Calibration / audit fixtures | fixtures, corpora | Research-only |
 | H. Release metadata | version manifests, candidate ids | Identity locks |
 
@@ -32,7 +32,7 @@ Every mapping must be one of:
 Classical qualitative tendency **≠** numeric points unless a sourced numeric
 authority exists.
 
-Example (V0.13):
+Example:
 
 ```text
 SOURCE CLAIM:  "moderate support tendency"  (numericDelta=null)
@@ -41,12 +41,12 @@ ENGINEERING BRIDGE: moderate → 2 mass points   (research policy)
 
 ## Adjudication / source tiers
 
-Used by doctrine packs (see V0.13 bridge):
+Used by doctrine packs:
 
 | Tier | Role |
 | --- | --- |
-| `VERIFIED_PRIMARY` | Exact locator; only tier admitted into V0.13 bridge |
-| `VERIFIED_SCHOOL` | School-scoped verified (not auto-admitted to V0.13) |
+| `VERIFIED_PRIMARY` | Exact locator; only tier that may drive a score |
+| `VERIFIED_SCHOOL` | School-scoped verified (not admitted automatically) |
 | `EXPERT_SYNTHESIS` | Expert synthesis — not primary scoring law |
 | `UNVERIFIED` | Must not drive numeric |
 | Engineering policy / hypothesis | Explicit non-classical mapping |
@@ -57,12 +57,10 @@ Claim fields (conceptual): `sourceId`, `locator`, `locatorType`, `school`,
 ## Snapshot policy
 
 Research candidates may **snapshot** doctrine claims into candidate-specific
-knowledge (e.g. `knowledge/annual-axes/v0.13/static-domain-doctrine-bridge.*.json`)
-to avoid runtime coupling to Palace Overview doctrine loaders.
+knowledge to avoid runtime coupling to Palace Overview doctrine loaders.
 
 - Runtime independence ≠ provenance independence
 - Tests must verify **copy-faithfulness** to the canonical source catalog
-  (`doctrine-snapshot-integrity` tests)
 
 ## Annual Axes knowledge assets (classified)
 
@@ -73,7 +71,6 @@ Path root: `src/lib/ziwei/analysis/knowledge/annual-axes/`
 | `v0.8/` | FROZEN_CONTROL / shared kernel | V0.11 annual trigger, research | Frozen formula |
 | `v0.10/` (strings `0.11.0`) | Shared projection/resonance | V0.11, V0.12 | Engineering policy |
 | `v0.12/` | RELEASED, FROZEN_CONTROL | V0.12 | Registry engineering |
-| `v0.13/` | ACTIVE_RESEARCH | V0.13 only | Doctrine snapshot + engineering ordinal |
 | Root `annual-*.v0.json` packs | HISTORICAL_RUNTIME_DEPENDENCY / Trung Châu & legacy | Legacy analyze path / loaders | Do not treat as V0.11 identity |
 | `loader.ts` / `schema.ts` | SHARED_INFRASTRUCTURE | Knowledge load | — |
 

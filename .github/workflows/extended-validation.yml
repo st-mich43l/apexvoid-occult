@@ -68,8 +68,6 @@ jobs:
           npm run research:major-fortune-v1:doctrine
           npm run research:annual-axes-v012:validate
           npm run research:annual-axes-v012:audit
-          npm run research:annual-axes-v013:validate
-          npm run research:annual-axes-v013:audit
           npm run research:trung-chau:post-correction-sensitivity
 
       - name: Audit dead code

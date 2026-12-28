@@ -2,12 +2,13 @@ import { calculateForAnnualYear } from '@/lib/ziwei/chart';
 import { analyzeAnnualAxes } from '@/lib/ziwei/analysis/modules/annual-axes';
 import { ANNUAL_AXIS_DOMAINS, type AnnualAxisDomain } from '@/lib/ziwei/analysis/contracts/annual-axes';
 import { analyzeAnnualAxesV15 } from '@/lib/ziwei/analysis/modules/annual-axes/v0.15/analyze';
-import { ANNUAL_AXIS_BAND_LABEL_VI } from '@/lib/ziwei/presentation/annual-axes-labels';
+import { ANNUAL_AXIS_BAND_LABEL_VI, annualAxisGapVi } from '@/lib/ziwei/presentation/annual-axes-labels';
 export { explainAnnualAxis } from '@/lib/ziwei/analysis/modules/annual-axes/explain';
 export { explainAnnualAxisV15 } from '@/lib/ziwei/analysis/modules/annual-axes/v0.15/explain';
 import type { BirthInput, School } from '@/types/chart';
 
-export interface AxisPoint { score: number; band: string; partial: boolean }
+/** `gap`: phần còn thiếu của điểm, null khi không thiếu gì. */
+export interface AxisPoint { score: number; band: string; gap: string | null }
 export type YearPoints = Record<AnnualAxisDomain, AxisPoint | null>;
 
 /** Điểm một năm, lấy nguyên từ mô-đun đã phát hành. Trả null với năm trước khi sinh. */
@@ -17,7 +18,7 @@ export function pointsForYear(input: BirthInput, school: School, year: number): 
   return Object.fromEntries(ANNUAL_AXIS_DOMAINS.map(domain => {
     const axis = axes[domain];
     return [domain, axis.status === 'unavailable' ? null : {
-      score: axis.score, band: ANNUAL_AXIS_BAND_LABEL_VI[axis.band], partial: axis.status === 'partial-data',
+      score: axis.score, band: ANNUAL_AXIS_BAND_LABEL_VI[axis.band], gap: annualAxisGapVi(axis),
     }];
   })) as YearPoints;
 }
@@ -37,7 +38,7 @@ export function previewForYear(input: BirthInput, school: School, year: number):
   const { axes } = analyzeAnnualAxesV15(calculateForAnnualYear(school, input, year), school);
   return Object.fromEntries(ANNUAL_AXIS_DOMAINS.map(domain => {
     const { score, band } = axes[domain];
-    return [domain, score === null || band === null ? null : { score, band: PREVIEW_BAND_LABEL_VI[band]!, partial: false }];
+    return [domain, score === null || band === null ? null : { score, band: PREVIEW_BAND_LABEL_VI[band]!, gap: null }];
   })) as YearPoints;
 }
 

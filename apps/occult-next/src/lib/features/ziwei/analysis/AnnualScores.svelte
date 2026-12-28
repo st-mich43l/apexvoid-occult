@@ -96,7 +96,7 @@
             {#if point}
               <span class="axis-balance" aria-hidden="true"><i class:under={point.score < 50} style={`--lean: ${Math.abs(lean(point.score)) / 2}%`}></i></span>
               <span class="axis-score">{num(point.score)}</span>
-              <span class="axis-band">{point.band}{point.partial ? ', thiếu một số dữ liệu' : ''}</span>
+              <span class="axis-band">{point.band}{point.gap ? `, ${point.gap}` : ''}</span>
             {:else}<span class="axis-band">Chưa đủ dữ liệu</span>{/if}
           </button>
         {/each}

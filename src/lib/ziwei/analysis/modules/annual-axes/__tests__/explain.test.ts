@@ -31,6 +31,18 @@ describe("explainAnnualAxis", () => {
     }
   });
 
+  it("báo đúng khi Đại Vận không có yếu tố nào cho mặt đang xem", () => {
+    for (const input of CASES) {
+      const chart = getEngine("nam-phai")!.calculate(input);
+      const { axes } = analyzeAnnualAxesNamPhaiV12(chart);
+      for (const domain of ANNUAL_AXIS_DOMAINS) {
+        const { decade } = axes[domain];
+        expect(explainAnnualAxis(chart, "nam-phai", domain)!.silentDecade)
+          .toBe(decade.availability !== "unavailable" && decade.contributors.length === 0);
+      }
+    }
+  });
+
   it("lá mẫu: tình duyên 2026 hạ vì Lưu Hóa Kỵ và Lưu Kình Dương", () => {
     const result = explainAnnualAxis(getEngine("nam-phai")!.calculate(BASE), "nam-phai", "romance")!;
     expect(result.reasons.map(({ label, points }) => [label, points])).toEqual([["Lưu Hóa Kỵ", -7.8], ["Lưu Kình Dương", -3.4]]);

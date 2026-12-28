@@ -1,6 +1,7 @@
 import { findExactTermJd } from '../calendar/solar-terms';
 import { getAnnualPillar, type LuckPillar } from './luck-pillars';
 
+/** @public Giao diện SvelteKit dùng hằng này. */
 export const GREGORIAN_LUCK_CANDIDATE = 'gregorian-calendar-v1' as const;
 const DAY_MS = 86_400_000;
 
@@ -43,7 +44,7 @@ export function gregorianLuckIntervals(birth: Date, offsetMinutes: number, pilla
 }
 
 const springCache = new Map<number, number>();
-export function annualStart(year: number): Date {
+function annualStart(year: number): Date {
   let time = springCache.get(year);
   if (time == null) {
     time = +new Date((findExactTermJd(year, 315) - 2440587.5) * DAY_MS);

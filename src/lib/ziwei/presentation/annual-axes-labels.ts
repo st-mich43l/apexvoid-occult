@@ -2,6 +2,7 @@ import type { AnnualAxisEvidence } from "@/lib/ziwei/analysis/modules/annual-axe
 import type { AnnualAxisDomain } from "@/lib/ziwei/analysis";
 import type {
   AnnualAxisBand,
+  AnnualAxisResult,
 } from "@/lib/ziwei/analysis/modules/annual-axes";
 
 /** Domain order that the radar/cards use — matches the contract order.
@@ -34,6 +35,24 @@ export const ANNUAL_AXIS_BAND_LABEL_VI: Record<AnnualAxisBand, string> = {
   supportive: "Thuận lợi",
   strong: "Mạnh",
 };
+
+/**
+ * Điều người xem cần biết khi điểm chưa đủ ba tầng; null khi không thiếu gì.
+ *
+ * V0.12 đặt `partial-data` cho 72% điểm Nam Phái, gần như luôn vì Đại Vận không có yếu tố nào
+ * tính cho mặt đó, hoặc vì trục sức khỏe có cung Tiểu Hạn chỉ đọc được ở tầng năm.
+ * Cả hai đều không phải thiếu dữ liệu.
+ * @public Giao diện SvelteKit dùng hàm này.
+ */
+export function annualAxisGapVi(axis: AnnualAxisResult): string | null {
+  if (axis.status !== "partial-data") return null;
+  if (axis.engine !== "v0.12") return "thiếu một số dữ liệu";
+  const { decade, annual } = axis.v10Trace;
+  if (decade.availability === "unavailable") return "chưa vào Đại Vận";
+  const decadeScored = decade.supportMass + decade.pressureMass > 0;
+  const decadePartial = decade.availability === "partial" && decadeScored && decade.coverage >= 0.999;
+  return annual.availability === "partial" || decadePartial ? "thiếu một số dữ liệu" : null;
+}
 
 export const ANNUAL_EVIDENCE_CATEGORY_VI: Record<AnnualAxisEvidence["category"], string> = {
   star: "Sao",

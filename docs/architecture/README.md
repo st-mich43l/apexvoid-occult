@@ -33,6 +33,7 @@ constants remain authoritative.
 | [`ziwei-system.md`](./ziwei-system.md) | Calculation Core vs Analysis Core vs UI/backend |
 | [`ziwei-analysis.md`](./ziwei-analysis.md) | Analysis directory layout, import rules, modules |
 | [`annual-axes.md`](./annual-axes.md) | Annual Axes production + research lineage (canonical) |
+| [`analysis-baseline.md`](./analysis-baseline.md) | Measured spread of the released modules |
 | [`knowledge-and-provenance.md`](./knowledge-and-provenance.md) | Source tiers, doctrine vs engineering policy |
 | [`research-lifecycle.md`](./research-lifecycle.md) | Candidate promotion / immutability rules |
 | [`decisions/`](./decisions/) | Short architecture decisions |

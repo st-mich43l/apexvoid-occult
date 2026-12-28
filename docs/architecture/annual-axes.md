@@ -27,10 +27,10 @@ Internal module id string is still `annual-axes-v0.11-domain-engine`.
 | Version | Role | Runtime status | Mutable? | Doctrine | Production |
 | --- | --- | --- | --- | --- | --- |
 | V0.8 | Frozen kernel / annual-trigger mechanics | shared / frozen (`nam-phai-v08/`) | no | no | indirect (kernel) |
-| V0.10 | Historical layered lineage | **HISTORICAL_RUNTIME_DEPENDENCY** via `v0.10-layered/` | do not reopen research | romance-semantic research-only | no |
+| V0.10 | Historical layered lineage | **HISTORICAL_RUNTIME_DEPENDENCY** via `v0.10-layered/` | do not reopen research | none | no |
 | V0.11 | Previous release | comparison only; layers shared with V0.12 | **NO** | no PO numeric input | no |
-| V0.12 | Released Annual Axes and V0.13 control | **RELEASED** | **NO** (same identity) | **none** | **YES** |
-| V0.13 | Doctrine-augmented candidate | **ACTIVE_RESEARCH** | until decision freeze | versioned VERIFIED_PRIMARY bridge | no |
+| V0.12 | Released Annual Axes | **RELEASED** | **NO** (same identity) | **none** | **YES** |
+| V0.13 | Doctrine-augmented candidate | **RETIRED** 2026-12-28, not in the tree | — | — | no |
 | V0.14 | V0.12 plus *Tân Biên* main-star readings | **RESEARCH_CANDIDATE** | until decision | sourced per palace | no |
 | V0.15 | One palace reader for both schools, three layers at 2 : 3 : 5 | **RESEARCH_CANDIDATE** | until decision | `policy.v0.15.json` `sources` | no |
 
@@ -39,12 +39,11 @@ flowchart TB
   CC[Calculation Core / ChartData]
   C11[V0.11 previous release<br/>comparison only]
   R[Released Annual Axes V0.12<br/>registry only, immutable]
-  C13[V0.13 active candidate<br/>doctrine augmented]
+  C15[V0.15 candidate<br/>three layers, waiting for expert review]
 
   CC --> C11
   CC --> R
-  CC --> C13
-  R -. controlled A/B .-> C13
+  CC --> C15
 ```
 
 ## Why V0.12 was released
@@ -133,49 +132,15 @@ physical/static natal facts
   → (same layered decade/annual/resonance compose primitives for research A/B)
 ```
 
-**Why immutable:** V0.13’s A/B baseline. Changing V0.12 under the same
+**Why immutable:** it is the baseline V0.14 and V0.15 are compared with. Changing it under the same
 `0.12.0` identity invalidates published decisions/corpus (lesson from #242→#244).
 
-## F. V0.13 — sole doctrine-augmented candidate
+## F. V0.13 — retired 2026-12-28
 
-| Field | Value |
-| --- | --- |
-| engine / knowledge | `0.13.0` |
-| candidate | `CANDIDATE-AAV13-DOCTRINE-AUGMENTED-STATIC` |
-| formula | `v0.13-v12-static-plus-doctrine-fallback` |
-| productionImpactAllowed | **false** |
-
-Flow:
-
-```text
-V0.12 physical/static evidence
-  │
-  ├─ evidence exists for star → V0.12 wins (no doctrine numeric)
-  │
-  └─ missing physical-star direction
-       ↓
-     versioned doctrine bridge (knowledge/annual-axes/v0.13/)
-       ↓
-     VERIFIED_PRIMARY + EXACT_SECTION locator
-       ↓
-     natal/static condition resolution (fail closed)
-       ↓
-     engineering ordinal mass (weak/moderate/strong → 1/2/3; unspecified → null)
-       ↓
-     fallback evidence
-```
-
-Invariants:
-
-- Doctrine conditions resolve from **natal/static** context only
-- Annual / monthly / Major Fortune facts cannot satisfy natal doctrine
-- Branch conditions use physical natal palace
-- Transformation conditions use natal transformation facts
-- Source claims keep `numericDelta = null`
-- Ordinal → mass is **ENGINEERING RESEARCH POLICY**
-
-V0.13 **does not** numerically consume `PalaceOverviewResult`, PO score, or
-`rawAxes`.
+V0.13 kept the V0.12 star rules and asked a doctrine snapshot only when a star
+had no rule. V0.15 reads every star itself, so V0.13 was removed without being
+released. The code is in Git history up to `4b4ecec`. The romance-semantic
+experiment under `v0.10-layered/` was removed at the same time.
 
 ## F2. V0.14 — main-star readings
 
@@ -237,16 +202,13 @@ ANNUAL_AXES_PALACE_OVERVIEW_NUMERIC_DEPENDENCY = ZERO
 ```
 
 Enforced by import-boundary tests and domain-engine independence tests.
-Romance-semantic tooling under `v0.10-layered/romance-semantic/` is
-**research explainability only** and is excluded from production import walks.
 
 ## H. Forbidden dependencies (Annual Axes)
 
 | From | Must not |
 | --- | --- |
-| Released AA | import V0.13 analyzers; read `.research-artifacts` |
-| V0.12 | depend on V0.13; host doctrine fallback |
-| V0.13 runtime | import Palace Overview analyzers |
+| Released AA | read `.research-artifacts` |
+| V0.12 | host doctrine fallback |
 | Any AA numeric | consume PO score / rawAxes / PalaceOverviewResult |
 | Monthly Flow | contaminate natal static foundation |
 
@@ -255,7 +217,7 @@ Romance-semantic tooling under `v0.10-layered/romance-semantic/` is
 ```bash
 npm run research:annual-axes-v011:validate
 npm run research:annual-axes-v012:validate
-npm run research:annual-axes-v013:validate
+npm run research:analysis-baseline
 ```
 
 Artifacts under `.research-artifacts/` (gitignored). The old `research/annual-axes/`

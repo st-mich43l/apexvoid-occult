@@ -35,7 +35,7 @@ analysis/
 | Module path | Lifecycle | Notes |
 | --- | --- | --- |
 | `modules/palace-overview/` | **RELEASED / FROZEN** V1.2 | Static 12-palace structure; year-invariant |
-| `modules/annual-axes/` | **RELEASED** V0.12 (V0.11 comparison, V0.13 research) | See [`annual-axes.md`](./annual-axes.md) |
+| `modules/annual-axes/` | **RELEASED** V0.12 (V0.11 comparison, V0.14 and V0.15 research) | See [`annual-axes.md`](./annual-axes.md) |
 | `modules/major-fortune/` | **RELEASED** ordinal | Decade evidence; may feed AA decade layer |
 | `modules/monthly-flow/` | **RELEASED** Nam Phái V0.3; TC unavailable; gated V1 RC1 | Must not contaminate natal static evidence; no TC V0.3 / ghost 0.1.2 |
 
