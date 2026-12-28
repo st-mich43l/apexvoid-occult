@@ -66,6 +66,9 @@ export const TRIET_BY_STEM: Record<string, [string, string]> = {
   Bính:["Thìn","Tỵ"], Tân:["Thìn","Tỵ"], Đinh:["Dần","Mão"], Nhâm:["Dần","Mão"],
   Mậu:["Tý","Sửu"], Quý:["Tý","Sửu"]
 };
+export const LOC_TON_BY_STEM: Record<string, string> = {
+  Giáp:"Dần", Ất:"Mão", Bính:"Tỵ", Đinh:"Ngọ", Mậu:"Tỵ", Kỷ:"Ngọ", Canh:"Thân", Tân:"Dậu", Nhâm:"Hợi", Quý:"Tý"
+};
 export const LUU_VAN_XUONG: Record<string, string> = {Giáp:"Tỵ",Ất:"Ngọ",Bính:"Thân",Đinh:"Dậu",Mậu:"Thân",Kỷ:"Dậu",Canh:"Hợi",Tân:"Tý",Nhâm:"Dần",Quý:"Mão"};
 export const LUU_VAN_KHUC: Record<string, string>  = {Giáp:"Dậu",Ất:"Thân",Bính:"Ngọ",Đinh:"Tỵ",Mậu:"Ngọ",Kỷ:"Tỵ",Canh:"Mão",Tân:"Dần",Nhâm:"Tý",Quý:"Hợi"};
 export const LUU_HA_BY_STEM: Record<string, string> = {Giáp:"Dậu",Ất:"Tuất",Bính:"Mùi",Đinh:"Thân",Mậu:"Tỵ",Kỷ:"Ngọ",Canh:"Thìn",Tân:"Mão",Nhâm:"Hợi",Quý:"Dần"};
@@ -117,17 +120,9 @@ export function getPalaceStem(yearStem: string, branchIndex: number): string {
   return STEMS[fix(STEMS.indexOf(start) + branchIndex, 10)] ?? "";
 }
 
-export function getLuIndex(stem: string): number {
-  const map: Record<string, string> = {
-    Giáp:"Dần", Ất:"Mão", Bính:"Tỵ", Mậu:"Tỵ", Đinh:"Ngọ", Kỷ:"Ngọ",
-    Canh:"Thân", Tân:"Dậu", Nhâm:"Hợi", Quý:"Tý"
-  };
-  return BRANCHES.indexOf(map[stem] ?? "");
-}
-
 /** Lộc Tồn palace index by year stem — ChartEngine public surface may re-export. */
 export function locTonIndex(stem: string): number {
-  return fix(getLuIndex(stem));
+  return fix(BRANCHES.indexOf(LOC_TON_BY_STEM[stem] ?? ""));
 }
 
 export function addStar(palaces: ZiweiWorkingPalace[], index: number, name: string, layer: string, source = "natal"): void {
@@ -151,8 +146,4 @@ export function applyBrightness(palaces: ZiweiWorkingPalace[], table: Brightness
 
 export function addStarAtBranch(palaces: ZiweiWorkingPalace[], branch: string, name: string, layer: string, source = "natal"): void {
   addStar(palaces, BRANCHES.indexOf(branch), name, layer, source);
-}
-
-export function addCycle(palaces: ZiweiWorkingPalace[], startIndex: number, names: string[], direction: number, layer: string, source = "natal"): void {
-  names.forEach((name, offset) => addStar(palaces, startIndex + offset * direction, name, layer, source));
 }
