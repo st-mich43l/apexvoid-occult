@@ -1,8 +1,15 @@
 """LLM client — provider-agnostic. Hiện dùng Google Gemini (server-side, key ẩn).
 
 Đổi provider sau: thêm class mới cùng interface stream(system, contents)."""
+import logging
 import os
+import time
 from typing import Iterator
+
+from .hedge import hedged
+
+logger = logging.getLogger(__name__)
+logger.setLevel(logging.INFO)   # thời gian chờ cần thấy được trong nhật ký vận hành
 
 
 class LLMError(RuntimeError):
@@ -16,6 +23,10 @@ DEFAULT_THINKING_BUDGET = 8192
 DEFAULT_THINKING_LEVEL = "medium"
 DEFAULT_MAX_OUTPUT_TOKENS = 65536
 DEFAULT_TEMPERATURE = 0.75
+# Sau chừng này giây chưa có chữ nào thì mở thêm một lượt suy luận nhẹ. 0 = tắt.
+DEFAULT_FALLBACK_AFTER_S = 40
+FALLBACK_THINKING_LEVEL = "low"
+FALLBACK_THINKING_BUDGET = 1024
 
 
 class GeminiClient:
@@ -23,28 +34,30 @@ class GeminiClient:
                thinking_budget: int = DEFAULT_THINKING_BUDGET,
                thinking_level: str = DEFAULT_THINKING_LEVEL,
                max_output_tokens: int = DEFAULT_MAX_OUTPUT_TOKENS,
-               temperature: float = DEFAULT_TEMPERATURE):
+               temperature: float = DEFAULT_TEMPERATURE,
+               fallback_after_s: int = DEFAULT_FALLBACK_AFTER_S):
     self.api_key = api_key
     self.model = model
     self.thinking_budget = thinking_budget
     self.thinking_level = thinking_level
     self.max_output_tokens = max_output_tokens
     self.temperature = temperature
+    self.fallback_after_s = fallback_after_s
 
-  def _generation_config(self, types, system: str):
+  def _generation_config(self, types, system: str, light: bool = False):
     options = {
       "system_instruction": system,
       "max_output_tokens": self.max_output_tokens,
     }
     if self.model.startswith("gemini-4-"):
       options["thinking_config"] = types.ThinkingConfig(
-        thinking_level=self.thinking_level,
+        thinking_level=FALLBACK_THINKING_LEVEL if light else self.thinking_level,
         include_thoughts=False,
       )
     else:
       options["temperature"] = self.temperature
       options["thinking_config"] = types.ThinkingConfig(
-        thinking_budget=self.thinking_budget,
+        thinking_budget=FALLBACK_THINKING_BUDGET if light else self.thinking_budget,
         include_thoughts=False,
       )
     return types.GenerateContentConfig(**options)
@@ -64,7 +77,7 @@ class GeminiClient:
     for chunk in stream:
       yield from _answer_text(chunk)
 
-  async def stream_async(self, system: str, contents: list[dict]):
+  async def _stream_once(self, system: str, contents: list[dict], light: bool):
     try:
       from google import genai
       from google.genai import types
@@ -72,13 +85,34 @@ class GeminiClient:
       raise LLMError("Chưa cài google-genai (pip install google-genai).") from e
 
     client = genai.Client(api_key=self.api_key)
-    cfg = self._generation_config(types, system)
+    cfg = self._generation_config(types, system, light)
     stream = await client.aio.models.generate_content_stream(
       model=self.model, contents=contents, config=cfg
     )
     async for chunk in stream:
       for text in _answer_text(chunk):
         yield text
+
+  async def stream_async(self, system: str, contents: list[dict]):
+    """Phát câu trả lời. Chỉ ghi nhật ký thời gian và lượt nào thắng, không ghi nội dung."""
+    started = time.monotonic()
+
+    def log(event: str) -> None:
+      logger.info("llm %s model=%s after=%.1fs", event, self.model, time.monotonic() - started)
+
+    if self.fallback_after_s <= 0:
+      stream = self._stream_once(system, contents, light=False)
+    else:
+      stream = hedged(
+        lambda: self._stream_once(system, contents, light=False),
+        lambda: self._stream_once(system, contents, light=True),
+        self.fallback_after_s, log)
+    try:
+      async for text in stream:
+        yield text
+      log("completed")
+    finally:
+      await stream.aclose()
 
 
 def _answer_text(chunk) -> Iterator[str]:
@@ -121,4 +155,5 @@ def get_client() -> GeminiClient:
     thinking_budget=_int_env("GEMINI_THINKING_BUDGET", DEFAULT_THINKING_BUDGET),
     thinking_level=os.getenv("GEMINI_THINKING_LEVEL", DEFAULT_THINKING_LEVEL).strip().lower(),
     max_output_tokens=_int_env("GEMINI_MAX_OUTPUT_TOKENS", DEFAULT_MAX_OUTPUT_TOKENS),
+    fallback_after_s=_int_env("LLM_FALLBACK_AFTER_S", DEFAULT_FALLBACK_AFTER_S),
   )

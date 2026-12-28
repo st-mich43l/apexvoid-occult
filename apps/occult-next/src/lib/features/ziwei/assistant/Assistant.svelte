@@ -13,6 +13,15 @@
  let controller: AbortController | null = null; let generation = 0; let lastQuestion = $state(''); let box: HTMLDivElement | undefined = $state(); let follow = true;
  const suggestions = ['Tổng quan lá số', 'Mệnh cách', 'Sự nghiệp', 'Tài chính', 'Tình duyên', 'Gia đạo', 'Đại Vận', 'Lưu Niên', 'Lưu Nguyệt'];
  let busy = $derived(['preparing','requesting','temporal','streaming'].includes(phase));
+ // Gemini có thể suy luận hơn một phút trước chữ đầu tiên: đếm giây để người đọc biết vẫn đang chạy.
+ let waited = $state(0);
+ $effect(() => {
+   if (!busy) return;
+   const started = Date.now(); waited = 0;
+   const timer = setInterval(() => waited = Math.floor((Date.now() - started) / 1000), 1000);
+   return () => clearInterval(timer);
+ });
+ const waitingText = $derived(waited < 5 ? 'Đang chuẩn bị…' : `Đang luận giải, ${waited} giây.${waited >= 15 ? ' Có thể mất hơn một phút.' : ''}`);
  function invalidate() { generation++; controller?.abort(); controller = null; }
  onDestroy(invalidate);
  function clear() { invalidate(); messages = []; history = []; phase = 'idle'; error = ''; lastQuestion = ''; announcement = 'Đã xóa hội thoại trên thiết bị.'; }
@@ -45,7 +54,7 @@
  <!-- svelte-ignore a11y_no_noninteractive_tabindex: keyboard users need to scroll the conversation -->
  <div class="conversation" bind:this={box} onscroll={onScroll} role="region" aria-label="Hội thoại luận giải" tabindex="0">
  {#if !messages.length}<div class="welcome"><h3>Bạn muốn tìm hiểu điều gì?</h3><p>Chọn một chủ đề để soạn câu hỏi, hoặc viết câu hỏi của riêng bạn.</p></div>{/if}
- {#each messages as message, index}<article class:user={message.role === 'user'} class="message" aria-label={message.role === 'user' ? 'Câu hỏi của bạn' : 'Luận giải AI'}><strong>{message.role === 'user' ? 'Bạn' : 'Trợ lý Tử Vi'}</strong><p>{message.text || (busy && index === messages.length - 1 ? 'Đang chuẩn bị…' : '')}</p>{#if message.incomplete}<small>Chưa hoàn tất</small>{/if}{#if message.role === 'assistant' && message.text && !busy}<button type="button" class="copy" onclick={() => navigator.clipboard.writeText(message.text).then(() => announcement = 'Đã sao chép.').catch(() => announcement = 'Không thể sao chép.')}>Sao chép</button>{/if}</article>{/each}
+ {#each messages as message, index}<article class:user={message.role === 'user'} class="message" aria-label={message.role === 'user' ? 'Câu hỏi của bạn' : 'Luận giải AI'}><strong>{message.role === 'user' ? 'Bạn' : 'Trợ lý Tử Vi'}</strong><p>{message.text || (busy && index === messages.length - 1 ? waitingText : '')}</p>{#if message.incomplete}<small>Chưa hoàn tất</small>{/if}{#if message.role === 'assistant' && message.text && !busy}<button type="button" class="copy" onclick={() => navigator.clipboard.writeText(message.text).then(() => announcement = 'Đã sao chép.').catch(() => announcement = 'Không thể sao chép.')}>Sao chép</button>{/if}</article>{/each}
  </div><p class="sr-only" role="status" aria-live="polite">{announcement}</p>
  {#if error}<div class="error" role="alert">{error} {#if phase === 'failed' && lastQuestion}<button type="button" onclick={() => submit(lastQuestion)}>Thử lại</button>{/if}</div>{/if}
  <div class="topics" role="group" aria-label="Gợi ý câu hỏi">

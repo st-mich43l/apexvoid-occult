@@ -25,6 +25,14 @@ class GeminiGenerationConfigTests(unittest.TestCase):
     self.assertIsNone(config.thinking_config.thinking_level)
     self.assertEqual(config.temperature, 0.75)
 
+  def test_the_fallback_attempt_thinks_less(self):
+    for model in ("gemini-4-hydrogen", "gemini-3.6-flash"):
+      config = GeminiClient("test-key", model)._generation_config(types, "system", light=True)
+      if model.startswith("gemini-4-"):
+        self.assertEqual(config.thinking_config.thinking_level.value.lower(), "low")
+      else:
+        self.assertEqual(config.thinking_config.thinking_budget, 1024)
+
 
 if __name__ == "__main__":
   unittest.main()
