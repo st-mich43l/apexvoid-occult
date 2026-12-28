@@ -79,3 +79,21 @@ test('mobile assistant opens as a full-height dialog and restores focus', async 
  const trigger = page.locator('.toolbar-more > summary'); const dialog = await openAssistantDrawer(page); await expect(dialog.getByLabel('Câu hỏi của bạn')).toBeVisible();
  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy(); await dialog.getByRole('button',{name:'Đóng trợ lý'}).click(); await expect(trigger).toBeFocused();
 });
+
+test('counts the seconds while Gemini is still thinking', async ({ page }) => {
+ let release = () => {};
+ const held = new Promise<void>(resolve => { release = resolve; });
+ await page.route('**/api/interpret', async route => { await held; await route.fulfill({ contentType: 'text/event-stream', body: ': dang cho\n\nevent: delta\ndata: "Kết quả thử"\n\nevent: done\ndata: {}\n\n' }); });
+ await page.goto('/tu-vi');
+ await page.clock.install();
+ await page.getByRole('button', { name: 'Lập lá số', exact: true }).click();
+ const assistant = await openAssistantDrawer(page);
+ await assistant.getByRole('textbox', { name: 'Câu hỏi của bạn' }).fill('Câu hỏi thử');
+ await assistant.getByRole('button', { name: 'Gửi câu hỏi' }).click();
+ await expect(assistant.getByText('Đang chuẩn bị…')).toBeVisible();
+ await page.clock.runFor(20_000);
+ await expect(assistant.getByText(/^Đang luận giải, \d+ giây\. Có thể mất hơn một phút\.$/)).toBeVisible();
+ release();
+ await expect(assistant.getByText('Kết quả thử', { exact: true })).toBeVisible();
+ await expect(assistant.getByText(/Đang luận giải/)).toHaveCount(0);
+});

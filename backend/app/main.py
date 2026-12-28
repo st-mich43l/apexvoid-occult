@@ -59,6 +59,15 @@ app.add_middleware(
 logging.basicConfig(level=logging.WARNING, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)
 
+HEARTBEAT_S = 15.0
+# Proxy trung tâm không nằm trong repo này; header dặn nginx không gom chữ lại rồi mới gửi.
+STREAM_HEADERS = {"X-Accel-Buffering": "no", "Cache-Control": "no-cache, no-transform"}
+
+
+def _sse_error(message: str) -> str:
+  return f"event: error\ndata: {json.dumps({'message': message})}\n\n"
+
+
 # --- Rate limiting (In-process sliding window) ---
 # Applied only to expensive interpretation (LLM path), NOT to snapshot handshake.
 RATE_LIMIT_PER_MIN = int(os.getenv("RATE_LIMIT_PER_MIN", "10"))
@@ -311,28 +320,46 @@ async def interpret(req: InterpretRequest, request: Request):
       confirm_msg = f"[Đã ghi nhận: biến cố {DOMAIN_LABEL[event_info['domain']]} năm {event_info['year']}]\n\n"
       yield f"event: delta\ndata: {json.dumps(confirm_msg)}\n\n"
 
+    stream = client.stream_async(system, contents)
+    pending = None
     try:
-      async def _run():
-        async for chunk in client.stream_async(system, contents):
-          yield chunk
-
-      generator = _run()
-      LLM_TIMEOUT_S = float(os.getenv("LLM_TIMEOUT_S", "120"))
+      silence_limit = float(os.getenv("LLM_TIMEOUT_S", "120"))
       has_answer = False
+      waited = 0.0
       while True:
+        if pending is None:
+          pending = asyncio.ensure_future(stream.__anext__())
+          waited = 0.0
+        step = min(HEARTBEAT_S, max(silence_limit - waited, 0))
+        done, _ = await asyncio.wait({pending}, timeout=step)
+        if not done:
+          waited += step
+          if waited >= silence_limit:
+            logger.warning("LLM im lặng quá %.0f giây", silence_limit)
+            yield _sse_error("AI chưa trả lời sau thời gian chờ. Vui lòng thử lại.")
+            return
+          yield ": dang cho\n\n"   # dòng chú thích SSE, giữ kết nối qua các proxy
+          continue
+        task, pending = pending, None
         try:
-          chunk = await asyncio.wait_for(generator.__anext__(), timeout=LLM_TIMEOUT_S)
-          has_answer = has_answer or bool(chunk.strip())
-          yield f"event: delta\ndata: {json.dumps(chunk)}\n\n"
+          chunk = task.result()
         except StopAsyncIteration:
           if has_answer:
             yield "event: done\ndata: {}\n\n"
           else:
-            yield 'event: error\ndata: {"message":"Backend không trả về nội dung."}\n\n'
-          break
+            yield _sse_error("Backend không trả về nội dung.")
+          return
+        has_answer = has_answer or bool(chunk.strip())
+        yield f"event: delta\ndata: {json.dumps(chunk)}\n\n"
 
     except Exception:
       logger.exception("Error during LLM stream")
-      yield f"event: error\ndata: {json.dumps({'message': 'Hệ thống đang quá tải hoặc gặp sự cố nội bộ. Vui lòng thử lại sau.'})}\n\n"
+      yield _sse_error("Hệ thống đang quá tải hoặc gặp sự cố nội bộ. Vui lòng thử lại sau.")
+    finally:
+      # Người dùng bấm dừng hoặc đóng trang: hủy luôn lượt gọi Gemini, không để chạy ngầm.
+      if pending is not None:
+        pending.cancel()
+        await asyncio.gather(pending, return_exceptions=True)
+      await stream.aclose()
 
-  return StreamingResponse(gen(), media_type="text/event-stream")
+  return StreamingResponse(gen(), media_type="text/event-stream", headers=STREAM_HEADERS)
