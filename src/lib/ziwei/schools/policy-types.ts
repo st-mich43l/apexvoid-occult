@@ -51,11 +51,3 @@ export function tuHoaRow(
 ): Readonly<Record<ZiweiMutagen, string>> | undefined {
   return isHeavenlyStem(stem) ? table[stem] : undefined;
 }
-
-/** Safe string-stem boundary into a typed Khôi/Việt table. */
-export function khoiVietPair(
-  table: KhoiVietTable,
-  stem: string,
-): readonly [ZiweiBranch, ZiweiBranch] | undefined {
-  return isHeavenlyStem(stem) ? table[stem] : undefined;
-}

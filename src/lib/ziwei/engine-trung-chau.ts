@@ -10,26 +10,12 @@ import {
 
 import {
   BRANCHES,
-  CYCLE_BRANCHES,
-  DOCTOR_CYCLE,
-  LUU_HA_BY_STEM,
-  LUU_VAN_KHUC,
-  LUU_VAN_XUONG,
-  MAIN_OFFSETS,
   PALACE_HAN,
   PALACES_BY_FORWARD_BRANCH,
   STEM_POLARITY,
-  STEM_SUPPORT,
-  STEM_THIEN_TRU,
-  TAI_TUE_CYCLE,
-  TIANFU_OFFSETS,
-  addCycle,
-  addStar,
-  addStarAtBranch,
   applyBrightness,
   cycleBranchToIndex,
   fix,
-  getLuIndex,
   getPalaceStem,
   locTonIndex as sharedLocTonIndex,
   stemBranchForLunarMonth as sharedStemBranchForLunarMonth,
@@ -40,22 +26,11 @@ import {
 } from "./calculation/shared-primitives";
 import {
   addChangSheng,
-  addFixedPalaceStars,
-  addVoidStars,
   assignMajorFortunes,
-  getCoQua,
   getCuc,
-  getDaoHoaIndex,
   getElementRelation,
-  getHoaCaiIndex,
-  getKiepSatIndex,
-  getLongTriIndex,
   getNapAmElement,
-  getPhaToaiIndex,
-  getPhuongCacIndex,
   getSoulBody,
-  getThienKhongIndex,
-  getTianMaIndex,
   getVoidMarkers,
   getZiweiStart,
 } from "./calculation/shared-chart-geometry";
@@ -70,8 +45,9 @@ import {
   resolveMutagenRecords,
   resolvePhiFlows,
 } from "./calculation/shared-mutagens";
-import { TRUNG_CHAU_BRIGHTNESS, TRUNG_CHAU_TU_HOA as TU_HOA, TRUNG_CHAU_KHOI_VIET as STEM_KHOI_VIET } from "./schools/trung-chau-policy";
-import { khoiVietPair } from "./schools/policy-types";
+import { placeStars, type PlacementContext } from "./placement/place-stars";
+import { TRUNG_CHAU_MAIN_STARS, TRUNG_CHAU_RULES } from "./placement/trung-chau";
+import { TRUNG_CHAU_BRIGHTNESS, TRUNG_CHAU_TU_HOA as TU_HOA } from "./schools/trung-chau-policy";
 import {
   solarToLunar,
 } from "../calendar/lunar-vn";
@@ -103,7 +79,6 @@ const STAR_ELEMENTS: Record<string, string> = {
   "Kiếp Sát":"Hỏa","Tướng Tinh":"Mộc","Phàn An":"Thủy","Tuế Dịch":"Hỏa","Tức Thần":"Hỏa","Tai Sát":"Thủy","Thiên Sát":"Thổ","Chỉ Bối":"Kim","Hàm Trì":"Thủy","Nguyệt Sát":"Hỏa","Vong Thần":"Mộc",
   "Tràng Sinh":"Thủy","Mộc Dục":"Thủy","Quan Đới":"Kim","Lâm Quan":"Kim","Đế Vượng":"Kim","Suy":"Thủy","Bệnh":"Hỏa","Tử":"Hỏa","Mộ":"Thổ","Tuyệt":"Thổ","Thai":"Thổ","Dưỡng":"Mộc"
 };
-const TUONG_TINH_CYCLE = ["Tướng Tinh", "Phàn An", "Tuế Dịch", "Tức Thần", "Hoa Cái", "Kiếp Sát", "Tai Sát", "Thiên Sát", "Chỉ Bối", "Hàm Trì", "Nguyệt Sát", "Vong Thần"];
 
 /** @public Required by the ChartEngine boundary — shared calendar ownership. */
 export { solarToLunar };
@@ -121,15 +96,6 @@ export function locTonIndex(stem: string): number {
 export function tuHoaTargets(stem: string): Array<{ mutagen: string; starName: string }> {
   return getTuHoaTargets(TU_HOA, stem);
 }
-
-function getTuongTinhIndex(yearBranch: string): number {
-  if(["Dần","Ngọ","Tuất"].includes(yearBranch)) return BRANCHES.indexOf("Ngọ");
-  if(["Thân","Tý","Thìn"].includes(yearBranch)) return BRANCHES.indexOf("Tý");
-  if(["Tỵ","Dậu","Sửu"].includes(yearBranch)) return BRANCHES.indexOf("Dậu");
-  return BRANCHES.indexOf("Mão");
-}
-
-// Router khởi T1 theo lựa chọn xem vận năm.
 
 const MUTAGEN_PREFIX: Record<string, string> = {"natal-mutagen":"", "annual-mutagen":"Lưu ", "major-mutagen":"ĐV "};
 function addMutagenStars(_palaces: Palace[], records: MutagenRecord[], source: string): void {
@@ -150,111 +116,6 @@ function addMutagenStars(_palaces: Palace[], records: MutagenRecord[], source: s
       });
     }
   });
-}
-
-// ===================== TRUNG CHÂU: bộ sao tinh giản =====================
-
-// An Hỏa Tinh / Linh Tinh theo năm sinh và giờ sinh (Trung Châu Phái)
-function addHoaLinhStars(palaces: Palace[], yearBranch: string, hourIndex: number): void {
-  const hoaStart = (["Dần","Ngọ","Tuất"].includes(yearBranch)) ? BRANCHES.indexOf("Sửu")
-                 : (["Thân","Tý","Thìn"].includes(yearBranch)) ? BRANCHES.indexOf("Dần")
-                 : (["Tỵ","Dậu","Sửu"].includes(yearBranch)) ? BRANCHES.indexOf("Mão")
-                 : BRANCHES.indexOf("Dậu"); // Hợi/Mão/Mùi
-  // Linh Tinh: Dần-Ngọ-Tuất khởi Mão; ba nhóm còn lại đều khởi Tuất
-  const linhStart = (["Dần","Ngọ","Tuất"].includes(yearBranch)) ? BRANCHES.indexOf("Mão")
-                  : BRANCHES.indexOf("Tuất");
-  addStar(palaces, hoaStart + hourIndex, "Hỏa Tinh", "harm");
-  addStar(palaces, linhStart + hourIndex, "Linh Tinh", "harm"); // Linh Tinh đi thuận (Trung Châu)
-}
-
-// Sao đặc trưng Trung Châu (an theo tháng sinh âm lịch)
-const TC_THIEN_VU: Record<number, string>     = {1:"Tỵ",5:"Tỵ",9:"Tỵ", 2:"Thân",6:"Thân",10:"Thân", 3:"Dần",7:"Dần",11:"Dần", 4:"Hợi",8:"Hợi",12:"Hợi"};
-const TC_THIEN_NGUYET: Record<number, string> = {1:"Tuất",2:"Tỵ",3:"Thìn",4:"Dần",5:"Mùi",6:"Mão",7:"Hợi",8:"Mùi",9:"Dần",10:"Ngọ",11:"Tuất",12:"Dần"};
-const TC_AM_SAT: Record<number, string>       = {1:"Dần",7:"Dần",2:"Tý",8:"Tý",3:"Tuất",9:"Tuất",4:"Thân",10:"Thân",5:"Ngọ",11:"Ngọ",6:"Thìn",12:"Thìn"};
-const TC_NGUYET_GIAI: Record<number, string>  = {1:"Thân",2:"Thân",3:"Tuất",4:"Tuất",5:"Tý",6:"Tý",7:"Dần",8:"Dần",9:"Thìn",10:"Thìn",11:"Ngọ",12:"Ngọ"};
-
-function addTCSignatureStars(palaces: Palace[], month: number): void {
-  addStarAtBranch(palaces, TC_THIEN_VU[month] ?? "", "Thiên Vu", "helper");
-  addStarAtBranch(palaces, TC_THIEN_NGUYET[month] ?? "", "Thiên Nguyệt", "harm");
-  addStarAtBranch(palaces, TC_AM_SAT[month] ?? "", "Âm Sát", "harm");
-  addStarAtBranch(palaces, TC_NGUYET_GIAI[month] ?? "", "Nguyệt Giải", "helper");
-}
-
-// Lục cát + lục sát + Lộc Tồn/Thiên Mã + Vòng Bác Sĩ
-function addTCLucCatSat(palaces: Palace[], yearStem: string, yearBranch: string, month: number, hourIndex: number, directionSign: number): void {
-  addStar(palaces, BRANCHES.indexOf("Thìn") + month - 1, "Tả Phụ", "helper");
-  addStar(palaces, BRANCHES.indexOf("Tuất") - (month - 1), "Hữu Bật", "helper");
-  addStar(palaces, BRANCHES.indexOf("Tuất") - hourIndex, "Văn Xương", "helper");
-  addStar(palaces, BRANCHES.indexOf("Thìn") + hourIndex, "Văn Khúc", "helper");
-  const [khoi, viet] = khoiVietPair(STEM_KHOI_VIET, yearStem) ?? ["", ""];
-  addStarAtBranch(palaces, khoi ?? "", "Thiên Khôi", "helper");
-  addStarAtBranch(palaces, viet ?? "", "Thiên Việt", "helper");
-  const lu = getLuIndex(yearStem);
-  addStar(palaces, lu, "Lộc Tồn", "wealth");
-  addStar(palaces, lu + 1, "Kình Dương", "tough");
-  addStar(palaces, lu - 1, "Đà La", "tough");
-  addCycle(palaces, lu, DOCTOR_CYCLE, directionSign, "cycle"); // Vòng Bác Sĩ
-  addHoaLinhStars(palaces, yearBranch, hourIndex); // Hỏa Tinh, Linh Tinh
-  addStar(palaces, BRANCHES.indexOf("Hợi") - hourIndex, "Địa Không", "harm");
-  addStar(palaces, BRANCHES.indexOf("Hợi") + hourIndex, "Địa Kiếp", "harm");
-  addStar(palaces, getTianMaIndex(yearBranch), "Thiên Mã", "move");
-}
-
-// Khoa danh chư diệu
-function addTCKhoaDanh(palaces: Palace[], yearStem: string, month: number, day: number, hourIndex: number): void {
-  addStar(palaces, BRANCHES.indexOf("Thìn") + month - 1 + day - 1, "Tam Thai", "helper");
-  addStar(palaces, BRANCHES.indexOf("Tuất") - (month - 1) - (day - 1), "Bát Tọa", "helper");
-  addStar(palaces, BRANCHES.indexOf("Tuất") - hourIndex + day - 2, "Ân Quang", "helper");
-  // Ân Quang, Thiên Quý đều đếm thuận từ Văn Xương, Văn Khúc đến ngày sinh rồi lùi một cung.
-  // Nguồn: Vương Đình Chi, Trung Châu phái Tử Vi Đẩu Số sơ cấp giảng nghĩa, An tinh khẩu quyết, mục 35.
-  addStar(palaces, BRANCHES.indexOf("Thìn") + hourIndex + day - 2, "Thiên Quý", "helper");
-  addStar(palaces, BRANCHES.indexOf("Ngọ") + hourIndex, "Thai Phụ", "helper");
-  addStar(palaces, BRANCHES.indexOf("Dần") + hourIndex, "Phong Cáo", "helper");
-  const support = STEM_SUPPORT[yearStem] ?? { ThiênQuan: "", ThiênPhúc: "" };
-  addStarAtBranch(palaces, support.ThiênQuan, "Thiên Quan", "helper");
-  addStarAtBranch(palaces, support.ThiênPhúc, "Thiên Phúc", "helper");
-  addStarAtBranch(palaces, STEM_THIEN_TRU[yearStem] ?? "", "Thiên Trù", "helper");
-}
-
-// Tạp diệu Trung Châu dùng chung với Nam phái
-function addTCMiscStars(palaces: Palace[], yearBranch: string, month: number): void {
-  const branchOffset = CYCLE_BRANCHES.indexOf(yearBranch);
-  addStar(palaces, BRANCHES.indexOf("Mão") - branchOffset, "Hồng Loan", "romance");
-  addStar(palaces, BRANCHES.indexOf("Dậu") - branchOffset, "Thiên Hỷ", "romance");
-  addStar(palaces, BRANCHES.indexOf("Ngọ") - branchOffset, "Thiên Khốc", "harm");
-  addStar(palaces, BRANCHES.indexOf("Ngọ") + branchOffset, "Thiên Hư", "harm");
-  addStar(palaces, getDaoHoaIndex(yearBranch), "Đào Hoa", "romance");
-  addStar(palaces, getHoaCaiIndex(yearBranch), "Hoa Cái", "cycle");
-  addStar(palaces, getLongTriIndex(yearBranch), "Long Trì", "helper");
-  addStar(palaces, getPhuongCacIndex(yearBranch), "Phượng Các", "helper");
-  addStar(palaces, getPhaToaiIndex(yearBranch), "Phá Toái", "harm");
-  const coQua = getCoQua(yearBranch);
-  addStarAtBranch(palaces, coQua.co, "Cô Thần", "harm");
-  addStarAtBranch(palaces, coQua.qua, "Quả Tú", "harm");
-  addStar(palaces, cycleBranchToIndex(yearBranch) + 9, "Thiên Đức", "helper");
-  addStar(palaces, cycleBranchToIndex(yearBranch) + 5, "Nguyệt Đức", "helper");
-  addStar(palaces, BRANCHES.indexOf("Dậu") + (month - 1), "Thiên Hình", "harm");
-  addStar(palaces, BRANCHES.indexOf("Sửu") + (month - 1), "Thiên Riêu", "romance");
-}
-
-function addTCLifeStars(palaces: Palace[], menhIndex: number, thanIndex: number, yearBranch: string): void {
-  const cyc = CYCLE_BRANCHES.indexOf(yearBranch);
-  addStar(palaces, menhIndex + cyc, "Thiên Tài", "cycle");
-  addStar(palaces, thanIndex + cyc, "Thiên Thọ", "cycle");
-}
-
-// Sao lưu niên (an theo CAN năm xem) — gọn
-function addTCAnnualStars(palaces: Palace[], stem: string, branch: string): void {
-  const [lKhoi, lViet] = khoiVietPair(STEM_KHOI_VIET, stem) ?? ["", ""];
-  addStarAtBranch(palaces, lKhoi ?? "", "Lưu Thiên Khôi", "annual", "annual");
-  addStarAtBranch(palaces, lViet ?? "", "Lưu Thiên Việt", "annual", "annual");
-  addStarAtBranch(palaces, LUU_VAN_XUONG[stem] ?? "", "Lưu Văn Xương", "annual", "annual");
-  addStarAtBranch(palaces, LUU_VAN_KHUC[stem] ?? "", "Lưu Văn Khúc", "annual", "annual");
-  const lu = getLuIndex(stem);
-  addStar(palaces, lu, "Lưu Lộc Tồn", "annual", "annual");
-  addStar(palaces, lu + 1, "Lưu Kình Dương", "annual", "annual");
-  addStar(palaces, lu - 1, "Lưu Đà La", "annual", "annual");
-  addStar(palaces, getTianMaIndex(branch), "Lưu Thiên Mã", "annual", "annual");
 }
 
 function buildChartData(input: ZiweiCalculationInput): ChartData {
@@ -303,8 +164,21 @@ function buildChartData(input: ZiweiCalculationInput): ChartData {
     };
   });
 
-  MAIN_OFFSETS.forEach(([name, offset]) => addStar(palaces, starts.ziweiIndex + offset, name, "major"));
-  TIANFU_OFFSETS.forEach(([name, offset]) => addStar(palaces, starts.tianfuIndex + offset, name, "major"));
+  const voidMarkers = getVoidMarkers(yearStem, yearBranch);
+  const placement: PlacementContext = {
+    birthYear: { stem: yearStem, branch: yearBranch },
+    viewedYear: annual,
+    month: natalMonth,
+    day,
+    hourIndex,
+    directionSign,
+    menhIndex,
+    thanIndex,
+    ziweiIndex: starts.ziweiIndex,
+    tianfuIndex: starts.tianfuIndex,
+    voidMarkers,
+  };
+  placeStars(palaces, TRUNG_CHAU_MAIN_STARS, placement);
 
   const majorFortunePalace = assignMajorFortunes(palaces, menhIndex, cuc.number, directionSign, nominalAge);
   // Trung Châu: KHÔNG dùng tiểu hạn. Lưu mệnh năm = cung lưu Thái Tuế (chi năm xem).
@@ -353,27 +227,9 @@ function buildChartData(input: ZiweiCalculationInput): ChartData {
     p.annualPalaceName = PALACES_BY_FORWARD_BRANCH[fix(p.index - annualBranchIndex)];
   });
 
-  // ===== Bộ sao tinh giản Trung Châu =====
-  addTCLucCatSat(palaces, yearStem, yearBranch, natalMonth, hourIndex, directionSign);
-  addTCKhoaDanh(palaces, yearStem, natalMonth, day, hourIndex);
-  addTCMiscStars(palaces, yearBranch, natalMonth);
-  addTCSignatureStars(palaces, natalMonth);
-  addTCLifeStars(palaces, menhIndex, thanIndex, yearBranch);
+  placeStars(palaces, TRUNG_CHAU_RULES, placement);
   addChangSheng(palaces, cuc, directionSign);
-  addTCAnnualStars(palaces, annual.stem, annual.branch);
-
-  // ===== Bổ sung các sao bị thiếu (để lá số đầy đủ) =====
-  addCycle(palaces, cycleBranchToIndex(yearBranch), TAI_TUE_CYCLE, 1, "cycle"); // Vòng Thái Tuế
-  addCycle(palaces, getTuongTinhIndex(yearBranch), TUONG_TINH_CYCLE, 1, "cycle"); // Vòng Tướng Tinh (Phàn An, Tức Thần, Vong Thần...)
-  const voidMarkers = getVoidMarkers(yearStem, yearBranch);
-  addVoidStars(palaces, voidMarkers); // Tuần, Triệt
-  // Thiên La, Địa Võng, Thiên Sứ, Thiên Thương. Âm Nam Dương Nữ thì Thương, Sứ hoán vị (cùng nguồn, mục 33).
-  addFixedPalaceStars(palaces, directionSign === -1);
   applyBrightness(palaces, TRUNG_CHAU_BRIGHTNESS);
-  addStar(palaces, BRANCHES.indexOf(yearBranch) - (natalMonth - 1) + hourIndex, "Đẩu Quân", "harm");
-  addStarAtBranch(palaces, LUU_HA_BY_STEM[yearStem] ?? "", "Lưu Hà", "harm");
-  addStar(palaces, getThienKhongIndex(yearBranch), "Thiên Không", "void");
-  addStar(palaces, getKiepSatIndex(yearBranch), "Kiếp Sát", "harm");
 
   // Tứ Hóa: bản mệnh (can năm sinh), đại vận (can cung đại hạn), lưu niên (can năm xem)
   const natalMutagens = resolveMutagenRecords(TU_HOA, yearStem, palaces);
