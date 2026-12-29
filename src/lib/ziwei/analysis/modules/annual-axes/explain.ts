@@ -15,8 +15,9 @@ import type { AnnualLayerSignal } from "./v0.10-layered/types";
 import { adaptNatalFoundationV12 } from "./v0.12/adapt-natal";
 import { analyzeAnnualAxesNamPhaiV12 } from "./v0.12/analyze";
 
-export type ReasonLayer = "natal" | "decade" | "annual" | "resonance" | "other";
+type ReasonLayer = "natal" | "decade" | "annual" | "resonance" | "other";
 
+/** @public Giao diện SvelteKit dùng kiểu này. */
 export interface ScoreReason {
   layer: ReasonLayer;
   label: string;
@@ -31,6 +32,8 @@ export interface ScoreReason {
 export interface ScoreExplanation {
   score: number;
   additive: boolean;
+  /** Đã vào Đại Vận nhưng không yếu tố nào của Đại Vận được tính cho mặt này. */
+  silentDecade: boolean;
   reasons: ScoreReason[];
 }
 
@@ -159,6 +162,7 @@ function explainNamPhai(chart: ChartData, domain: AnnualAxisDomain): ScoreExplan
   return {
     score: axis.finalScore,
     additive: true,
+    silentDecade: axis.decade.availability !== "unavailable" && axis.decade.supportMass + axis.decade.pressureMass === 0,
     reasons: reasons.map(({ share, points }) => ({
       layer: share.layer, label: share.label, palace: share.palace, points,
       direction: points > 0 ? "support" : "pressure", strength: Math.abs(points) / top,
@@ -180,7 +184,7 @@ function explainTrungChau(chart: ChartData, domain: AnnualAxisDomain): ScoreExpl
     .filter((reason) => reason.strength > 0)
     .sort((a, b) => b.strength - a.strength);
   const top = reasons[0]?.strength ?? 1;
-  return { score: axis.score, additive: false, reasons: reasons.map((r) => ({ ...r, strength: r.strength / top })) };
+  return { score: axis.score, additive: false, silentDecade: false, reasons: reasons.map((r) => ({ ...r, strength: r.strength / top })) };
 }
 
 export function explainAnnualAxis(chart: ChartData, school: School, domain: AnnualAxisDomain): ScoreExplanation | null {

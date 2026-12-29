@@ -10,7 +10,7 @@ doctrine loaders.
 
 ## Consequences
 
-- V0.13 owns the Annual Axes doctrine bridge snapshot
+- V0.13 owned the first Annual Axes snapshot; it was retired on 2026-12-28
 - Claims keep `numericDelta=null`; ordinal→mass is engineering policy
 - Snapshot integrity tests verify copy-faithfulness to the canonical catalog
 - Runtime independence does not erase provenance obligations

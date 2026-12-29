@@ -19,6 +19,7 @@
   {#if explanation.additive}
     <p>Bắt đầu từ 50{#if sides[0]!.sum}, cộng {num(sides[0]!.sum)}{/if}{#if sides[1]!.sum}, trừ {num(sides[1]!.sum)}{/if}{#if !explanation.reasons.length}, không có sao nào làm lệch{/if}.</p>
   {:else}<p>Những yếu tố mạnh nhất, xếp theo mức ảnh hưởng. Công thức Trung Châu không cộng dồn nên không quy ra điểm từng sao.</p>{/if}
+  {#if explanation.silentDecade}<p>Đại Vận đang đi không có yếu tố nào tính cho {name}.</p>{/if}
   {#if explanation.reasons.length}
     <div class="reason-sides">
       {#each sides as { side, title, items, rest }}

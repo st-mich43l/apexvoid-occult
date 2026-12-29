@@ -34,6 +34,8 @@
 
 ### Sửa Lỗi (Fixed)
 
+- **Tử Vi**: Điểm khí vận năm và Lưu Nguyệt không còn ghi "thiếu dữ liệu" khi lá số đã đủ dữ liệu. Lưu Nguyệt nêu riêng những quy tắc chưa được duyệt nên chưa tính vào điểm. Phần "Vì sao" cho biết khi Đại Vận không góp gì vào điểm.
+
 - **Tử Vi**: Luận giải AI ít bị báo lỗi vì chờ lâu: sau 40 giây chưa có câu trả lời, hệ thống gọi thêm một lượt nhẹ hơn. Khung hỏi đáp đếm số giây đang chờ.
 - **Tử Vi**: Khi bạn kể một sự kiện đã qua, hệ thống không còn lưu nguyên văn câu kể, và mã nhận diện lá số không thể dò ngược ra ngày sinh nếu chỉ có dữ liệu.
 - **Tử Vi**: Luận giải AI nhận đúng câu hỏi hơn: "cuối năm nay sức khỏe" không còn bị đọc thành chuyện cưới hỏi, năm sinh trong câu hỏi không còn bị lấy làm năm cần luận, và năm bất kỳ như 2028 đều được xem là hỏi hạn.

@@ -218,18 +218,3 @@ describe("historical frozen numeric baseline (0ac04ad runtime)", () => {
     }
   });
 });
-
-describe("semantic isolation from Palace Overview numeric", () => {
-  it("SEMANTIC_SCORE_IMPACT = NONE (romance-semantic must not import PO scoring)", () => {
-    const romanceDir = join(
-      process.cwd(),
-      "src/lib/ziwei/analysis/modules/annual-axes/v0.10-layered/romance-semantic",
-    );
-    const files = readdirSync(romanceDir).filter((n) => n.endsWith(".ts"));
-    for (const f of files) {
-      const text = readFileSync(join(romanceDir, f), "utf8");
-      expect(text).not.toMatch(/palace-overview\/(analyze|collect-evidence|normalize-result)/);
-      expect(text).not.toMatch(/scoreImpactAllowed:\s*true/);
-    }
-  });
-});

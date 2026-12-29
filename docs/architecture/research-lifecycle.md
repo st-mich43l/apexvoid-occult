@@ -44,7 +44,7 @@ IDEA
 
 Concrete instance (historical): adding doctrine fallback into V0.12 under
 unchanged `0.12.0` after its decision/corpus published invalidated the control.
-Doctrine ownership was restored to **V0.13 only**; V0.12 returned to
+Doctrine moved to a separate candidate, V0.13; V0.12 returned to
 registry-only.
 
 ## Annual Axes mapping
@@ -52,8 +52,9 @@ registry-only.
 | Version | Lifecycle slot |
 | --- | --- |
 | V0.11 | Previous release, comparison only |
-| V0.12 | RELEASED (experimental / uncalibrated) and FROZEN_CONTROL for V0.13 |
-| V0.13 | RESEARCH_CANDIDATE (doctrine-augmented; decisions may say REQUIRES_RERUN) |
+| V0.12 | RELEASED (experimental / uncalibrated) and FROZEN_CONTROL for V0.14 and V0.15 |
+| V0.13 | RETIRED 2026-12-28, never released |
+| V0.14, V0.15 | RESEARCH_CANDIDATE |
 
-Promotion of V0.13 to production requires a **separate release PR**.
+Promotion of a candidate to production requires a **separate release PR**.
 Architecture docs PRs must not promote them.

@@ -23,13 +23,20 @@ describe('khí vận năm', () => {
     for (const [domain, axis] of Object.entries(axes)) expect(points[domain as keyof YearPoints]?.score).toBe(axis.score);
     expect(['Rất thuận', 'Thuận', 'Bình thường', 'Cẩn trọng', 'Khó khăn']).toContain(points.health!.band);
   });
+  it('không ghi thiếu dữ liệu khi chỉ là Đại Vận không có yếu tố cho mặt đó', () => {
+    // Bản trước ghi "thiếu một số dữ liệu" cho bốn trong sáu mặt của lá này.
+    const gaps = Object.values(pointsForYear(input, 'nam-phai', 2026)!).map(point => point!.gap);
+    expect(gaps).toEqual([null, null, null, null, null, null]);
+    const child = pointsForYear({ ...input, solarDate: '2024-03-05', birthHour: 'Ngọ', gender: 'male' }, 'nam-phai', 2026)!;
+    expect(new Set(Object.values(child).map(point => point!.gap))).toEqual(new Set(['chưa vào Đại Vận']));
+  });
   it('không chấm điểm năm trước khi sinh', () => {
     expect(previewForYear(input, 'nam-phai', 1990)).toBeNull();
     expect(pointsForYear(input, 'nam-phai', 1990)).toBeNull();
   });
   it('tóm tắt nêu đúng trục và bỏ thay đổi dưới 1 điểm', () => {
     const at = (values: number[]) => Object.fromEntries(['health', 'family', 'wealth', 'career', 'social', 'romance']
-      .map((domain, i) => [domain, { score: values[i], band: '', partial: false }])) as unknown as YearPoints;
+      .map((domain, i) => [domain, { score: values[i], band: '', gap: null }])) as unknown as YearPoints;
     expect(readYear(at([50, 60, 40, 51, 52, 53]), at([50, 55, 47, 51, 52, 53]))).toEqual({
       highest: 'family', lowest: 'wealth', rise: { domain: 'family', delta: 5 }, fall: { domain: 'wealth', delta: -7 },
     });

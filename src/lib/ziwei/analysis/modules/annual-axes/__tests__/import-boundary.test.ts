@@ -2,9 +2,7 @@
  * Import-boundary lock for the annual-axes module tree.
  *
  * Production numeric Annual Axes must remain independent of Palace Overview
- * analyzers/scores, Monthly Flow, and legacy trend symbols. Research-only
- * romance-semantic may still inspect Palace Overview doctrine for
- * explainability and is excluded from this walk.
+ * analyzers/scores, Monthly Flow, and legacy trend symbols.
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -16,7 +14,7 @@ const PO_ROOT = join(process.cwd(), "src/lib/ziwei/analysis/modules/palace-overv
 function walkFiles(
   dir: string,
   out: string[] = [],
-  skipNames: Set<string> = new Set(["__tests__", "audit", "romance-semantic"]),
+  skipNames: Set<string> = new Set(["__tests__", "audit"]),
 ): string[] {
   for (const name of readdirSync(dir)) {
     if (skipNames.has(name)) continue;
